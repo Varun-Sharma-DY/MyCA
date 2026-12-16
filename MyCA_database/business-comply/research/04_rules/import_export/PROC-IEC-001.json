@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-IEC-001",
+  "procedure": {
+    "procedure_id": "PROC-IEC-001",
+    "procedure_name": "Importer-Exporter Code (IEC) Application",
+    "domain": "import_export",
+    "compliance_category": "Import/Export registration",
+    "authority": "DGFT",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/import_export/IEC-Application.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/import_export/iec_application.md",
+      "sources_file": "research/01_raw_sources/import_export/iec_application/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Foreign Trade (Development and Regulation) Act, 1992",
+        "section": "7",
+        "rule": "Foreign Trade Policy 2023 para 2.05; Handbook of Procedures 2023 paras 2.07–2.15",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED (upgraded to SUPPORTED for points confirmed from FTP/HBP 2023)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "IEC fee (₹500 from an undated DGFT overview).",
+      "FT(D&R) Act s.11 penalties.",
+      "Service-exporter treatment beyond FTP benefits."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-IEC-001-01",
+      "RULE-IEC-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-IEC-001-APPLY"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-04-TRADE-IP-SECTOR",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20 (primary-source corrections from FTP 2023 / HBP 2023)",
+      "extracted: What it is; Legal basis; Applicability; Prerequisites; Documents; Process; Fee; Validity; Consequences; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md (IEC-001 and IEC-002): access notes"
+    ],
+    "confidence_mapping": "FTP 2023 para 2.05 and HBP 2.07–2.15 opened (primary DGFT text, not cross-checked) -> SUPPORTED_PRIMARY for mandatory scope, the services/FTP-benefit rule and exemptions. The fee is from an undated overview -> caveat only.",
+    "notes": [
+      "The annual update and modification are owned by PROC-IEC-002; this record covers obtaining the IEC.",
+      "The IEC is PAN-based (one per PAN); PAN is PROC-PAN-001."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-IMPORTS-EXPORTS-GOODS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-EXPORTS-SERVICES-FTP",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IEC-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PAN-HELD",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-IEC-001-01",
+      "procedure_id": "PROC-IEC-001",
+      "rule_version": "1.0.0",
+      "title": "A business importing or exporting goods needs an IEC",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-IMPORTS-EXPORTS-GOODS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-IEC-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-IMPORTS-EXPORTS-GOODS",
+        "FACT-IEC-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-IEC-001-APPLY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-PAN-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "'IEC is mandatory for any export/import of goods unless exempt' (FTP 2.05).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/import_export/IEC-Application.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-IEC-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-IEC-001-02",
+      "procedure_id": "PROC-IEC-001",
+      "rule_version": "1.0.0",
+      "title": "A service exporter seeking FTP benefits needs an IEC on the date services are rendered",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-EXPORTS-SERVICES-FTP",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-IEC-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-EXPORTS-SERVICES-FTP",
+        "FACT-IEC-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-IEC-001-APPLY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FTP 2.05(a): necessary for services/technology only for availing FTP benefits.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/import_export/IEC-Application.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-IEC-001-APPLY",
+      "procedure_id": "PROC-IEC-001",
+      "title": "Obtain an Importer-Exporter Code (IEC)",
+      "action": "Apply online on the DGFT portal in ANF 2A with entity, address, bank and management details, upload documents, pay the fee and e-sign (DSC or Aadhaar e-sign). The e-IEC is auto-generated and downloadable, with post-verification by the Regional Authority. Register on ICEGATE / with the AD bank as needed.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the first import/export of goods; for service exports, on the date the services are rendered if FTP benefits are sought",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/import_export/IEC-Application.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "ANF-2A",
+          "form_name": "IEC application (ANF 2A)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Operative PAN (PROC-PAN-001) and a bank account.",
+          "condition": {
+            "fact": "FACT-PAN-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_procedures/import_export/IEC-Application.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-PAN-ALLOTMENT",
+        "EVID-ID-ADDRESS-PROOF"
+      ],
+      "payment_requirement": {
+        "required": true,
+        "description": "Application fee (₹500 per an undated DGFT overview — unverified).",
+        "calculation_id": null
+      },
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Importing or exporting goods without an IEC violates the FT(D&R) Act; customs clearance is blocked.",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-IEC-001-02"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/iec_application.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-IEC-CERTIFICATE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FTP 2023 para 2.05 / HBP 2.08 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/import_export/IEC-Application.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-IEC-001-01",
+        "CAV-IEC-001-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-IEC-001-01",
+      "type": "OPEN_QUESTION",
+      "text": "Exempt from IEC (HBP 2.07): Central/State Government departments; personal-use imports/exports not connected with trade, manufacture or agriculture; small Nepal/Bhutan/Myanmar and China border-post consignments within stated CIF limits. The exemption does not apply to SCOMET exports (except by Government departments).",
+      "src": {
+        "file": "research/02_procedures/import_export/IEC-Application.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-IEC-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The ₹500 application fee comes from an undated DGFT overview; penalties under FT(D&R) Act s.11 are not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_application.md",
+        "section": "Fee"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Exempt categories (HBP 2.07) as conditions",
+      "reason": "Government departments and personal-use trade are outside MyCA business profiles; border-consignment CIF limits need per-consignment data. Carried as a caveat.",
+      "src": {
+        "file": "research/02_procedures/import_export/IEC-Application.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

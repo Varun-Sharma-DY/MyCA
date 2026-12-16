@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-FSSAI-001",
+  "procedure": {
+    "procedure_id": "PROC-FSSAI-001",
+    "procedure_name": "FSSAI Registration / Licence",
+    "domain": "industry_specific",
+    "compliance_category": "Industry-specific (food safety)",
+    "authority": "FSSAI / State Food Safety Commissioner",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/FSSAI-Registration-Licence.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+      "sources_file": "research/01_raw_sources/industry_specific/fssai_registration_licence/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Food Safety and Standards Act, 2006",
+        "section": "31, 63",
+        "rule": "FSS (Licensing and Registration of Food Businesses) Regulations, 2011 (+ reported 2026 amendment)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED — CONFLICTING",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Current tier thresholds and fees (conflict logged).",
+      "Mandatory State/Central categories.",
+      "Annual return (Form D-1) details.",
+      "Penalty amounts."
+    ],
+    "conflict_refs": [
+      "fssai_registration_licence_thresholds_2026"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-FSSAI-001-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-FSSAI-001-OBTAIN"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-04-TRADE-IP-SECTOR",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Three tiers; Thresholds — CONFLICTING; Prerequisites; Process; Annual return; Consequences; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "conflict: fssai_registration_licence_thresholds_2026.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "Three-tier structure SUPPORTED; thresholds/fees CONFLICTING -> the duty to register/license is encoded, but the tier is not computed ('do not extract tier thresholds until conflict resolved') -> REQUIRES_VERIFICATION with the conflict referenced.",
+    "notes": [
+      "Neither the FoSCoS PDF thresholds (₹12 lakh / ₹20 crore) nor the reported 2026 amendment (₹1.5 crore / ₹50 crore) is encoded.",
+      "Renewal is PROC-FSSAI-002."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-IS-FOOD-BUSINESS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FSSAI-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IMPORTS-EXPORTS-GOODS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MULTI-STATE-EMPLOYER",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-FSSAI-001-01",
+      "procedure_id": "PROC-FSSAI-001",
+      "rule_version": "1.0.0",
+      "title": "A food business must hold an FSSAI registration or licence before commencing",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-IS-FOOD-BUSINESS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-FSSAI-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-IS-FOOD-BUSINESS",
+        "FACT-FSSAI-HELD",
+        "FACT-IMPORTS-EXPORTS-GOODS",
+        "FACT-MULTI-STATE-EMPLOYER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FSSAI-001-OBTAIN"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-FSSAI-001-01",
+          "condition": {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-IMPORTS-EXPORTS-GOODS",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-MULTI-STATE-EMPLOYER",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Importers and multi-state operations are reported to need a Central licence (secondary; category lists inconsistent).",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+            "section": "RULE-EXTRACTION CANDIDATES"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "FSS Act s.31 duty; tier thresholds in conflict.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [
+        "fssai_registration_licence_thresholds_2026"
+      ],
+      "caveat_ids": [
+        "CAV-FSSAI-001-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-FSSAI-001-OBTAIN",
+      "procedure_id": "PROC-FSSAI-001",
+      "title": "Obtain FSSAI registration or licence",
+      "action": "Before starting the food business, create a FoSCoS account, apply for the applicable tier (Basic Registration, State Licence or Central Licence) with business, product and premises details and documents (licences also need an FSMS plan, layout and water report), pay the fee, respond to scrutiny/inspection, then download the certificate and display it at the premises.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before commencing the food business",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+          "section": "What it is"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-ID-ADDRESS-PROOF"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "No food business may be carried on except under a registration/licence (s.31); penalties under s.63 (amounts unverified).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-FSSAI-001-02"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-FSSAI-CERTIFICATE"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Duty SUPPORTED; tier selection blocked by conflict.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+        "section": "Three tiers (structure — SUPPORTED)"
+      },
+      "conflict_refs": [
+        "fssai_registration_licence_thresholds_2026"
+      ],
+      "caveat_ids": [
+        "CAV-FSSAI-001-01",
+        "CAV-FSSAI-001-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-FSSAI-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The turnover thresholds for Registration / State / Central are in conflict (FoSCoS PDF: ₹12 lakh / ₹20 crore; reported 2026 amendment: ₹1.5 crore / ₹50 crore), as are the fees. Choose the tier with a professional or the FoSCoS eligibility tool.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+        "section": "Thresholds — CONFLICTING"
+      },
+      "conflict_ref": "fssai_registration_licence_thresholds_2026"
+    },
+    {
+      "caveat_id": "CAV-FSSAI-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "Operating without a registration/licence attracts imprisonment/fine under the FSS Act (s.63 not opened; amounts unverified). A Form D-1 annual return for manufacturers/importers (by 31 May) is reported but unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+        "section": "Consequences"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Tier thresholds and fees",
+      "reason": "Conflict unresolved — the procedure says 'do not extract tier thresholds until conflict resolved'.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+        "section": "Thresholds — CONFLICTING"
+      }
+    },
+    {
+      "item": "Form D-1 annual return (by 31 May)",
+      "reason": "Secondary and REQUIRES VERIFICATION.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_registration_licence.md",
+        "section": "Annual return"
+      }
+    }
+  ]
+}

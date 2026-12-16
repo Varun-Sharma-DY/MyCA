@@ -1,0 +1,1032 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-RBIFEMA-003",
+  "procedure": {
+    "procedure_id": "PROC-RBIFEMA-003",
+    "procedure_name": "Overseas Direct Investment (ODI) Reporting",
+    "domain": "rbi_fema",
+    "compliance_category": "RBI/FEMA outbound-investment reporting",
+    "authority": "RBI, via the designated AD Category-I bank",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company",
+      "llp",
+      "partnership_firm"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/rbi_fema/Overseas-Direct-Investment-ODI-Reporting.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "sources_file": "research/01_raw_sources/rbi_fema/odi_reporting/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "FEMA 1999",
+        "section": null,
+        "rule": "FEM (Overseas Investment) Rules, 2022 (G.S.R. 646(E)); FEM (Overseas Investment) Regulations, 2022 (not opened)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (Rules and form mechanics); PARTIALLY VERIFIED (Regulations text, LSF)",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Companion Regulations text.",
+      "ODI LSF formula (and whether it matches the FDI formula in conflict).",
+      "Schedules III–V.",
+      "Amendments since Aug 2022."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-RBIFEMA-003-01",
+      "RULE-RBIFEMA-003-02",
+      "RULE-RBIFEMA-003-03",
+      "RULE-RBIFEMA-003-04",
+      "RULE-RBIFEMA-003-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-RBIFEMA-003-FORM-FC",
+      "OBL-RBIFEMA-003-NOC",
+      "OBL-RBIFEMA-003-RESTRICTED-ACTIVITY",
+      "OBL-RBIFEMA-003-FC-RESTRUCTURING",
+      "OBL-RBIFEMA-003-FC-DISINVESTMENT",
+      "OBL-RBIFEMA-003-APR"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-22"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Key definitions; Who may make ODI, and the applicable Schedule; Eligibility gates; Reporting mechanics — Form FC; Reporting mechanics — Annual Performance Report (APR); Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (Rules full text and official Form FC/APR instructions opened; Regulations CAPTCHA-blocked)"
+    ],
+    "confidence_mapping": "Rules text and official Form FC/APR instructions opened -> SUPPORTED_PRIMARY for deadlines, limits and gates. ODI classification, eligibility structuring and APR preparation -> professional. Resident-individual (Schedule III) investment not detailed -> entity investors only.",
+    "notes": [
+      "Entity investors only (Schedule I/II); resident individuals (Schedule III), other persons and IFSC schedules not detailed in the research.",
+      "LSF not quantified in the research; related FDI LSF conflict referenced in caveat only."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ODI-COMMITMENT-PROPOSED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NET-WORTH",
+      "mandatory": false,
+      "used_for": "calculation"
+    },
+    {
+      "fact_id": "FACT-NPA-DEFAULTER-OR-UNDER-INVESTIGATION",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    },
+    {
+      "fact_id": "FACT-ODI-RESTRICTED-ACTIVITY",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ODI-RESTRUCTURING-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-HOLDS-ODI",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ODI-APR-EXEMPT",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-RBIFEMA-003-01",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "rule_version": "1.0.0",
+      "title": "An Indian entity undertaking an ODI financial commitment files Form FC",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "public_company",
+              "opc",
+              "section_8_company",
+              "llp",
+              "partnership_firm"
+            ]
+          },
+          {
+            "fact": "FACT-ODI-COMMITMENT-PROPOSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ODI-COMMITMENT-PROPOSED",
+        "FACT-NET-WORTH"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-003-FORM-FC"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Rules + Form FC.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Form FC [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-003-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-003-02",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "rule_version": "1.0.0",
+      "title": "An investor with NPA / wilful-defaulter / investigation status needs an NOC before ODI",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "public_company",
+              "opc",
+              "section_8_company",
+              "llp",
+              "partnership_firm"
+            ]
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-ODI-COMMITMENT-PROPOSED",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE",
+                "op": "is_set",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-NPA-DEFAULTER-OR-UNDER-INVESTIGATION",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ODI-COMMITMENT-PROPOSED",
+        "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE",
+        "FACT-NPA-DEFAULTER-OR-UNDER-INVESTIGATION"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-003-NOC"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "NOC gate.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Eligibility gates [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-003-03",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "rule_version": "1.0.0",
+      "title": "ODI into a restricted activity needs specific RBI approval",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "public_company",
+              "opc",
+              "section_8_company",
+              "llp",
+              "partnership_firm"
+            ]
+          },
+          {
+            "fact": "FACT-ODI-COMMITMENT-PROPOSED",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-ODI-RESTRICTED-ACTIVITY",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ODI-COMMITMENT-PROPOSED",
+        "FACT-ODI-RESTRICTED-ACTIVITY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-003-RESTRICTED-ACTIVITY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Restrictions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Eligibility gates [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-003-04",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "rule_version": "1.0.0",
+      "title": "Restructuring or disinvestment of an ODI entity is reported in Form FC within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "public_company",
+              "opc",
+              "section_8_company",
+              "llp",
+              "partnership_firm"
+            ]
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-ODI-RESTRUCTURING-DATE",
+                "op": "is_set",
+                "value": true
+              },
+              {
+                "fact": "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE",
+                "op": "is_set",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ODI-RESTRUCTURING-DATE",
+        "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-003-FC-RESTRUCTURING",
+          "OBL-RBIFEMA-003-FC-DISINVESTMENT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Form FC instructions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Form FC [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-003-05",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "rule_version": "1.0.0",
+      "title": "An entity holding ODI files the APR annually",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "public_company",
+              "opc",
+              "section_8_company",
+              "llp",
+              "partnership_firm"
+            ]
+          },
+          {
+            "fact": "FACT-HOLDS-ODI",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-HOLDS-ODI",
+        "FACT-ODI-APR-EXEMPT"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-003-APR"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-RBIFEMA-003-01",
+          "condition": {
+            "fact": "FACT-ODI-APR-EXEMPT",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "APR not required for holdings < 10% without control and no other financial commitment, or from the start of the foreign entity's liquidation (the broken period at disinvestment is reported in Form FC).",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+            "section": "Reporting mechanics — Annual Performance Report (APR) [3]"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Form APR instructions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Annual Performance Report (APR) [3]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-RBIFEMA-003-FORM-FC",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "title": "File Form FC with the AD bank at or before the financial commitment",
+      "action": "File Form FC with the designated AD Category-I bank at the time of the financial commitment (outward remittance or commitment, whichever is earlier; before a non-fund-based commitment). The RBI allots one UIN per foreign entity; later remittances file only the changed sections. Check that total financial commitment stays within 400% of net worth (see calculation).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp",
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "At the time of undertaking the financial commitment",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+          "section": "Reporting mechanics — Form FC [2]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FORM-FC",
+          "form_name": "Form FC (Financial Commitment)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Official Form FC instructions opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Form FC [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-003-01",
+        "CAV-RBIFEMA-003-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-003-NOC",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "title": "Obtain a No Objection Certificate before the ODI commitment or disinvestment",
+      "action": "An investor with an NPA account, wilful-defaulter classification or under investigation (financial regulator / CBI / ED / SFIO) must obtain an NOC from the lender/regulator/agency before any financial commitment or disinvestment; no-objection is deemed if not furnished within 60 days of the application.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp",
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the financial commitment or disinvestment",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-003-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+          "section": "Eligibility gates [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Rules opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Eligibility gates [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-003-RESTRICTED-ACTIVITY",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "title": "ODI in real estate, gambling or INR-linked products needs specific RBI approval",
+      "action": "Do not make the financial commitment without specific RBI approval; confirm the classification of the foreign entity's activity with a FEMA consultant.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp",
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the financial commitment",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+          "section": "Eligibility gates [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Rules opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Eligibility gates [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-003-FC-RESTRUCTURING",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "title": "Report restructuring of the foreign entity in Form FC Section F within 30 days",
+      "action": "File Form FC Section F within 30 days of the foreign entity's balance-sheet restructuring.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp",
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ODI-RESTRUCTURING-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-ODI-RESTRUCTURING-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-003-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+          "section": "Reporting mechanics — Form FC [2]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FORM-FC",
+          "form_name": "Form FC — Section F"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Form FC instructions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Form FC [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-003-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-003-FC-DISINVESTMENT",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "title": "Report disinvestment in Form FC within 30 days of receiving the proceeds",
+      "action": "File Form FC within 30 days of receiving disinvestment proceeds (each tranche separately). For full disinvestment other than liquidation: no dues outstanding from the foreign entity and the investment held for at least 1 year (waived for certain intra-group reorganisations).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp",
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-ODI-DISINVESTMENT-PROCEEDS-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-003-04",
+          "NP-RBIFEMA-003-05"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+          "section": "Reporting mechanics — Form FC [2]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FORM-FC",
+          "form_name": "Form FC — disinvestment"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Form FC instructions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Form FC [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-003-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-003-APR",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "title": "File the Annual Performance Report (APR) for each foreign entity by 31 December",
+      "action": "File the APR through the AD bank for each foreign entity held (per UIN) until divested, based on its audited financial statements. Where the foreign entity's accounting year ends 31 December, that year's APR is due by 31 December of the following year. Where several Indian investors hold the entity, the highest-stake investor files.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp",
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "31 December each year (following year where the foreign entity's accounting year ends 31 December)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-003-06"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+          "section": "Reporting mechanics — Annual Performance Report (APR) [3]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FORM-APR",
+          "form_name": "Annual Performance Report"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Official Form APR instructions opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Reporting mechanics — Annual Performance Report (APR) [3]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-003-01"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-RBIFEMA-003-01",
+      "procedure_id": "PROC-RBIFEMA-003",
+      "inputs": [
+        {
+          "name": "net_worth",
+          "source": "fact",
+          "fact_id": "FACT-NET-WORTH",
+          "description": "Net worth as per the last audited balance sheet."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SUPPORTED_PRIMARY",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "Indian entity ODI financial-commitment limit — 400% of net worth (last audited balance sheet)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 4,
+            "prov": "NP-RBIFEMA-003-01"
+          },
+          {
+            "var": "net_worth"
+          }
+        ]
+      },
+      "output": "odi_financial_commitment_limit_inr",
+      "confidence_basis": "Rules Schedule I opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Who may make ODI, and the applicable Schedule [1]"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-RBIFEMA-003-01",
+      "value": 400,
+      "unit": "percent",
+      "literal": "400% of net worth",
+      "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "section": "Who may make ODI, and the applicable Schedule [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-003-02",
+      "value": 60,
+      "unit": "days",
+      "literal": "60 days",
+      "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "section": "Eligibility gates [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-003-03",
+      "value": 30,
+      "unit": "days",
+      "literal": "due within **30 days** of the balance-sheet restructuring",
+      "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "section": "Reporting mechanics — Form FC [2]",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-003-04",
+      "value": 30,
+      "unit": "days",
+      "literal": "due within **30 days** of receipt of disinvestment proceeds",
+      "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "section": "Reporting mechanics — Form FC [2]",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-003-05",
+      "value": 1,
+      "unit": "years",
+      "literal": "at least 1 year",
+      "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "section": "Reporting mechanics — Form FC [2]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-003-06",
+      "value": 31,
+      "unit": "count",
+      "literal": "by 31 December",
+      "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+      "section": "Reporting mechanics — Annual Performance Report (APR) [3]",
+      "compare": "literal_only",
+      "note": "Annual APR due date."
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-RBIFEMA-003-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Late Form FC/APR filing attracts a Late Submission Fee referenced in the Form FC instructions but not quantified in the research (a related conflict exists for the FDI formula: fdi_late_submission_fee_formula).",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Consequences"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-RBIFEMA-003-02",
+      "type": "OPEN_QUESTION",
+      "text": "Financial-services ODI (3-year net-profit track record, regulator registration), start-up ODI funding, the two-layer subsidiary restriction and Pakistan / notified-jurisdiction approvals are structuring questions for a CA/FEMA consultant.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Eligibility gates [1]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "OPI limit (50% of net worth) and resident-individual / other / IFSC schedules",
+      "reason": "OPI is not ODI reporting; Schedules III–V not detailed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Who may make ODI, and the applicable Schedule [1]"
+      }
+    },
+    {
+      "item": "Late Submission Fee",
+      "reason": "Not quantified in the research.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/odi_reporting.md",
+        "section": "Consequences"
+      }
+    }
+  ]
+}

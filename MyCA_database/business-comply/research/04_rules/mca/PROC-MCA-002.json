@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-002",
+  "procedure": {
+    "procedure_id": "PROC-MCA-002",
+    "procedure_name": "MGT-7 / MGT-7A Filing (Annual Return)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+      "sources_file": "research/01_raw_sources/mca/mgt7_annual_return/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "92",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Companies Act, 2013",
+        "section": "2(85)",
+        "rule": null,
+        "notification": "G.S.R. 880(E), effective 1 December 2025",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether the operative MGT-7A-eligibility Rule was updated in lockstep with the Section 2(85) amendment, or whether a mismatch exists.",
+      "The exact MGT-7A content simplifications relative to standard MGT-7.",
+      "The exhaustive MGT-7 field list (shareholding pattern, indebtedness, meetings held, etc.).",
+      "Section 92(5)'s precise current penalty quantum.",
+      "CCFS-2026's current live/lapsed status (shared with aoc4_financial_statements.md)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-002-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-002"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-11"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: ⚠️ Small company threshold revised 1 December 2025; Procedure Metadata; WHAT / WHY; WHEN (Trigger); WHAT INFORMATION IS REQUIRED; HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Last Verified",
+      "extracted: ⚠️ Small Company Threshold Revised 1 December 2025; MGT-7 vs. MGT-7A; Due Date (Current); MCA V3 Requirements (Current); Consequences (Current); CCFS-2026 Relief; Open Questions",
+      "SOURCES.md: provenance and source-access notes"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED — NOT SOURCE VERIFIED'. SOURCES.md: 'Direct WebFetch of the official MCA notification G.S.R. 880(E) text was not attempted; the finding rests on convergent corroboration across 6+ independent secondary sources' -> SECONDARY_SUPPORTED. OQ1 (whether the filing Rule tracks the amended definition) makes the small-company branch of form selection REQUIRES_VERIFICATION.",
+    "notes": [
+      "The s.2(85) small-company test is defined once in _shared/predicates.json (PRED-SMALL-COMPANY) because other procedures reuse it.",
+      "Its valid_when restricts it to FY 2025-26 onward, as the source directs; earlier periods are not evaluated against these figures."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PAID-UP-CAPITAL",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-TURNOVER",
+      "mandatory": true,
+      "used_for": "form_selection",
+      "note": "Preceding year's turnover."
+    },
+    {
+      "fact_id": "FACT-IS-HOLDING-COMPANY",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-IS-SUBSIDIARY",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-IS-SPECIAL-ACT-COMPANY",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-AGM-DATE",
+      "mandatory": true,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": true,
+      "used_for": "form_selection",
+      "note": "Gates the current small-company definition to FY 2025-26 onward."
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-002-01",
+      "procedure_id": "PROC-MCA-002",
+      "rule_version": "1.0.0",
+      "title": "Every company files an annual return (MGT-7 or MGT-7A)",
+      "jurisdiction": {
+        "level": "central",
+        "states": null
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-002"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-018"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Convergent secondary sources; no primary text opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "MGT-7 vs. MGT-7A — Who Files Which (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-002",
+      "procedure_id": "PROC-MCA-002",
+      "title": "MGT-7 / MGT-7A — file the annual return",
+      "action": "File the annual return (shareholding pattern, indebtedness, meetings held, registered-office GPS coordinates and photograph) on MCA V3 within 60 days of the AGM.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null,
+        "note": "A director's digital signature (active DIN) is needed — see PROC-MCA-004."
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-AGM-DATE",
+        "offset": {
+          "days": 60
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [
+          {
+            "when": {
+              "fact": "FACT-ENTITY-TYPE",
+              "op": "equals",
+              "value": "opc"
+            },
+            "reason": "Anchored to the AGM, but OPCs are exempt from holding an AGM (per the AOC-4 research). The OPC-specific MGT-7A deadline is not stated in the research layer.",
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+              "section": "Open Questions"
+            }
+          }
+        ],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-002-05"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+          "section": "WHEN (Trigger)"
+        },
+        "note": "Illustrative example in the source: AGM 30 September 2026 -> due 29 November 2026.",
+        "caveat_ids": [
+          "CAV-MCA-002-06"
+        ]
+      },
+      "required_forms": [],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-MCA-002-7A-OPC",
+            "form_id": "MGT-7A",
+            "form_name": "MGT-7A (abridged annual return)",
+            "when": {
+              "fact": "FACT-ENTITY-TYPE",
+              "op": "equals",
+              "value": "opc"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "caveat_ids": [],
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+              "section": "MGT-7 vs. MGT-7A — Who Files Which (Current)"
+            }
+          },
+          {
+            "option_id": "OPT-MCA-002-7A-SMALL",
+            "form_id": "MGT-7A",
+            "form_name": "MGT-7A (abridged annual return)",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "fact": "FACT-ENTITY-TYPE",
+                  "op": "not_equals",
+                  "value": "opc"
+                },
+                {
+                  "ref": "PRED-SMALL-COMPANY"
+                }
+              ]
+            },
+            "confidence": "REQUIRES_VERIFICATION",
+            "caveat_ids": [
+              "CAV-MCA-002-01"
+            ],
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+              "section": "MGT-7 vs. MGT-7A — Who Files Which (Current)"
+            }
+          },
+          {
+            "option_id": "OPT-MCA-002-7",
+            "form_id": "MGT-7",
+            "form_name": "MGT-7 (annual return)",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "fact": "FACT-ENTITY-TYPE",
+                  "op": "not_equals",
+                  "value": "opc"
+                },
+                {
+                  "op": "NOT",
+                  "children": [
+                    {
+                      "ref": "PRED-SMALL-COMPANY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "caveat_ids": [],
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+              "section": "MGT-7 vs. MGT-7A — Who Files Which (Current)"
+            }
+          }
+        ]
+      },
+      "prerequisites": [
+        {
+          "description": "AGM held (anchors the 60-day clock).",
+          "condition": {
+            "fact": "FACT-AGM-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+            "section": "WHEN (Trigger)"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-SHAREHOLDING-MEETING-RECORDS",
+        "EVID-RO-GPS-PHOTO"
+      ],
+      "payment_requirement": {
+        "required": true,
+        "description": "Filing fee (not researched); additional fee if late.",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-002-01",
+          "type": "late_fee",
+          "description": "Per-day additional fee, commonly cited as ₹100/day with no cap.",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-002-01",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-002-06"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-002-04"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-002-02",
+          "type": "penalty",
+          "description": "Section 92(5) penalty on the company and every officer in default — quantum not established in the research layer.",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-002-05"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+            "section": "Consequences (Current)"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-002-03",
+          "type": "relief",
+          "description": "CCFS-2026 amnesty (if live) expressly covers MGT-7/MGT-7A.",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-001-02",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-001-01"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+            "section": "CCFS-2026 Relief"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "director_disqualification",
+          "description": "Non-filing for 3 consecutive years, alongside AOC-4, triggers s.164(2) director disqualification (5 years, per the AOC-4 research).",
+          "obligation_ids": [
+            "OBL-MCA-001",
+            "OBL-MCA-002"
+          ],
+          "prov": [
+            "NP-MCA-002-08",
+            "NP-MCA-002-07"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-MCA-001-03"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "60-day due date and V3 GPS/photograph requirement corroborated; secondary only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "Due Date (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-002-02",
+        "CAV-MCA-002-03"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-002-01",
+      "procedure_id": "PROC-MCA-002",
+      "title": "MGT-7 / MGT-7A additional (late) fee",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days from the due date to the filing date (or to the evaluation date if unfiled)."
+        }
+      ],
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 100,
+            "prov": "NP-MCA-002-06"
+          },
+          {
+            "var": "days_late"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "output": "additional_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Source: 'commonly cited ₹100/day, no cap, not independently re-verified'. The separate s.92(5) penalty is NOT added in — their interaction is not established.",
+      "src": {
+        "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-002-04",
+        "CAV-MCA-002-05"
+      ]
+    }
+  ],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-SHAREHOLDING-MEETING-RECORDS",
+      "obligation_ids": [
+        "OBL-MCA-002"
+      ],
+      "why_required": "The return reports shareholding pattern, indebtedness and meetings held during the year.",
+      "when_required": "Compiled before filing.",
+      "src": {
+        "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+        "section": "WHAT INFORMATION IS REQUIRED"
+      }
+    },
+    {
+      "evidence_type_id": "EVID-RO-GPS-PHOTO",
+      "obligation_ids": [
+        "OBL-MCA-002"
+      ],
+      "why_required": "GPS coordinates and a photograph of the registered office are mandatory in the V3 filing.",
+      "when_required": "At filing.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "MCA V3 Requirements (Current)"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-002-05",
+      "value": 60,
+      "unit": "days",
+      "literal": "60 days of the AGM",
+      "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+      "section": "WHEN (Trigger)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-002-06",
+      "value": 100,
+      "unit": "per_day_INR",
+      "literal": "₹100/day",
+      "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-002-07",
+      "value": 5,
+      "unit": "years",
+      "literal": "for 5 years",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric",
+      "note": "The 5-year figure appears in the AOC-4 procedure; the MGT-7 procedure cross-references the consequence without restating the period."
+    },
+    {
+      "prov_id": "NP-MCA-002-08",
+      "value": 3,
+      "unit": "years",
+      "literal": "3 consecutive years",
+      "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-002-01",
+      "type": "OPEN_QUESTION",
+      "text": "MGT-7A eligibility for a small company is flagged: it is not confirmed whether the operative filing Rule was updated in lockstep with the 1 December 2025 s.2(85) amendment. A mismatch would be a practical trap, so the small-company route to MGT-7A needs confirmation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "MGT-7 vs. MGT-7A — Who Files Which (Current)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-002-02",
+      "type": "HISTORICAL",
+      "text": "The pre-1-December-2025 small-company thresholds were ₹4 crore paid-up capital / ₹40 crore turnover. They are recorded for context only and are NOT encoded — their own commencement date is not in the source, so earlier periods are not evaluated.",
+      "src": {
+        "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+        "section": "⚠️ Small company threshold revised 1 December 2025"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-002-03",
+      "type": "PENDING_LAW",
+      "text": "The Corporate Laws (Amendment) Bill 2026 proposes widening small-company limits to ₹20 crore / ₹200 crore. It is NOT law (JPC report tabled 3 August 2026) and is not encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_incorporation.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-002-04",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The ₹100/day no-cap additional fee is commonly cited but was not independently re-verified.",
+      "src": {
+        "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-002-05",
+      "type": "OPEN_QUESTION",
+      "text": "A separate s.92(5) penalty falls on the company and every officer in default, in addition to the per-day fee, but its current quantum was not established. No amount is shown.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "Consequences (Current)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-002-06",
+      "type": "OPEN_QUESTION",
+      "text": "For an OPC the deadline cannot be computed: it is anchored to the AGM, and OPCs are exempt from holding one.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Open Questions"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "MGT-7A content simplifications and the exhaustive MGT-7 field list",
+      "reason": "Open questions 2 and 3 — form-field detail not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "Open Questions"
+      }
+    },
+    {
+      "item": "s.92(5) penalty quantum",
+      "reason": "Not established (OQ4); recorded as a penalty with no amount rather than guessed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md",
+        "section": "Open Questions"
+      }
+    }
+  ]
+}

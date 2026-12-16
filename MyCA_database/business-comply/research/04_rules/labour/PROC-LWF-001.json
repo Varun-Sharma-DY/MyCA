@@ -1,0 +1,2392 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-LWF-001",
+  "procedure": {
+    "procedure_id": "PROC-LWF-001",
+    "procedure_name": "Labour Welfare Fund — Applicability, Registration, Contributions & Returns",
+    "domain": "labour",
+    "compliance_category": "Labour (Labour Welfare Fund)",
+    "authority": "State Labour Welfare Board (state-specific — no central authority)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "sources_file": "research/01_raw_sources/labour/labour_welfare_fund/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "State Labour Welfare Fund Acts (e.g. Maharashtra 1953, Karnataka 1965, Delhi 1997) — no central Act",
+        "section": null,
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Chandigarh's rate and cycle (conflict logged).",
+      "Rates for Madhya Pradesh, Chhattisgarh, Andhra Pradesh and Odisha.",
+      "Whether the aggregate penalty framework applies identically in all 16 states.",
+      "Per-state thresholds other than Karnataka.",
+      "Per-state due dates (except Kerala)."
+    ],
+    "conflict_refs": [
+      "chandigarh_lwf_rate_and_cycle"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT",
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-LWF-001-01",
+      "RULE-LWF-001-02",
+      "RULE-LWF-001-03",
+      "RULE-LWF-001-04",
+      "RULE-LWF-001-05",
+      "RULE-LWF-001-06",
+      "RULE-LWF-001-07"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-LWF-001-REGISTER",
+      "OBL-LWF-001-ANNUAL",
+      "OBL-LWF-001-MONTHLY",
+      "OBL-LWF-001-JUNE",
+      "OBL-LWF-001-DECEMBER",
+      "OBL-LWF-001-KL-SHOP-MONTHLY",
+      "OBL-LWF-001-KL-OTHER-JUNE",
+      "OBL-LWF-001-KL-OTHER-DECEMBER",
+      "OBL-LWF-001-CYCLE-CONFIRM",
+      "OBL-LWF-001-CHANDIGARH-REVIEW"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: Not a Universal Obligation; WHAT / WHY; WHEN (Trigger); HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Expansion 2026-09-20 (Chandigarh; RULE-EXTRACTION CANDIDATES; Business-profile gaps)",
+      "extracted: State-Dependency Warning; Legal Basis; Applicability; Employee-Count Threshold; Contribution Structure; Trigger; Frequency; Deadline; Prerequisites; Consequences; Professional Escalation; Open Questions",
+      "conflict: chandigarh_lwf_rate_and_cycle.md (UNRESOLVED)",
+      "SOURCES.md: source-access notes"
+    ],
+    "confidence_mapping": "No primary state Act fetched (0 official sources) -> at most SECONDARY_SUPPORTED. Every state other than Karnataka gates on the \"commonly 10\" threshold -> REQUIRES_VERIFICATION. Aggregate penalties -> REQUIRES_VERIFICATION. Chandigarh (conflict, \"Do not encode\") -> PROFESSIONAL_REVIEW.",
+    "notes": [
+      "States outside the 16-state list produce no LWF rule. That is the source's own finding (\"States not on the 16-state applicable list: no LWF obligation at all\"), not an inference, though the source warns its negative list is not exhaustive.",
+      "The state test uses FACT-REGISTERED-OFFICE-STATE (single-state assumption); multi-state employers get a requires_review exception.",
+      "Half-yearly cycles are encoded as two ANNUAL obligations (June/December; Kerala 30 June/31 December) because the obligation schema has no half-yearly frequency.",
+      "Gujarat is half-yearly but its periods are not stated, so it routes to OBL-LWF-001-CYCLE-CONFIRM together with Maharashtra (period not stated), Chhattisgarh and Odisha."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-REGISTERED-OFFICE-STATE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-EMPLOYEE-COUNT",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LWF-REG-HELD",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ESTABLISHMENT-TYPE",
+      "mandatory": false,
+      "used_for": "applicability",
+      "note": "Kerala only."
+    },
+    {
+      "fact_id": "FACT-MULTI-STATE-EMPLOYER",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-LWF-001-01",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "Karnataka establishment with 10 or more employees: LWF registration and annual contribution",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "Karnataka"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-REGISTERED-OFFICE-STATE",
+            "op": "equals",
+            "value": "Karnataka"
+          },
+          {
+            "fact": "FACT-EMPLOYEE-COUNT",
+            "op": "greater_than_or_equal",
+            "value": 10,
+            "prov": "NP-LWF-001-01"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE",
+        "FACT-EMPLOYEE-COUNT",
+        "FACT-LWF-REG-HELD",
+        "FACT-MULTI-STATE-EMPLOYER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-REGISTER",
+          "OBL-LWF-001-ANNUAL"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LWF-001-01",
+          "condition": {
+            "fact": "FACT-MULTI-STATE-EMPLOYER",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Registration is per state; determining applicability and threshold for a multi-state employer is a named professional-judgment item.",
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Karnataka's 10-employee threshold is the only state threshold confirmed with specificity.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+        "section": "Data Source Mapping"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-04"
+      ]
+    },
+    {
+      "rule_id": "RULE-LWF-001-02",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "LWF state with an annual cycle: registration and annual contribution (threshold assumed 10)",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "Goa",
+          "Telangana",
+          "Delhi",
+          "Tamil Nadu",
+          "Andhra Pradesh"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-REGISTERED-OFFICE-STATE",
+            "op": "in",
+            "value": [
+              "Goa",
+              "Telangana",
+              "Delhi",
+              "Tamil Nadu",
+              "Andhra Pradesh"
+            ]
+          },
+          {
+            "fact": "FACT-EMPLOYEE-COUNT",
+            "op": "greater_than_or_equal",
+            "value": 10,
+            "prov": "NP-LWF-001-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE",
+        "FACT-EMPLOYEE-COUNT",
+        "FACT-LWF-REG-HELD",
+        "FACT-MULTI-STATE-EMPLOYER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-REGISTER",
+          "OBL-LWF-001-ANNUAL"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LWF-001-02",
+          "condition": {
+            "fact": "FACT-MULTI-STATE-EMPLOYER",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Registration is per state; determining applicability and threshold for a multi-state employer is a named professional-judgment item.",
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Threshold is \"commonly\" 10 but set independently by each state and not confirmed for these states.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-LWF-001-03",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "LWF state with a monthly cycle: registration and monthly contribution (threshold assumed 10)",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "Punjab",
+          "Haryana"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-REGISTERED-OFFICE-STATE",
+            "op": "in",
+            "value": [
+              "Punjab",
+              "Haryana"
+            ]
+          },
+          {
+            "fact": "FACT-EMPLOYEE-COUNT",
+            "op": "greater_than_or_equal",
+            "value": 10,
+            "prov": "NP-LWF-001-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE",
+        "FACT-EMPLOYEE-COUNT",
+        "FACT-LWF-REG-HELD",
+        "FACT-MULTI-STATE-EMPLOYER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-REGISTER",
+          "OBL-LWF-001-MONTHLY"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LWF-001-03",
+          "condition": {
+            "fact": "FACT-MULTI-STATE-EMPLOYER",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Registration is per state; determining applicability and threshold for a multi-state employer is a named professional-judgment item.",
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Threshold not confirmed for these states.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-LWF-001-04",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "LWF state with June/December periods: registration and half-yearly contributions (threshold assumed 10)",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "West Bengal",
+          "Madhya Pradesh"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-REGISTERED-OFFICE-STATE",
+            "op": "in",
+            "value": [
+              "West Bengal",
+              "Madhya Pradesh"
+            ]
+          },
+          {
+            "fact": "FACT-EMPLOYEE-COUNT",
+            "op": "greater_than_or_equal",
+            "value": 10,
+            "prov": "NP-LWF-001-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE",
+        "FACT-EMPLOYEE-COUNT",
+        "FACT-LWF-REG-HELD",
+        "FACT-MULTI-STATE-EMPLOYER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-REGISTER",
+          "OBL-LWF-001-JUNE",
+          "OBL-LWF-001-DECEMBER"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LWF-001-04",
+          "condition": {
+            "fact": "FACT-MULTI-STATE-EMPLOYER",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Registration is per state; determining applicability and threshold for a multi-state employer is a named professional-judgment item.",
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Threshold not confirmed; Madhya Pradesh rate not found.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-01",
+        "CAV-LWF-001-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-LWF-001-05",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "Kerala establishment: registration and contributions by establishment type (threshold assumed 10)",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "Kerala"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-REGISTERED-OFFICE-STATE",
+            "op": "equals",
+            "value": "Kerala"
+          },
+          {
+            "fact": "FACT-EMPLOYEE-COUNT",
+            "op": "greater_than_or_equal",
+            "value": 10,
+            "prov": "NP-LWF-001-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE",
+        "FACT-EMPLOYEE-COUNT",
+        "FACT-LWF-REG-HELD",
+        "FACT-MULTI-STATE-EMPLOYER",
+        "FACT-ESTABLISHMENT-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-REGISTER",
+          "OBL-LWF-001-KL-SHOP-MONTHLY",
+          "OBL-LWF-001-KL-OTHER-JUNE",
+          "OBL-LWF-001-KL-OTHER-DECEMBER"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LWF-001-05",
+          "condition": {
+            "fact": "FACT-MULTI-STATE-EMPLOYER",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Registration is per state; determining applicability and threshold for a multi-state employer is a named professional-judgment item.",
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Kerala rates/cycles confirmed (2026-09-16); the threshold is not confirmed for Kerala.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-LWF-001-06",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "LWF state whose contribution cycle is not stated: registration and cycle confirmation (threshold assumed 10)",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "Maharashtra",
+          "Gujarat",
+          "Chhattisgarh",
+          "Odisha"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-REGISTERED-OFFICE-STATE",
+            "op": "in",
+            "value": [
+              "Maharashtra",
+              "Gujarat",
+              "Chhattisgarh",
+              "Odisha"
+            ]
+          },
+          {
+            "fact": "FACT-EMPLOYEE-COUNT",
+            "op": "greater_than_or_equal",
+            "value": 10,
+            "prov": "NP-LWF-001-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE",
+        "FACT-EMPLOYEE-COUNT",
+        "FACT-LWF-REG-HELD",
+        "FACT-MULTI-STATE-EMPLOYER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-REGISTER",
+          "OBL-LWF-001-CYCLE-CONFIRM"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LWF-001-06",
+          "condition": {
+            "fact": "FACT-MULTI-STATE-EMPLOYER",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Registration is per state; determining applicability and threshold for a multi-state employer is a named professional-judgment item.",
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Threshold not confirmed; cycle/period (Maharashtra, Gujarat) or rate and cycle (Chhattisgarh, Odisha) not stated.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-01",
+        "CAV-LWF-001-02",
+        "CAV-LWF-001-04"
+      ]
+    },
+    {
+      "rule_id": "RULE-LWF-001-07",
+      "procedure_id": "PROC-LWF-001",
+      "rule_version": "1.0.0",
+      "title": "Chandigarh establishment: LWF must be determined by a professional",
+      "jurisdiction": {
+        "level": "state",
+        "states": [
+          "Chandigarh"
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-REGISTERED-OFFICE-STATE",
+        "op": "equals",
+        "value": "Chandigarh"
+      },
+      "inputs": [
+        "FACT-REGISTERED-OFFICE-STATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LWF-001-CHANDIGARH-REVIEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Rate/cycle conflict logged and unresolved.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [
+        "chandigarh_lwf_rate_and_cycle"
+      ],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-LWF-001-REGISTER",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Register with the State Labour Welfare Board",
+      "action": "Register with the state's Labour Welfare Board on that state's own portal (e.g. Tamil Nadu: labour.tn.gov.in). A separate registration is needed for each state.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-LWF-REG-HELD",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Not confirmed per state",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-REG-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-REG-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Per-state portal registration confirmed (2026-09-13); state-specific deadlines not researched.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Prerequisites"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-ANNUAL",
+      "procedure_id": "PROC-LWF-001",
+      "title": "LWF annual contribution",
+      "action": "Deduct each employee's share and remit the employer and employee contributions together to the State Labour Welfare Board, once a year.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Annual — due date not confirmed per state (Andhra Pradesh: December or as prescribed)",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Flat per-employee employer + employee amounts (state calculations below).",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-ANN-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-ANN-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Annual cycle confirmed for these states; due dates not confirmed.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03",
+        "CAV-LWF-001-05"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-MONTHLY",
+      "procedure_id": "PROC-LWF-001",
+      "title": "LWF monthly contribution",
+      "action": "Deduct each employee's share and remit the employer and employee contributions together to the State Labour Welfare Board every month.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "MONTHLY",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Monthly — due date not confirmed per state",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Flat per-employee monthly amounts (state calculations below).",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-MON-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-MON-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Monthly cycle confirmed for Punjab and Haryana; due dates not confirmed.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03",
+        "CAV-LWF-001-05"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-JUNE",
+      "procedure_id": "PROC-LWF-001",
+      "title": "LWF half-yearly contribution — June period",
+      "action": "Deduct and remit the LWF contribution for the June deduction period.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "June deduction period — due date not confirmed",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Deadline"
+        },
+        "note": "Half-yearly cycle encoded as two annual obligations (June and December); the schema has no half-yearly frequency."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Per-employee amount for the period.",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-JUN-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-JUN-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "June/December periods stated for West Bengal and Madhya Pradesh.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03",
+        "CAV-LWF-001-05"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-DECEMBER",
+      "procedure_id": "PROC-LWF-001",
+      "title": "LWF half-yearly contribution — December period",
+      "action": "Deduct and remit the LWF contribution for the December deduction period.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "December deduction period — due date not confirmed",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Deadline"
+        },
+        "note": "Half-yearly cycle encoded as two annual obligations (June and December); the schema has no half-yearly frequency."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Per-employee amount for the period.",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-DEC-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-DEC-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "June/December periods stated for West Bengal and Madhya Pradesh.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03",
+        "CAV-LWF-001-05"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-KL-SHOP-MONTHLY",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Kerala LWF — shops/commercial establishment, monthly",
+      "action": "Remit ₹50 per employee per month from both employer and employee (shops/commercial establishments) by the 30th of each month.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ESTABLISHMENT-TYPE",
+        "op": "equals",
+        "value": "shop_commercial"
+      },
+      "frequency": "MONTHLY",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "30th of each month",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-LWF-001-05"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Contribution Structure"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Employer + employee monthly amount per employee.",
+        "calculation_id": "CALC-LWF-001-07"
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-KLS-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-KLS-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Kerala confirmed 2026-09-16.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-KL-OTHER-JUNE",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Kerala LWF — other establishment, first half-year",
+      "action": "Remit ₹45 per employee from both employer and employee for the half-year by 30 June.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ESTABLISHMENT-TYPE",
+        "op": "equals",
+        "value": "other"
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "30 June",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-LWF-001-06"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Contribution Structure"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Employer + employee half-yearly amount per employee.",
+        "calculation_id": "CALC-LWF-001-08"
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-KLO1-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-KLO1-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Kerala confirmed 2026-09-16.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-KL-OTHER-DECEMBER",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Kerala LWF — other establishment, second half-year",
+      "action": "Remit ₹45 per employee from both employer and employee for the half-year by 31 December.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ESTABLISHMENT-TYPE",
+        "op": "equals",
+        "value": "other"
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "31 December",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-LWF-001-06"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Contribution Structure"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Registration with the State Labour Welfare Board (OBL-LWF-001-REGISTER).",
+          "condition": {
+            "fact": "FACT-LWF-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Employer + employee half-yearly amount per employee.",
+        "calculation_id": "CALC-LWF-001-08"
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-LWF-001-KLO2-01",
+          "type": "penalty",
+          "description": "Aggregate framework: penalties of up to ₹5,000 per employee for registration failure, late payment or return non-filing, with prosecution exposure in some states. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-LWF-001-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-LWF-001-KLO2-02",
+          "type": "interest",
+          "description": "Aggregate framework: interest at rates as high as 25% per annum. Not attributed to any single state's Act.",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-LWF-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-LWF-001-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-LWF-RECEIPT"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Kerala confirmed 2026-09-16.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-CYCLE-CONFIRM",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Confirm the LWF contribution cycle and due dates for this state",
+      "action": "Confirm with the State Labour Welfare Board (or a professional) the contribution cycle, due dates and — where not researched — the rates. Maharashtra: ₹75 employer / ₹25 employee per contribution period (period not stated). Gujarat: ₹12 / ₹6 per half-year (months not stated). Chhattisgarh, Odisha: LWF operative from April 2026; rate and cycle not found.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the first contribution is due",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Cycle or due dates not stated in the source for these states.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-05"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LWF-001-CHANDIGARH-REVIEW",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Chandigarh LWF — rate and cycle must be determined by a professional",
+      "action": "Have a professional confirm Chandigarh's LWF rate, cycle and deadlines. The research records a monthly cycle with no rate, while a later search extract suggests ₹5 employee + ₹20 employer per month with 15 October / 15 April deadlines — an unresolved conflict.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Unresolved conflict; the procedure says \"Do not encode.\"",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [
+        "chandigarh_lwf_rate_and_cycle"
+      ],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-LWF-001-01",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Karnataka: employer ₹100 + employee ₹50 per employee per year",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 100,
+            "prov": "NP-LWF-001-10"
+          },
+          {
+            "const": 50,
+            "prov": "NP-LWF-001-11"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_ka_inr_per_employee_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Employee share is \"implied by the ₹50/₹100 pairing\".",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-06"
+      ]
+    },
+    {
+      "calculation_id": "CALC-LWF-001-02",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Maharashtra: employer ₹75 + employee ₹25 per employee per contribution period",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 75,
+            "prov": "NP-LWF-001-12"
+          },
+          {
+            "const": 25,
+            "prov": "NP-LWF-001-13"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_mh_inr_per_employee_period",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Increased March 2024; the contribution period itself is not stated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-04"
+      ]
+    },
+    {
+      "calculation_id": "CALC-LWF-001-03",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Tamil Nadu: employer ₹40 + employee ₹20 per employee per year",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 40,
+            "prov": "NP-LWF-001-14"
+          },
+          {
+            "const": 20,
+            "prov": "NP-LWF-001-15"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_tn_inr_per_employee_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Revised up from ₹20/₹10.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-LWF-001-04",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Gujarat: employer ₹12 + employee ₹6 per employee per half-year",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 12,
+            "prov": "NP-LWF-001-16"
+          },
+          {
+            "const": 6,
+            "prov": "NP-LWF-001-17"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_gj_inr_per_employee_half_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Semi-annual cycle.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-LWF-001-05",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Punjab: ₹50 per employee per month (employer + employee combined)",
+      "inputs": [],
+      "expression": {
+        "const": 50,
+        "prov": "NP-LWF-001-18"
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_pb_inr_per_employee_month",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Monthly combined figure.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-LWF-001-06",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Haryana: employer ₹70 + employee ₹35 per employee per month",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 70,
+            "prov": "NP-LWF-001-19"
+          },
+          {
+            "const": 35,
+            "prov": "NP-LWF-001-20"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_hr_inr_per_employee_month",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Effective 1 January 2026. The employee share is 0.20% of salary, capped; ₹35 is the stated figure, so actual shares may be lower for low salaries.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-07"
+      ]
+    },
+    {
+      "calculation_id": "CALC-LWF-001-07",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Kerala shops/commercial: employer ₹50 + employee ₹50 per employee per month",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 50,
+            "prov": "NP-LWF-001-21"
+          },
+          {
+            "const": 50,
+            "prov": "NP-LWF-001-21"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_kl_shop_inr_per_employee_month",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Confirmed 2026-09-16.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-LWF-001-08",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Kerala other establishments: employer ₹45 + employee ₹45 per employee per half-year",
+      "inputs": [],
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "const": 45,
+            "prov": "NP-LWF-001-22"
+          },
+          {
+            "const": 45,
+            "prov": "NP-LWF-001-22"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_kl_other_inr_per_employee_half_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Confirmed 2026-09-16.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-LWF-001-09",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Goa: employer share ₹120 per employee per year (employee share not confirmed)",
+      "inputs": [],
+      "expression": {
+        "const": 120,
+        "prov": "NP-LWF-001-23"
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_goa_er_inr_per_employee_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Employee share not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-06"
+      ]
+    },
+    {
+      "calculation_id": "CALC-LWF-001-10",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Telangana: employer share ₹5 per employee per year (employee share not confirmed)",
+      "inputs": [],
+      "expression": {
+        "const": 5,
+        "prov": "NP-LWF-001-24"
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_tg_er_inr_per_employee_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Employee share not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-06"
+      ]
+    },
+    {
+      "calculation_id": "CALC-LWF-001-11",
+      "procedure_id": "PROC-LWF-001",
+      "title": "Delhi: employer share ₹5 per employee per year (employee share not confirmed)",
+      "inputs": [],
+      "expression": {
+        "const": 5,
+        "prov": "NP-LWF-001-25"
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_dl_er_inr_per_employee_year",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Employee share not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-06"
+      ]
+    },
+    {
+      "calculation_id": "CALC-LWF-001-12",
+      "procedure_id": "PROC-LWF-001",
+      "title": "West Bengal: employer share ₹30 per employee per deduction period (employee share not confirmed)",
+      "inputs": [],
+      "expression": {
+        "const": 30,
+        "prov": "NP-LWF-001-26"
+      },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "lwf_wb_er_inr_per_employee_period",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Increased from ₹6 (January 2024); deducted June and December only. Employee share not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LWF-001-06"
+      ]
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-LWF-001-01",
+      "value": 10,
+      "unit": "count",
+      "literal": "Karnataka's 10-employee threshold",
+      "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+      "section": "Data Source Mapping",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-02",
+      "value": 10,
+      "unit": "count",
+      "literal": "10 or more employees",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Employee-Count Threshold",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-03",
+      "value": 5000,
+      "unit": "INR",
+      "literal": "up to ₹5,000 per employee",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Consequences",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-04",
+      "value": 25,
+      "unit": "percent",
+      "literal": "interest at rates as high as 25% per annum",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Consequences",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-05",
+      "value": 30,
+      "unit": "count",
+      "literal": "shops/commercial by the 30th of each month",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-LWF-001-06",
+      "value": 30,
+      "unit": "count",
+      "literal": "other establishments by 30 June/31 December",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-LWF-001-10",
+      "value": 100,
+      "unit": "INR",
+      "literal": "₹100/employee/year (post-2025 revision)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-11",
+      "value": 50,
+      "unit": "INR",
+      "literal": "₹50/employee/year (implied by the ₹50/₹100 pairing)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-12",
+      "value": 75,
+      "unit": "INR",
+      "literal": "₹75/employee (per contribution period)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-13",
+      "value": 25,
+      "unit": "INR",
+      "literal": "₹25/employee (per contribution period)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-14",
+      "value": 40,
+      "unit": "INR",
+      "literal": "₹40/employee (per deduction period, annual)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-15",
+      "value": 20,
+      "unit": "INR",
+      "literal": "annual) | ₹20/employee",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-16",
+      "value": 12,
+      "unit": "INR",
+      "literal": "₹12/employee (per half-year)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-17",
+      "value": 6,
+      "unit": "INR",
+      "literal": "₹6/employee | Semi-annual",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-18",
+      "value": 50,
+      "unit": "INR",
+      "literal": "₹50/employee/month (combined employer+employee)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-19",
+      "value": 70,
+      "unit": "INR",
+      "literal": "₹70/employee/month (double employee share)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-20",
+      "value": 35,
+      "unit": "INR",
+      "literal": "₹35/employee/month",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-21",
+      "value": 50,
+      "unit": "INR",
+      "literal": "Shops/commercial: ₹50/month each",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-22",
+      "value": 45,
+      "unit": "INR",
+      "literal": "Other establishments: ₹45/half-year each",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-23",
+      "value": 120,
+      "unit": "INR",
+      "literal": "₹120/employee/year",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-24",
+      "value": 5,
+      "unit": "INR",
+      "literal": "Telangana | ₹5/employee/year",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-25",
+      "value": 5,
+      "unit": "INR",
+      "literal": "Delhi | ₹5/employee/year",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-LWF-001-26",
+      "value": 30,
+      "unit": "INR",
+      "literal": "₹30/employee (per deduction period)",
+      "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+      "section": "Contribution Structure",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-LWF-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Most LWF states apply the fund from 10 employees, but each state's Act sets its own threshold and only Karnataka's is confirmed. If you have fewer than 10 employees in this state, confirm the threshold before assuming LWF does not apply.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Employee-Count Threshold"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LWF-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "Madhya Pradesh, Chhattisgarh, Andhra Pradesh and Odisha: LWF is confirmed operative from April 2026, but rate figures were not found.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Open Questions"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LWF-001-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The penalty framework (up to ₹5,000 per employee; interest up to 25% p.a.) is an aggregate secondary figure not tied to any state's Act — an approximate risk indicator, not a precise per-state computation.",
+      "src": {
+        "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+        "section": "MyCA Applicability Connection"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LWF-001-04",
+      "type": "CURRENCY",
+      "text": "Recent changes (Karnataka 2025 threshold/rate revision; Maharashtra March 2024 rate increase) — verify currency before relying on the figures.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Professional Escalation"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LWF-001-05",
+      "type": "OPEN_QUESTION",
+      "text": "LWF due dates are not confirmed per state beyond the cycle type (except Kerala).",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Deadline"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LWF-001-06",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The employee share for this state is not confirmed (or only implied); only the stated figure is encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LWF-001-07",
+      "type": "OPEN_QUESTION",
+      "text": "Haryana's employee share is 0.20% of salary, capped; the source gives only the ₹35/₹70 figures, not the salary formula's full mechanics.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Contribution Structure"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Chandigarh candidate rate (₹5 employee + ₹20 employer per month; 15 October / 15 April)",
+      "reason": "Unresolved conflict; the procedure says \"Do not encode.\"",
+      "src": {
+        "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Per-state LWF return filings and registers",
+      "reason": "Required documents and returns were not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/labour/labour_welfare_fund.md",
+        "section": "Required Documents"
+      }
+    },
+    {
+      "item": "Which staff are counted toward the threshold (managerial/excluded)",
+      "reason": "Unresearched.",
+      "src": {
+        "file": "research/02_procedures/labour/Labour-Welfare-Fund.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

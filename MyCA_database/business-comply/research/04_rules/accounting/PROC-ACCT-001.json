@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ACCT-001",
+  "procedure": {
+    "procedure_id": "PROC-ACCT-001",
+    "procedure_name": "Books of Account Maintenance (Companies Act s.128)",
+    "domain": "accounting",
+    "compliance_category": "Accounting/reporting",
+    "authority": "Registrar of Companies (MCA)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/accounting/Books-of-Account-Companies-Act.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+      "sources_file": "research/01_raw_sources/accounting/books_of_account_companies_act/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "128(1)–(6)",
+        "rule": "Rule 3, Companies (Accounts) Rules, 2014 (electronic mode)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (s.128); PARTIALLY VERIFIED (Rule 3)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Full text of Rule 3 (electronic mode).",
+      "Post-2013 amendments to s.128.",
+      "Interaction with the Accounts Amendment Rules 2021."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ACCT-001-01",
+      "RULE-ACCT-001-02",
+      "RULE-ACCT-001-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ACCT-001-BOOKS",
+      "OBL-ACCT-001-ALT-LOCATION-NOTICE",
+      "OBL-ACCT-001-ELECTRONIC-MODE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-22"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Core obligation; Electronic-mode requirements; Inspection rights; Retention period; Penalty; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (s.128 full text opened via bare-Act mirror; Rule 3 via snippet)"
+    ],
+    "confidence_mapping": "s.128 full text opened (bare-Act mirror) -> SUPPORTED_PRIMARY, consistent with PROC-AUDIT-002. Rule 3 electronic-mode detail is from a snippet -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "The parallel Income-tax Act books obligation (PROC-ITAX-010: 6-year retention, threshold-gated) is not duplicated; a company must satisfy both."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-BOOKS-ALT-LOCATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-BOOKS-ELECTRONIC",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ACCT-001-01",
+      "procedure_id": "PROC-ACCT-001",
+      "rule_version": "1.0.0",
+      "title": "Every company keeps books of account under s.128 (no threshold)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ACCT-001-BOOKS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Universal for companies.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Core obligation (s.128(1)–(2)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ACCT-001-02",
+      "procedure_id": "PROC-ACCT-001",
+      "rule_version": "1.0.0",
+      "title": "Books kept away from the registered office: Registrar notice within 7 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-BOOKS-ALT-LOCATION-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-BOOKS-ALT-LOCATION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ACCT-001-ALT-LOCATION-NOTICE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.128(1).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Core obligation (s.128(1)–(2)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ACCT-001-03",
+      "procedure_id": "PROC-ACCT-001",
+      "rule_version": "1.0.0",
+      "title": "Books kept electronically follow Rule 3",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-BOOKS-ELECTRONIC",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-BOOKS-ELECTRONIC"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ACCT-001-ELECTRONIC-MODE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Rule 3 via snippet.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Electronic-mode requirements (Rule 3) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-001-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ACCT-001-BOOKS",
+      "procedure_id": "PROC-ACCT-001",
+      "title": "Keep books of account (accrual, double-entry) and retain them for 8 financial years",
+      "action": "Keep books of account and financial statements for every financial year at the registered office (or a Board-approved Indian location) on an accrual basis and double-entry system, giving a true and fair view including branches (branches may keep their own books and send periodic summarised returns). Keep them open to inspection by any director, and retain books and vouchers for 8 financial years (longer if a Chapter XIV investigation is ordered).",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous; retain 8 financial years",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ACCT-001-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+          "section": "Retention period (s.128(5)) [1]"
+        },
+        "note": "No filing deadline for the books themselves."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-ACCT-001-BOOKS-1",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 50000,
+          "amount_max": null,
+          "prov": [
+            "NP-ACCT-001-04",
+            "NP-ACCT-001-03"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.128(6): responsible officer — imprisonment up to 1 year and/or fine of ₹50,000 to ₹5,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+            "section": "Penalty (s.128(6)) [1]"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOOKS-OF-ACCOUNT"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.128 full text opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Core obligation (s.128(1)–(2)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ACCT-001-ALT-LOCATION-NOTICE",
+      "procedure_id": "PROC-ACCT-001",
+      "title": "Notify the Registrar when books are kept at another location",
+      "action": "Notify the Registrar in writing, giving the full address, after the Board decides to keep the books at a location other than the registered office.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-BOOKS-ALT-LOCATION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-BOOKS-ALT-LOCATION-DATE",
+        "offset": {
+          "days": 7
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ACCT-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+          "section": "Core obligation (s.128(1)–(2)) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.128(1) proviso.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Core obligation (s.128(1)–(2)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ACCT-001-ELECTRONIC-MODE",
+      "procedure_id": "PROC-ACCT-001",
+      "title": "Electronic books: meet Rule 3 storage and India-backup conditions",
+      "action": "Keep electronic records displayable in legible form, with a proper storage/retrieval/display/printout system approved by the Board or Audit Committee; do not dispose of them except as permitted; keep periodic backups, including any overseas backup, also on servers physically located in India.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+          "section": "Electronic-mode requirements (Rule 3) [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Rule 3 via snippet only.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Electronic-mode requirements (Rule 3) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-001-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ACCT-001-01",
+      "value": 7,
+      "unit": "days",
+      "literal": "notify the Registrar in writing within 7 days",
+      "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+      "section": "Core obligation (s.128(1)–(2)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-001-02",
+      "value": 8,
+      "unit": "count",
+      "literal": "8 financial years",
+      "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+      "section": "Retention period (s.128(5)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-001-03",
+      "value": 1,
+      "unit": "years",
+      "literal": "imprisonment up to 1 year",
+      "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+      "section": "Penalty (s.128(6)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-001-04",
+      "value": 50000,
+      "unit": "INR",
+      "literal": "₹50,000 to ₹5,00,000",
+      "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+      "section": "Penalty (s.128(6)) [1]",
+      "compare": "numeric",
+      "note": "Range ₹50,000 to ₹5,00,000; value is the lower bound."
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ACCT-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Rule 3 electronic-mode conditions (legible display, storage/retrieval/backup system, backups on servers physically in India) come from a snippet quoting the official rule; the full sub-clause text was not re-fetched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Electronic-mode requirements (Rule 3) [2]"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ACCT-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "The s.128(6) penalty falls on the responsible officer (MD, whole-time director in charge of finance, CFO, or the person the Board charged with compliance), not the company. The Income-tax Act retention (6 years) runs in parallel and is shorter.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Consequences"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Director inspection rights; overseas records; subsidiary inspection (s.128(3)–(4))",
+      "reason": "Rights of directors rather than calendar obligations; carried in the action text.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/books_of_account_companies_act.md",
+        "section": "Inspection rights (s.128(3)–(4)) [1]"
+      }
+    }
+  ]
+}

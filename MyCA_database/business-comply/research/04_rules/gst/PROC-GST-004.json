@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-004",
+  "procedure": {
+    "procedure_id": "PROC-GST-004",
+    "procedure_name": "GSTR-3B — Monthly/Quarterly Summary Return",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "GST Council framework, administered by CBIC and state GST departments; GSTN operates the portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GSTR-3B.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/gstr_3b.md",
+      "sources_file": "research/01_raw_sources/gst/gstr_3b/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "CGST Act, 2017", "section": "39", "rule": "61, CGST Rules 2017", "notification": null, "successor_provision": null },
+      { "act": "CGST Act, 2017", "section": "47 (late fee)", "rule": null, "notification": "19/2021-Central Tax", "successor_provision": null },
+      { "act": "CGST Act, 2017", "section": "50 (interest)", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "CGST Rules, 2017", "section": null, "rule": "59(6) (sequential-filing block)", "notification": "94/2020-Central Tax", "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "ISD status (whether Input Service Distributors file GSTR-3B).",
+      "Hard-locking effective date (logged conflict).",
+      "QRMP eligibility threshold.",
+      "QRMP state-grouping source.",
+      "Correction-deadline rule.",
+      "Interest case-law point.",
+      "October 2025 IMS notification number."
+    ],
+    "conflict_refs": ["gstr_3b_hard_locking_effective_date"],
+    "requires_human_review": true,
+    "human_review_reasons": ["CORE_FIGURE_UNVERIFIED", "UNRESOLVED_CONFLICT", "PROFESSIONAL_JUDGMENT_REQUIRED"],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-GST-004-01"],
+    "emitted_obligation_ids": ["OBL-GST-004", "OBL-GST-004-QRMP"],
+    "mvp_scope": true,
+    "last_verified": "2026-08-21"
+  },
+  "extraction": {
+    "batch": "BATCH-00-WORKED-EXAMPLE (migrated to schema 1.1.0 during BATCH-01)",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: Applicability; Legal Basis; Frequency; Deadline; Prerequisites; Required Documents; Official Portal; Payment; Exceptions; Amendments / Corrections; Penalties / Consequences; Professional Escalation; Data Source Mapping; Verification Status",
+      "extracted: (as cited in the original worked example)",
+      "conflicts: gstr_3b_hard_locking_effective_date.md"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED — NOT SOURCE VERIFIED'; the primary CBIC fetch failed (TLS error) and Rule 61 was relied on via secondary quotation -> SECONDARY_SUPPORTED. Late-fee figures and the QRMP threshold/grouping are expressly flagged -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "Migration fixes an untraced figure in the v1.0 example: effective_from was '2017-07-01', which came from general knowledge and appears nowhere in the source. It is now null (commencement not stated in source) — exactly the failure the numeric-provenance check exists to catch.",
+      "v1.0 also routed only OBL-GST-004 from the rule, leaving the QRMP sibling unreachable. Both are now listed in outputs.obligation_ids."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-GST-REG-HELD", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-GST-REG-STATUS", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-GST-REG-CATEGORY", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-GST-FILING-FREQUENCY", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-TURNOVER", "mandatory": false, "used_for": "calculation", "note": "Late-fee cap band." },
+    { "fact_id": "FACT-GST-WRONGLY-AVAILED-ITC-UTILIZED", "mandatory": false, "used_for": "calculation" }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-004-01",
+      "procedure_id": "PROC-GST-004",
+      "rule_version": "1.1.0",
+      "title": "Active regular/casual GST registrants file GSTR-3B",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          { "fact": "FACT-GST-REG-HELD", "op": "boolean", "value": true },
+          { "fact": "FACT-GST-REG-STATUS", "op": "equals", "value": "active" },
+          { "fact": "FACT-GST-REG-CATEGORY", "op": "in", "value": ["regular", "casual_taxable_person"] }
+        ]
+      },
+      "inputs": ["FACT-GST-REG-HELD", "FACT-GST-REG-STATUS", "FACT-GST-REG-CATEGORY", "FACT-GST-FILING-FREQUENCY"],
+      "outputs": { "obligation_ids": ["OBL-GST-004", "OBL-GST-004-QRMP"] },
+      "exceptions": [
+        { "exception_id": "EXC-GST-004-01", "condition": { "fact": "FACT-GST-REG-CATEGORY", "op": "equals", "value": "composition" }, "resulting_outcome": "not_applicable", "note": "Composition-scheme taxpayers do not file GSTR-3B.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Exceptions" } },
+        { "exception_id": "EXC-GST-004-02", "condition": { "fact": "FACT-GST-REG-CATEGORY", "op": "equals", "value": "non_resident_taxable_person" }, "resulting_outcome": "not_applicable", "note": "NRTPs do not file GSTR-3B.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Exceptions" } },
+        { "exception_id": "EXC-GST-004-03", "condition": { "fact": "FACT-GST-REG-CATEGORY", "op": "in", "value": ["tds_deductor", "tcs_collector"] }, "resulting_outcome": "not_applicable", "note": "Sections 51/52 payers file their own returns.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Exceptions" } },
+        { "exception_id": "EXC-GST-004-04", "condition": { "fact": "FACT-GST-REG-CATEGORY", "op": "equals", "value": "input_service_distributor" }, "resulting_outcome": "requires_review", "note": "ISD status is REQUIRES VERIFICATION in the source: Rule 61's exclusion list as secondarily quoted excludes ISD, but one lower-tier source states otherwise.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Exceptions" }, "caveat_ids": ["CAV-GST-004-01"] }
+      ],
+      "dependencies": ["PROC-GST-001"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.39 basis corroborated (Supreme Court confirmation reported); Rule 61 relied on via secondary quotation after a failed primary fetch.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Applicability" },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-004",
+      "procedure_id": "PROC-GST-004",
+      "title": "GSTR-3B — monthly summary return",
+      "action": "File the monthly GSTR-3B summary return and discharge the net tax liability on the GST portal by the 20th of the following month.",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "company", "company_external": false, "signatory": "Authorised signatory on the GST portal (DSC or EVC)" },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": { "fact": "FACT-GST-FILING-FREQUENCY", "op": "equals", "value": "monthly" },
+      "frequency": "MONTHLY",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE", "anchor": null, "offset": { "months": 1 },
+        "stated_result": "20th of the following month", "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [ { "period": "2026-03", "due_date": "2026-04-21", "prov": "NP-GST-004-02" } ],
+        "prov": ["NP-GST-004-01"],
+        "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline" },
+        "note": "Subject to tax-period-specific extension by CBIC notification — always check for a current-period extension before assuming the 20th."
+      },
+      "required_forms": [ { "form_id": "GSTR-3B", "form_name": "Form GSTR-3B" } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "The immediately preceding 2 months' GSTR-3B already filed, or GSTR-1/IFF filing is auto-blocked under Rule 59(6).", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Prerequisites" } },
+        { "description": "Inward invoices processed via IMS (Accept/Reject/Pending) for correct ITC flow, from October 2025.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Prerequisites" } },
+        { "description": "The return's due date must not be more than 3 years in the past (portal-enforced from 1 October 2025).", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Prerequisites" } }
+      ],
+      "required_evidence": ["EVID-SALES-PURCHASE-REGISTERS"],
+      "payment_requirement": { "required": true, "description": "Net liability discharged from the Electronic Credit Ledger first, balance from the Electronic Cash Ledger. ITC cannot pay interest or late fee.", "calculation_id": null },
+      "penalties": [
+        { "penalty_id": "PEN-GST-004-01", "type": "late_fee", "description": "₹50/day (₹25 CGST + ₹25 SGST) where there is tax liability, capped by turnover band.", "applies_to": "company", "calculation_id": "CALC-GST-004-01", "amount_min": null, "amount_max": null, "prov": ["NP-GST-004-05"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": [], "caveat_ids": ["CAV-GST-004-02"], "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" } },
+        { "penalty_id": "PEN-GST-004-02", "type": "interest", "description": "18% p.a. under s.50(1) on tax paid late via the cash ledger (on the net cash liability, not the ITC-offset portion).", "applies_to": "company", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-GST-004-10"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" } },
+        { "penalty_id": "PEN-GST-004-03", "type": "interest", "description": "24% p.a. under s.50(3) on wrongly-availed-and-utilised ITC.", "applies_to": "company", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-GST-004-11"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" } }
+      ],
+      "consequences": [
+        { "type": "blocks_obligations", "description": "Non-filing for 2 consecutive periods automatically blocks the taxpayer's own GSTR-1/IFF filing for the next period (Rule 59(6)); restored on filing the overdue return.", "obligation_ids": [], "prov": ["NP-GST-004-12"], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" } },
+        { "type": "other", "description": "A return whose due date is more than 3 years old is permanently barred from filing (from 1 October 2025) — essentially irreversible.", "obligation_ids": [], "prov": ["NP-GST-004-13"], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" } }
+      ],
+      "evidence_produced": ["EVID-GSTR3B-ARN"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Deadline well corroborated; late-fee figures expressly flagged for verification.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline" },
+      "conflict_refs": ["gstr_3b_hard_locking_effective_date"],
+      "caveat_ids": ["CAV-GST-004-03"]
+    },
+    {
+      "obligation_id": "OBL-GST-004-QRMP",
+      "procedure_id": "PROC-GST-004",
+      "title": "GSTR-3B — quarterly summary return (QRMP)",
+      "action": "File the quarterly GSTR-3B and make the two interim monthly PMT-06 payments.",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "company", "company_external": false, "signatory": "Authorised signatory on the GST portal" },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": { "fact": "FACT-GST-FILING-FREQUENCY", "op": "equals", "value": "qrmp" },
+      "frequency": "QUARTERLY",
+      "deadline": {
+        "deadline_type": "QUARTER_END", "anchor": null, "offset": null,
+        "stated_result": "22nd or 24th of the month following the quarter, by state group",
+        "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-GST-004-03", "NP-GST-004-04"],
+        "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline" },
+        "note": "The 22nd/24th split depends on a Group 1/Group 2 state list that the source flags as sourced from secondary aggregators only and not cross-confirmed against a primary CBIC notification. The list is therefore not encoded, so no date is computed."
+      },
+      "required_forms": [
+        { "form_id": "GSTR-3B", "form_name": "Form GSTR-3B" },
+        { "form_id": "PMT-06", "form_name": "Form GST PMT-06", "note": "Interim monthly cash payment by the 25th of the following month for the first two months of the quarter." }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "The preceding quarter's GSTR-3B already filed (Rule 59(6) sequential block).", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Prerequisites" } }
+      ],
+      "required_evidence": ["EVID-SALES-PURCHASE-REGISTERS"],
+      "payment_requirement": { "required": true, "description": "Two interim PMT-06 payments plus the quarterly liability.", "calculation_id": null },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": ["EVID-GSTR3B-ARN"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "QRMP eligibility threshold and the state grouping are both expressly unverified in the source.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline" },
+      "conflict_refs": [],
+      "caveat_ids": ["CAV-GST-004-04"]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-GST-004-01",
+      "procedure_id": "PROC-GST-004",
+      "title": "GSTR-3B late fee (returns with tax liability)",
+      "inputs": [
+        { "name": "days_late", "source": "derived_runtime", "description": "Days from the due date to the filing date (or the evaluation date if unfiled)." },
+        { "name": "turnover", "source": "fact", "fact_id": "FACT-TURNOVER", "description": "Turnover band determining the cap." }
+      ],
+      "expression": {
+        "op": "min",
+        "args": [
+          { "op": "mul", "args": [ { "const": 50, "prov": "NP-GST-004-05" }, { "var": "days_late" } ] },
+          { "op": "slab", "var": "turnover", "bands": [ { "upto": 15000000, "value": 2000, "prov": "NP-GST-004-06" }, { "upto": 50000000, "value": 5000, "prov": "NP-GST-004-07" } ], "above": { "value": 10000, "prov": "NP-GST-004-08" }, "boundary_note": "Bands stated as turnover ≤ ₹1.5 crore, ₹1.5–5 crore, and > ₹5 crore." }
+        ]
+      },
+      "units": "INR",
+      "per": "company",
+      "thresholds": ["Turnover ₹1.5 crore / ₹5 crore"],
+      "rounding": null,
+      "output": "late_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "The source states the framework is consistently reported but was not confirmed against the primary notification, and directs that the figures be verified before encoding.",
+      "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" },
+      "conflict_refs": [],
+      "caveat_ids": ["CAV-GST-004-02"]
+    }
+  ],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-GST-REG-CERT", "obligation_ids": ["OBL-GST-004", "OBL-GST-004-QRMP"], "why_required": "Establishes GSTIN, registration category and filing frequency.", "when_required": "At onboarding.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Data Source Mapping" } },
+    { "evidence_type_id": "EVID-SALES-PURCHASE-REGISTERS", "obligation_ids": ["OBL-GST-004", "OBL-GST-004-QRMP"], "why_required": "Every reported figure must reconcile to the books.", "when_required": "Before filing.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Verification" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-GST-004-01", "value": 20, "unit": "count", "literal": "20th of the following month", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline", "compare": "literal_only", "note": "Day-of-month for the monthly track." },
+    { "prov_id": "NP-GST-004-02", "value": "2026-04-21", "unit": "date", "literal": "21 April 2026", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-03", "value": 22, "unit": "count", "literal": "22nd (Group 1 states)", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline", "compare": "literal_only" },
+    { "prov_id": "NP-GST-004-04", "value": 24, "unit": "count", "literal": "24th (Group 2 states)", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Deadline", "compare": "literal_only" },
+    { "prov_id": "NP-GST-004-05", "value": 50, "unit": "per_day_INR", "literal": "₹50/day", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-06", "value": 2000, "unit": "INR", "literal": "₹2,000", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-07", "value": 5000, "unit": "INR", "literal": "₹5,000", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-08", "value": 10000, "unit": "INR", "literal": "₹10,000", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-09", "value": 500, "unit": "INR", "literal": "₹500", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric", "note": "Nil-return cap; the nil-return variant is not encoded (see not_converted)." },
+    { "prov_id": "NP-GST-004-10", "value": 18, "unit": "percent", "literal": "18% p.a.", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-11", "value": 24, "unit": "percent", "literal": "24% p.a.", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-12", "value": 2, "unit": "count", "literal": "2 consecutive periods", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-GST-004-13", "value": 3, "unit": "years", "literal": "3 years of due date", "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences", "compare": "numeric" }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-GST-004-01", "type": "OPEN_QUESTION", "text": "Whether an Input Service Distributor files GSTR-3B is unresolved; ISD registrations are routed to review.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Exceptions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-GST-004-02", "type": "REQUIRES_VERIFICATION", "text": "The late-fee framework is consistently reported but was not confirmed against the primary notification; the source directs verification before encoding.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" }, "conflict_ref": null },
+    { "caveat_id": "CAV-GST-004-03", "type": "CONFLICT", "text": "The date from which auto-populated outward-liability fields became non-editable is disputed (April / July / November 2025). This affects whether a correction must go through GSTR-1A before filing.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Amendments / Corrections" }, "conflict_ref": "gstr_3b_hard_locking_effective_date" },
+    { "caveat_id": "CAV-GST-004-04", "type": "REQUIRES_VERIFICATION", "text": "QRMP eligibility threshold and the Group 1/Group 2 state list are unverified, so the quarterly due date is not computed.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Applicability" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Nil-return late fee (₹20/day, capped ₹500)", "reason": "Requires a per-tax-period 'nil return' fact; period-level facts are not modelled yet.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Penalties / Consequences" } },
+    { "item": "QRMP Group 1/Group 2 state lists", "reason": "Flagged in the source as secondary-only and not cross-confirmed; encoding them would fix an unverified deadline.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Applicability" } },
+    { "item": "Correction cutoff (30 November following the FY, or before that year's GSTR-9)", "reason": "Single-sourced and flagged REQUIRES VERIFICATION.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Amendments / Corrections" } },
+    { "item": "Table-level field detail (3.1, 3.1.1, 3.2, 4, 5–6) and the SMS nil-filing route", "reason": "Out of scope of the source's own research boundary.", "src": { "file": "research/02_procedures/gst/GSTR-3B.md", "section": "Required Information" } }
+  ]
+}

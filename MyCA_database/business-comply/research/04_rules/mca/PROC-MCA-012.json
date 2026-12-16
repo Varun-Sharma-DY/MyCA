@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-012",
+  "procedure": {
+    "procedure_id": "PROC-MCA-012",
+    "procedure_name": "Increase/Alteration of Share Capital (Form SH-7)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Share-Capital-Increase-SH-7.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "sources_file": "research/01_raw_sources/mca/share_capital_increase_sh7/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "61, 64",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "SH-7 fee slabs below ₹1 crore.",
+      "When a special (not ordinary) resolution is needed.",
+      "Procedure for sub-division/consolidation/stock/cancellation.",
+      "Linked SH-7 → PAS-3 workflow.",
+      "State stamp duty."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-012-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-012-SH7"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: Scope; Legal Basis; Core Rule; Fee Structure; Consequence of Late Filing; Other SH-7-Covered Alteration Types; SH-7-to-PAS-3 Workflow; Professional Escalation; Open Questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED. The fee slab's reach ('increases above ₹1 crore') is ambiguous and the below-₹1-crore slabs are uncatalogued -> fee calculation REQUIRES_VERIFICATION.",
+    "notes": [
+      "Authorised capital must be increased (and SH-7 registered) before any allotment that needs the headroom; PROC-MCA-013 carries the allotment side."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CAPITAL-ALTERATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-CAPITAL-ALTERATION-KIND",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-AOA-AUTHORISES-CAPITAL-ALTERATION",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-012-01",
+      "procedure_id": "PROC-MCA-012",
+      "rule_version": "1.0.0",
+      "title": "A company altering its share capital (s.61) files SH-7 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-CAPITAL-ALTERATION-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-CAPITAL-ALTERATION-DATE",
+        "FACT-CAPITAL-ALTERATION-KIND",
+        "FACT-AOA-AUTHORISES-CAPITAL-ALTERATION"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-012-SH7"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-012-01",
+          "condition": {
+            "fact": "FACT-AOA-AUTHORISES-CAPITAL-ALTERATION",
+            "op": "boolean",
+            "value": false
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Articles must first be altered by special resolution (s.14; PROC-MCA-011).",
+          "src": {
+            "file": "research/02_procedures/mca/Share-Capital-Increase-SH-7.md",
+            "section": "Expansion 2026-09-20"
+          },
+          "caveat_ids": [
+            "CAV-MCA-012-02"
+          ]
+        },
+        {
+          "exception_id": "EXC-MCA-012-02",
+          "condition": {
+            "fact": "FACT-CAPITAL-ALTERATION-KIND",
+            "op": "equals",
+            "value": "consolidation_or_division"
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Consolidation/division that changes voting percentages needs NCLT approval.",
+          "src": {
+            "file": "research/02_procedures/mca/Share-Capital-Increase-SH-7.md",
+            "section": "Expansion 2026-09-20"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.61/s.64 mechanics corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Core Rule"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-012-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-012-SH7",
+      "procedure_id": "PROC-MCA-012",
+      "title": "File SH-7 for the share-capital alteration",
+      "action": "File SH-7 with the certified resolution and altered MOA capital clause (plus MGT-14 if a special resolution was needed), and pay the ROC fee.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CAPITAL-ALTERATION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-CAPITAL-ALTERATION-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-012-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+          "section": "Core Rule"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "SH-7",
+          "form_name": "Form SH-7",
+          "note": "Notice of alteration of share capital (s.64)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION",
+        "EVID-ALTERED-MOA-AOA"
+      ],
+      "payment_requirement": {
+        "required": true,
+        "description": "ROC fee on the increase.",
+        "calculation_id": "CALC-MCA-012-01"
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-012-SH7-1",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-012-02",
+          "amount_min": null,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-012-04",
+            "NP-MCA-012-05"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "Late filing: ₹500 per day of default, up to ₹5 lakh (company).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+            "section": "Consequence of Late Filing"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-012-SH7-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": "CALC-MCA-012-03",
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-012-04",
+            "NP-MCA-012-06"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "Late filing: ₹500 per day of default, up to ₹1 lakh (each officer in default).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+            "section": "Consequence of Late Filing"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "30-day window and s.64(2) penalty well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Core Rule"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-012-01",
+        "CAV-MCA-012-03"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-012-01",
+      "procedure_id": "PROC-MCA-012",
+      "inputs": [
+        {
+          "name": "units_of_10000",
+          "source": "derived_runtime",
+          "description": "Number of ₹10,000 units (or part thereof) of the increase subject to the above-₹1-crore slab — i.e. ceil(amount / 10,000)."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-012-01"
+      ],
+      "title": "SH-7 ROC fee on an authorised-capital increase above ₹1 crore",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "units_of_10000"
+              },
+              {
+                "const": 75,
+                "prov": "NP-MCA-012-02"
+              }
+            ]
+          },
+          {
+            "const": 25000000,
+            "prov": "NP-MCA-012-03"
+          }
+        ]
+      },
+      "output": "sh7_fee_inr",
+      "confidence_basis": "Slab corroborated; its reach is ambiguous and lower slabs are unknown.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Fee Structure"
+      }
+    },
+    {
+      "calculation_id": "CALC-MCA-012-02",
+      "procedure_id": "PROC-MCA-012",
+      "inputs": [
+        {
+          "name": "days_of_default",
+          "source": "derived_runtime",
+          "description": "Days past the 30-day deadline."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "SH-7 late-filing penalty — company (s.64(2))",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "days_of_default"
+              },
+              {
+                "const": 500,
+                "prov": "NP-MCA-012-04"
+              }
+            ]
+          },
+          {
+            "const": 500000,
+            "prov": "NP-MCA-012-05"
+          }
+        ]
+      },
+      "output": "sh7_penalty_company_inr",
+      "confidence_basis": "s.64(2) penalty well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Consequence of Late Filing"
+      }
+    },
+    {
+      "calculation_id": "CALC-MCA-012-03",
+      "procedure_id": "PROC-MCA-012",
+      "inputs": [
+        {
+          "name": "days_of_default",
+          "source": "derived_runtime",
+          "description": "Days past the 30-day deadline."
+        }
+      ],
+      "units": "INR",
+      "per": "officer_in_default",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "SH-7 late-filing penalty — each officer in default (s.64(2))",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "days_of_default"
+              },
+              {
+                "const": 500,
+                "prov": "NP-MCA-012-04"
+              }
+            ]
+          },
+          {
+            "const": 100000,
+            "prov": "NP-MCA-012-06"
+          }
+        ]
+      },
+      "output": "sh7_penalty_officer_inr",
+      "confidence_basis": "s.64(2) penalty well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Consequence of Late Filing"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-012-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "Form SH-7 within 30 days of the resolution",
+      "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "section": "Core Rule",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-012-02",
+      "value": 75,
+      "unit": "INR",
+      "literal": "₹75 per ₹10,000 of increase",
+      "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "section": "Fee Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-012-03",
+      "value": 25000000,
+      "unit": "INR",
+      "literal": "capped at ₹2.5 crore total fee",
+      "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "section": "Fee Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-012-04",
+      "value": 500,
+      "unit": "per_day_INR",
+      "literal": "₹500/day of default",
+      "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "section": "Consequence of Late Filing",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-012-05",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "₹5 lakh for the company",
+      "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "section": "Consequence of Late Filing",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-012-06",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1 lakh per officer in default",
+      "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+      "section": "Consequence of Late Filing",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-012-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The ₹75-per-₹10,000 slab is stated for 'authorized capital increases above ₹1 crore'. Whether it applies to the whole increase or only the part above ₹1 crore is not explicit, and the slabs below ₹1 crore were not catalogued. State stamp duty is not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Fee Structure"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-012-02",
+      "type": "OPEN_QUESTION",
+      "text": "An ordinary resolution suffices only if the articles authorise the alteration; otherwise the articles must first be altered by special resolution (and MGT-14 filed). The resolution-type decision is AOA-dependent professional judgment.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Capital-Increase-SH-7.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-012-03",
+      "type": "OPEN_QUESTION",
+      "text": "An allotment cannot exceed authorised capital, so the increase must be registered before the allotment that needs it (see PROC-MCA-013).",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Capital-Increase-SH-7.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Reduction of share capital (s.66)",
+      "reason": "Not covered by the source (Tribunal process; unresearched).",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Capital-Increase-SH-7.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "SH-7 fee slabs below ₹1 crore; stamp duty",
+      "reason": "Not catalogued / state-specific.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_capital_increase_sh7.md",
+        "section": "Open Questions"
+      }
+    }
+  ]
+}

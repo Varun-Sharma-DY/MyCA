@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-019",
+  "procedure": {
+    "procedure_id": "PROC-GST-019",
+    "procedure_name": "CMP-08 — Statement for Payment of Self-Assessed Tax (Composition)",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / State GST departments; GST portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/CMP-08.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/cmp_08.md",
+      "sources_file": "research/01_raw_sources/gst/cmp_08/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "10, 47, 50",
+        "rule": "Rule 62, CGST Rules, 2017",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Amendment of a filed CMP-08.",
+      "Mid-quarter opt-in/opt-out.",
+      "Blocking consequences."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-019-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-019-CMP08"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-08-28"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T2-GST",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: cmp_08.md (all sections incl. Deadline, Tax Calculation, Reverse Charge, Payment Mechanism, Negative Liability, Late Filing, Relationship with GSTR-4)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED. Quarterly deadline is period-based (no anchor) as in PROC-GST-004 QRMP. Composition tax rates are carried as text (category fact not in profile).",
+    "notes": [
+      "GSTR-4 (annual composition return) is PROC-GST-011 (not converted); all four CMP-08s must be filed before GSTR-4."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-CATEGORY",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-019-01",
+      "procedure_id": "PROC-GST-019",
+      "rule_version": "1.0.0",
+      "title": "An active composition taxpayer files CMP-08 every quarter",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-GST-REG-HELD",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-GST-REG-STATUS",
+                "op": "equals",
+                "value": "active"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-GST-REG-CATEGORY",
+            "op": "equals",
+            "value": "composition"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-REG-CATEGORY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-019-CMP08"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.10; Rule 62.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/CMP-08.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-019-CMP08",
+      "procedure_id": "PROC-GST-019",
+      "title": "File CMP-08 and pay composition tax by the 18th of the month after each quarter",
+      "action": "Compute composition tax on the quarter's turnover plus reverse-charge tax, apply any negative liability carried forward, pay in cash through the Electronic Cash Ledger, and file CMP-08 (DSC or EVC) — including nil quarters.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "QUARTERLY",
+      "deadline": {
+        "deadline_type": "QUARTER_END",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "18th of the month succeeding the quarter",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-019-01"
+        ],
+        "src": {
+          "file": "research/02_procedures/gst/CMP-08.md",
+          "section": "Deadline"
+        },
+        "note": "Period-based deadline (no anchor) — not computed by the engine in this phase."
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-CMP-08",
+          "form_name": "Statement for payment of self-assessed tax"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Composition tax and reverse-charge tax, cash only (no ITC).",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-GST-019-CMP08-1",
+          "applies_to": "business",
+          "calculation_id": "CALC-GST-019-01",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-GST-019-02",
+            "NP-GST-019-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "late_fee",
+          "description": "₹200/day (₹100 CGST + ₹100 SGST), capped at ₹5,000.",
+          "src": {
+            "file": "research/02_procedures/gst/CMP-08.md",
+            "section": "Penalties / Consequences — Late Fee, Interest"
+          }
+        },
+        {
+          "penalty_id": "PEN-GST-019-CMP08-2",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-GST-019-04"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "interest",
+          "description": "Interest at 18% per annum on the tax liability.",
+          "src": {
+            "file": "research/02_procedures/gst/CMP-08.md",
+            "section": "Penalties / Consequences — Late Fee, Interest"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-RETURN-ARN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Due date, cash-only payment and late fee consistent across sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/CMP-08.md",
+        "section": "Deadline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-019-01"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-GST-019-01",
+      "procedure_id": "PROC-GST-019",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days from the due date to the filing date."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "CMP-08 late fee — ₹200 per day capped at ₹5,000",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "const": 200,
+                "prov": "NP-GST-019-02"
+              },
+              {
+                "var": "days_late"
+              }
+            ]
+          },
+          {
+            "const": 5000,
+            "prov": "NP-GST-019-03"
+          }
+        ]
+      },
+      "output": "cmp08_late_fee_inr",
+      "confidence_basis": "CMP-08-specific cap stated separately from GSTR-4.",
+      "src": {
+        "file": "research/02_procedures/gst/CMP-08.md",
+        "section": "Penalties / Consequences — Late Fee, Interest"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-019-01",
+      "value": 18,
+      "unit": "count",
+      "literal": "18th day of the month succeeding the quarter",
+      "file": "research/02_procedures/gst/CMP-08.md",
+      "section": "Deadline",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-GST-019-02",
+      "value": 200,
+      "unit": "per_day_INR",
+      "literal": "₹200/day",
+      "file": "research/02_procedures/gst/CMP-08.md",
+      "section": "Penalties / Consequences — Late Fee, Interest",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-019-03",
+      "value": 5000,
+      "unit": "INR",
+      "literal": "₹5,000",
+      "file": "research/02_procedures/gst/CMP-08.md",
+      "section": "Penalties / Consequences — Late Fee, Interest",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-019-04",
+      "value": 18,
+      "unit": "percent",
+      "literal": "18% per annum",
+      "file": "research/02_procedures/gst/CMP-08.md",
+      "section": "Penalties / Consequences — Late Fee, Interest",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-019-01",
+      "type": "OPEN_QUESTION",
+      "text": "Composition rates: manufacturers/traders 1%, restaurants (no alcohol) 5%, services/mixed (s.10(2A)) 6% on turnover; reverse-charge tax is also paid through CMP-08; negative liability is carried forward, not refunded. Filing is mandatory even for nil quarters. No amendment mechanism for a filed CMP-08 was found.",
+      "src": {
+        "file": "research/02_procedures/gst/CMP-08.md",
+        "section": "Tax Calculation — Rates by Category [CURRENT]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Composition tax computation by category",
+      "reason": "No composition-category fact in the profile; rates carried as caveat.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/cmp_08.md",
+        "section": "Tax Calculation — Rates by Category [CURRENT]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-RCMC-001",
+  "procedure": {
+    "procedure_id": "PROC-RCMC-001",
+    "procedure_name": "Registration-cum-Membership Certificate (RCMC) Application",
+    "domain": "import_export",
+    "compliance_category": "Export promotion registration",
+    "authority": "Export Promotion Councils / Commodity Boards (Registering Authorities) under DGFT",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/import_export/RCMC-Application.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+      "sources_file": "research/01_raw_sources/import_export/rcmc_application/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Foreign Trade Policy 2023",
+        "section": "paras 2.56–2.57",
+        "rule": "Handbook of Procedures 2023 paras 2.77–2.85",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (policy text primary)",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Appendix 2T/2R text.",
+      "EPC-wise fees and documents.",
+      "MSME / first-time exporter relaxations.",
+      "Start/end dates for mid-year issue."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-RCMC-001-01",
+      "RULE-RCMC-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-RCMC-001-APPLY",
+      "OBL-RCMC-001-CHANGE-INTIMATION",
+      "OBL-RCMC-001-DEREGISTRATION-APPEAL"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; When is RCMC required?; Registering authority selection; Application (electronic); Validity; Obligations of the holder; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (FTP 2023 ch.2, HBP 2023 ch.2 and DGFT e-RCMC guide opened)"
+    ],
+    "confidence_mapping": "FTP 2023 / HBP 2023 and the DGFT portal guide opened -> SUPPORTED_PRIMARY. EPC fees not obtained -> not encoded.",
+    "notes": [
+      "RCMC is not needed merely to export (IEC is); it gates FTP authorisations/benefits.",
+      "Renewal is PROC-RCMC-002."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-SEEKS-FTP-BENEFITS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RCMC-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IEC-HELD",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    },
+    {
+      "fact_id": "FACT-RCMC-CHANGE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-RCMC-DEREGISTRATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-RCMC-001-01",
+      "procedure_id": "PROC-RCMC-001",
+      "rule_version": "1.0.0",
+      "title": "An exporter seeking FTP authorisations or benefits needs an RCMC",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SEEKS-FTP-BENEFITS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-RCMC-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SEEKS-FTP-BENEFITS",
+        "FACT-RCMC-HELD",
+        "FACT-IEC-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RCMC-001-APPLY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-IEC-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FTP 2.57(a).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "When is RCMC required? (applicability)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RCMC-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-RCMC-001-02",
+      "procedure_id": "PROC-RCMC-001",
+      "rule_version": "1.0.0",
+      "title": "An RCMC holder intimates changes and may appeal de-registration",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-RCMC-HELD",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-RCMC-HELD",
+        "FACT-RCMC-CHANGE-DATE",
+        "FACT-RCMC-DEREGISTRATION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RCMC-001-CHANGE-INTIMATION",
+          "OBL-RCMC-001-DEREGISTRATION-APPEAL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.82–2.84.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "Obligations of the holder [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-RCMC-001-APPLY",
+      "procedure_id": "PROC-RCMC-001",
+      "title": "Obtain an RCMC from the right Export Promotion Council before claiming FTP benefits",
+      "action": "Apply in ANF 2C through DGFT e-RCMC (Services > e-RCMC > Apply) to the Council for the main line of business (FIEO if not covered or undecided; NE-States multi-product exporters may use the Shellac & Forest Products EPC; J&K/Ladakh handicrafts/handloom — Director of Handicrafts, J&K). Manufacturer-exporters furnish evidence of manufacturing. Pay the EPC fee and sign; the e-RCMC issues electronically.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before applying for the FTP authorisation or benefit",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+          "section": "When is RCMC required? (applicability)"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "DGFT-ANF-2C",
+          "form_name": "Application for RCMC (e-RCMC)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Valid IEC with an updated DGFT profile (PROC-IEC-001 / PROC-IEC-002).",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+            "section": "Application (electronic) [2][3]"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Without an RCMC, FTP authorisations/benefits cannot be applied for (para 2.57(a)).",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+            "section": "When is RCMC required? (applicability)"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-RCMC"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FTP 2.57; HBP 2.79–2.80.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "Registering authority selection [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RCMC-001-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RCMC-001-CHANGE-INTIMATION",
+      "procedure_id": "PROC-RCMC-001",
+      "title": "Intimate a change in ownership, constitution, name or address to the registering authority within one month",
+      "action": "Inform the registering authority (e-RCMC amendment) within one month of the change; the authority may condone delay.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RCMC-CHANGE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-RCMC-CHANGE-DATE",
+        "offset": {
+          "months": 1
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RCMC-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+          "section": "Obligations of the holder [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-RCMC"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.82.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "Obligations of the holder [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-RCMC-001-DEREGISTRATION-APPEAL",
+      "procedure_id": "PROC-RCMC-001",
+      "title": "Appeal against RCMC de-registration within 45 days (if aggrieved)",
+      "action": "De-registration follows a show-cause notice; an aggrieved exporter may appeal to DGFT or the designated officer within 45 days.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RCMC-DEREGISTRATION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-RCMC-DEREGISTRATION-DATE",
+        "offset": {
+          "days": 45
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RCMC-001-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+          "section": "Obligations of the holder [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.83–2.84.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "Obligations of the holder [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-RCMC-001-01",
+      "value": 1,
+      "unit": "months",
+      "literal": "within one month",
+      "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+      "section": "Obligations of the holder [2]",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-RCMC-001-02",
+      "value": 45,
+      "unit": "days",
+      "literal": "within 45 days",
+      "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+      "section": "Obligations of the holder [2]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-RCMC-001-01",
+      "type": "OPEN_QUESTION",
+      "text": "Spices Board CRES and Coir Board registration are deemed RCMC. Authorisations for items listed as \"Restricted\" in ITC(HS) are outside para 2.57(a). EPC fees are fixed by each Council and not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "When is RCMC required? (applicability)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "EPC membership fees",
+      "reason": "Not in DGFT documents.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_application.md",
+        "section": "Application (electronic) [2][3]"
+      }
+    }
+  ]
+}

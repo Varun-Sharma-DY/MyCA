@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-006",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-006",
+    "procedure_name": "Public Limited Company Incorporation",
+    "domain": "mca",
+    "compliance_category": "Entity formation",
+    "authority": "MCA — Registrar of Companies (SPICe+)",
+    "applicable_entity_types": [
+      "public_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Public-Limited-Company-Incorporation.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+      "sources_file": "research/01_raw_sources/mca/public_company_incorporation/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "2(71), 3(1)(a), 3A, 149(1)(a)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Exact wording of s.3A and s.149(1)(a).",
+      "Text of the 2015 amendment removing minimum paid-up capital.",
+      "Prospectus-route obligations near incorporation."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-006-01",
+      "RULE-ENTFORM-006-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-006-PUBLIC-SPICE",
+      "OBL-ENTFORM-006-MEMBERSHIP-FLOOR-RISK"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Decision — Public vs private; Incorporation mechanics; Consequence of falling below the floor; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (s.2(71) mirror; ICAI reproduction of s.3(1)(a), s.149(1)(a))"
+    ],
+    "confidence_mapping": "Definitional sections opened via mirror/ICAI reproduction -> SECONDARY_SUPPORTED for the 7-member / 3-director floors. The s.3A several-liability wording was not independently fetched -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "SPICe+ steps, INC-20A and the first AGM are owned by PROC-MCA-018 / MCA-019 / MCA-015."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MEMBER-COUNT",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MEMBERS-BELOW-MIN-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-DIRECTOR-COUNT",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-006-01",
+      "procedure_id": "PROC-ENTFORM-006",
+      "rule_version": "1.0.0",
+      "title": "Forming a public company: 7 subscribers and 3 directors",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PLANNED-ENTITY-TYPE",
+        "op": "equals",
+        "value": "public_company"
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-006-PUBLIC-SPICE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-018"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Formation floors.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Decision — Public vs private"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-006-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-ENTFORM-006-02",
+      "procedure_id": "PROC-ENTFORM-006",
+      "rule_version": "1.0.0",
+      "title": "A public company whose membership falls below 7 faces s.3A liability after 6 months",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "public_company"
+          },
+          {
+            "fact": "FACT-MEMBER-COUNT",
+            "op": "less_than",
+            "value": 7,
+            "prov": "NP-ENTFORM-006-01"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-MEMBER-COUNT",
+        "FACT-MEMBERS-BELOW-MIN-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-006-MEMBERSHIP-FLOOR-RISK"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "s.3A.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Consequence of falling below the floor"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-006-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-006-PUBLIC-SPICE",
+      "procedure_id": "PROC-ENTFORM-006",
+      "title": "Incorporate the public company with at least 7 subscribers and 3 directors",
+      "action": "File SPICe+ (PROC-MCA-018) with an MOA subscribed by at least 7 persons and a Board of at least 3 directors constituted at incorporation. No minimum paid-up capital applies.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "public_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "At SPICe+ Part B drafting",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-006-01",
+          "NP-ENTFORM-006-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+          "section": "Incorporation mechanics"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS",
+        "EVID-SUBSCRIBER-KYC"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-COI"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.3(1)(a) / s.149(1)(a) via ICAI reproduction.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Decision — Public vs private"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-006-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-006-MEMBERSHIP-FLOOR-RISK",
+      "procedure_id": "PROC-ENTFORM-006",
+      "title": "Membership below 7 — several liability after 6 months",
+      "action": "Restore membership to at least 7. If the company carries on business for more than 6 months below the floor, each member who knows this and remains a member is severally liable for debts contracted in that period.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "public_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-MEMBERS-BELOW-MIN-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-MEMBERS-BELOW-MIN-DATE",
+        "offset": {
+          "months": 6
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-006-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+          "section": "Consequence of falling below the floor"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Members cognisant of the shortfall become severally liable for company debts contracted during the period (s.3A).",
+          "obligation_ids": [],
+          "prov": [
+            "NP-ENTFORM-006-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "caveat_ids": [
+            "CAV-ENTFORM-006-01"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+            "section": "Consequence of falling below the floor"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "s.3A wording not verified.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Consequence of falling below the floor"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-006-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ENTFORM-006-01",
+      "value": 7,
+      "unit": "count",
+      "literal": "Minimum subscribers/members | 7",
+      "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+      "section": "Decision — Public vs private",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-006-02",
+      "value": 3,
+      "unit": "count",
+      "literal": "Minimum directors | 3",
+      "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+      "section": "Decision — Public vs private",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-006-03",
+      "value": 6,
+      "unit": "months",
+      "literal": "carries on business for more than 6 months",
+      "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+      "section": "Consequence of falling below the floor",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-006-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "s.3A several liability (members knowingly remaining while membership is below 7 for over 6 months) — exact wording not independently verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Consequence of falling below the floor"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ENTFORM-006-02",
+      "type": "OPEN_QUESTION",
+      "text": "A private company that is a subsidiary of a public company is deemed public. Board composition rules that attach later (independent directors on listing or thresholds) need a CS/CA.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Decision — Public vs private"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Deemed-public status of a private subsidiary of a public company",
+      "reason": "Needs the parent company's type (not modelled); carried as a caveat.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Decision — Public vs private"
+      }
+    },
+    {
+      "item": "Prospectus/IPO obligations (ss.23/26)",
+      "reason": "Out of scope.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/public_company_incorporation.md",
+        "section": "Interactions"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/procedure_schema.json",
+  "title": "Procedure (machine-readable index record)",
+  "description": "The join record between the human-readable research layer (research/02_procedures/**.md) and the machine-readable rule layer (research/04_rules/**.json). NOT a replacement for the prose procedure file — that remains authoritative. This record exists so the engine, admin UI, and extraction pipeline can enumerate, filter, and trace procedures without parsing Markdown at runtime. Populated by the extraction pipeline (see docs/architecture/EXTRACTION_AUDIT.md §G), one record per PROC-ID.",
+  "type": "object",
+  "required": [
+    "procedure_id", "procedure_name", "domain", "authority",
+    "source_files", "confidence", "extraction_status", "dialect"
+  ],
+  "properties": {
+    "procedure_id": { "type": "string", "pattern": "^PROC-[A-Z0-9]+-[0-9]+$" },
+    "procedure_name": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "description": "Matches the research/ subfolder, which is also the extraction batch unit.",
+      "enum": ["gst", "income_tax", "tds_tcs", "mca", "llp", "labour", "payroll", "professional_tax", "industry_specific", "import_export", "rbi_fema", "accounting", "state_compliance", "other"]
+    },
+    "compliance_category": { "type": "string", "description": "From research/02_procedures/PROCEDURE_CATEGORIES.md (26 categories)." },
+    "authority": { "type": "string" },
+    "applicable_entity_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Subset of business_profile_schema.json entity.entity_type enum. Empty array = applies regardless of entity type (applicability driven by registration/activity instead, e.g. GSTR-3B)."
+    },
+
+    "source_files": {
+      "type": "object",
+      "required": ["procedure_file"],
+      "description": "Provenance chain — see EXTRACTION_AUDIT.md §E. procedure_file is required; the other two are present for 215/216 procedures (one known naming mismatch: gst/gst_refunds vs gst/refunds).",
+      "properties": {
+        "procedure_file": { "type": "string" },
+        "extracted_knowledge_file": { "type": ["string", "null"] },
+        "sources_file": { "type": ["string", "null"] }
+      }
+    },
+    "legal_basis": {
+      "type": "array",
+      "description": "Statutory citations. Present in 85% of extracted-knowledge files as a dedicated heading; for the remainder the pipeline must lift them from prose (see §F T2).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "act": { "type": "string" },
+          "section": { "type": ["string", "null"] },
+          "rule": { "type": ["string", "null"] },
+          "notification": { "type": ["string", "null"] },
+          "successor_provision": { "type": ["string", "null"], "description": "Income-tax Act 2025 renumbering, where the research layer established it. NEVER inferred by the pipeline — only carried over when the source file states it." }
+        }
+      }
+    },
+
+    "confidence": {
+      "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel",
+      "description": "Carried over from the procedure file's own Verification Status section. AUDIT FINDING: zero procedures currently qualify for VERIFIED_PRIMARY — the corpus is 161 SUPPORTED / 126 NOT SOURCE VERIFIED / 77 PARTIALLY VERIFIED markers, and research/03_verified_procedures/ is empty. The pipeline must never assign VERIFIED_PRIMARY."
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Verbatim from the source file's Open Questions section — present in 216/216 extracted-knowledge files (the only 100%-universal section in that layer). Never resolved or paraphrased by the pipeline."
+    },
+    "conflict_refs": {
+      "type": "array",
+      "items": { "$ref": "confidence_and_conflict_schema.json#/definitions/conflictReference" }
+    },
+    "requires_human_review": {
+      "type": "boolean",
+      "description": "True when any part of this procedure's core applicability cannot be reduced to a deterministic rule — see EXTRACTION_AUDIT.md §I for the five qualifying categories."
+    },
+    "human_review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PROFESSIONAL_JUDGMENT_REQUIRED",
+          "STATE_VARIANT_DATA_ABSENT",
+          "EXTERNAL_REFERENCE_LIST_ABSENT",
+          "UNRESOLVED_CONFLICT",
+          "CORE_FIGURE_UNVERIFIED"
+        ]
+      }
+    },
+
+    "dialect": {
+      "type": "string",
+      "enum": ["A_template", "B_userfacing", "unclassified"],
+      "description": "AUDIT FINDING: the 216 procedure files are written in two distinct formats — A_template (69 files, has explicit ## Deadline/## Frequency/## Exceptions headings) and B_userfacing (138 files, uses ## WHAT / WHY, ## WHEN (Trigger), ## WHAT IF SOMETHING GOES WRONG instead), plus 9 unclassified. The extraction pipeline needs a different field-mapping per dialect; this field selects it."
+    },
+    "extraction_status": {
+      "type": "string",
+      "enum": ["NOT_STARTED", "T1_DIRECT", "T2_NORMALIZED", "T3_INCOMPLETE", "EXTRACTED", "REVIEWED"],
+      "description": "T1/T2/T3 are the audit's readiness buckets (§F). EXTRACTED = rules emitted to 04_rules/. REVIEWED = a human has re-read the source file against the emitted rules (pipeline stage 4)."
+    },
+    "emitted_rule_ids": { "type": "array", "items": { "type": "string" } },
+    "emitted_obligation_ids": { "type": "array", "items": { "type": "string" } },
+    "mvp_scope": {
+      "type": "boolean",
+      "description": "True for the ~34 procedures in the MVP set (EXTRACTION_AUDIT.md §H)."
+    },
+    "last_verified": { "type": ["string", "null"], "format": "date" }
+  }
+}

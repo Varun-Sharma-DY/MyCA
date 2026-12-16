@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-TL-001",
+  "procedure": {
+    "procedure_id": "PROC-TL-001",
+    "procedure_name": "Municipal Trade Licence",
+    "domain": "state_compliance",
+    "compliance_category": "Local-body licensing",
+    "authority": "Municipal corporation / council (city-specific)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/state_compliance/Trade-Licence-Municipal.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+      "sources_file": "research/01_raw_sources/state_compliance/trade_licence_municipal/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "State Municipal Corporation Acts and municipal bye-laws (e.g. Mumbai 1888, Kolkata 1980, Karnataka 1976)",
+        "section": null,
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED (LOW)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Municipal Acts and bye-laws.",
+      "Exemptions (home-based, professions, panchayat areas).",
+      "Fee schedules and renewal calendars per city.",
+      "Penalties.",
+      "Interplay with Shops & Establishments and FSSAI."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-TL-001-01",
+      "RULE-TL-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-TL-001-OBTAIN",
+      "OBL-TL-001-RENEW"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Distinctions; Who needs it; Process; Eligibility/documents; Validity and renewal; Fees; Reported recent change; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (commentary only; no municipal law opened)"
+    ],
+    "confidence_mapping": "Commentary only (Tier 5); municipality-specific with no national rule -> REQUIRES_VERIFICATION throughout. Fees and renewal windows are not computed.",
+    "notes": [
+      "The source warns: \"do not generalise one city's rule to India\". The rules only prompt the business to confirm the city rule; no fee, window or exemption is encoded.",
+      "Distinct from Shops & Establishments (PROC-SE-001) and FSSAI (PROC-FSSAI-001)."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-HAS-COMMERCIAL-PREMISES",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PREMISES-IN-MUNICIPAL-AREA",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TRADE-LICENCE-HELD",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TRADE-LICENCE-EXPIRY",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-TL-001-01",
+      "procedure_id": "PROC-TL-001",
+      "rule_version": "1.0.0",
+      "title": "Premises in a municipal area: confirm and obtain a trade licence if the trade is covered",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-HAS-COMMERCIAL-PREMISES",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-PREMISES-IN-MUNICIPAL-AREA",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-HAS-COMMERCIAL-PREMISES",
+        "FACT-PREMISES-IN-MUNICIPAL-AREA",
+        "FACT-TRADE-LICENCE-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TL-001-OBTAIN"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Commentary.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "Who needs it (as reported)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TL-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-TL-001-02",
+      "procedure_id": "PROC-TL-001",
+      "rule_version": "1.0.0",
+      "title": "A trade licence holder renews before expiry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-TRADE-LICENCE-HELD",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-TRADE-LICENCE-HELD",
+        "FACT-TRADE-LICENCE-EXPIRY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TL-001-RENEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Commentary.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "Validity and renewal [1][2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TL-001-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-TL-001-OBTAIN",
+      "procedure_id": "PROC-TL-001",
+      "title": "Confirm and obtain the municipal trade licence",
+      "action": "Identify the municipal authority and licence category for the trade and premises; if the trade is covered, apply (online or offline) with ID/PAN, address and property/lease documents, landlord NOC for rented premises and any other NOCs, pay the fee, and display the certificate after inspection/approval.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-TRADE-LICENCE-HELD",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before commencing the trade at the premises (city-specific)",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+          "section": "Process (generic, as reported)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-ID-ADDRESS-PROOF"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-TRADE-LICENCE"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Commentary only; city-specific.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TL-001-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-TL-001-RENEW",
+      "procedure_id": "PROC-TL-001",
+      "title": "Renew the trade licence before expiry (city calendar)",
+      "action": "Renew within the municipality's renewal window before the licence expires; late renewal risks a penalty and closure.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-TRADE-LICENCE-EXPIRY",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": "FACT-TRADE-LICENCE-EXPIRY",
+        "offset": {
+          "days": 0
+        },
+        "stated_result": "Before expiry — window varies by city",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+          "section": "Validity and renewal [1][2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-TRADE-LICENCE"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Generalisation across cities.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "Validity and renewal [1][2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TL-001-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-TL-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Trade licensing is municipality-specific (Acts, trade schedules, fees, renewal calendars). Whether a given trade, a home-based business or premises outside municipal limits needs a licence is not verified; validity is \"typically\" one year with renewal \"often\" in a 1 Jan–31 Mar window.",
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "Validity and renewal [1][2]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "City fee ranges; 1 Jan–31 Mar renewal window; 30-days-before application",
+      "reason": "Indicative/generalised and city-specific (unverified).",
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "Fees (indicative, city-specific, unverified)"
+      }
+    },
+    {
+      "item": "Delhi Police NOC change for health trade licences (24 Jun 2025)",
+      "reason": "Single secondary source; city-specific.",
+      "src": {
+        "file": "research/02_extracted_knowledge/state_compliance/trade_licence_municipal.md",
+        "section": "Reported recent change"
+      }
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-DL-001",
+  "procedure": {
+    "procedure_id": "PROC-DL-001",
+    "procedure_name": "Drug Licence (Sale of Drugs)",
+    "domain": "industry_specific",
+    "compliance_category": "Drug sale licensing",
+    "authority": "State Drugs Controller / State licensing authority",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/Drug-Licence-Sale.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+      "sources_file": "research/01_raw_sources/industry_specific/drug_licence_sale/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Drugs and Cosmetics Act, 1940",
+        "section": "18(c), 27",
+        "rule": "Drugs Rules 1945, Part VI (rr.59–66A), Forms 19–21BB",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED (rules strong)",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Amendments after Sept 2024.",
+      "State portals and fees.",
+      "Schedule N detail.",
+      "e-pharmacy rules.",
+      "Retention-fee mechanics when fees are revised."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-DL-001-01",
+      "RULE-DL-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-DL-001-LICENCE",
+      "OBL-DL-001-RETENTION-FEE",
+      "OBL-DL-001-REGISTERS"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Applicability; Licence types and forms; Conditions before grant; Validity and retention fee (r.63); Licence conditions (r.65); Cancellation/suspension (r.66); Consequences of operating without licence; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (Drugs Rules 1945 consolidated text and D&C Act text opened)"
+    ],
+    "confidence_mapping": "Primary Drugs Rules and Act text opened -> SUPPORTED_PRIMARY. State portal mechanics not covered -> caveat. Homoeopathic drugs (Part VIA) out of scope.",
+    "notes": [
+      "Licence per place of sale/stocking; the profile has no per-premises register, so the obligations describe one licensed premises."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-SELLS-DRUGS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DRUG-TRADE-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DRUG-LICENCE-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DRUG-LICENCE-PERIOD-START-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-DL-001-01",
+      "procedure_id": "PROC-DL-001",
+      "rule_version": "1.0.0",
+      "title": "A business selling or distributing drugs without a licence must obtain one per premises",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SELLS-DRUGS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-DRUG-LICENCE-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SELLS-DRUGS",
+        "FACT-DRUG-LICENCE-HELD",
+        "FACT-DRUG-TRADE-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-DL-001-LICENCE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.18(c).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-DL-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-DL-001-02",
+      "procedure_id": "PROC-DL-001",
+      "rule_version": "1.0.0",
+      "title": "A drug licensee pays retention fees and keeps statutory records",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SELLS-DRUGS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-DRUG-LICENCE-HELD",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SELLS-DRUGS",
+        "FACT-DRUG-LICENCE-HELD",
+        "FACT-DRUG-LICENCE-PERIOD-START-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-DL-001-RETENTION-FEE",
+          "OBL-DL-001-REGISTERS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-SE-001",
+        "PROC-TL-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "rr.63, 65.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Validity and retention fee (r.63) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-DL-001-LICENCE",
+      "procedure_id": "PROC-DL-001",
+      "title": "Obtain a drug sale licence for each place of sale or stocking before selling",
+      "action": "Apply to the State licensing authority: retail — Form 19 for Form 20 (drugs other than Schedules C, C(1), X) and/or Form 21 (Schedules C/C(1)); wholesale — Form 20B/21B; Schedule X — Form 19C for Form 20F (retail) / 20G (wholesale); motor-vehicle distribution — Form 19AA. Restricted licences (Form 19A) are at the authority's discretion.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before selling, stocking or distributing drugs at the premises",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+          "section": "Applicability"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "DRUGS-FORM-19",
+          "form_name": "Application for licence to sell drugs (retail/wholesale)"
+        },
+        {
+          "form_id": "DRUGS-FORM-19C",
+          "form_name": "Application for Schedule X drugs",
+          "note": "Only where Schedule X drugs are handled."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-DL-001-LICENCE-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": 100000,
+          "amount_max": null,
+          "prov": [
+            "NP-DL-001-04"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.27(b)(ii): sale without a valid licence — imprisonment of three to five years and fine of not less than ₹1 lakh or three times the value of drugs confiscated, whichever is more.",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+            "section": "Consequences of operating without licence [2]"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.18(c); rr.59–62.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Licence types and forms [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-DL-001-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-DL-001-RETENTION-FEE",
+      "procedure_id": "PROC-DL-001",
+      "title": "Pay the licence retention fee before each five-year period ends",
+      "action": "Deposit a retention fee equal to the grant fee before the expiry of every succeeding five years from issue; late payment attracts 2% of the licence fee per month or part for up to six months, after which the licence is deemed cancelled.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-DRUG-LICENCE-PERIOD-START-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-DRUG-LICENCE-PERIOD-START-DATE",
+        "offset": {
+          "years": 5
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-DL-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+          "section": "Validity and retention fee (r.63) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Retention fee equal to the grant fee.",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-DL-001-RETENTION-FEE-1",
+          "applies_to": "business",
+          "calculation_id": "CALC-DL-001-01",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-DL-001-02",
+            "NP-DL-001-03"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "late_fee",
+          "description": "2% of the licence fee per month or part, up to six months.",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+            "section": "Validity and retention fee (r.63) [1]"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Licence deemed cancelled if the retention fee (with late fee) is not paid within six months of expiry.",
+          "obligation_ids": [],
+          "prov": [
+            "NP-DL-001-03"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+            "section": "Validity and retention fee (r.63) [1]"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "r.63.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Validity and retention fee (r.63) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-DL-001-REGISTERS",
+      "procedure_id": "PROC-DL-001",
+      "title": "Keep prescription, sale and purchase records under the licence conditions",
+      "action": "Dispense/compound only by or under a registered pharmacist; keep the prescription register (or cash/credit-memo book as declared), serially numbered sale memos and purchase records (supplier and licence number, batch, manufacturer); keep the Schedule H1 register for three years.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous; Schedule H1 register kept three years",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-DL-001-05"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+          "section": "Licence conditions (r.65) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Breach of licence conditions can lead to suspension or cancellation after show-cause (r.66).",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+            "section": "Cancellation/suspension (r.66) [1]"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "r.65.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Licence conditions (r.65) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-DL-001-01",
+      "procedure_id": "PROC-DL-001",
+      "inputs": [
+        {
+          "name": "licence_fee_inr",
+          "source": "derived_runtime",
+          "description": "Grant fee of the licence (retention fee equals the grant fee)."
+        },
+        {
+          "name": "months_late",
+          "source": "derived_runtime",
+          "description": "Months or part-months after expiry of the five-year period."
+        }
+      ],
+      "units": "INR",
+      "per": "licence",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SUPPORTED_PRIMARY",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "Drug licence retention late fee — 2% of the licence fee per month or part, for up to six months",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 0.02,
+            "prov": "NP-DL-001-02"
+          },
+          {
+            "var": "licence_fee_inr"
+          },
+          {
+            "op": "min",
+            "args": [
+              {
+                "var": "months_late"
+              },
+              {
+                "const": 6,
+                "prov": "NP-DL-001-03"
+              }
+            ]
+          }
+        ]
+      },
+      "output": "retention_late_fee_inr",
+      "confidence_basis": "r.63 text opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Validity and retention fee (r.63) [1]"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-DL-001-01",
+      "value": 5,
+      "unit": "years",
+      "literal": "every succeeding five years",
+      "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+      "section": "Validity and retention fee (r.63) [1]",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-DL-001-02",
+      "value": 2,
+      "unit": "percent",
+      "literal": "2% of the licence fee per month or part",
+      "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+      "section": "Validity and retention fee (r.63) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-DL-001-03",
+      "value": 6,
+      "unit": "months",
+      "literal": "up to six months",
+      "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+      "section": "Validity and retention fee (r.63) [1]",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-DL-001-04",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1 lakh",
+      "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+      "section": "Consequences of operating without licence [2]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-DL-001-05",
+      "value": 3,
+      "unit": "years",
+      "literal": "kept three years",
+      "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+      "section": "Licence conditions (r.65) [1]",
+      "compare": "literal_only"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-DL-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Application is to the State licensing authority; State portals, fees and documentary checklists are not researched. Grant conditions: adequate premises and storage, competent person (wholesale: registered pharmacist, or matriculate with four years' / graduate with one year's experience), minimum area 10 sq m (15 sq m for combined retail + wholesale), Schedule N for pharmacies. Refusal appeal to the State Government within 30 days; cancellation appeal within three months.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Conditions before grant (r.62B, r.64) [1]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Premises-area and competent-person thresholds as rules",
+      "reason": "No premises-area or staff-qualification facts in the profile; carried as caveat.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Conditions before grant (r.62B, r.64) [1]"
+      }
+    },
+    {
+      "item": "Homoeopathic, cosmetics and e-pharmacy licensing",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/drug_licence_sale.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    }
+  ]
+}

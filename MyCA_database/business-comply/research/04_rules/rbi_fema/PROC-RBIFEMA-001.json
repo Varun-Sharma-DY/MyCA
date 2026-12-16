@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-RBIFEMA-001",
+  "procedure": {
+    "procedure_id": "PROC-RBIFEMA-001",
+    "procedure_name": "Foreign Office Closure (Branch/Liaison/Project Office)",
+    "domain": "rbi_fema",
+    "compliance_category": "FEMA",
+    "authority": "AD Category-I bank / RBI",
+    "applicable_entity_types": [
+      "foreign_company_office"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/rbi_fema/Foreign-Office-Closure.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/rbi_fema/foreign_office_closure.md",
+      "sources_file": "research/01_raw_sources/rbi_fema/foreign_office_closure/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "FEMA 22(R)/2016 (Establishment of BO/LO/PO) Regulations",
+        "section": "Reg. 4(l)–(m)",
+        "rule": "FEM (Remittance of Assets) Regulations (not opened)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Remittance of Assets Regulations text.",
+      "Penalty for AAC non-filing or improper closure.",
+      "MCA e-form for the ROC compliance report.",
+      "Post-2019 amendments."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-RBIFEMA-001-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-RBIFEMA-001-CLOSURE-REQUEST"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Annual Activity Certificate; Closure process (Regulation 4(m)); Multiple projects; Additional offices; Consequences; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (Regulation 4(l)–(m) opened)"
+    ],
+    "confidence_mapping": "Regulation 4(l)–(m) text opened -> SUPPORTED_PRIMARY.",
+    "notes": [
+      "The Annual Activity Certificate is already encoded in PROC-ENTFORM-013 and is not duplicated."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CLOSURE-INTENDED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FOREIGN-OFFICE-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-RBIFEMA-001-01",
+      "procedure_id": "PROC-RBIFEMA-001",
+      "rule_version": "1.0.0",
+      "title": "A foreign-company office closing down files the Regulation 4(m) closure request",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "foreign_company_office"
+          },
+          {
+            "fact": "FACT-CLOSURE-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-CLOSURE-INTENDED",
+        "FACT-FOREIGN-OFFICE-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-001-CLOSURE-REQUEST"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-ENTFORM-013"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Reg.4(m).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_office_closure.md",
+        "section": "Closure process (Regulation 4(m)) [1][3]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-001-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-RBIFEMA-001-CLOSURE-REQUEST",
+      "procedure_id": "PROC-RBIFEMA-001",
+      "title": "Submit the office closure request to the AD bank (Regulation 4(m))",
+      "action": "Submit to the AD Category-I bank: the original establishment approval; an auditor's certificate (remittable amount, assets/liabilities and their disposal, all Indian liabilities including gratuity met or provided for, no unrepatriated foreign-sourced income); confirmation of no pending legal proceedings or impediment to remittance; for a BO/LO, a Registrar of Companies report confirming Companies Act compliance; and anything else the bank requires.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "At closure — before remittance of winding-up proceeds",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_office_closure.md",
+          "section": "Closure process (Regulation 4(m)) [1][3]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "blocks_obligations",
+          "description": "Without a complete Regulation 4(m) file, the AD bank cannot process the winding-up remittance.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/foreign_office_closure.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-CLOSURE-FILE",
+        "EVID-FEMA-OFFICE-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Reg.4(m) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_office_closure.md",
+        "section": "Closure process (Regulation 4(m)) [1][3]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-001-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-RBIFEMA-001-01",
+      "type": "OPEN_QUESTION",
+      "text": "Remittance of winding-up proceeds is governed by the Remittance of Assets Regulations (not opened). The auditor's certificate needs a CA; the ROC compliance report needs company-law counsel. A Project Office with several projects may file at the PO-entity level.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_office_closure.md",
+        "section": "Closure process (Regulation 4(m)) [1][3]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": []
+}

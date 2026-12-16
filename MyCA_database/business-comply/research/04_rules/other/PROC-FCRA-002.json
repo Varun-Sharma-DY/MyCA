@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-FCRA-002",
+  "procedure": {
+    "procedure_id": "PROC-FCRA-002",
+    "procedure_name": "FCRA Annual Return (Form FC-4)",
+    "domain": "other",
+    "compliance_category": "Foreign contribution regulation",
+    "authority": "Ministry of Home Affairs (FCRA)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/FCRA-Annual-Return-FC-4.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+      "sources_file": "research/01_raw_sources/other/fcra_annual_return/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Foreign Contribution (Regulation) Act, 2010",
+        "section": "18, 20, 23",
+        "rule": "FCRA Rules 2011, Rule 17",
+        "notification": "FCRA (Amendment) Rules 2026",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "s.18 / Rule 17 text.",
+      "Late fee/penalty.",
+      "Exact due date and extensions.",
+      "Whether prior-permission holders file FC-4.",
+      "DSC/e-verification."
+    ],
+    "conflict_refs": [
+      "fcra_form_numbers_and_eligibility_figures"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-FCRA-002-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-FCRA-002-FC-4"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Who files; Form and content; Due date; Filing mode; Related filing: Form FC-6F; Consequences of default; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: fcra_form_numbers_and_eligibility_figures.md",
+      "SOURCES.md: access notes (MHA RS reply and PIB 2026 FAQ opened)"
+    ],
+    "confidence_mapping": "MHA parliamentary reply and PIB 2026 FAQ (official) opened -> SUPPORTED_PRIMARY for FC-4 within 9 months of FY end; the 31 December date is a computation. Prior-permission filing and nil-return rule (legacy) -> review/caveat.",
+    "notes": [
+      "Form FC-6F is encoded in PROC-FCRA-001."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-FCRA-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": true,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-FCRA-002-01",
+      "procedure_id": "PROC-FCRA-002",
+      "rule_version": "1.0.0",
+      "title": "An FCRA-registered association (or prior-permission holder) files FC-4 annually",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-FCRA-STATUS",
+        "op": "in",
+        "value": [
+          "registered",
+          "prior_permission"
+        ]
+      },
+      "inputs": [
+        "FACT-FCRA-STATUS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FCRA-002-FC-4"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-FCRA-002-01",
+          "condition": {
+            "fact": "FACT-FCRA-STATUS",
+            "op": "equals",
+            "value": "prior_permission"
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Whether prior-permission holders file FC-4 (until FC is fully utilised) is an open question in the research.",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+            "section": "Who files"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [
+        "PROC-FCRA-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.18; Rule 17.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+        "section": "Who files"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-FCRA-002-FC-4",
+      "procedure_id": "PROC-FCRA-002",
+      "title": "File the FCRA annual return (Form FC-4) within 9 months of the financial year end",
+      "action": "File Form FC-4 on the FCRA portal with the audited statements and 2026 disclosures (nil return if no receipts).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 9
+        },
+        "stated_result": "31 December (computed for a 31 March year end; not stated in source)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FCRA-002-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+          "section": "Due date"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "FCRA-FC-4",
+          "form_name": "FCRA annual return"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Non-compliance can lead to suspension/cancellation under s.14.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+            "section": "Consequences of default"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-FCRA-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "MHA RS reply (s.18, Rule 17) + PIB 2026.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+        "section": "Due date"
+      },
+      "conflict_refs": [
+        "fcra_form_numbers_and_eligibility_figures"
+      ],
+      "caveat_ids": [
+        "CAV-FCRA-002-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-FCRA-002-01",
+      "value": 9,
+      "unit": "months",
+      "literal": "9 months",
+      "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+      "section": "Due date",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-FCRA-002-01",
+      "type": "OPEN_QUESTION",
+      "text": "Contents: income and expenditure statement, receipt and payment account, balance sheet, audited receipts with donor identity, utilisation; 2026 additions — project/activity-wise utilisation, website and social-media handles, ultimate foreign donor. Interest on FC is itself FC. A nil return is required even without transactions (legacy FAQ). Late-filing penalty not established.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+        "section": "Form and content"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Late-filing penalty",
+      "reason": "Not established from opened sources.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_annual_return.md",
+        "section": "Consequences of default"
+      }
+    }
+  ]
+}

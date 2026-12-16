@@ -1,0 +1,49 @@
+{
+  "name": "LLP with one audit limit crossed (the disputed case)",
+  "context": {
+    "as_of": "2026-09-23",
+    "fy_end": "2026-03-31"
+  },
+  "profile": {
+    "customer_id": "CUST-002",
+    "entity": {
+      "entity_type": "llp",
+      "registered_name": "Example Services LLP",
+      "incorporation_or_commencement_date": "2022-04-11",
+      "first_financial_year_end": "2023-03-31",
+      "llp_partners_opted_for_audit": false,
+      "has_body_corporate_partner": false,
+      "ownership_structure": [
+        {
+          "role": "designated_partner",
+          "name": "C. Iyer",
+          "din_or_dpin": "09876543",
+          "dsc_valid": true
+        },
+        {
+          "role": "designated_partner",
+          "name": "D. Khan",
+          "din_or_dpin": "09876544",
+          "dsc_valid": true
+        }
+      ]
+    },
+    "jurisdiction": {
+      "registered_office_state": "Karnataka"
+    },
+    "business": {
+      "turnover": {
+        "amount_inr": 6000000,
+        "financial_year": "2025-26",
+        "source_type": "USER_INPUT"
+      }
+    },
+    "financial": {
+      "llp_contribution_inr": 1000000,
+      "has_outstanding_msme_supplier_dues": true
+    },
+    "compliance_state": {
+      "filings": {}
+    }
+  }
+}

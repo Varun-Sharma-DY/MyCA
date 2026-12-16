@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ITAX-040",
+  "procedure": {
+    "procedure_id": "PROC-ITAX-040",
+    "procedure_name": "Startup Tax Holiday — Section 80-IAC / Section 140",
+    "domain": "income_tax",
+    "compliance_category": "Income tax (elective incentive)",
+    "authority": "CBDT; Inter-Ministerial Board (DPIIT)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/Section-80IAC-Startup-Tax-Holiday.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/income_tax/section_80iac_startup_tax_holiday.md",
+      "sources_file": "research/01_raw_sources/income_tax/section_80iac_startup_tax_holiday/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961 (up to FY 2025-26) / Income-tax Act, 2025 (from Tax Year 2026-27)",
+        "section": "80-IAC / 140",
+        "rule": null,
+        "notification": null,
+        "successor_provision": "s.140 of the 2025 Act (substance carried over, as reported)"
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Statute text of s.80-IAC and s.140.",
+      "Turnover ceiling ₹100 crore vs ₹300 crore (conflict logged).",
+      "Incorporation cut-off 31 Mar 2025 vs 1 Apr 2030 (conflict logged).",
+      "Transition of existing IMB certificates.",
+      "MAT/AMT and LLP treatment; regime-combination bar."
+    ],
+    "conflict_refs": [
+      "dpiit_startup_definition_and_80iac_conditions",
+      "section_140_startup_turnover_limit_100_vs_300_crore"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ITAX-040-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ITAX-040-IMB-CERTIFICATE-REVIEW"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Not the same as DPIIT recognition; Legal basis and successor section; Eligibility; Deduction; Application/process; Interactions; Consequences; Transition; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "conflicts: dpiit_startup_definition_and_80iac_conditions.md (\"Do not encode s.80-IAC conditions until the statute is opened\"); section_140_startup_turnover_limit_100_vs_300_crore.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "The conflict file instructs 'Do not encode s.80-IAC conditions until the statute is opened'. Only the undisputed structure is encoded (private limited company/LLP only; DPIIT recognition as prerequisite; separate IMB certificate). The disputed turnover ceiling and incorporation window are routed to professional review -> PROFESSIONAL_REVIEW.",
+    "notes": [
+      "Minimal record by design: it records the eligible entity types and the two-step recognition + IMB certification, and routes everything disputed to a professional."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-SEEKS-STARTUP-TAX-HOLIDAY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DPIIT-RECOGNISED",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ITAX-040-01",
+      "procedure_id": "PROC-ITAX-040",
+      "rule_version": "1.0.0",
+      "title": "A private limited company or LLP seeking the startup tax holiday needs DPIIT recognition and an IMB certificate (professional review)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SEEKS-STARTUP-TAX-HOLIDAY",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "llp"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SEEKS-STARTUP-TAX-HOLIDAY",
+        "FACT-ENTITY-TYPE",
+        "FACT-DPIIT-RECOGNISED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-040-IMB-CERTIFICATE-REVIEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-DPIIT-001"
+      ],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Entity types undisputed (official page); remaining conditions in conflict.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80iac_startup_tax_holiday.md",
+        "section": "Eligibility"
+      },
+      "conflict_refs": [
+        "dpiit_startup_definition_and_80iac_conditions",
+        "section_140_startup_turnover_limit_100_vs_300_crore"
+      ],
+      "caveat_ids": [
+        "CAV-ITAX-040-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ITAX-040-IMB-CERTIFICATE-REVIEW",
+      "procedure_id": "PROC-ITAX-040",
+      "title": "Startup tax holiday: confirm eligibility and apply for the IMB certificate",
+      "action": "With a CA, confirm the disputed conditions, then apply on the Startup India portal (Tax Exemptions → 80-IAC) for the Inter-Ministerial Board certificate with shareholding, board resolutions, 3 years of audited financials, ITR acknowledgements, CA certificates and innovation evidence. Claim the deduction in the return for the chosen years.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-DPIIT-RECOGNISED",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_80iac_startup_tax_holiday.md",
+          "section": "Application/process"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-DPIIT-CERTIFICATE"
+      ],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Conditions in unresolved conflict; statute not opened.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80iac_startup_tax_holiday.md",
+        "section": "Eligibility"
+      },
+      "conflict_refs": [
+        "dpiit_startup_definition_and_80iac_conditions",
+        "section_140_startup_turnover_limit_100_vs_300_crore"
+      ],
+      "caveat_ids": [
+        "CAV-ITAX-040-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ITAX-040-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Disputed and not encoded: the turnover ceiling (₹100 crore per the official page vs ₹300 crore per one commentary) and the incorporation window (on/after 1 Apr 2016; upper bound 31 Mar 2025 vs before 1 Apr 2030). The deduction (100% of eligible-business profits for 3 consecutive years out of the first 10) and MAT/regime interplay also need a CA.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80iac_startup_tax_holiday.md",
+        "section": "Eligibility"
+      },
+      "conflict_ref": "section_140_startup_turnover_limit_100_vs_300_crore"
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Turnover ceiling, incorporation window, 3-of-10-year deduction computation",
+      "reason": "Conflict file: 'Do not encode s.80-IAC conditions until the statute is opened'.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80iac_startup_tax_holiday.md",
+        "section": "Eligibility"
+      }
+    }
+  ]
+}

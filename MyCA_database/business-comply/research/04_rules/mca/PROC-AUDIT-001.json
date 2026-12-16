@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-AUDIT-001",
+  "procedure": {
+    "procedure_id": "PROC-AUDIT-001",
+    "procedure_name": "Statutory Audit (Companies Act 2013)",
+    "domain": "mca",
+    "compliance_category": "Company law / audit",
+    "authority": "MCA; ICAI (professional)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Statutory-Audit-Companies-Act.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+      "sources_file": "research/01_raw_sources/mca/statutory_audit_companies_act/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "139, 141, 143, 147",
+        "rule": "Companies (Auditor's Report) Order, 2020; G.S.R. 583(E)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (framework); thresholds PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Section text (not opened).",
+      "ADT-1 timeline detail.",
+      "CARO 2020 applicability thresholds.",
+      "ICFR exemption limits (G.S.R. 583(E)).",
+      "s.147 penalty amounts.",
+      "Corporate Laws (Amendment) Bill 2026 status (pending — not law)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-AUDIT-001-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-AUDIT-001-ANNUAL-AUDIT"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections (Applicability; Legal Basis; Frequency; Deadline; Step-by-Step; Exceptions; Penalties; Professional Escalation; MyCA Extensions)",
+      "extracted: What it is; Applicability; Appointment; Eligibility; Auditor's report; Timeline; Consequences; Pending change; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (sections not opened; CARO PDF opened)"
+    ],
+    "confidence_mapping": "Statutory framework SUPPORTED (sections not opened) -> SECONDARY_SUPPORTED for the annual audit duty. CARO/ICFR thresholds are explicitly 'must be verified before rule extraction' -> not converted.",
+    "notes": [
+      "Auditor appointment (first auditor within 30 days, AGM appointment for 5 years, ADT-1, rotation, resignation/removal) is already encoded in PROC-MCA-003 and is not duplicated here.",
+      "Only the annual statutory-audit duty itself (all companies, no turnover threshold, completed before the AGM) is converted."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-AGM-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-AUDIT-001-01",
+      "procedure_id": "PROC-AUDIT-001",
+      "rule_version": "1.0.0",
+      "title": "Every company has its financial statements audited each year before the AGM",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-AUDIT-001-ANNUAL-AUDIT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-003"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "'All companies (private, public, OPC, small) — audit is mandatory regardless of turnover.'",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-AUDIT-001-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-AUDIT-001-ANNUAL-AUDIT",
+      "procedure_id": "PROC-AUDIT-001",
+      "title": "Get the financial statements audited by the statutory auditor",
+      "action": "At each financial year-end, prepare the books and financial statements and have them audited by the appointed practising CA, who reports under s.143 (and CARO 2020 where applicable). The Board adopts the audited statements and members approve them at the AGM; they are then filed via AOC-4 (PROC-MCA-001).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": true,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the AGM (AGM within 6 months of FY end; 9 months for the first)",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+          "section": "Timeline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-AUDITED-FINANCIAL-STATEMENTS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Mandatory for all companies regardless of turnover (SUPPORTED framework).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-AUDIT-001-01",
+        "CAV-AUDIT-001-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-AUDIT-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "CARO 2020 reporting and ICFR reporting (s.143(3)(i)) apply unless exempt (e.g. OPC/small companies within thresholds; certain private companies under G.S.R. 583(E)); the thresholds are not verified. Statutory audit is distinct from the income-tax audit.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Auditor's report"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-AUDIT-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "Default attracts fines on the company and officers under s.147; amounts are not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Consequences"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "First-auditor appointment (30 days / EGM 90 days), 5-year AGM appointment, ADT-1, rotation",
+      "reason": "Already encoded in PROC-MCA-003 — not duplicated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Appointment"
+      }
+    },
+    {
+      "item": "CARO 2020 applicability and ICFR exemption thresholds",
+      "reason": "Source: 'exact CARO thresholds and ICFR exemption numbers must be verified before rule extraction'.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    },
+    {
+      "item": "s.141 limit of 20 company audits per auditor",
+      "reason": "An auditor's eligibility condition (secondary), not a company obligation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/statutory_audit_companies_act.md",
+        "section": "Eligibility/disqualification"
+      }
+    }
+  ]
+}

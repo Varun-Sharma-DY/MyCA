@@ -1,0 +1,621 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-DPIIT-001",
+  "procedure": {
+    "procedure_id": "PROC-DPIIT-001",
+    "procedure_name": "Startup India / DPIIT Recognition",
+    "domain": "other",
+    "compliance_category": "Startup recognition (elective)",
+    "authority": "DPIIT (via NSWS)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/DPIIT-Startup-Recognition.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+      "sources_file": "research/01_raw_sources/other/dpiit_startup_recognition/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "DPIIT notification defining \"Startup\"",
+        "section": null,
+        "rule": null,
+        "notification": "G.S.R. 108(E), 4 Feb 2026 (replacing G.S.R. 127(E), 19 Feb 2019) — Gazette not opened",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Gazette text of G.S.R. 108(E).",
+      "Documents list.",
+      "DeepTech certification mechanics.",
+      "Revocation procedure; effect of crossing the turnover ceiling.",
+      "Entity exclusion list (not on the official page).",
+      "Status of angel-tax provisions."
+    ],
+    "conflict_refs": [
+      "dpiit_startup_definition_and_80iac_conditions"
+    ],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-DPIIT-001-01",
+      "RULE-DPIIT-001-02",
+      "RULE-DPIIT-001-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-DPIIT-001-APPLY",
+      "OBL-DPIIT-001-INVESTMENT-RESTRICTIONS"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Recognition vs benefits; Legal/regulatory basis; Eligibility (current); Process; Validity, continuation, cancellation; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: dpiit_startup_definition_and_80iac_conditions.md (definition RESOLVED; s.80-IAC UNRESOLVED)",
+      "SOURCES.md: access notes (official Startup India page opened; Gazette not opened)"
+    ],
+    "confidence_mapping": "Official Startup India page (Tier 2) opened; Gazette not opened -> SECONDARY_SUPPORTED. The definition conflict is RESOLVED in favour of the 2026 framework (₹200/300 crore; 10/20 years; cooperatives eligible). DeepTech qualification is professional.",
+    "notes": [
+      "Elective: fires only on FACT-SEEKS-STARTUP-RECOGNITION.",
+      "The historical ₹100 crore (2019) ceiling is not encoded.",
+      "Tax benefits are separate (s.80-IAC: PROC-ITAX-040)."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-SEEKS-STARTUP-RECOGNITION",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FIRM-REGISTERED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-INCORPORATION-DATE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-AS-OF",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MAX-FY-TURNOVER",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FORMED-BY-SPLIT",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IS-DEEPTECH",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DPIIT-RECOGNISED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-DPIIT-001-01",
+      "procedure_id": "PROC-DPIIT-001",
+      "rule_version": "1.0.0",
+      "title": "An eligible entity (≤10 years, turnover below ₹200 crore every FY, not a split) may apply for DPIIT recognition",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SEEKS-STARTUP-RECOGNITION",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "in",
+                "value": [
+                  "private_company",
+                  "llp",
+                  "cooperative_society"
+                ]
+              },
+              {
+                "op": "AND",
+                "children": [
+                  {
+                    "fact": "FACT-ENTITY-TYPE",
+                    "op": "equals",
+                    "value": "partnership_firm"
+                  },
+                  {
+                    "fact": "FACT-FIRM-REGISTERED",
+                    "op": "boolean",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-FORMED-BY-SPLIT",
+            "op": "boolean",
+            "value": false
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "fact": "FACT-IS-DEEPTECH",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-INCORPORATION-DATE",
+            "op": "date_on_or_after",
+            "value": {
+              "fact": "CTX-AS-OF",
+              "offset": {
+                "years": -10
+              }
+            },
+            "prov": "NP-DPIIT-001-01"
+          },
+          {
+            "fact": "FACT-MAX-FY-TURNOVER",
+            "op": "less_than",
+            "value": 2000000000,
+            "prov": "NP-DPIIT-001-03"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SEEKS-STARTUP-RECOGNITION",
+        "FACT-ENTITY-TYPE",
+        "FACT-FIRM-REGISTERED",
+        "FACT-FORMED-BY-SPLIT",
+        "FACT-IS-DEEPTECH",
+        "FACT-INCORPORATION-DATE",
+        "CTX-AS-OF",
+        "FACT-MAX-FY-TURNOVER",
+        "FACT-DPIIT-RECOGNISED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-DPIIT-001-APPLY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Current eligibility per the official portal page.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_refs": [
+        "dpiit_startup_definition_and_80iac_conditions"
+      ],
+      "caveat_ids": [
+        "CAV-DPIIT-001-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-DPIIT-001-02",
+      "procedure_id": "PROC-DPIIT-001",
+      "rule_version": "1.0.0",
+      "title": "A DeepTech entity (≤20 years, turnover below ₹300 crore every FY) may apply for DPIIT recognition",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SEEKS-STARTUP-RECOGNITION",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "in",
+                "value": [
+                  "private_company",
+                  "llp",
+                  "cooperative_society"
+                ]
+              },
+              {
+                "op": "AND",
+                "children": [
+                  {
+                    "fact": "FACT-ENTITY-TYPE",
+                    "op": "equals",
+                    "value": "partnership_firm"
+                  },
+                  {
+                    "fact": "FACT-FIRM-REGISTERED",
+                    "op": "boolean",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-FORMED-BY-SPLIT",
+            "op": "boolean",
+            "value": false
+          },
+          {
+            "fact": "FACT-IS-DEEPTECH",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-INCORPORATION-DATE",
+            "op": "date_on_or_after",
+            "value": {
+              "fact": "CTX-AS-OF",
+              "offset": {
+                "years": -20
+              }
+            },
+            "prov": "NP-DPIIT-001-02"
+          },
+          {
+            "fact": "FACT-MAX-FY-TURNOVER",
+            "op": "less_than",
+            "value": 3000000000,
+            "prov": "NP-DPIIT-001-04"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SEEKS-STARTUP-RECOGNITION",
+        "FACT-ENTITY-TYPE",
+        "FACT-FIRM-REGISTERED",
+        "FACT-FORMED-BY-SPLIT",
+        "FACT-IS-DEEPTECH",
+        "FACT-INCORPORATION-DATE",
+        "CTX-AS-OF",
+        "FACT-MAX-FY-TURNOVER",
+        "FACT-DPIIT-RECOGNISED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-DPIIT-001-APPLY"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-DPIIT-001-01",
+          "condition": {
+            "fact": "FACT-IS-DEEPTECH",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "DeepTech qualification (R&D share, novel IP, gestation) and its certification mechanics need a professional.",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+            "section": "Eligibility (current — per official portal page [1])"
+          },
+          "caveat_ids": [
+            "CAV-DPIIT-001-02"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "DeepTech limits per the official page.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_refs": [
+        "dpiit_startup_definition_and_80iac_conditions"
+      ],
+      "caveat_ids": [
+        "CAV-DPIIT-001-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-DPIIT-001-03",
+      "procedure_id": "PROC-DPIIT-001",
+      "rule_version": "1.0.0",
+      "title": "A recognised startup observes fund-utilisation restrictions",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-DPIIT-RECOGNISED",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-DPIIT-RECOGNISED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-DPIIT-001-INVESTMENT-RESTRICTIONS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Single commentary.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-DPIIT-001-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-DPIIT-001-APPLY",
+      "procedure_id": "PROC-DPIIT-001",
+      "title": "Apply for DPIIT startup recognition on NSWS",
+      "action": "Create an NSWS account, add \"Registration as a Startup\", describe the innovation/scalable business model, upload supporting documents and receive the Certificate of Recognition. No fee; DPIIT appoints no agents.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-DPIIT-RECOGNISED",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — elective; available while within the age and turnover limits",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+          "section": "Process"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-DPIIT-CERTIFICATE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Official Startup India page opened; definition conflict resolved.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_refs": [
+        "dpiit_startup_definition_and_80iac_conditions"
+      ],
+      "caveat_ids": [
+        "CAV-DPIIT-001-01",
+        "CAV-DPIIT-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-DPIIT-001-INVESTMENT-RESTRICTIONS",
+      "procedure_id": "PROC-DPIIT-001",
+      "title": "Observe startup fund-utilisation and investment restrictions",
+      "action": "While recognised, avoid investing in residential property, luxury assets or speculative instruments except in the ordinary course of business, and keep turnover under the ceiling.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Throughout the recognition period",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+          "section": "Eligibility (current — per official portal page [1])"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Single commentary on the 2026 framework.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-DPIIT-001-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-DPIIT-001-01",
+      "value": 10,
+      "unit": "years",
+      "literal": "up to 10 years from incorporation/registration",
+      "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+      "section": "Eligibility (current — per official portal page [1])",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-DPIIT-001-02",
+      "value": 20,
+      "unit": "years",
+      "literal": "20 years for DeepTech",
+      "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+      "section": "Eligibility (current — per official portal page [1])",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-DPIIT-001-03",
+      "value": 2000000000,
+      "unit": "INR",
+      "literal": "below ₹200 crore in any financial year",
+      "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+      "section": "Eligibility (current — per official portal page [1])",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-DPIIT-001-04",
+      "value": 3000000000,
+      "unit": "INR",
+      "literal": "₹300 crore DeepTech",
+      "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+      "section": "Eligibility (current — per official portal page [1])",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-DPIIT-001-01",
+      "type": "OPEN_QUESTION",
+      "text": "Recognition does not grant benefits automatically: the s.80-IAC tax holiday needs a separate Inter-Ministerial Board certificate (PROC-ITAX-040), and other benefits have their own conditions. Recognition obtained through false information can be revoked.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Recognition vs benefits — kept distinct"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-DPIIT-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The exclusion of sole proprietorships, OPCs, section 8 companies, trusts, non-cooperative societies and foreign entities comes from an older guide and is not on the official page; the documents list and DeepTech certification mechanics are unconfirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-DPIIT-001-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "During the recognition period, fund-utilisation/investment restrictions apply (no residential property, luxury assets or speculative investment except in the ordinary course; period extended to 10 years) — per one commentary on the 2026 framework.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Eligibility (current — per official portal page [1])"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Historical 2019 definition (₹100 crore)",
+      "reason": "Superseded by G.S.R. 108(E) (conflict resolved).",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Legal/regulatory basis"
+      }
+    },
+    {
+      "item": "Angel-tax exemption",
+      "reason": "Possibly obsolete (s.56(2)(viib) omitted) — REQUIRES VERIFICATION.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/dpiit_startup_recognition.md",
+        "section": "Recognition vs benefits — kept distinct"
+      }
+    }
+  ]
+}

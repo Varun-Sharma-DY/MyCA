@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-PCB-001",
+  "procedure": {
+    "procedure_id": "PROC-PCB-001",
+    "procedure_name": "Pollution Control Board — Consent to Establish (CTE)",
+    "domain": "industry_specific",
+    "compliance_category": "Environmental consent",
+    "authority": "State Pollution Control Board / Pollution Control Committee",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/PCB-Consent-to-Establish.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+      "sources_file": "research/01_raw_sources/industry_specific/pcb_consent_to_establish/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Water (Prevention and Control of Pollution) Act, 1974",
+        "section": "25, 27, 27A",
+        "rule": null,
+        "notification": "G.S.R. 762(E), 17 Oct 2025 (white-category exemptions)",
+        "successor_provision": null
+      },
+      {
+        "act": "Air (Prevention and Control of Pollution) Act, 1981 (as amended by Jan Vishwas Act 2023)",
+        "section": "21, 21A, 37",
+        "rule": null,
+        "notification": "G.S.R. 761(E), 17 Oct 2025",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Water Act s.25/27A final text and penalties.",
+      "State forms, fees, portals.",
+      "Whether s.21 breach is penalised after 2023.",
+      "White-category notification conditions.",
+      "Environmental clearance interplay."
+    ],
+    "conflict_refs": [
+      "cpcb_pollution_index_category_bands"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-PCB-001-01",
+      "RULE-PCB-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-PCB-001-CTE",
+      "OBL-PCB-001-RED-ECO-FRAGILE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Applicability — decision branches; Decision timeline and conditions; Forms, fees, portal; Prerequisites; Consequences of non-compliance; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: cpcb_pollution_index_category_bands.md",
+      "SOURCES.md: access notes (Air Act, Jan Vishwas Act 2023 Gazette, MoEFCC notifications and CPCB lists opened; Water Act text not opened)"
+    ],
+    "confidence_mapping": "Air Act, Gazette notifications and CPCB lists opened -> SUPPORTED_PRIMARY for the consent requirement and white-category exemption. Water Act mechanics inferred -> caveat. Category from the CPCB sector list only (PI bands in conflict).",
+    "notes": [
+      "Consent to Operate is PROC-PCB-002."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PLANT-ESTABLISHMENT-PLANNED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CPCB-CATEGORY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-WHITE-EXEMPT-SECTOR",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IN-ECO-FRAGILE-AREA",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CTE-HELD",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-PCB-001-01",
+      "procedure_id": "PROC-PCB-001",
+      "rule_version": "1.0.0",
+      "title": "A non-exempt Red/Orange/Green plant needs Consent to Establish",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-PLANT-ESTABLISHMENT-PLANNED",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-CPCB-CATEGORY",
+                "op": "in",
+                "value": [
+                  "red",
+                  "orange",
+                  "green"
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-CTE-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+        "FACT-PLANT-ESTABLISHMENT-PLANNED",
+        "FACT-CPCB-CATEGORY",
+        "FACT-WHITE-EXEMPT-SECTOR",
+        "FACT-CTE-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-PCB-001-CTE"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-PCB-001-01",
+          "condition": {
+            "fact": "FACT-WHITE-EXEMPT-SECTOR",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "Notified white-category sectors are exempt from the consent requirement (check notification footnotes).",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+            "section": "Applicability — decision branches"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Water s.25 / Air s.21.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Applicability — decision branches"
+      },
+      "conflict_refs": [
+        "cpcb_pollution_index_category_bands"
+      ],
+      "caveat_ids": [
+        "CAV-PCB-001-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-PCB-001-02",
+      "procedure_id": "PROC-PCB-001",
+      "rule_version": "1.0.0",
+      "title": "A Red-category plant planned in an ecologically fragile area is flagged",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-CPCB-CATEGORY",
+            "op": "equals",
+            "value": "red"
+          },
+          {
+            "fact": "FACT-IN-ECO-FRAGILE-AREA",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+        "FACT-CPCB-CATEGORY",
+        "FACT-IN-ECO-FRAGILE-AREA"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-PCB-001-RED-ECO-FRAGILE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Red-category siting bar.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Applicability — decision branches"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-PCB-001-CTE",
+      "procedure_id": "PROC-PCB-001",
+      "title": "Obtain the State Board's Consent to Establish before establishing or expanding the plant",
+      "action": "Apply to the SPCB/PCC (Water Act s.25; Air Act s.21) in the prescribed State form with fee before establishing a plant, an expansion, or a new/altered outlet. The consent carries conditions (approved control equipment, chimney, etc.) that the Board may vary after hearing.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before establishing or taking steps to establish",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+          "section": "Applicability — decision branches"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Consent may be cancelled or further consent refused for breach of conditions, after a hearing.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+            "section": "Decision timeline and conditions [1]"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Air Act s.21 opened; Water Act parallel.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Applicability — decision branches"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-PCB-001-01",
+        "CAV-PCB-001-02",
+        "CAV-PCB-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-PCB-001-RED-ECO-FRAGILE",
+      "procedure_id": "PROC-PCB-001",
+      "title": "Red-category industry in an ecologically fragile/protected area — normally not permitted",
+      "action": "Have an environmental consultant review siting before committing to the location.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before establishment",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+          "section": "Applicability — decision branches"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "CPCB 2016 Directions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Applicability — decision branches"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-PCB-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Forms (\"Form I\"), fees and portals are State-specific and unverified. The Board decides within four months of receipt by a reasoned written order (Air Act s.21(4)); the Water Act parallel was not opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Forms, fees, portal"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-PCB-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "After the Jan Vishwas Act 2023, Air Act s.37 penalises breach of s.22 or s.31A directions (₹10,000–₹15 lakh plus ₹10,000 per continuing day); how establishing/operating without consent is penalised is unverified. Water Act penalties are from the 2024 Bill text only.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Consequences of non-compliance"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-PCB-001-03",
+      "type": "CONFLICT",
+      "text": "Use the CPCB sector list for the category; the 2016 Pollution Index band tables are internally inconsistent.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Applicability — decision branches"
+      },
+      "conflict_ref": "cpcb_pollution_index_category_bands"
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Pollution Index arithmetic",
+      "reason": "Conflict cpcb_pollution_index_category_bands — use the sector list.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Applicability — decision branches"
+      }
+    },
+    {
+      "item": "Environmental clearance, hazardous-waste and other authorisations",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_establish.md",
+        "section": "Interactions"
+      }
+    }
+  ]
+}

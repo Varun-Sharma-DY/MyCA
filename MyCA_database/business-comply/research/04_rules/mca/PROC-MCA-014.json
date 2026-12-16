@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-014",
+  "procedure": {
+    "procedure_id": "PROC-MCA-014",
+    "procedure_name": "Significant Beneficial Ownership (SBO) — BEN-1/BEN-2/BEN-3/BEN-4",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+      "sources_file": "research/01_raw_sources/mca/sbo_beneficial_ownership_ben/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "90",
+        "rule": "Companies (Significant Beneficial Owners) Rules, 2018, as amended 2024",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Complete indirect-holding / look-through rules.",
+      "Current exemption list.",
+      "Whether BEN-2 has any periodic re-confirmation.",
+      "BEN-2 additional-fee slab.",
+      "Section 89 / MGT-4/5/6 regime (distinct, unresearched).",
+      "2024 Amendment Rules effective date (15 July vs 27 Aug 2024) — conflict logged."
+    ],
+    "conflict_refs": [
+      "sbo_amendment_rules_2024_date"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-014-01",
+      "RULE-MCA-014-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-014-BEN2",
+      "OBL-MCA-014-SBO-DETERMINATION"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. scope warning and Expansion 2026-09-20",
+      "extracted: Legal Basis; The Four-Form Framework; The 10% Threshold and the Aggregation Rule; Look-Through Rules (not researched); Penalties; Distinguished from Section 89; Dependencies; Professional Escalation; Open Questions",
+      "conflict: sbo_amendment_rules_2024_date.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED for the BEN-2 30-day filing. SBO determination (look-through, acting together, exemptions) is PROFESSIONAL JUDGMENT REQUIRED per the Data Source Mapping -> PROFESSIONAL_REVIEW. The s.90 penalty figures are stated in the extracted file but the 2026-09-20 expansion says 's.90 penalties not verified this pass' -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "The 10% threshold is not encoded as a condition: the source warns a per-individual comparison under-identifies SBOs (aggregation, look-through), so determination routes to a professional.",
+      "BEN-1 is the individual's own declaration to the company; MyCA models the company's side (BEN-2/BEN-3/BEN-4)."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-BEN1-RECEIVED-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-014-01",
+      "procedure_id": "PROC-MCA-014",
+      "rule_version": "1.0.0",
+      "title": "A company that receives a BEN-1 files BEN-2 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-BEN1-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-BEN1-RECEIVED-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-014-BEN2"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Four-form framework and 30-day deadline well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+        "section": "The Four-Form Framework"
+      },
+      "conflict_refs": [
+        "sbo_amendment_rules_2024_date"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-014-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-014-02",
+      "procedure_id": "PROC-MCA-014",
+      "rule_version": "1.0.0",
+      "title": "Every company must determine its significant beneficial owners (professional determination)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-014-SBO-DETERMINATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "SBO determination is professional-judgment territory by default (unresearched look-through rules).",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+        "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-014-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-014-BEN2",
+      "procedure_id": "PROC-MCA-014",
+      "title": "File BEN-2 after receiving a BEN-1 declaration",
+      "action": "File BEN-2 (return of significant beneficial owners) with the ROC after receiving a BEN-1 declaration, and enter the SBO in the BEN-3 register kept at the registered office.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-BEN1-RECEIVED-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-BEN1-RECEIVED-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-014-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+          "section": "The Four-Form Framework"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "BEN-2",
+          "form_name": "Form BEN-2",
+          "note": "Revised format under the 2024 Amendment Rules."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-BEN-DECLARATIONS"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-014-BEN2-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 100000,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-014-02"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-014-01"
+          ],
+          "type": "penalty",
+          "description": "Non-compliance: ₹1 lakh on the company.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+            "section": "Penalties"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-014-BEN2-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 25000,
+          "prov": [
+            "NP-MCA-014-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-014-01"
+          ],
+          "type": "penalty",
+          "description": "Non-compliance: ₹25,000 on each officer in default.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+            "section": "Penalties"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "BEN-2 30-day deadline well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+        "section": "The Four-Form Framework"
+      },
+      "conflict_refs": [
+        "sbo_amendment_rules_2024_date"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-014-02",
+        "CAV-MCA-014-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-014-SBO-DETERMINATION",
+      "procedure_id": "PROC-MCA-014",
+      "title": "Identify significant beneficial owners",
+      "action": "With a professional, map the ownership chain to natural persons and identify anyone holding, directly or indirectly (alone or acting together), 10% or more of shares, voting rights or distributable dividends, or exercising significant influence or control. Where a member does not volunteer information, issue a BEN-4 notice. Keep the BEN-3 register.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+          "section": "Data Source Mapping"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-BEN-DECLARATIONS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "'Indirect/look-through SBO determination: PROFESSIONAL JUDGMENT REQUIRED — do not automate.'",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+        "section": "Data Source Mapping"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-014-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-014-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "within 30 days of receiving a BEN-1",
+      "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+      "section": "The Four-Form Framework",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-014-02",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1 lakh on the company",
+      "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+      "section": "Penalties",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-014-03",
+      "value": 25000,
+      "unit": "INR",
+      "literal": "₹25,000 on each officer in default",
+      "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+      "section": "Penalties",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-014-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The extracted file states ₹1 lakh (company) / ₹25,000 (each officer in default), but the 2026-09-20 expansion records 's.90 penalties not verified this pass'. Late BEN-2 also attracts standard MCA additional fees (slab not corroborated).",
+      "src": {
+        "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-014-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The 2024 Amendment Rules (revised BEN-2 format, CA/CS/CMA verification) have two reported effective dates — 15 July 2024 vs 27 August 2024; unresolved.",
+      "src": {
+        "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": "sbo_amendment_rules_2024_date"
+    },
+    {
+      "caveat_id": "CAV-MCA-014-03",
+      "type": "OPEN_QUESTION",
+      "text": "SBO status turns on look-through rules (body corporates, HUFs, partnerships, trusts, pooled vehicles), \"acting together\" aggregation and exemptions, which are not researched. A direct-holding ≥10% screen alone will under-identify SBOs. Do not confuse with the separate s.89 / MGT-4/5/6 regime.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+        "section": "The 10% Threshold and the Aggregation Rule"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "BEN-1 declaration by the individual (within 30 days of acquisition or change)",
+      "reason": "The individual's obligation, not the company's; reported via search extracts.",
+      "src": {
+        "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "10% threshold as an automated SBO test",
+      "reason": "A per-individual comparison under-identifies SBOs; look-through rules unresearched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+        "section": "The 10% Threshold and the Aggregation Rule"
+      }
+    },
+    {
+      "item": "Exemptions (holding companies, Government, IEPF, etc.)",
+      "reason": "Full exclusion list REQUIRES VERIFICATION.",
+      "src": {
+        "file": "research/02_procedures/mca/SBO-Beneficial-Ownership-BEN.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Section 89 / MGT-4, MGT-5, MGT-6 beneficial-interest regime",
+      "reason": "Distinct regime, not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/sbo_beneficial_ownership_ben.md",
+        "section": "Distinguished from Section 89 / MGT-6"
+      }
+    }
+  ]
+}

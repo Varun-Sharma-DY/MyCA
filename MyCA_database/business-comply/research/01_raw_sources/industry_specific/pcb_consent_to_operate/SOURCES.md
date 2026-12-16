@@ -1,0 +1,16 @@
+# Sources — Pollution Control Board: Consent to Operate (CTO)
+
+Research date: 2026-09-20. Procedure ID: `PROC-PCB-002` (existing NOT STARTED row converted). Sibling of `PROC-PCB-001`; **the source set is shared** — see `../pcb_consent_to_establish/SOURCES.md` rows #1–#7 for full descriptions. Rows relevant to CTO:
+
+| # | Title | Issuing authority | URL / location | Date | Provision | What it establishes for CTO | Current vs historical | Authority level |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Air Act 1981 (CPCB-hosted text) | Parliament / CPCB | https://cpcb.nic.in/displaypdf.php?id=aG9tZS9haXItcG9sbHV0aW9uL05vLTE0LTE5ODEucGRm | 1981 | s.21(1)–(7) | Consent required to **operate** an industrial plant in an air pollution control area; a plant already operating when an area is declared must apply within the prescribed period (not less than three months) and is deemed to operate with consent until the application is refused; Board decision within four months; conditions; variation; transfer deemed consent | CURRENT (s.21(2)–(7)) | PRIMARY / STATUTE |
+| 2 | Jan Vishwas (Amendment of Provisions) Act 2023 | Parliament, Gazette | https://egazette.gov.in/WriteReadData/2023/248047.pdf | 2023 | Air Act ss.21, 21A, 37 | s.21(1) now requires previous consent to "establish or operate"; Central exemption power; s.21A guidelines on **validity period** of consent bind State Boards; s.37 penalty ₹10,000–₹15 lakh for s.22 / s.31A non-compliance | CURRENT | PRIMARY / STATUTE |
+| 3 | CPCB Directions 2016 (revised categorisation and consent management) | CPCB | https://cpcb.nic.in/openpdffile.php?id=TGF0ZXN0RmlsZS9MYXRlc3RfMTE4X0ZpbmFsX0RpcmVjdGlvbnMucGRm | 2016 | Consent validity | "SPCBs/PCCs may issue consent to industries — Red category for 5 years, Orange category for 10 years, Green category for 15 years; no necessity of consent for non-polluting industries" | BASELINE (2016); validity now a matter of s.21A/s.27A guidelines and State practice | PRIMARY / OFFICIAL |
+| 4 | MoEFCC G.S.R. 761(E) and 762(E), 17 Oct 2025 | MoEFCC Gazette | https://cpcb.gov.in/uploads/GSR-761E-17102025.pdf ; …/GSR-762E-17102025.pdf | 17 Oct 2025 | Exempt lists | 86 white-category sectors exempted from the consent requirement (Air s.21(1) proviso; Water s.25(1) proviso) | CURRENT | PRIMARY / GAZETTE |
+| 5 | CPCB sector list (24 Aug 2026) and categorisation page | CPCB | https://cpcb.gov.in/uploads/Sectors_Classified_by_CPCB.pdf | 24 Aug 2026 | Categories | Red/Orange/Green/White/Blue classification for 464 sectors | CURRENT | PRIMARY / OFFICIAL |
+| 6 | Jan Vishwas Act 2023, Water Bill 2024 | as in PCB-001 | — | — | Water s.25/27A | Water Act consent (including operation and validity guidelines) parallel; text of the enacted amendment not opened | CURRENT/Bill | PRIMARY (Bill) |
+
+## Known limitations / confidence
+- **PARTIALLY VERIFIED.** CTO application forms (the row's "Form II"), fee structures, renewal mechanics, validity periods actually used by each SPCB, annual return/environment statement (Form V) and monitoring conditions were **not** obtained from any SPCB or CPCB manual.
+- Validity numbers (5/10/15) are from the 2016 CPCB Directions (guidance to SPCBs); current State practice can differ and Central guidelines under s.21A/s.27A were not located.

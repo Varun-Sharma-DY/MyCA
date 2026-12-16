@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-NONPROFIT-001",
+  "procedure": {
+    "procedure_id": "PROC-NONPROFIT-001",
+    "procedure_name": "Section 12A/12AB Registration (now Section 332 RNPO Registration)",
+    "domain": "income_tax",
+    "compliance_category": "Income tax — exemption registration (non-profit)",
+    "authority": "Income Tax Department (Commissioner/PCIT Exemptions)",
+    "applicable_entity_types": [
+      "trust",
+      "society",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/Section-12A-12AB-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+      "sources_file": "research/01_raw_sources/income_tax/section_12a_12ab_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "12A, 12AB (up to FY 2025-26)",
+        "rule": null,
+        "notification": "Finance Act 2025 (10-year validity)",
+        "successor_provision": "Income-tax Act, 2025 s.332 (ss.332–355) from Tax Year 2026-27"
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "s.12A/12AB and s.332 texts; Rules 2026 forms 104/105.",
+      "Decision timelines.",
+      "2025-Act provisional-to-regular conversion and renewal timing.",
+      "Audit forms.",
+      "s.355(m) transition wording."
+    ],
+    "conflict_refs": [
+      "section_332_registration_form_numbers_and_timelines"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-NONPROFIT-001-01",
+      "RULE-NONPROFIT-001-02",
+      "RULE-NONPROFIT-001-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-NONPROFIT-001-REGISTER",
+      "OBL-NONPROFIT-001-RENEWAL",
+      "OBL-NONPROFIT-001-TEN-YEAR-VALIDITY"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Current framework by period; 1961-Act rules; 2025-Act rules (from 1 Apr 2026); Who applies / entities; Filing/annual obligations; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: section_332_registration_form_numbers_and_timelines.md",
+      "SOURCES.md: access notes (commentaries opened; statute and Rules not opened)"
+    ],
+    "confidence_mapping": "Commentaries opened, statute not opened -> SECONDARY_SUPPORTED for the registration requirement, validity tiers and transition. Form numbers under the 2025 Act are in conflict and no decision-period rule is encoded (per the conflict file). The six-months-before-expiry renewal rule is a 1961-Act rule whose 2025-Act equivalent is pending -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "80G / s.354 approval is PROC-NONPROFIT-002; ITR-7 is PROC-ITAX-004 (not converted); FCRA is PROC-FCRA-001/002."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-SEEKS-CHARITABLE-EXEMPTION",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NPO-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NPO-REG-EXPIRY-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-NPO-MAX-INCOME-2Y",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-NONPROFIT-001-01",
+      "procedure_id": "PROC-NONPROFIT-001",
+      "rule_version": "1.0.0",
+      "title": "A trust/society/section 8 company seeking exemption without registration applies for it",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "trust",
+              "society",
+              "section_8_company"
+            ]
+          },
+          {
+            "fact": "FACT-SEEKS-CHARITABLE-EXEMPTION",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NPO-REG-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-SEEKS-CHARITABLE-EXEMPTION",
+        "FACT-NPO-REG-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-NONPROFIT-001-REGISTER"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-ENTFORM-009",
+        "PROC-ENTFORM-011"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.12A/12AB; s.332.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [
+        "section_332_registration_form_numbers_and_timelines"
+      ],
+      "caveat_ids": [
+        "CAV-NONPROFIT-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-NONPROFIT-001-02",
+      "procedure_id": "PROC-NONPROFIT-001",
+      "rule_version": "1.0.0",
+      "title": "A registered non-profit renews before expiry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "trust",
+              "society",
+              "section_8_company"
+            ]
+          },
+          {
+            "fact": "FACT-NPO-REG-HELD",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-NPO-REG-HELD",
+        "FACT-NPO-REG-EXPIRY-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-NONPROFIT-001-RENEWAL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "s.12A(1)(ac)(ii).",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "1961-Act rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-001-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-NONPROFIT-001-03",
+      "procedure_id": "PROC-NONPROFIT-001",
+      "rule_version": "1.0.0",
+      "title": "A non-profit with income within ₹5 crore in both preceding years can obtain 10-year validity",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "trust",
+              "society",
+              "section_8_company"
+            ]
+          },
+          {
+            "fact": "FACT-SEEKS-CHARITABLE-EXEMPTION",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NPO-MAX-INCOME-2Y",
+            "op": "less_than_or_equal",
+            "value": 50000000,
+            "prov": "NP-NONPROFIT-001-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-SEEKS-CHARITABLE-EXEMPTION",
+        "FACT-NPO-MAX-INCOME-2Y"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-NONPROFIT-001-TEN-YEAR-VALIDITY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.12A(1)(ac)(i)–(v) as amended; s.332.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "1961-Act rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-NONPROFIT-001-REGISTER",
+      "procedure_id": "PROC-NONPROFIT-001",
+      "title": "Apply for income-tax exemption registration (provisional first)",
+      "action": "Apply on the e-filing portal for provisional registration (valid 3 years), then regular registration, with the deed/incorporation documents, PAN and address proof, financial statements, evidence of activities and governing-body list.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before claiming the exemption — no time limit stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+          "section": "Current framework by period"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-10A",
+          "form_name": "Provisional registration (1961 Act)"
+        },
+        {
+          "form_id": "IT-FORM-10AB",
+          "form_name": "Regular registration / renewal (1961 Act)"
+        },
+        {
+          "form_id": "IT-FORM-104",
+          "form_name": "Provisional registration (2025 Act)",
+          "note": "Successor form reported, unverified (conflict)."
+        },
+        {
+          "form_id": "IT-FORM-105",
+          "form_name": "Regular registration (2025 Act, s.332(3))",
+          "note": "Successor form reported, unverified (conflict)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "No registration → no exemption; cancellation or lapse exposes accreted income to tax (2025 Act s.352).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Registration requirement consistent across sources; forms conflicted.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [
+        "section_332_registration_form_numbers_and_timelines"
+      ],
+      "caveat_ids": [
+        "CAV-NONPROFIT-001-01",
+        "CAV-NONPROFIT-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-NONPROFIT-001-RENEWAL",
+      "procedure_id": "PROC-NONPROFIT-001",
+      "title": "Apply to renew (or convert) the registration six months before it expires",
+      "action": "File the regular/renewal application six months before expiry (1961-Act rule; e.g. expiry 31 Mar 2026 → by 30 Sep 2025). The 2025-Act renewal timeline is pending in the research — confirm before relying on this date.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-NPO-REG-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": "FACT-NPO-REG-EXPIRY-DATE",
+        "offset": {
+          "months": -6
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-NONPROFIT-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+          "section": "1961-Act rules"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-10A",
+          "form_name": "Provisional registration (1961 Act)"
+        },
+        {
+          "form_id": "IT-FORM-10AB",
+          "form_name": "Regular registration / renewal (1961 Act)"
+        },
+        {
+          "form_id": "IT-FORM-104",
+          "form_name": "Provisional registration (2025 Act)",
+          "note": "Successor form reported, unverified (conflict)."
+        },
+        {
+          "form_id": "IT-FORM-105",
+          "form_name": "Regular registration (2025 Act, s.332(3))",
+          "note": "Successor form reported, unverified (conflict)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "No registration → no exemption; cancellation or lapse exposes accreted income to tax (2025 Act s.352).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "1961-Act rule; 2025-Act timeline pending.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "1961-Act rules"
+      },
+      "conflict_refs": [
+        "section_332_registration_form_numbers_and_timelines"
+      ],
+      "caveat_ids": [
+        "CAV-NONPROFIT-001-01",
+        "CAV-NONPROFIT-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-NONPROFIT-001-TEN-YEAR-VALIDITY",
+      "procedure_id": "PROC-NONPROFIT-001",
+      "title": "Claim 10-year validity with the regular/renewal application (income ≤ ₹5 crore)",
+      "action": "Attach audited financials and income computations for the two preceding years showing total income (without ss.11/12) within ₹5 crore in each, with a covering letter invoking the proviso, to obtain 10-year (instead of 5-year) validity. Provisional registrations stay at 3 years.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "With the regular/renewal application",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+          "section": "1961-Act rules"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Finance Act 2025 amendment; 2025 Act mirrors it (commentary).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "1961-Act rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-NONPROFIT-001-01",
+      "value": 6,
+      "unit": "months",
+      "literal": "six months before expiry",
+      "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+      "section": "1961-Act rules",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-NONPROFIT-001-02",
+      "value": 50000000,
+      "unit": "INR",
+      "literal": "₹5 crore",
+      "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+      "section": "1961-Act rules",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-NONPROFIT-001-01",
+      "type": "CONFLICT",
+      "text": "Forms 10A (provisional) / 10AB (regular, renewal) are the 1961-Act forms; Forms 104 / 105 are reported (unverified) as the Income-tax Rules 2026 successors. Decision periods are not encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "Current framework by period"
+      },
+      "conflict_ref": "section_332_registration_form_numbers_and_timelines"
+    },
+    {
+      "caveat_id": "CAV-NONPROFIT-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "Registrations valid on 1 Apr 2026 continue as RNPO registrations to their original expiry — no fresh application until expiry; lapsed registrations need a fresh s.332 application. A 12A-registered institution cannot also use s.10(46). The 85% application rule, s.337 specified-income tax and s.352 accreted-income tax attach to the regime.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "2025-Act rules (from 1 Apr 2026)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Decision periods for registration orders",
+      "reason": "Conflict section_332_registration_form_numbers_and_timelines — no decision-period rule encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "1961-Act rules"
+      }
+    },
+    {
+      "item": "Application-of-income, accumulation and audit reports; ITR-7",
+      "reason": "Owned by PROC-ITAX-004 / not researched here.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_12a_12ab_registration.md",
+        "section": "Filing/annual obligations (cross-reference)"
+      }
+    }
+  ]
+}

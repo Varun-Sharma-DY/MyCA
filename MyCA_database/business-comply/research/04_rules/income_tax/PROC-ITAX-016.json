@@ -1,0 +1,557 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ITAX-016",
+  "procedure": {
+    "procedure_id": "PROC-ITAX-016",
+    "procedure_name": "International Taxation, DTAA, Transfer Pricing & Foreign Transactions",
+    "domain": "income_tax",
+    "compliance_category": "Income Tax",
+    "authority": "Income Tax Department / CBDT",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/International-Tax-DTAA-Transfer-Pricing.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+      "sources_file": "research/01_raw_sources/income_tax/international_tax_dtaa_transfer_pricing/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "90/90A/91; 92–92F; 271BA",
+        "rule": "Rules 10D, 10TA–10TG, 21AB",
+        "notification": null,
+        "successor_provision": "Income-tax Act, 2025 ss.159, 161–173 (92A→162, 92B→163, 92BA→164, 92C→165, 92D→171, 92E→172)"
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Form 3CEB 30 November vs 31 October (unreconciled).",
+      "s.271BA successor number.",
+      "Rule 10TD safe-harbour margins.",
+      "Form 41 fourth part.",
+      "Forms 42/43 as successors of 10FA/10FB (snippet only)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ITAX-016-01",
+      "RULE-ITAX-016-02",
+      "RULE-ITAX-016-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ITAX-016-FORM-3CEB",
+      "OBL-ITAX-016-TP-DOCUMENTATION",
+      "OBL-ITAX-016-INDIAN-TRC"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-22"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansions 2026-09-20 and 2026-09-22",
+      "extracted: Legal Basis; Applicability; DTAA Relief; Transfer Pricing Framework; ⚠️ Expansion 2026-09-16 (TRC / Form 41; Form 41 fields; Form 3CEB Deadline & Penalty); Genuine Gaps; Trigger; Deadline; Prerequisites; Consequences; Professional Escalation; Verification Status; Open Questions; Expansion 2026-09-22 (SDT / Rule 10D / Safe Harbour); Expansion 2026-09-20 (Indian TRC)",
+      "SOURCES.md: access notes (secondary; official ITD pages search-indexed, 403)"
+    ],
+    "confidence_mapping": "Secondary sources corroborate the TP mapping, ₹1,00,000 s.271BA penalty, SDT ₹20 crore and Rule 10D ₹1 crore thresholds (official pages quoted in search results) -> SECONDARY_SUPPORTED. Form 3CEB date has an unreconciled 31 October variant -> REQUIRES_VERIFICATION with CONFLICT caveat. Benchmarking and AE classification -> professional.",
+    "notes": [
+      "Inbound DTAA documentation (payee TRC + Form 41) is encoded in PROC-TDS-006; FTC and Schedule FA in PROC-ITAX-028; not duplicated.",
+      "PROC-TP-001 is consolidated into this procedure per the research file."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-HAS-INTL-TXN-WITH-AE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-INTL-TXN-AGGREGATE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-SDT-AGGREGATE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NEEDS-INDIAN-TRC",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ITAX-016-01",
+      "procedure_id": "PROC-ITAX-016",
+      "rule_version": "1.0.0",
+      "title": "An international transaction with an AE, or SDTs above ₹20 crore, require Form 3CEB",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "OR",
+        "children": [
+          {
+            "fact": "FACT-HAS-INTL-TXN-WITH-AE",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-SDT-AGGREGATE",
+            "op": "greater_than",
+            "value": 200000000,
+            "prov": "NP-ITAX-016-03"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-HAS-INTL-TXN-WITH-AE",
+        "FACT-SDT-AGGREGATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-016-FORM-3CEB"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "s.92E / s.92BA.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-016-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-ITAX-016-02",
+      "procedure_id": "PROC-ITAX-016",
+      "rule_version": "1.0.0",
+      "title": "TP documentation is kept above the Rule 10D de minimis or the SDT threshold",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "OR",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-HAS-INTL-TXN-WITH-AE",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-INTL-TXN-AGGREGATE",
+                "op": "greater_than",
+                "value": 10000000,
+                "prov": "NP-ITAX-016-04"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-SDT-AGGREGATE",
+            "op": "greater_than",
+            "value": 200000000,
+            "prov": "NP-ITAX-016-03"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-HAS-INTL-TXN-WITH-AE",
+        "FACT-INTL-TXN-AGGREGATE",
+        "FACT-SDT-AGGREGATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-016-TP-DOCUMENTATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 10D; s.92BA.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "International-transaction documentation de minimis [35]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ITAX-016-03",
+      "procedure_id": "PROC-ITAX-016",
+      "rule_version": "1.0.0",
+      "title": "An Indian resident claiming treaty relief abroad applies for Form 10FB",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-NEEDS-INDIAN-TRC",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-NEEDS-INDIAN-TRC"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-016-INDIAN-TRC"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-ITAX-028"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 21AB.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/income_tax/International-Tax-DTAA-Transfer-Pricing.md",
+        "section": "Findings on the Indian TRC (Form 10FA / 10FB)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-016-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ITAX-016-FORM-3CEB",
+      "procedure_id": "PROC-ITAX-016",
+      "title": "Obtain and file the accountant's transfer-pricing report (Form 3CEB)",
+      "action": "Benchmark international / specified domestic transactions against the arm's-length price and have the accountant's report in Form 3CEB filed on the e-filing portal (s.92E / new s.172).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": true,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 8
+        },
+        "stated_result": "30 November following the financial year end",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ITAX-016-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+          "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-3CEB",
+          "form_name": "Accountant's report on international / specified domestic transactions"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-ITAX-016-FORM-3CEB-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-ITAX-016-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "s.271BA: flat ₹1,00,000 for failure to furnish Form 3CEB (ITAT relief for bona fide delays).",
+          "src": {
+            "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+            "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INTL-TAX-FILE"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "30 November well cited; 31 October variant unreconciled.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-016-01",
+        "CAV-ITAX-016-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ITAX-016-TP-DOCUMENTATION",
+      "procedure_id": "PROC-ITAX-016",
+      "title": "Maintain transfer-pricing documentation (s.92D / new s.171, Rule 10D)",
+      "action": "Keep contemporaneous transfer-pricing documentation supporting the arm's-length price for international transactions (aggregate above ₹1 crore) and specified domestic transactions (aggregate above ₹20 crore).",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Contemporaneous, for each year",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+          "section": "International-transaction documentation de minimis [35]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INTL-TAX-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Thresholds from official pages quoted in search results.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "International-transaction documentation de minimis [35]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-016-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ITAX-016-INDIAN-TRC",
+      "procedure_id": "PROC-ITAX-016",
+      "title": "Apply for a certificate of Indian residence (Form 10FA) to claim treaty relief abroad",
+      "action": "Apply to the Assessing Officer in Form 10FA (name, status, PAN/TAN, nationality or country of incorporation, address, basis of residence, period and purpose); the AO issues Form 10FB stating its validity period (Rule 21AB). Residence tests: PROC-ITAX-031.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before claiming treaty relief abroad — no time limit stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/income_tax/International-Tax-DTAA-Transfer-Pricing.md",
+          "section": "Findings on the Indian TRC (Form 10FA / 10FB)"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-10FA",
+          "form_name": "Application for certificate of residence (successor Form 42 unverified)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INTL-TAX-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 21AB per TaxAJ (opened) and TaxTMI extracts.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/income_tax/International-Tax-DTAA-Transfer-Pricing.md",
+        "section": "Findings on the Indian TRC (Form 10FA / 10FB)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-016-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ITAX-016-01",
+      "value": 8,
+      "unit": "months",
+      "literal": "30 November following the end of the financial year",
+      "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+      "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved",
+      "compare": "literal_only",
+      "note": "31 March FY end + 8 months = 30 November."
+    },
+    {
+      "prov_id": "NP-ITAX-016-02",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1,00,000",
+      "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+      "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ITAX-016-03",
+      "value": 200000000,
+      "unit": "INR",
+      "literal": "₹20 crore",
+      "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+      "section": "Specified Domestic Transaction (SDT) threshold — s.92BA / new s.164 [32][33]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ITAX-016-04",
+      "value": 10000000,
+      "unit": "INR",
+      "literal": "₹1 crore",
+      "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+      "section": "International-transaction documentation de minimis [35]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ITAX-016-01",
+      "type": "CONFLICT",
+      "text": "Form 3CEB is \"generally\" due 30 November following the FY end, but one source cites 31 October in some contexts (possibly an audit-linked distinction) — unreconciled in the research; no conflict file logged.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "⚠️ Expansion 2026-09-16 — Form 3CEB Deadline & Penalty Resolved"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ITAX-016-02",
+      "type": "OPEN_QUESTION",
+      "text": "Associated-enterprise status, transaction classification and arm's-length benchmarking (CUP, resale price, cost-plus, TNMM, profit split) need a professional; Form 3CEB is an accountant's report by design. ITAT has set aside the s.271BA penalty for bona fide/technical delays.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "Transfer Pricing Framework"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ITAX-016-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Forms 42 (application) and 43 (certificate) are reported as successors to 10FA/10FB from Tax Year 2026-27 (search snippet only). The ₹5,000 fee and 5–7 day turnaround are unverified and not encoded.",
+      "src": {
+        "file": "research/02_procedures/income_tax/International-Tax-DTAA-Transfer-Pricing.md",
+        "section": "Findings on the Indian TRC (Form 10FA / 10FB)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Safe Harbour (Rule 10TC/10TD) and APA",
+      "reason": "Margins unverified; elective.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "Safe Harbour Rules — eligible transaction categories [34]"
+      }
+    },
+    {
+      "item": "Inbound DTAA claims (payee TRC + Form 41)",
+      "reason": "Encoded in PROC-TDS-006.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/international_tax_dtaa_transfer_pricing.md",
+        "section": "⚠️ Expansion 2026-09-16 — Tax Residency Certificate, Form 10F → Form 41 & DTAA Claim Mechanics"
+      }
+    }
+  ]
+}

@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-NONPROFIT-002",
+  "procedure": {
+    "procedure_id": "PROC-NONPROFIT-002",
+    "procedure_name": "Section 80G Approval (s.354 under the 2025 Act) and Donation Reporting",
+    "domain": "income_tax",
+    "compliance_category": "Income tax — donor-deduction approval (non-profit)",
+    "authority": "Income Tax Department (Commissioner/PCIT Exemptions)",
+    "applicable_entity_types": [
+      "trust",
+      "society",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/Section-80G-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+      "sources_file": "research/01_raw_sources/income_tax/section_80g_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "80G(5)",
+        "rule": null,
+        "notification": "CBDT circular dated 2 Jul 2026 (as reported; not opened)",
+        "successor_provision": "Income-tax Act, 2025 s.354 (approval), s.133 (deduction)"
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "s.80G / s.133 / s.354 texts.",
+      "Provisional approval duration.",
+      "Qualifying limits.",
+      "Circular of 2 Jul 2026.",
+      "Form 10BD due date and late-fee rules under the 2025 Act.",
+      "Transition of existing approvals."
+    ],
+    "conflict_refs": [
+      "section_332_registration_form_numbers_and_timelines"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-NONPROFIT-002-01",
+      "RULE-NONPROFIT-002-02",
+      "RULE-NONPROFIT-002-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-NONPROFIT-002-APPLY",
+      "OBL-NONPROFIT-002-RENEWAL",
+      "OBL-NONPROFIT-002-CONDONATION",
+      "OBL-NONPROFIT-002-FORM-10BD",
+      "OBL-NONPROFIT-002-FORM-10BE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Approval and renewal (1961 Act); 2025 Act (from 1 Apr 2026); Institution obligations after approval; Donor-side condition; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (ITD Form 10BD/10BE manual opened; commentaries; circular not opened)"
+    ],
+    "confidence_mapping": "Official ITD Form 10BD/10BE manual opened -> SECONDARY_SUPPORTED for the 10BD/10BE duty (due date from secondary source, flagged \"verify\" -> caveat). Renewal via Form 10AB with five-year approvals from commentary -> SECONDARY_SUPPORTED. Condonation route from a reported circular -> REQUIRES_VERIFICATION / professional review.",
+    "notes": [
+      "First-time approval form and provisional duration are not confirmed; the application obligation names no form."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-SEEKS-80G-APPROVAL",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-80G-APPROVAL-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-80G-APPROVAL-EXPIRY-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-80G-RENEWAL-FILED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RECEIVED-DONATIONS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NPO-REG-HELD",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "CTX-AS-OF",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-NONPROFIT-002-01",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "rule_version": "1.0.0",
+      "title": "A non-profit wanting donor deductions applies for 80G approval",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "trust",
+              "society",
+              "section_8_company"
+            ]
+          },
+          {
+            "fact": "FACT-SEEKS-80G-APPROVAL",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-80G-APPROVAL-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-SEEKS-80G-APPROVAL",
+        "FACT-80G-APPROVAL-HELD",
+        "FACT-NPO-REG-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-NONPROFIT-002-APPLY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-NONPROFIT-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.80G(5) / s.354.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-002-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-NONPROFIT-002-02",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "rule_version": "1.0.0",
+      "title": "An 80G-approved institution renews and reports donations",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "trust",
+              "society",
+              "section_8_company"
+            ]
+          },
+          {
+            "fact": "FACT-80G-APPROVAL-HELD",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-80G-APPROVAL-HELD",
+        "FACT-80G-APPROVAL-EXPIRY-DATE",
+        "FACT-RECEIVED-DONATIONS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-NONPROFIT-002-RENEWAL",
+          "OBL-NONPROFIT-002-FORM-10BD",
+          "OBL-NONPROFIT-002-FORM-10BE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Form 10AB renewal; Forms 10BD/10BE.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Institution obligations after approval"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-NONPROFIT-002-03",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "rule_version": "1.0.0",
+      "title": "An 80G approval that expired 31 Mar 2026 without timely renewal — reported condonation route",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "trust",
+              "society",
+              "section_8_company"
+            ]
+          },
+          {
+            "fact": "FACT-80G-APPROVAL-EXPIRY-DATE",
+            "op": "date_equals",
+            "value": "2026-03-31",
+            "prov": "NP-NONPROFIT-002-03"
+          },
+          {
+            "fact": "FACT-80G-RENEWAL-FILED",
+            "op": "boolean",
+            "value": false
+          },
+          {
+            "fact": "CTX-AS-OF",
+            "op": "date_on_or_before",
+            "value": "2026-12-31",
+            "prov": "NP-NONPROFIT-002-04"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-80G-APPROVAL-EXPIRY-DATE",
+        "FACT-80G-RENEWAL-FILED",
+        "CTX-AS-OF"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-NONPROFIT-002-CONDONATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Reported CBDT circular.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Approval and renewal (1961 Act)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-002-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-NONPROFIT-002-APPLY",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "title": "Apply for 80G (s.354) approval so donors can claim a deduction",
+      "action": "After exemption registration (PROC-NONPROFIT-001), apply on the e-filing portal for approval under s.80G(5) (s.354 from Tax Year 2026-27). Approval is separate from registration and renewed separately.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before issuing donation certificates — no time limit stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+          "section": "What it is"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Exemption registration under s.12A/12AB or s.332 (PROC-NONPROFIT-001); PAN; audited accounts.",
+          "src": {
+            "file": "research/02_procedures/income_tax/Section-80G-Registration.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Two-track structure consistent across sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-002-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-NONPROFIT-002-RENEWAL",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "title": "Renew the 80G approval via Form 10AB before it expires (five-year approvals)",
+      "action": "File Form 10AB to renew the approval before expiry; approvals run for five-year periods (the 10-year validity for 12AB registrations does not appear to extend to 80G).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-80G-APPROVAL-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "RENEWAL_WINDOW",
+        "anchor": "FACT-80G-APPROVAL-EXPIRY-DATE",
+        "offset": null,
+        "stated_result": "Before expiry — Form 10AB timing not stated for 80G",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-NONPROFIT-002-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+          "section": "Approval and renewal (1961 Act)"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-10AB",
+          "form_name": "Application for renewal of approval (1961 Act)",
+          "note": "2025-Act form numbers unverified (conflict)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Commentary.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Approval and renewal (1961 Act)"
+      },
+      "conflict_refs": [
+        "section_332_registration_form_numbers_and_timelines"
+      ],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-NONPROFIT-002-CONDONATION",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "title": "Approval expired 31 Mar 2026 without a timely Form 10AB — check the reported condonation route (processing by 31 Dec 2026)",
+      "action": "Have a CA verify the reported CBDT circular of 2 Jul 2026 and, if applicable, seek condonation of the delayed Form 10AB with the jurisdictional Principal Commissioner/Commissioner.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Applications to be processed by 31 December 2026 (as reported)",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-NONPROFIT-002-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+          "section": "Approval and renewal (1961 Act)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Reported circular not opened.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Approval and renewal (1961 Act)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-002-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-NONPROFIT-002-FORM-10BD",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "title": "File the statement of donations (Form 10BD) by 31 May after the financial year",
+      "action": "File Form 10BD with donor particulars (name, address, PAN, amount, mode) for donations received in the financial year.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RECEIVED-DONATIONS",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 2
+        },
+        "stated_result": "31 May following the financial year",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-NONPROFIT-002-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+          "section": "Institution obligations after approval"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-10BD",
+          "form_name": "Statement of donations"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Duty per official ITD manual; due date secondary.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Institution obligations after approval"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-002-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-NONPROFIT-002-FORM-10BE",
+      "procedure_id": "PROC-NONPROFIT-002",
+      "title": "Download and issue donation certificates (Form 10BE) to donors",
+      "action": "After filing Form 10BD, download Form 10BE for each donor and issue it; donors need it to claim the deduction.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "trust",
+        "society",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RECEIVED-DONATIONS",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "After Form 10BD is filed",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+          "section": "Institution obligations after approval"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-10BE",
+          "form_name": "Certificate of donation"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Donors lose the deduction without Form 10BE.",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_procedures/income_tax/Section-80G-Registration.md",
+            "section": "Penalties / Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-NPO-TAX-REGISTRATIONS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Official ITD manual.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Institution obligations after approval"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-NONPROFIT-002-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-NONPROFIT-002-01",
+      "value": 5,
+      "unit": "years",
+      "literal": "five-year periods",
+      "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+      "section": "Approval and renewal (1961 Act)",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-NONPROFIT-002-02",
+      "value": 2,
+      "unit": "months",
+      "literal": "31 May",
+      "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+      "section": "Institution obligations after approval",
+      "compare": "literal_only",
+      "note": "31 March FY end + 2 months = 31 May."
+    },
+    {
+      "prov_id": "NP-NONPROFIT-002-03",
+      "value": "2026-03-31",
+      "unit": "date",
+      "literal": "31 Mar 2026",
+      "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+      "section": "Approval and renewal (1961 Act)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-NONPROFIT-002-04",
+      "value": "2026-12-31",
+      "unit": "date",
+      "literal": "31 Dec 2026",
+      "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+      "section": "Approval and renewal (1961 Act)",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-NONPROFIT-002-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The 31 May due date for Form 10BD is from a secondary source; due date and late-fee rules under the 2025 Act are not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Institution obligations after approval"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-NONPROFIT-002-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "A CBDT circular dated 2 Jul 2026 (as reported) permits condonation of delay for trusts whose approval expired 31 Mar 2026 and whose Form 10AB was due by 30 Sep 2025; applications to be processed by 31 Dec 2026. Circular number/text not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Approval and renewal (1961 Act)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-NONPROFIT-002-03",
+      "type": "OPEN_QUESTION",
+      "text": "Donors can claim the deduction only under the old tax regime (as reported) and subject to s.80G conditions; qualifying limits are not verified. Missing donor particulars can make donations \"anonymous\" for exemption purposes (s.337).",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Donor-side condition"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Donor-side deduction limits and regime condition",
+      "reason": "Donor procedure (PROC-ITAX-001); limits not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/section_80g_registration.md",
+        "section": "Donor-side condition"
+      }
+    },
+    {
+      "item": "Late Form 10BD consequences",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_procedures/income_tax/Section-80G-Registration.md",
+        "section": "Penalties / Consequences"
+      }
+    }
+  ]
+}

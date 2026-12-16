@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/fact_schema.json",
+  "title": "Fact (registry entry, v1.1, new in Batch 1)",
+  "description": "A fact is one user/business/context input a rule can read. Facts are defined ONCE in research/04_rules/_shared/fact_registry.json and referenced by fact_id everywhere (collect once, reuse everywhere — BUSINESS_PROFILE_QUESTIONNAIRE.md design principle 2). `path` resolves into business_profile_schema.json. Per-procedure mandatory/optional status lives in each rule record's facts_used[], because the same fact can be mandatory for one procedure and optional for another.",
+  "type": "object",
+  "required": ["fact_id", "name", "scope", "path", "data_type", "source_type", "automatable", "requires_professional_input", "description"],
+  "properties": {
+    "fact_id": { "type": "string", "pattern": "^(FACT|CTX)-[A-Z0-9-]+$" },
+    "name": { "type": "string" },
+    "scope": {
+      "type": "string",
+      "enum": ["entity", "person", "context", "derived", "collection"],
+      "description": "entity: one value per business. person: resolved per element of FACT-PERSONS. context: supplied by the evaluation call (as_of date, FY end). derived: computed by the engine from other facts (see `derivation`). collection: an array other facts iterate over."
+    },
+    "path": { "type": "string", "description": "Dot path into business_profile_schema.json; person-scoped paths are relative to the person element; context paths start with 'context.'." },
+    "data_type": { "type": "string", "enum": ["boolean", "integer", "number_inr", "date", "enum", "string", "financial_year", "array"] },
+    "allowed_values": {
+      "type": ["array", "null"],
+      "description": "Populated only where the value set is explicitly defined by the source or is MyCA's own closed vocabulary (noted in allowed_values_basis). Never invented to look complete."
+    },
+    "allowed_values_basis": { "type": ["string", "null"] },
+    "source_type": { "type": "string", "enum": ["USER_INPUT", "DOCUMENT_UPLOAD", "SYSTEM_DERIVED", "INTEGRATION_DERIVED", "PROFESSIONAL_DETERMINATION", "EVALUATION_CONTEXT"] },
+    "automatable": { "oneOf": [ { "type": "boolean" }, { "type": "string", "const": "PARTIAL" } ] },
+    "requires_professional_input": { "type": "boolean", "description": "True where the fact is itself a professional determination (e.g. CSR s.135 applicability). Such facts must be collected from/confirmed by a professional, never asked of the end user as a plain field." },
+    "bp_source_id": { "type": ["string", "null"], "description": "Existing BUSINESS_PROFILE_QUESTIONNAIRE.md BP-ID, or null if the fact is new (new_field: true)." },
+    "new_field": { "type": "boolean" },
+    "derivation": { "type": ["string", "null"], "description": "For scope=derived: the exact computation. Derived facts may only combine other facts; they must never embed a legal threshold (thresholds belong in rules, with provenance)." },
+    "description": { "type": "string" },
+    "introduced_by": { "type": "string", "description": "The procedure_id whose extraction first required this fact." }
+  }
+}

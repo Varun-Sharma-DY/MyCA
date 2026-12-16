@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-027",
+  "procedure": {
+    "procedure_id": "PROC-MCA-027",
+    "procedure_name": "DSC / MCA e-Filing Prerequisites",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies and LLPs) — filing prerequisite",
+    "authority": "MCA (V3 portal); licensed Certifying Authorities (CCA framework)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company",
+      "llp"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/MCA-DSC-e-Filing-Prerequisites.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+      "sources_file": "research/01_raw_sources/mca/mca_dsc_efiling_prerequisites/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Information Technology Act, 2000; MCA e-filing rules",
+        "section": "IT Act s.3 (not opened)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Official MCA text on DSC class (Class 2 vs Class 3 — conflict logged) and association.",
+      "Per-form signatory rules.",
+      "e-Sign alternatives; fees; CA list; expiry handling.",
+      "Whether at least one director must hold a DSC at incorporation."
+    ],
+    "conflict_refs": [
+      "mca_dsc_class_requirement"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-027-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-027-DSC"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: DSC vs DIN; Who requires DSC and for what; MCA V3 prerequisites and process; Validity and renewal; MCA V2 vs V3; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: mca_dsc_class_requirement.md (UNRESOLVED, low risk)",
+      "SOURCES.md: access notes (official MCA pages HTTP 403)"
+    ],
+    "confidence_mapping": "PARTIALLY VERIFIED (one opened commentary + search extracts; official pages 403) and an UNRESOLVED DSC-class conflict -> REQUIRES_VERIFICATION with the conflict referenced.",
+    "notes": [
+      "Person-scoped over FACT-PERSONS (the same pattern as PROC-MCA-004): one obligation per director/designated partner who signs e-forms and does not hold a valid DSC.",
+      "There is no standalone penalty; a missing DSC blocks filing, and the underlying form's late fees apply."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PERSONS",
+      "mandatory": true,
+      "used_for": "instance_scope"
+    },
+    {
+      "fact_id": "FACT-PERSON-ROLE",
+      "mandatory": false,
+      "used_for": "instance_scope"
+    },
+    {
+      "fact_id": "FACT-PERSON-IS-SIGNATORY",
+      "mandatory": false,
+      "used_for": "instance_scope"
+    },
+    {
+      "fact_id": "FACT-PERSON-DSC-VALID",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PERSON-DIN-STATUS",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-027-01",
+      "procedure_id": "PROC-MCA-027",
+      "rule_version": "1.0.0",
+      "title": "Each director/designated partner who signs MCA e-forms needs a valid, associated DSC",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-ENTITY-TYPE",
+        "op": "in",
+        "value": [
+          "private_company",
+          "public_company",
+          "opc",
+          "section_8_company",
+          "llp"
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-PERSONS",
+        "FACT-PERSON-ROLE",
+        "FACT-PERSON-IS-SIGNATORY",
+        "FACT-PERSON-DSC-VALID"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-027-DSC"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "DSC needed only by signatories; class conflict unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "Who requires DSC and for what"
+      },
+      "conflict_refs": [
+        "mca_dsc_class_requirement"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-027-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-027-DSC",
+      "procedure_id": "PROC-MCA-027",
+      "title": "Obtain (or renew) a signing DSC and associate it on MCA V3",
+      "action": "Obtain a signing DSC from a licensed Certifying Authority (issuance ~3–7 days), then associate it via MCA Services → Associate DSC with the token inserted, selecting the role and entering DIN or PAN. Repeat the association whenever the DSC is renewed.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "director",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "person",
+        "collection_fact": "FACT-PERSONS",
+        "where": {
+          "op": "AND",
+          "children": [
+            {
+              "fact": "FACT-PERSON-ROLE",
+              "op": "in",
+              "value": [
+                "director",
+                "designated_partner"
+              ]
+            },
+            {
+              "fact": "FACT-PERSON-IS-SIGNATORY",
+              "op": "boolean",
+              "value": true
+            }
+          ]
+        }
+      },
+      "trigger": {
+        "fact": "FACT-PERSON-DSC-VALID",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before signing any MCA e-form",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+          "section": "Who requires DSC and for what"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "DIN approved and active (PROC-MCA-004) for directors associating a DSC.",
+          "condition": {
+            "fact": "FACT-PERSON-DIN-STATUS",
+            "op": "equals",
+            "value": "active"
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+            "section": "MCA V3 prerequisites and process"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "blocks_obligations",
+          "description": "Without a valid associated DSC the signatory cannot sign or submit MCA e-forms; the underlying forms' late fees continue to run.",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-DSC-ASSOCIATION"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Partially verified; DSC class conflict unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "MCA V3 prerequisites and process"
+      },
+      "conflict_refs": [
+        "mca_dsc_class_requirement"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-027-01",
+        "CAV-MCA-027-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-027-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "MCA sources/commentary say a Class 2 (or above) signing DSC; some guides say Class 3. The conflict is unresolved — confirm the class before buying a certificate.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "MCA V3 prerequisites and process"
+      },
+      "conflict_ref": "mca_dsc_class_requirement"
+    },
+    {
+      "caveat_id": "CAV-MCA-027-02",
+      "type": "OPEN_QUESTION",
+      "text": "Directors and designated partners must associate the DSC from an MCA Business User account (a Registered User account cannot register a DIN-linked DSC), and the DIN must be approved and active (PROC-MCA-004). Foreign directors need a DSC from an Indian Certifying Authority. DSCs are usually valid 1–2 years and must be re-associated on renewal.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "MCA V3 prerequisites and process"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Professional (CA/CS/CMA) DSCs for certification forms (e.g. DIR-6/DIR-7)",
+      "reason": "The professional's own DSC, not the entity's obligation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "Who requires DSC and for what"
+      }
+    },
+    {
+      "item": "Per-form signatory combinations",
+      "reason": "Not verified for each form.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "MCA V3 prerequisites and process"
+      }
+    },
+    {
+      "item": "DSC expiry reminders",
+      "reason": "DSC expiry dates are not modelled; revocation/lost-token handling not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/mca_dsc_efiling_prerequisites.md",
+        "section": "Validity and renewal"
+      }
+    }
+  ]
+}

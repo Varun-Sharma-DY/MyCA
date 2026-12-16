@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-LM-001",
+  "procedure": {
+    "procedure_id": "PROC-LM-001",
+    "procedure_name": "Legal Metrology Registration / Compliance (Packaged Commodities)",
+    "domain": "industry_specific",
+    "compliance_category": "Legal Metrology",
+    "authority": "Director / Controller of Legal Metrology",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/Legal-Metrology-Registration-Compliance.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+      "sources_file": "research/01_raw_sources/industry_specific/legal_metrology_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Legal Metrology Act, 2009 (not opened)",
+        "section": null,
+        "rule": "Legal Metrology (Packaged Commodities) Rules 2011 as amended to 2026",
+        "notification": "Jan Vishwas (Amendment of Provisions) Act 2026 (as reported)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Primary Rules/Act text.",
+      "Exemption list.",
+      "Registration fee/timeline/portal.",
+      "Penalty table.",
+      "Amendment Act vs Bill.",
+      "Rule 6(10A) date.",
+      "Weights & Measures regime."
+    ],
+    "conflict_refs": [
+      "legal_metrology_ecommerce_country_of_origin_date"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-LM-001-01",
+      "RULE-LM-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-LM-001-REGISTRATION",
+      "OBL-LM-001-LABEL-DECLARATIONS"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Two regimes; Legal basis; Applicability; Registration; Mandatory declarations; E-commerce; Enforcement / penalties; Pending; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: legal_metrology_ecommerce_country_of_origin_date.md",
+      "SOURCES.md: access notes (primary texts not opened; one professional-firm PDF + explainers)"
+    ],
+    "confidence_mapping": "Secondary sources only -> SECONDARY_SUPPORTED for the registration duty and core label declarations. Penalty amounts are ambiguous in the source and must not be used for computation -> caveat only. Country-of-origin filter date in conflict -> not encoded.",
+    "notes": [
+      "Regime B (weights & measures licensing/verification) is not researched and not encoded."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PACKS-OR-IMPORTS-PREPACKAGED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LM-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-LM-001-01",
+      "procedure_id": "PROC-LM-001",
+      "rule_version": "1.0.0",
+      "title": "A packer/importer of pre-packaged commodities registers",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PACKS-OR-IMPORTS-PREPACKAGED",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-LM-REG-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PACKS-OR-IMPORTS-PREPACKAGED",
+        "FACT-LM-REG-HELD",
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LM-001-REGISTRATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "LMPC Rules 2011.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LM-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-LM-001-02",
+      "procedure_id": "PROC-LM-001",
+      "rule_version": "1.0.0",
+      "title": "Pre-packaged commodities carry mandatory declarations",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PACKS-OR-IMPORTS-PREPACKAGED",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-PACKS-OR-IMPORTS-PREPACKAGED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LM-001-LABEL-DECLARATIONS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-CUSTOMS-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "LMPC Rules declarations.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Mandatory declarations (pre-packaged commodities) [3][4]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-LM-001-REGISTRATION",
+      "procedure_id": "PROC-LM-001",
+      "title": "Register as a manufacturer / packer / importer of pre-packaged commodities",
+      "action": "Register with the Director/Controller of Legal Metrology; companies name the responsible director in the application. Registration is valid until cancelled; non-compliance with an improvement notice may lead to cancellation.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before pre-packing or importing commodities for sale — no time limit stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+          "section": "Registration"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Registration duty corroborated by two secondary sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Registration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LM-001-01",
+        "CAV-LM-001-03",
+        "CAV-LM-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-LM-001-LABEL-DECLARATIONS",
+      "procedure_id": "PROC-LM-001",
+      "title": "Carry the mandatory declarations on every pre-packaged commodity for retail sale",
+      "action": "Declare: name and address of manufacturer/packer/importer; generic name; net quantity; month and year of manufacture/packing/import; MRP inclusive of all taxes; consumer-care details; unit sale price; and e-commerce disclosures where sold online. Importers may label in AEO Tier-2/3 bonded warehouses, with all declarations made before clearance.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous — before sale/clearance",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+          "section": "Mandatory declarations (pre-packaged commodities) [3][4]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Core declarations corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Mandatory declarations (pre-packaged commodities) [3][4]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LM-001-01",
+        "CAV-LM-001-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-LM-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "An older explainer lists exemptions (packages above 25 kg/l or below 10 g/ml, industrial/institutional consumers, etc.) — not verified against the Rules. Fee/timeline (₹500 / 7 days) possibly outdated — not used. Pan masala is excluded from Rule 26(a) from 1 Feb 2026; medical devices follow the Medical Devices Rules 2017 for declarations.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Applicability"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LM-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Penalties changed under the Jan Vishwas (Amendment of Provisions) Act 2026 (first offence: warning with improvement notice; higher fines thereafter), but the single-source table extraction is ambiguous — amounts must not be used.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Enforcement / penalties (per Dhruva annexure, single-source) [1]"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LM-001-03",
+      "type": "OPEN_QUESTION",
+      "text": "An annual online update of registration particulars is announced but portal functionality \"will be activated\" — not yet confirmed live.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Registration"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "E-commerce country-of-origin filter (Rule 6(10A))",
+      "reason": "Conflict legal_metrology_ecommerce_country_of_origin_date — do not encode until the Gazette is opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "E-commerce"
+      }
+    },
+    {
+      "item": "Penalty amounts",
+      "reason": "Ambiguous single-source table — must not be used for computation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Enforcement / penalties (per Dhruva annexure, single-source) [1]"
+      }
+    },
+    {
+      "item": "Weights & measures licensing/verification (Regime B)",
+      "reason": "Not researched; State-specific.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/legal_metrology_registration.md",
+        "section": "Two regimes — do not conflate"
+      }
+    }
+  ]
+}

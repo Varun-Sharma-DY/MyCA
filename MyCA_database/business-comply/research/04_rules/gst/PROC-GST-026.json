@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-026",
+  "procedure": {
+    "procedure_id": "PROC-GST-026",
+    "procedure_name": "Letter of Undertaking (LUT, Form GST RFD-11)",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "GSTN / CBIC",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/LUT.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/lut.md",
+      "sources_file": "research/01_raw_sources/gst/lut/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Rules, 2017",
+        "section": "Rule 96A",
+        "rule": null,
+        "notification": "Circulars 8/8/2017-GST, 37/11/2018-GST, 40/14/2018-GST (not directly fetched)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Bond bank-guarantee percentage.",
+      "Mid-year ineligibility after crossing the ₹250 lakh threshold.",
+      "Text of Circular 40/14/2018-GST.",
+      "Instant vs 3-working-day deemed approval (conflict logged)."
+    ],
+    "conflict_refs": [
+      "lut_approval_instant_vs_3_working_days"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-026-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-026-LUT",
+      "OBL-GST-026-EXPORT-CONDITIONS"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-04-TRADE-IP-SECTOR",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20 (official portal guide; approval-status conflict)",
+      "extracted: The single most important fact; Procedure; Legal Basis; Applicability (incl. Ineligibility, LUT vs Bond); Trigger; Frequency; Deadline; Prerequisites; Required Information/Documents; Step-by-Step; Payment; Records; Compliance Timelines After Filing; Consequences of Non-Compliance; Relationship with GST Refunds; Special Cases; Professional Escalation; Open Questions",
+      "conflict: lut_approval_instant_vs_3_working_days.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' plus the official portal guide (Tier 2) -> SECONDARY_SUPPORTED for the annual LUT, eligibility and export conditions. Approval timing is in UNRESOLVED conflict -> caveat with conflict ref.",
+    "notes": [
+      "Elective route: fires on FACT-ZERO-RATED-WITHOUT-IGST. Exporting with IGST and claiming a refund is the alternative (refunds are PROC-GST-023).",
+      "There is no statutory late-filing provision; the deadline is \"before the first zero-rated supply\", with filing by 31 March as the stated best practice."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ZERO-RATED-WITHOUT-IGST",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LUT-FILED-CURRENT-FY",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PROSECUTED-EVASION-AMOUNT",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-026-01",
+      "procedure_id": "PROC-GST-026",
+      "rule_version": "1.0.0",
+      "title": "A GST-registered exporter supplying without IGST furnishes an LUT each financial year",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-ZERO-RATED-WITHOUT-IGST",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-ZERO-RATED-WITHOUT-IGST",
+        "FACT-LUT-FILED-CURRENT-FY",
+        "FACT-PROSECUTED-EVASION-AMOUNT"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-026-LUT",
+          "OBL-GST-026-EXPORT-CONDITIONS"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-GST-026-01",
+          "condition": {
+            "fact": "FACT-PROSECUTED-EVASION-AMOUNT",
+            "op": "greater_than",
+            "value": 25000000,
+            "prov": "NP-GST-026-01"
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Not eligible for LUT — a Bond is required (bond mechanics not researched).",
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/lut.md",
+            "section": "Ineligibility"
+          },
+          "caveat_ids": [
+            "CAV-GST-026-03"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 96A; no turnover threshold.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "Applicability — WHO Can File"
+      },
+      "conflict_refs": [
+        "lut_approval_instant_vs_3_working_days"
+      ],
+      "caveat_ids": [
+        "CAV-GST-026-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-026-LUT",
+      "procedure_id": "PROC-GST-026",
+      "title": "Furnish the LUT (RFD-11) for the financial year",
+      "action": "On the GST portal (Services → User Services → Furnish Letter of Undertaking), select the financial year, enter two independent witnesses (name, address, occupation), complete the self-declarations and sign with DSC/EVC. No fee. File a fresh LUT for each financial year.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-LUT-FILED-CURRENT-FY",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the first zero-rated supply of the financial year (best practice: by 31 March, before the year starts)",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/lut.md",
+          "section": "Deadline"
+        },
+        "note": "No statutory late-filing provision."
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-RFD-11",
+          "form_name": "Letter of Undertaking"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Valid GST registration and PAN.",
+          "condition": {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/lut.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-GST-REG-CERT",
+        "EVID-PAN-ALLOTMENT"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Without a current-FY LUT, exports cannot be made without paying IGST upfront (refund route instead).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-GST-026-02"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/lut.md",
+            "section": "Relationship with GST Refunds"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-LUT-ARN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Annual validity, witnesses and eligibility well corroborated; official portal guide opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "Frequency"
+      },
+      "conflict_refs": [
+        "lut_approval_instant_vs_3_working_days"
+      ],
+      "caveat_ids": [
+        "CAV-GST-026-01",
+        "CAV-GST-026-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-026-EXPORT-CONDITIONS",
+      "procedure_id": "PROC-GST-026",
+      "title": "Meet LUT export conditions on every zero-rated invoice",
+      "action": "Export goods within 3 months of the invoice date (extendable by the Commissioner). For services, realise payment within 1 year or the FEMA period (currently 15 months), whichever is later. Otherwise pay the IGST with 18% interest within 15 days — until paid, the LUT is deemed withdrawn and a Bond is needed for further exports.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-LUT-FILED-CURRENT-FY",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Per invoice: goods 3 months; services 1 year or FEMA period (15 months), whichever is later",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-026-02",
+          "NP-GST-026-03",
+          "NP-GST-026-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/lut.md",
+          "section": "Compliance Timelines After Filing"
+        },
+        "note": "Invoice-level dates are not modelled."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-GST-026-EXPORT-CONDITIONS-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-GST-026-05"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "interest",
+          "description": "IGST plus 18% interest payable within 15 days of the lapsed deadline.",
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/lut.md",
+            "section": "Consequences of Non-Compliance"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "LUT facility deemed withdrawn until the IGST and interest are paid; a Bond is required meanwhile; restored on payment.",
+          "obligation_ids": [
+            "OBL-GST-026-LUT"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/lut.md",
+            "section": "Consequences of Non-Compliance"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 96A(1) conditions and consequences well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "Compliance Timelines After Filing"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-026-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-026-01",
+      "value": 25000000,
+      "unit": "INR",
+      "literal": "tax evasion amount exceeds ₹250 lakh",
+      "file": "research/02_extracted_knowledge/gst/lut.md",
+      "section": "Ineligibility",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-026-02",
+      "value": 3,
+      "unit": "months",
+      "literal": "exported within 3 months of the invoice date",
+      "file": "research/02_extracted_knowledge/gst/lut.md",
+      "section": "Compliance Timelines After Filing",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-026-03",
+      "value": 1,
+      "unit": "years",
+      "literal": "realized within 1 year",
+      "file": "research/02_extracted_knowledge/gst/lut.md",
+      "section": "Compliance Timelines After Filing",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-026-04",
+      "value": 15,
+      "unit": "months",
+      "literal": "currently 15 months",
+      "file": "research/02_extracted_knowledge/gst/lut.md",
+      "section": "Compliance Timelines After Filing",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-026-05",
+      "value": 18,
+      "unit": "percent",
+      "literal": "IGST + 18% interest becomes payable within 15 days",
+      "file": "research/02_extracted_knowledge/gst/lut.md",
+      "section": "Consequences of Non-Compliance",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-026-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The research records instant deemed approval (ARN issued on submission), but the official portal guide describes officer review with deemed approval if no action within 3 working days. The conflict is unresolved — check the portal status (Submitted / Pending / Approved / Deemed Approved) before relying on the LUT.",
+      "src": {
+        "file": "research/02_procedures/gst/LUT.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": "lut_approval_instant_vs_3_working_days"
+    },
+    {
+      "caveat_id": "CAV-GST-026-02",
+      "type": "OPEN_QUESTION",
+      "text": "There is no late-filing provision: until the LUT is filed, IGST must be paid on exports (no retroactive protection). Filing before 31 March keeps zero-rated invoicing uninterrupted from 1 April.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "⚠️ The single most important fact before reading further"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-GST-026-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "An exporter prosecuted for evasion above ₹250 lakh must furnish a Bond instead (bank guarantee reportedly up to 15%, single-sourced).",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "LUT vs. Bond"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Bond route and bank-guarantee percentage",
+      "reason": "Single-sourced; routed to review via the exception.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "LUT vs. Bond"
+      }
+    },
+    {
+      "item": "Per-invoice export/realisation tracking",
+      "reason": "Invoice-level data not modelled; carried as a continuous risk obligation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/lut.md",
+        "section": "Compliance Timelines After Filing — the Substantive Conditions"
+      }
+    },
+    {
+      "item": "Rule 96(10) / 89(4A)/(4B) omission from 8 Oct 2024",
+      "reason": "Refund-side restriction for Advance Authorisation/EPCG users; single secondary source; belongs with refunds (PROC-GST-023).",
+      "src": {
+        "file": "research/02_procedures/gst/LUT.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

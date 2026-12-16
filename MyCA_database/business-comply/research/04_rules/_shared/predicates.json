@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1.0",
+  "description": "Named conditions reused across procedures. Defined once so a statutory definition (e.g. s.2(85) small company) cannot drift between records. Each predicate carries its own provenance. valid_when: if it evaluates FALSE the predicate yields UNKNOWN (not FALSE) — used where only the CURRENT version of a definition is encoded and older periods must not be silently evaluated against it.",
+  "predicates": [
+    {
+      "predicate_id": "PRED-COMPANY",
+      "title": "Entity is a company registered under the Companies Act 2013",
+      "condition": { "fact": "FACT-ENTITY-TYPE", "op": "in", "value": ["private_company", "public_company", "opc", "section_8_company"] },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": { "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md", "section": "Applicability (Current)" },
+      "caveat_ids": []
+    },
+    {
+      "predicate_id": "PRED-SMALL-COMPANY",
+      "title": "Small company — Companies Act s.2(85), as revised effective 1 December 2025",
+      "condition": {
+        "op": "AND",
+        "children": [
+          { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "private_company", "note": "s.2(85) excludes public and Section 8 companies. OPCs are not evaluated here — PROC-MCA-002 routes OPCs to MGT-7A separately." },
+          { "fact": "FACT-PAID-UP-CAPITAL", "op": "less_than_or_equal", "value": 100000000, "prov": "NP-MCA-002-01" },
+          { "fact": "FACT-TURNOVER", "op": "less_than_or_equal", "value": 1000000000, "prov": "NP-MCA-002-02", "note": "PROC-MCA-002 MyCA Applicability Connection: evaluated against the PRECEDING year's turnover. Caller must supply that figure (facts are not yet period-indexed)." },
+          { "fact": "FACT-IS-HOLDING-COMPANY", "op": "boolean", "value": false },
+          { "fact": "FACT-IS-SUBSIDIARY", "op": "boolean", "value": false },
+          { "fact": "FACT-IS-SPECIAL-ACT-COMPANY", "op": "boolean", "value": false }
+        ]
+      },
+      "valid_when": { "fact": "CTX-FY-END", "op": "date_on_or_after", "value": "2026-03-31", "prov": "NP-MCA-002-03", "note": "Source: apply the revised thresholds 'for any FY 2025-26-onward determination'. Earlier FYs are NOT evaluated against these figures (the prior ₹4cr/₹40cr version is recorded only as a HISTORICAL caveat — its commencement date is not in the source)." },
+      "effective_from": "2025-12-01",
+      "effective_from_prov": "NP-MCA-002-04",
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": { "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md", "section": "⚠️ Small Company Threshold Revised 1 December 2025" },
+      "caveat_ids": ["CAV-MCA-002-01", "CAV-MCA-002-02"]
+    }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-MCA-002-01", "value": 100000000, "unit": "INR", "literal": "₹10 crore", "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md", "section": "⚠️ Small company threshold revised 1 December 2025", "compare": "numeric" },
+    { "prov_id": "NP-MCA-002-02", "value": 1000000000, "unit": "INR", "literal": "₹100 crore", "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md", "section": "⚠️ Small company threshold revised 1 December 2025", "compare": "numeric" },
+    { "prov_id": "NP-MCA-002-03", "value": "2026-03-31", "unit": "date", "literal": "FY 2025-26-onward", "file": "research/02_extracted_knowledge/mca/mgt7_annual_return.md", "section": "⚠️ Small Company Threshold Revised 1 December 2025", "compare": "literal_only", "note": "31 March 2026 is the end of FY 2025-26 (FY = 1 April–31 March)." },
+    { "prov_id": "NP-MCA-002-04", "value": "2025-12-01", "unit": "date", "literal": "1 December 2025", "file": "research/02_procedures/mca/MGT-7-MGT-7A-Annual-Return.md", "section": "Last Verified", "compare": "numeric" }
+  ]
+}

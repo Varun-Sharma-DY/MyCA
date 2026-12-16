@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-003",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-003",
+    "procedure_name": "LLP Incorporation (RUN-LLP / FiLLiP / Form 3)",
+    "domain": "llp",
+    "compliance_category": "Entity formation",
+    "authority": "MCA — Registrar of Companies",
+    "applicable_entity_types": [
+      "llp"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/llp/LLP-Incorporation-FiLLiP.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+      "sources_file": "research/01_raw_sources/llp/llp_incorporation_fillip/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Limited Liability Partnership Act, 2008",
+        "section": "2, 5–7, 11–12, 23",
+        "rule": "LLP Rules 2009 (as amended 2022)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (Tier 4)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "FiLLiP fee slab by contribution; RUN-LLP fee.",
+      "Stamp duty on the LLP Agreement by state.",
+      "Form 4 timing.",
+      "Foreign-partner/FDI conditions."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-003-01",
+      "RULE-ENTFORM-003-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-003-FILLIP",
+      "OBL-ENTFORM-003-RUN-LLP-WINDOW",
+      "OBL-ENTFORM-003-FORM3"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Who may form; Sequence; Fees / stamp duty; Post-incorporation compliance created; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (Act and FiLLiP kit not opened; Tier-4 sources)"
+    ],
+    "confidence_mapping": "'SUPPORTED (Tier 4)' — Act not opened -> SECONDARY_SUPPORTED. One source's claim that designated partners were reduced to one is rejected by the research itself and not encoded.",
+    "notes": [
+      "Form 8 and Form 11 are owned by PROC-LLP-001 / PROC-LLP-002; PAN/TAN are issued with the certificate (PROC-PAN-001).",
+      "Formation fires on FACT-PLANNED-ENTITY-TYPE = llp; Form 3 fires on an incorporated LLP."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RUN-LLP-APPROVAL-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-INCORPORATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-LLP-FORM3-FILED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-003-01",
+      "procedure_id": "PROC-ENTFORM-003",
+      "rule_version": "1.0.0",
+      "title": "Forming an LLP: RUN-LLP then FiLLiP",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PLANNED-ENTITY-TYPE",
+        "op": "equals",
+        "value": "llp"
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-RUN-LLP-APPROVAL-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-003-FILLIP",
+          "OBL-ENTFORM-003-RUN-LLP-WINDOW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Formation sequence.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-003-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-ENTFORM-003-02",
+      "procedure_id": "PROC-ENTFORM-003",
+      "rule_version": "1.0.0",
+      "title": "A newly incorporated LLP files Form 3 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "llp"
+          },
+          {
+            "fact": "FACT-INCORPORATION-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-INCORPORATION-DATE",
+        "FACT-LLP-FORM3-FILED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-003-FORM3"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-LLP-001",
+        "PROC-LLP-002"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Post-incorporation obligation.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-003-FILLIP",
+      "procedure_id": "PROC-ENTFORM-003",
+      "title": "Incorporate the LLP (RUN-LLP name, then FiLLiP)",
+      "action": "Ensure at least 2 partners and at least 2 designated partners who are individuals, at least 1 resident in India (120+ days in the FY). Reserve the name with RUN-LLP, obtain DSCs, and file FiLLiP (incorporation, DPIN for up to 5 individuals, registered-office proof, consents, IDs; certified by a practising professional). The certificate (with LLPIN) is issued with PAN and TAN.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — one-time; file FiLLiP while the RUN-LLP name is valid",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+          "section": "Sequence"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RUN-LLP",
+          "form_name": "Reserve Unique Name — LLP"
+        },
+        {
+          "form_id": "FILLIP",
+          "form_name": "Form for incorporation of LLP"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-COI"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Tier-4 corroboration.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Who may form"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-003-01",
+        "CAV-ENTFORM-003-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-003-RUN-LLP-WINDOW",
+      "procedure_id": "PROC-ENTFORM-003",
+      "title": "RUN-LLP name lapses after 90 days",
+      "action": "File FiLLiP before the reserved name lapses, or re-reserve.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RUN-LLP-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-RUN-LLP-APPROVAL-DATE",
+        "offset": {
+          "days": 90
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-003-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+          "section": "Sequence"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "name_reservation_lapse",
+          "description": "The reserved LLP name lapses.",
+          "obligation_ids": [
+            "OBL-ENTFORM-003-FILLIP"
+          ],
+          "prov": [
+            "NP-ENTFORM-003-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+            "section": "Sequence"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Tier-4 corroboration.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-003-FORM3",
+      "procedure_id": "PROC-ENTFORM-003",
+      "title": "File the LLP Agreement (Form 3)",
+      "action": "File the LLP Agreement in Form 3 after incorporation, with stamp duty paid on the agreement as per the State.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "designated_partners",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-LLP-FORM3-FILED",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-INCORPORATION-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-003-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+          "section": "Sequence"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "LLP-FORM-3",
+          "form_name": "LLP Form 3 (LLP Agreement)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-ENTFORM-003-FORM3-1",
+          "applies_to": "llp",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-ENTFORM-003-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "late_fee",
+          "description": "₹100 per day of delay.",
+          "src": {
+            "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+            "section": "Sequence"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "30-day Form 3 and ₹100/day corroborated (Tier 4).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-003-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ENTFORM-003-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "Form 3 within 30 days of incorporation",
+      "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+      "section": "Sequence",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-003-02",
+      "value": 100,
+      "unit": "per_day_INR",
+      "literal": "₹100/day if late",
+      "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+      "section": "Sequence",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-003-03",
+      "value": 90,
+      "unit": "days",
+      "literal": "name valid 90 days",
+      "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+      "section": "Sequence",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-003-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "FiLLiP fee by contribution slab, RUN-LLP fee and state stamp duty on the LLP Agreement are unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Fees / stamp duty"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ENTFORM-003-02",
+      "type": "OPEN_QUESTION",
+      "text": "Foreign partners and FDI-restricted sectors need professional review; up to 5 designated partners get DPIN through FiLLiP, others via DIR-3 after incorporation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "RULE-EXTRACTION CANDIDATES"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Form 4 (partner changes, 30 days)",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_incorporation_fillip.md",
+        "section": "Post-incorporation compliance created"
+      }
+    }
+  ]
+}

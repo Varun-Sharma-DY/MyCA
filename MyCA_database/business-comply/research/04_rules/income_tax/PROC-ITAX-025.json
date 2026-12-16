@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ITAX-025",
+  "procedure": {
+    "procedure_id": "PROC-ITAX-025",
+    "procedure_name": "Equalisation Levy & Digital Transactions (Current Status: Repealed)",
+    "domain": "income_tax",
+    "compliance_category": "Income Tax",
+    "authority": "Income Tax Department / CBDT (historical)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/Equalisation-Levy-Digital-Transactions.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/income_tax/equalisation_levy_digital_transactions.md",
+      "sources_file": "research/01_raw_sources/income_tax/equalisation_levy_digital_transactions/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Finance Act, 2016 (Chapter VIII)",
+        "section": "163, 165 (as amended by Finance Acts 2024 and 2025)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": "Repealed; digital income now under s.9 SEP (PROC-ITAX-024)"
+      }
+    ],
+    "verification_status": "SUPPORTED (repeal finding)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Statutory repeal mechanism (Finance Act text not opened).",
+      "Pending-assessment mechanics.",
+      "Withholding controversies.",
+      "FTC gap."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ITAX-025-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ITAX-025-HISTORICAL-EXPOSURE-REVIEW"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-16"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: Legal Basis (Historical); ⚠️ Current Status: FULLY REPEALED; Reason for Repeal; ⚠️ Companion Provision Also Sunset; Successor Mechanism; Unresolved Sub-Issues; Trigger; Professional Escalation; Verification Status; Open Questions; Expansion 2026-09-20 (Findings — HISTORICAL vs CURRENT)",
+      "SOURCES.md: access notes (8 secondary sources; no official source)"
+    ],
+    "confidence_mapping": "Repeal consistent across 8 secondary sources -> no current obligation encoded. Historical exposure (pre-cut-off consideration, open assessments) -> PROFESSIONAL_REVIEW only.",
+    "notes": [
+      "Deliberately encodes no current filing or payment: the levy is repealed (2% e-commerce levy from 1 Aug 2024; 6% online-advertising levy from 1 Apr 2025). The only rule routes historical exposure to review."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-EL-HISTORICAL-EXPOSURE",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ITAX-025-01",
+      "procedure_id": "PROC-ITAX-025",
+      "rule_version": "1.0.0",
+      "title": "Pre-repeal Equalisation Levy exposure is routed to professional review",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-EL-HISTORICAL-EXPOSURE",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-EL-HISTORICAL-EXPOSURE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-025-HISTORICAL-EXPOSURE-REVIEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-TDS-006"
+      ],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Repeal + transitional issues.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/equalisation_levy_digital_transactions.md",
+        "section": "⚠️ Current Status: FULLY REPEALED — Not Applicable from AY 2026-27"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-025-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ITAX-025-HISTORICAL-EXPOSURE-REVIEW",
+      "procedure_id": "PROC-ITAX-025",
+      "title": "Review pre-repeal Equalisation Levy exposure (no current levy applies)",
+      "action": "Have tax counsel review consideration received before the cut-off dates, straddle cases, pending EL assessments/demands/refunds/appeals, and any foreign-tax-credit/MAP question. No new EL filing or payment arises for later receipts.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "As pending proceedings require",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/income_tax/Equalisation-Levy-Digital-Transactions.md",
+          "section": "Findings — HISTORICAL vs CURRENT"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Single-source residual issues; professional escalation named in research.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/income_tax/Equalisation-Levy-Digital-Transactions.md",
+        "section": "Findings — HISTORICAL vs CURRENT"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-025-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ITAX-025-01",
+      "type": "HISTORICAL",
+      "text": "No Equalisation Levy applies to consideration received on or after 1 April 2025 (6% online advertising) or 1 August 2024 (2% e-commerce). Consideration received before the cut-offs stays chargeable (date-of-consideration test); pending assessments, demands, refunds and appeals continue under the pre-amendment framework. The s.10(50) exemption ceases from AY 2026-27 — post-cut-off payments to non-residents are evaluated under s.9 / treaty and s.195 withholding (PROC-TDS-006). The Form 1 statement applies only to FY 2024-25 and earlier (single source).",
+      "src": {
+        "file": "research/02_procedures/income_tax/Equalisation-Levy-Digital-Transactions.md",
+        "section": "Findings — HISTORICAL vs CURRENT"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Equalisation Levy as a current obligation",
+      "reason": "Repealed — must not be modelled as active.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/equalisation_levy_digital_transactions.md",
+        "section": "⚠️ Current Status: FULLY REPEALED — Not Applicable from AY 2026-27"
+      }
+    }
+  ]
+}

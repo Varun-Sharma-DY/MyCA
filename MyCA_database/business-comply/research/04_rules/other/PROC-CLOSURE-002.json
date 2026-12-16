@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-CLOSURE-002",
+  "procedure": {
+    "procedure_id": "PROC-CLOSURE-002",
+    "procedure_name": "Partnership Firm Dissolution",
+    "domain": "other",
+    "compliance_category": "Business closure (partnership)",
+    "authority": "Registrar of Firms (State); civil courts",
+    "applicable_entity_types": [
+      "partnership_firm"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Partnership-Firm-Dissolution.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+      "sources_file": "research/01_raw_sources/other/partnership_dissolution/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Indian Partnership Act, 1932",
+        "section": "39–48, 63, 72",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Statute text.",
+      "Registrar notice form/fee/time limit by State.",
+      "ss.45–48 details.",
+      "Tax on dissolution.",
+      "GST timing.",
+      "Stamp duty."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-CLOSURE-002-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-CLOSURE-002-PUBLIC-NOTICE",
+      "OBL-CLOSURE-002-REGISTRAR-NOTICE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Modes of dissolution; After dissolution; Registrations and filings to exit; Special situations; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (Government summary of the Act opened; statute not opened)"
+    ],
+    "confidence_mapping": "Government summary of the Act opened; statute text not opened -> SECONDARY_SUPPORTED for the public-notice duty and s.45 liability. The s.63 Registrar notice form/time limit is State-specific and unconfirmed -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "GST cancellation/GSTR-10, the firm's final ITR-5 and other registration exits belong to their own procedures (GST-003/GST-017, ITAX-002, etc.) and are not duplicated."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CLOSURE-INTENDED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FIRM-REGISTERED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-CLOSURE-002-01",
+      "procedure_id": "PROC-CLOSURE-002",
+      "rule_version": "1.0.0",
+      "title": "A registered partnership firm being dissolved gives public notice and notifies the Registrar",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "partnership_firm"
+          },
+          {
+            "fact": "FACT-CLOSURE-INTENDED",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-FIRM-REGISTERED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-CLOSURE-INTENDED",
+        "FACT-FIRM-REGISTERED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-002-PUBLIC-NOTICE",
+          "OBL-CLOSURE-002-REGISTRAR-NOTICE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-ENTFORM-002"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "ss.63, 72.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "After dissolution"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-002-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-CLOSURE-002-PUBLIC-NOTICE",
+      "procedure_id": "PROC-CLOSURE-002",
+      "title": "Give public notice of the dissolution (Official Gazette and vernacular newspaper)",
+      "action": "For a registered firm, publish notice of dissolution in the Official Gazette and at least one vernacular newspaper of the district (s.72).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "After dissolution — no time limit stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+          "section": "After dissolution"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Until public notice is given, partners remain liable to third parties for acts that would have bound the firm (s.45).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+            "section": "After dissolution"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-CLOSURE-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Government summary of the Act.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "After dissolution"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-002-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-CLOSURE-002-REGISTRAR-NOTICE",
+      "procedure_id": "PROC-CLOSURE-002",
+      "title": "Notify the Registrar of Firms of the dissolution (s.63)",
+      "action": "A partner immediately before dissolution (or an authorised agent) may give notice to the Registrar of Firms, who records it in the firm's entry.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "partnership_firm"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "State-specific — not confirmed",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+          "section": "After dissolution"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CLOSURE-FILE"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Form/time limit unconfirmed.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "After dissolution"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-002-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-CLOSURE-002-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The s.63 notice to the Registrar of Firms is permissive (\"may\") and its form, fee and time limit are State-specific and unconfirmed (one extract calls it \"Form C\").",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "After dissolution"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-CLOSURE-002-02",
+      "type": "OPEN_QUESTION",
+      "text": "Dissolution modes: by agreement of all partners (s.40), compulsory (s.41), on contingencies such as expiry of term or death (s.42), by notice for a partnership at will (s.43), or by court (s.44). Settlement of accounts (ss.46–48) and disputes need an advocate/CA.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "Modes of dissolution [1]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Tax, GST and other registration exits",
+      "reason": "Owned by their own procedures; tax on dissolution not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "Registrations and filings to exit (cross-references)"
+      }
+    },
+    {
+      "item": "Unregistered-firm dissolution",
+      "reason": "Treatment beyond s.63/s.69 not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/partnership_dissolution.md",
+        "section": "Special situations"
+      }
+    }
+  ]
+}

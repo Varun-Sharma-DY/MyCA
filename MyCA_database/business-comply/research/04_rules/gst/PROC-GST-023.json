@@ -1,0 +1,955 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-023",
+  "procedure": {
+    "procedure_id": "PROC-GST-023",
+    "procedure_name": "GST Refunds — Application and Processing Workflow",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / GSTN; Customs (ICEGATE) for IGST-paid exports",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GST-Refunds.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+      "sources_file": "research/01_raw_sources/gst/refunds/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "54, 56, 57",
+        "rule": "Rules 89, 96, CGST Rules, 2017",
+        "notification": "Notification 14/2022–Central Tax (Rule 89(5) formula from 5 July 2022)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "RFD-01 statement mapping by category.",
+      "Excess cash-ledger limitation (conflict logged).",
+      "Budget 2026 removal of the ₹1,000 minimum (single-sourced).",
+      "Notification 20/2024 omission of Rule 96(10)/89(4A)/(4B) (single-sourced).",
+      "Inverted-duty provisional refund from 1 Oct 2025 (verify Instruction 6/2025).",
+      "Excluded goods/services for inverted-duty refunds."
+    ],
+    "conflict_refs": [
+      "gst_excess_cash_ledger_refund_limitation"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-023-01",
+      "RULE-GST-023-02",
+      "RULE-GST-023-03",
+      "RULE-GST-023-04",
+      "RULE-GST-023-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-023-RFD01",
+      "OBL-GST-023-RFD01-CASH-LEDGER",
+      "OBL-GST-023-IGST-EXPORT-SHIPPING-BILL",
+      "OBL-GST-023-UNJUST-ENRICHMENT-CERT",
+      "OBL-GST-023-ROUTE-REVIEW"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20 (export routes, cash-ledger tutorial, other categories)",
+      "extracted: A. Categories; B. Applicability per category; C. Forms; D. Workflow; E. Refund-specific rules (limitation, unjust enrichment, export documents, LUT, formulas, minimum threshold, provisional refund, deficiency memo, interest, withholding, PMT-03); Open Questions",
+      "conflict: gst_excess_cash_ledger_refund_limitation.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED for the RFD-01 route, 2-year limitation, formulas and the ₹2 lakh certificate. The cash-ledger limitation is in UNRESOLVED conflict -> deadline unresolved, REQUIRES_VERIFICATION. Single-sourced recent changes are not encoded.",
+    "notes": [
+      "Refunds are claimant-initiated: every rule fires only once a refund category is recorded (FACT-GST-REFUND-CATEGORY).",
+      "The formulas need a division; the calculation schema has no division operator, so each ratio is a runtime input.",
+      "Interest on delayed refunds (s.56) is payable by the department and is not an obligation of the business."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REFUND-CATEGORY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REFUND-RELEVANT-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-GST-REFUND-AMOUNT",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LUT-FILED-CURRENT-FY",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-023-01",
+      "procedure_id": "PROC-GST-023",
+      "rule_version": "1.0.0",
+      "title": "A refund claim in an RFD-01 category is filed within 2 years of the relevant date",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REFUND-CATEGORY",
+            "op": "in",
+            "value": [
+              "export_goods_lut",
+              "export_services_lut",
+              "sez_supply",
+              "deemed_export",
+              "inverted_duty",
+              "excess_or_wrong_head_payment",
+              "other_s54_8e"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REFUND-CATEGORY",
+        "FACT-GST-REFUND-RELEVANT-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-023-RFD01"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-GST-026"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.54(1).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "A. Refund Eligibility — Categories"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-023-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-GST-023-02",
+      "procedure_id": "PROC-GST-023",
+      "rule_version": "1.0.0",
+      "title": "Excess Electronic Cash Ledger balance can be claimed by RFD-01 (limitation unresolved)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REFUND-CATEGORY",
+            "op": "equals",
+            "value": "excess_cash_ledger"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REFUND-CATEGORY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-023-RFD01-CASH-LEDGER"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Conflict on limitation.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "B. Applicability — Per Category"
+      },
+      "conflict_refs": [
+        "gst_excess_cash_ledger_refund_limitation"
+      ],
+      "caveat_ids": [
+        "CAV-GST-023-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-GST-023-03",
+      "procedure_id": "PROC-GST-023",
+      "rule_version": "1.0.0",
+      "title": "Goods exported with IGST paid are refunded through the shipping bill",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REFUND-CATEGORY",
+            "op": "equals",
+            "value": "export_goods_igst_paid"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REFUND-CATEGORY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-023-IGST-EXPORT-SHIPPING-BILL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 96 route.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GST-Refunds.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-GST-023-04",
+      "procedure_id": "PROC-GST-023",
+      "rule_version": "1.0.0",
+      "title": "Refund claims above ₹2 lakh need an unjust-enrichment certificate",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REFUND-CATEGORY",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REFUND-AMOUNT",
+            "op": "greater_than",
+            "value": 200000,
+            "prov": "NP-GST-023-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REFUND-CATEGORY",
+        "FACT-GST-REFUND-AMOUNT"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-023-UNJUST-ENRICHMENT-CERT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Category applicability of unjust enrichment not mapped.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Unjust enrichment and the Consumer Welfare Fund"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-023-04"
+      ]
+    },
+    {
+      "rule_id": "RULE-GST-023-05",
+      "procedure_id": "PROC-GST-023",
+      "rule_version": "1.0.0",
+      "title": "Services exported with IGST paid: route needs professional confirmation",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REFUND-CATEGORY",
+            "op": "equals",
+            "value": "export_services_igst_paid"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REFUND-CATEGORY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-023-ROUTE-REVIEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Not documented in the source.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/gst/GST-Refunds.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-023-RFD01",
+      "procedure_id": "PROC-GST-023",
+      "title": "File the GST refund application (RFD-01) within 2 years of the relevant date",
+      "action": "Reconcile GSTR-1 (Tables 6A/6B/6C) with GSTR-3B, compute the refund (Rule 89(4) for zero-rated supplies under LUT; Rule 89(5) for inverted duty — do not mix them), attach category documents (shipping bill/BRC-FIRC; SEZ-officer-endorsed receipts and non-availment declaration; deemed-export declarations — supplier or recipient, not both), and file RFD-01 on the GST portal. Respond to RFD-03 (deficiency — refile) or RFD-08 (show cause, reply in RFD-09).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-GST-REFUND-RELEVANT-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-GST-REFUND-RELEVANT-DATE",
+        "offset": {
+          "years": 2
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-023-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+          "section": "Two-year limitation period and category-specific relevant dates"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-RFD-01",
+          "form_name": "Refund application"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Applicable returns (GSTR-1, GSTR-3B) filed for the refund period; for zero-rated supplies without IGST, a valid LUT for the period (PROC-GST-026).",
+          "src": {
+            "file": "research/02_procedures/gst/GST-Refunds.md",
+            "section": "Expansion 2026-09-20"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-GST-REFUND-FILINGS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Claims filed after 2 years from the relevant date are time-barred (s.54 is an exhaustive code; no equitable refund outside it).",
+          "obligation_ids": [],
+          "prov": [
+            "NP-GST-023-01"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-GST-023-01"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+            "section": "Two-year limitation period and category-specific relevant dates"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-GST-REFUND-FILINGS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "2-year limitation and RFD-01 workflow well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "D. Complete Procedure — Chronological Workflow"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-023-01",
+        "CAV-GST-023-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-023-RFD01-CASH-LEDGER",
+      "procedure_id": "PROC-GST-023",
+      "title": "Claim refund of excess Electronic Cash Ledger balance (RFD-01)",
+      "action": "File RFD-01 with reason \"excess balance in Electronic Cash Ledger\" after GSTR-1/GSTR-3B (or CMP-08/GSTR-4) are filed and the latest GSTR-3B for the period is filed. The claim cannot exceed the ledger balance; up to 10 documents; a draft is kept at most 15 days.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Unresolved — research states both \"no time limit\" and \"2 years from the date of payment\"",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+          "section": "B. Applicability — Per Category"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-RFD-01",
+          "form_name": "Refund application"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-REFUND-FILINGS"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Official tutorial opened for mechanics; limitation in conflict.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GST-Refunds.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [
+        "gst_excess_cash_ledger_refund_limitation"
+      ],
+      "caveat_ids": [
+        "CAV-GST-023-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-023-IGST-EXPORT-SHIPPING-BILL",
+      "procedure_id": "PROC-GST-023",
+      "title": "Export with IGST paid: refund through the shipping bill (Rule 96)",
+      "action": "No RFD-01 is filed: the shipping bill is deemed the refund application once GSTR-1 and GSTR-3B are filed and customs processes it on ICEGATE. Keep shipping bill, EGM, GSTR-1 and GSTR-3B consistent. The same supply cannot also be claimed under the LUT/accumulated-ITC route.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "After GSTR-1/GSTR-3B filing and customs clearance",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/gst/GST-Refunds.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Route table (Rule 96 vs Rule 89).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GST-Refunds.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-023-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-023-UNJUST-ENRICHMENT-CERT",
+      "procedure_id": "PROC-GST-023",
+      "title": "Obtain a CA/CWA certificate that tax incidence was not passed on",
+      "action": "For refund claims above ₹2 lakh, attach a Chartered Accountant or Cost and Works Accountant certificate (Annexure 2 to RFD-01) consistent with the books (with invoice-level support).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": true,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-GST-REFUND-AMOUNT",
+        "op": "greater_than",
+        "value": 200000,
+        "prov": "NP-GST-023-02"
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "With the RFD-01 application",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+          "section": "Unjust enrichment and the Consumer Welfare Fund"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-PROFESSIONAL-CERTIFICATE"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "₹2 lakh threshold stated; category applicability not mapped.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Unjust enrichment and the Consumer Welfare Fund"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-023-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-023-ROUTE-REVIEW",
+      "procedure_id": "PROC-GST-023",
+      "title": "Refund route for exports of services with IGST paid — confirm with a professional",
+      "action": "The research documents the IGST-paid route (shipping bill) for goods only; confirm the filing route for services exported with IGST paid.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/gst/GST-Refunds.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Route not documented for this category.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/gst/GST-Refunds.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-GST-023-01",
+      "procedure_id": "PROC-GST-023",
+      "inputs": [
+        {
+          "name": "zero_rated_turnover_share",
+          "source": "derived_runtime",
+          "description": "Turnover of zero-rated supply of goods and services ÷ Adjusted Total Turnover (the schema has no division operator)."
+        },
+        {
+          "name": "net_itc",
+          "source": "derived_runtime",
+          "description": "Net ITC for Rule 89(4): excludes ITC on capital goods."
+        }
+      ],
+      "units": "INR",
+      "per": "claim",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "Rule 89(4) refund — zero-rated supply under LUT (accumulated ITC)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "var": "zero_rated_turnover_share"
+          },
+          {
+            "var": "net_itc"
+          }
+        ]
+      },
+      "output": "refund_rule_89_4_inr",
+      "confidence_basis": "Formula well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Formulas — Zero-Rated Supply (Rule 89(4)) and Inverted Duty Structure (Rule 89(5))"
+      }
+    },
+    {
+      "calculation_id": "CALC-GST-023-02",
+      "procedure_id": "PROC-GST-023",
+      "inputs": [
+        {
+          "name": "inverted_turnover_share",
+          "source": "derived_runtime",
+          "description": "Turnover of inverted-rated supply of goods ÷ Adjusted Total Turnover."
+        },
+        {
+          "name": "net_itc_inputs",
+          "source": "derived_runtime",
+          "description": "Net ITC for Rule 89(5): ITC on inputs only (excludes input services and capital goods)."
+        },
+        {
+          "name": "tax_payable_inverted",
+          "source": "derived_runtime",
+          "description": "Tax payable on the inverted-rated supply."
+        },
+        {
+          "name": "net_itc_to_itc_availed_ratio",
+          "source": "derived_runtime",
+          "description": "Net ITC ÷ ITC availed on inputs and input services."
+        }
+      ],
+      "units": "INR",
+      "per": "claim",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": "2022-07-05",
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "Rule 89(5) maximum refund — inverted duty structure (current formula)",
+      "expression": {
+        "op": "sub",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "inverted_turnover_share"
+              },
+              {
+                "var": "net_itc_inputs"
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "tax_payable_inverted"
+              },
+              {
+                "var": "net_itc_to_itc_availed_ratio"
+              }
+            ]
+          }
+        ]
+      },
+      "output": "refund_rule_89_5_max_inr",
+      "effective_from_prov": "NP-GST-023-03",
+      "confidence_basis": "Current formula per Notification 14/2022-CT; the pre-5-July-2022 formula is historical.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Formulas — Zero-Rated Supply (Rule 89(4)) and Inverted Duty Structure (Rule 89(5))"
+      }
+    }
+  ],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-PROFESSIONAL-CERTIFICATE",
+      "obligation_ids": [
+        "OBL-GST-023-UNJUST-ENRICHMENT-CERT"
+      ],
+      "why_required": "CA/CWA certificate (Annexure 2) for claims above ₹2 lakh.",
+      "when_required": "With RFD-01.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Unjust enrichment and the Consumer Welfare Fund"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-023-01",
+      "value": 2,
+      "unit": "years",
+      "literal": "before the expiry of 2 years",
+      "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+      "section": "Two-year limitation period and category-specific relevant dates",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-023-02",
+      "value": 200000,
+      "unit": "INR",
+      "literal": "for claims exceeding ₹2 lakh",
+      "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+      "section": "Unjust enrichment and the Consumer Welfare Fund",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-023-03",
+      "value": "2022-07-05",
+      "unit": "date",
+      "literal": "dated 5 July 2022",
+      "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+      "section": "Formulas — Zero-Rated Supply (Rule 89(4)) and Inverted Duty Structure (Rule 89(5))",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-023-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The relevant date differs by category and is only \"generally\" stated in the source (shipping date for goods exports; foreign-exchange receipt for services; date of payment for excess payment). The portal does not validate it. The period from filing to an RFD-03 deficiency memo is excluded from the 2 years; after RFD-03 a fresh RFD-01 is needed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Two-year limitation period and category-specific relevant dates"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-GST-023-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "For excess cash-ledger refunds the research states both \"no 2-year limitation\" and \"2 years from the date of payment\"; unresolved.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "B. Applicability — Per Category"
+      },
+      "conflict_ref": "gst_excess_cash_ledger_refund_limitation"
+    },
+    {
+      "caveat_id": "CAV-GST-023-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Recent, single-sourced changes not encoded: removal of the ₹1,000 minimum for IGST-paid goods exports (Budget 2026); omission of Rule 96(10) and Rule 89(4A)/(4B) from 8 Oct 2024; 90% provisional refund for inverted-duty claims filed from 1 Oct 2025.",
+      "src": {
+        "file": "research/02_procedures/gst/GST-Refunds.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-GST-023-04",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Unjust enrichment applies to most categories, but a category-by-category map (e.g. exports) was not confirmed; a failed claim goes to the Consumer Welfare Fund.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Unjust enrichment and the Consumer Welfare Fund"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Interest on delayed refunds (6% / 9% / s.54(11))",
+      "reason": "Payable by the department; the 9% appellate rate and two-tier computation are single-sourced.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Interest on delayed refund (Section 56) — Three Distinct Scenarios, Not One Rate"
+      }
+    },
+    {
+      "item": "Provisional refund (RFD-04, 90% within 7 days)",
+      "reason": "An officer action on eligible claims, not the claimant's obligation; category extension from 1 Oct 2025 unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Provisional refund"
+      }
+    },
+    {
+      "item": "Minimum refund threshold",
+      "reason": "Budget 2026 removal is single-sourced (REQUIRES VERIFICATION).",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Minimum refund threshold"
+      }
+    },
+    {
+      "item": "Historical Rule 89(5) formula (before 5 July 2022)",
+      "reason": "Historical.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_refunds.md",
+        "section": "Formulas — Zero-Rated Supply (Rule 89(4)) and Inverted Duty Structure (Rule 89(5))"
+      }
+    }
+  ]
+}

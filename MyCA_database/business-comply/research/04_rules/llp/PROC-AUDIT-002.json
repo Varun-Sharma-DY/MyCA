@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-AUDIT-002",
+  "procedure": {
+    "procedure_id": "PROC-AUDIT-002",
+    "procedure_name": "LLP Audit",
+    "domain": "llp",
+    "compliance_category": "Audit/assurance",
+    "authority": "Designated partners (appointment); Chartered Accountant (audit); Registrar of Companies (LLP)",
+    "applicable_entity_types": ["llp"],
+    "source_files": {
+      "procedure_file": "research/02_procedures/llp/LLP-Audit.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/llp/llp_audit.md",
+      "sources_file": "research/01_raw_sources/llp/llp_audit/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Limited Liability Partnership Act, 2008", "section": "34(1)–(6)", "rule": "24, LLP Rules 2009", "notification": null, "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED (s.34, Rule 24(1)–(9)); auditor removal/resignation mechanics REQUIRES VERIFICATION",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Full Rule 24 text beyond sub-rule (9) (auditor removal/resignation procedural mechanics, audit-report content/format).",
+      "Interaction between the s.34(3) statutory penalty and PROC-LLP-001's ₹100/day Registrar late fee for the same Form 8 default.",
+      "Any post-2009 amendment to the ₹40 lakh/₹25 lakh thresholds."
+    ],
+    "conflict_refs": ["llp_audit_threshold_and_or_reading", "llp_form_8_late_filing_consequence"],
+    "requires_human_review": true,
+    "human_review_reasons": ["UNRESOLVED_CONFLICT", "PROFESSIONAL_JUDGMENT_REQUIRED", "CORE_FIGURE_UNVERIFIED"],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-AUDIT-002-01", "RULE-AUDIT-002-02", "RULE-AUDIT-002-03", "RULE-AUDIT-002-04"],
+    "emitted_obligation_ids": ["OBL-AUDIT-002-AUDIT", "OBL-AUDIT-002-APPOINT", "OBL-AUDIT-002-APPOINT-FIRST", "OBL-AUDIT-002-BOOKS"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-22"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: Procedure Metadata; Applicability; Legal Basis; Frequency; Deadline; Prerequisites; Required Documents; Step-by-Step Procedure; Exceptions; Penalties / Consequences; Professional Escalation; Verification Status; RULE-EXTRACTION CANDIDATES",
+      "extracted: What it is; Books-of-account obligation; Statement of Account & Solvency; Audit requirement and exemption; Auditor appointment mechanics; Penalties; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: bare-Act/Rules mirror opened (IndianKanoon), Known limitations"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED (s.34 and Rule 24(1)–(8) full text opened)'. SOURCES.md records the bare-Act/Rules mirror as PRIMARY/OFFICIAL and OPENED -> SUPPORTED_PRIMARY for the books, audit and appointment rules. Penalty figures -> REQUIRES_VERIFICATION because the mirror's currency against the LLP (Amendment) Act 2021 was not checked. The audit threshold's AND/OR reading is a logged conflict -> the mixed case is REQUIRES_VERIFICATION and review-routed.",
+    "notes": [
+      "CONFLICT DETECTED DURING EXTRACTION: this file's own quoted Rule 24(8) proviso reads '… turnover does not exceed ₹40 lakh, OR whose contribution does not exceed ₹25 lakh … shall not be required to get its accounts audited', while its RULE-EXTRACTION CANDIDATES block and the SOURCES summary state audit is mandatory unless BOTH are within limits. Logged as llp_audit_threshold_and_or_reading.md; neither reading is adopted.",
+      "PROVENANCE CORRECTION: the source cites 'Rule 24(9)' for the auditor-appointment mechanics. The cached primary text shows Rule 24(9) is the CA-in-practice qualification, 24(10) the per-FY appointment, and 24(11) the appointment timing. The substance (first FY any time before year-end; otherwise at least 30 days before year-end) is unchanged and its figures verify; only the sub-rule citation differs. Recorded as CAV-AUDIT-002-04, source file not edited."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ENTITY-TYPE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-TURNOVER", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-LLP-CONTRIBUTION", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-LLP-PARTNERS-OPTED-AUDIT", "mandatory": false, "used_for": "applicability" },
+    { "fact_id": "CTX-FY-END", "mandatory": true, "used_for": "deadline" },
+    { "fact_id": "FACT-FIRST-FY-END", "mandatory": false, "used_for": "deadline" },
+    { "fact_id": "FACT-DERIVED-IS-FIRST-FY", "mandatory": false, "used_for": "deadline" }
+  ],
+  "predicates": [
+    {
+      "predicate_id": "PRED-AUDIT-002-BOTH-EXCEEDED",
+      "title": "Both LLP audit limits exceeded (audit required on either reading)",
+      "condition": { "op": "AND", "children": [ { "fact": "FACT-TURNOVER", "op": "greater_than", "value": 4000000, "prov": "NP-AUDIT-002-01" }, { "fact": "FACT-LLP-CONTRIBUTION", "op": "greater_than", "value": 2500000, "prov": "NP-AUDIT-002-02" } ] },
+      "effective_from": null, "effective_from_prov": null,
+      "confidence": "SUPPORTED_PRIMARY",
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+      "caveat_ids": []
+    },
+    {
+      "predicate_id": "PRED-AUDIT-002-EXACTLY-ONE-EXCEEDED",
+      "title": "Exactly one LLP audit limit exceeded (the disputed case)",
+      "condition": {
+        "op": "OR",
+        "children": [
+          { "op": "AND", "children": [ { "fact": "FACT-TURNOVER", "op": "greater_than", "value": 4000000, "prov": "NP-AUDIT-002-01" }, { "fact": "FACT-LLP-CONTRIBUTION", "op": "less_than_or_equal", "value": 2500000, "prov": "NP-AUDIT-002-02" } ] },
+          { "op": "AND", "children": [ { "fact": "FACT-TURNOVER", "op": "less_than_or_equal", "value": 4000000, "prov": "NP-AUDIT-002-01" }, { "fact": "FACT-LLP-CONTRIBUTION", "op": "greater_than", "value": 2500000, "prov": "NP-AUDIT-002-02" } ] }
+        ]
+      },
+      "effective_from": null, "effective_from_prov": null,
+      "confidence": "REQUIRES_VERIFICATION",
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+      "caveat_ids": ["CAV-AUDIT-002-01"]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-AUDIT-002-01",
+      "procedure_id": "PROC-AUDIT-002",
+      "rule_version": "1.0.0",
+      "title": "LLP audit is mandatory where both limits are exceeded",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "op": "AND", "children": [ { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" }, { "ref": "PRED-AUDIT-002-BOTH-EXCEEDED" } ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-TURNOVER", "FACT-LLP-CONTRIBUTION"],
+      "outputs": { "obligation_ids": ["OBL-AUDIT-002-AUDIT", "OBL-AUDIT-002-APPOINT", "OBL-AUDIT-002-APPOINT-FIRST"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Both competing readings of the Rule 24(8) proviso agree that audit is required when BOTH limits are exceeded, so the disputed connective does not affect this branch. Primary bare-Rules text opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+      "conflict_refs": [], "caveat_ids": ["CAV-AUDIT-002-03"]
+    },
+    {
+      "rule_id": "RULE-AUDIT-002-02",
+      "procedure_id": "PROC-AUDIT-002",
+      "rule_version": "1.0.0",
+      "title": "Voluntary audit elected by the partners",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 11,
+      "conditions": { "op": "AND", "children": [ { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" }, { "fact": "FACT-LLP-PARTNERS-OPTED-AUDIT", "op": "boolean", "value": true } ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-LLP-PARTNERS-OPTED-AUDIT"],
+      "outputs": { "obligation_ids": ["OBL-AUDIT-002-AUDIT", "OBL-AUDIT-002-APPOINT", "OBL-AUDIT-002-APPOINT-FIRST"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Rule 24(8) second proviso: if the partners of an otherwise-exempt LLP decide to have the accounts audited, the audit must follow the same rules.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-AUDIT-002-03",
+      "procedure_id": "PROC-AUDIT-002",
+      "rule_version": "1.0.0",
+      "title": "Only one limit exceeded — the two readings of Rule 24(8) give opposite answers",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 12,
+      "conditions": { "op": "AND", "children": [ { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" }, { "ref": "PRED-AUDIT-002-EXACTLY-ONE-EXCEEDED" }, { "op": "NOT", "children": [ { "fact": "FACT-LLP-PARTNERS-OPTED-AUDIT", "op": "boolean", "value": true } ] } ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-TURNOVER", "FACT-LLP-CONTRIBUTION", "FACT-LLP-PARTNERS-OPTED-AUDIT"],
+      "outputs": { "obligation_ids": ["OBL-AUDIT-002-AUDIT"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "The literal proviso ('turnover does not exceed ₹40 lakh, OR contribution does not exceed ₹25 lakh -> exempt') and the practitioner reading ('audit if either limit is exceeded') give opposite results here. professional_review_required is set so the engine routes this to a human instead of picking a side.",
+      "requires_verification": true,
+      "professional_review_required": true,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+      "possible_interpretations": [
+        { "interpretation": "Literal reading of the Rule 24(8) proviso: exempt if EITHER limit is within its threshold, so audit is required only when both are exceeded.", "source": "LLP Rules 2009 Rule 24(8) as quoted in llp_audit.md (bare-Rules mirror)", "outcome": "No mandatory audit in this case." },
+        { "interpretation": "Practitioner/secondary reading: audit required if EITHER limit is exceeded, so exemption needs both within limits.", "source": "llp_form_8_statement_of_account_solvency.md (Tier 4 source #2) and llp_audit.md's own RULE-EXTRACTION CANDIDATES block", "outcome": "Mandatory audit in this case." }
+      ],
+      "conflict_refs": ["llp_audit_threshold_and_or_reading"],
+      "caveat_ids": ["CAV-AUDIT-002-01"]
+    },
+    {
+      "rule_id": "RULE-AUDIT-002-04",
+      "procedure_id": "PROC-AUDIT-002",
+      "rule_version": "1.0.0",
+      "title": "Every LLP maintains books of account",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" },
+      "inputs": ["FACT-ENTITY-TYPE"],
+      "outputs": { "obligation_ids": ["OBL-AUDIT-002-BOOKS"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.34(1) and Rule 24(1)–(3) opened as primary text.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Books-of-account obligation" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-AUDIT-002-AUDIT",
+      "procedure_id": "PROC-AUDIT-002",
+      "title": "Have the LLP's accounts audited",
+      "action": "Engage a Chartered Accountant to audit the LLP's accounts for the financial year.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "llp", "company_external": false, "signatory": null, "note": "The audit itself is a licensed-professional function; MyCA prepares data only." },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null,
+        "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": [],
+        "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+        "note": "The source states no separate audit-completion date. In practice it must precede the Form 8 filing (30 October) — that dependency is recorded as a prerequisite on PROC-LLP-001, not invented as a deadline here."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Books of account maintained per Rule 24(1)–(2).", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Books-of-account obligation" } }
+      ],
+      "required_evidence": ["EVID-LLP-AUDITOR-REPORT"],
+      "payment_requirement": null,
+      "penalties": [
+        { "penalty_id": "PEN-AUDIT-002-01", "type": "fine", "description": "s.34(1)/(2)/(4) non-compliance (books, Statement preparation, audit): fine ₹25,000–₹5,00,000 on the LLP and ₹10,000–₹1,00,000 per designated partner.", "applies_to": "llp", "calculation_id": null, "amount_min": 25000, "amount_max": 500000, "prov": ["NP-AUDIT-002-04", "NP-AUDIT-002-05"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": [], "caveat_ids": ["CAV-AUDIT-002-02"], "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties" } },
+        { "penalty_id": "PEN-AUDIT-002-02", "type": "fine", "description": "Designated-partner limb of the same default: ₹10,000–₹1,00,000 each.", "applies_to": "designated_partner", "calculation_id": null, "amount_min": 10000, "amount_max": 100000, "prov": ["NP-AUDIT-002-07", "NP-AUDIT-002-08"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": [], "caveat_ids": ["CAV-AUDIT-002-02"], "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties" } }
+      ],
+      "consequences": [],
+      "evidence_produced": ["EVID-LLP-AUDITOR-REPORT"],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Obligation text from opened primary Rules; the applicability rule that reaches it may be REQUIRES_VERIFICATION (mixed-threshold case).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" },
+      "conflict_refs": ["llp_audit_threshold_and_or_reading"],
+      "caveat_ids": ["CAV-AUDIT-002-05"]
+    },
+    {
+      "obligation_id": "OBL-AUDIT-002-APPOINT",
+      "procedure_id": "PROC-AUDIT-002",
+      "title": "Appoint the LLP's auditor (subsequent years)",
+      "action": "Designated partners appoint the auditor at least 30 days before the end of the financial year.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "designated_partners", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": { "op": "NOT", "children": [ { "fact": "FACT-DERIVED-IS-FIRST-FY", "op": "boolean", "value": true } ] },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END", "anchor": "CTX-FY-END", "offset": { "days": -30 },
+        "stated_result": null, "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-AUDIT-002-03"],
+        "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics" }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Timing from opened primary Rules text (cited in the source as Rule 24(9); the cached text shows it at Rule 24(11) — see CAV-AUDIT-002-04).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics" },
+      "conflict_refs": [], "caveat_ids": ["CAV-AUDIT-002-04", "CAV-AUDIT-002-06"]
+    },
+    {
+      "obligation_id": "OBL-AUDIT-002-APPOINT-FIRST",
+      "procedure_id": "PROC-AUDIT-002",
+      "title": "Appoint the LLP's auditor (first financial year)",
+      "action": "Designated partners may appoint the auditor at any time before the end of the first financial year.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "designated_partners", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": { "fact": "FACT-DERIVED-IS-FIRST-FY", "op": "boolean", "value": true },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END", "anchor": "CTX-FY-END", "offset": { "days": 0 },
+        "stated_result": null, "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": [],
+        "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics" },
+        "note": "'At any time before the end of the first financial year' — the year-end itself is the outer limit."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "From opened primary Rules text.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics" },
+      "conflict_refs": [], "caveat_ids": ["CAV-AUDIT-002-04"]
+    },
+    {
+      "obligation_id": "OBL-AUDIT-002-BOOKS",
+      "procedure_id": "PROC-AUDIT-002",
+      "title": "Maintain LLP books of account",
+      "action": "Keep proper books of account at the registered office (receipts/expenditure, assets and liabilities, cost/inventory statements) and retain them for 8 years from the date they are made.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": { "party": "llp", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null,
+        "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": [],
+        "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Books-of-account obligation" },
+        "note": "A continuous obligation with no filing date; the 8-year retention period is carried on the evidence type."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-LLP-BOOKS-OF-ACCOUNT"],
+      "payment_requirement": null,
+      "penalties": [
+        { "penalty_id": "PEN-AUDIT-002-03", "type": "fine", "description": "s.34(1) non-compliance falls in the same fine band as the audit default: ₹25,000–₹5,00,000 (LLP) and ₹10,000–₹1,00,000 per designated partner.", "applies_to": "llp", "calculation_id": null, "amount_min": 25000, "amount_max": 500000, "prov": ["NP-AUDIT-002-04", "NP-AUDIT-002-05"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": [], "caveat_ids": ["CAV-AUDIT-002-02"], "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties" } }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.34(1) and Rule 24(1)–(3) opened as primary text; the 8-year retention is explicit.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Books-of-account obligation" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-LLP-AUDITOR-REPORT", "obligation_ids": ["OBL-AUDIT-002-AUDIT"], "why_required": "Output of the audit; attached to Form 8 where audit applies.", "when_required": "Before the Form 8 filing.", "src": { "file": "research/02_procedures/llp/LLP-Audit.md", "section": "Required Documents" } },
+    { "evidence_type_id": "EVID-LLP-BOOKS-OF-ACCOUNT", "obligation_ids": ["OBL-AUDIT-002-BOOKS", "OBL-AUDIT-002-AUDIT"], "why_required": "Rule 24(1)–(2) prescribes the content; they underpin both the audit and the solvency statement.", "when_required": "Maintained continuously; retained 8 years.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Books-of-account obligation" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-AUDIT-002-01", "value": 4000000, "unit": "INR", "literal": "₹40 lakh", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption", "compare": "numeric" },
+    { "prov_id": "NP-AUDIT-002-02", "value": 2500000, "unit": "INR", "literal": "₹25 lakh", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption", "compare": "numeric" },
+    { "prov_id": "NP-AUDIT-002-03", "value": 30, "unit": "days", "literal": "at least 30 days before the end of", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics", "compare": "numeric" },
+    { "prov_id": "NP-AUDIT-002-04", "value": 25000, "unit": "INR", "literal": "₹25,000 to ₹5,00,000", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties", "compare": "literal_only", "note": "Lower bound of a stated range." },
+    { "prov_id": "NP-AUDIT-002-05", "value": 500000, "unit": "INR", "literal": "₹25,000 to ₹5,00,000", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties", "compare": "literal_only", "note": "Upper bound of the same stated range." },
+    { "prov_id": "NP-AUDIT-002-06", "value": 8, "unit": "years", "literal": "8 years from the date the books are made", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Books-of-account obligation", "compare": "numeric" },
+    { "prov_id": "NP-AUDIT-002-07", "value": 10000, "unit": "INR", "literal": "₹10,000 to ₹1,00,000", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties", "compare": "literal_only", "note": "Designated-partner band, lower bound." },
+    { "prov_id": "NP-AUDIT-002-08", "value": 100000, "unit": "INR", "literal": "₹10,000 to ₹1,00,000", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties", "compare": "literal_only", "note": "Designated-partner band, upper bound." }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-AUDIT-002-01", "type": "CONFLICT", "text": "Where exactly one of the two limits is exceeded, the audit requirement is genuinely unsettled: the literal Rule 24(8) proviso exempts an LLP whose turnover is within ₹40 lakh OR whose contribution is within ₹25 lakh, while secondary sources (and this procedure's own rule candidate) require an audit if either limit is exceeded. Confirm with a professional before acting.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" }, "conflict_ref": "llp_audit_threshold_and_or_reading" },
+    { "caveat_id": "CAV-AUDIT-002-02", "type": "CURRENCY", "text": "The s.34 penalty figures come from a bare-Act mirror whose currency against the LLP (Amendment) Act 2021 was not checked; that Act may have replaced fixed fines with capped adjudicated penalties.", "src": { "file": "research/01_raw_sources/llp/llp_audit/SOURCES.md", "section": "Known limitations" }, "conflict_ref": "llp_form_8_late_filing_consequence" },
+    { "caveat_id": "CAV-AUDIT-002-03", "type": "OPEN_QUESTION", "text": "No cross-check was performed against any post-2009 amendment to the ₹40 lakh / ₹25 lakh limits, though a separate Tier 4 source treats them as current post-2022.", "src": { "file": "research/01_raw_sources/llp/llp_audit/SOURCES.md", "section": "Known limitations" }, "conflict_ref": null },
+    { "caveat_id": "CAV-AUDIT-002-04", "type": "PROVENANCE_CORRECTION", "text": "The source cites Rule 24(9) for auditor-appointment timing; the cached primary text places it at Rule 24(11) (24(9) is the CA-in-practice qualification). The timing figures themselves verify. The research file was not edited.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics" }, "conflict_ref": null },
+    { "caveat_id": "CAV-AUDIT-002-05", "type": "EXTRACTION_NOTE", "text": "The audit itself is a Chartered Accountant's function by statutory design; MyCA prepares data only and must not present the applicability check as a substitute for the audit.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Professional boundary" }, "conflict_ref": null },
+    { "caveat_id": "CAV-AUDIT-002-06", "type": "EXTRACTION_NOTE", "text": "Timing tension inherent in the rule: the appointment deadline falls 30 days before year-end, but audit applicability turns on that year's turnover/contribution, which may not be final by then. The source does not address it; borderline cases should go to a professional.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Auditor appointment mechanics" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Auditor removal/resignation mechanics and audit-report content/format", "reason": "Rule 24 beyond the opened sub-rules was not extracted (OQ1).", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Open questions (REQUIRES VERIFICATION)" } },
+    { "item": "Rule 24(8) third proviso (partners' acknowledgement statement and a certificate in Form 8 where a small LLP does not opt for audit)", "reason": "Present in the cached primary text but NOT in the procedure or extracted-knowledge files, which are the source of truth for this pass. Flagged for a research-layer follow-up — it may also answer PROC-LLP-001's open question on certification for non-audit LLPs.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Audit requirement and exemption" } },
+    { "item": "Interaction between the s.34(3) penalty and the Form 8 ₹100/day additional fee", "reason": "Unresolved (OQ2); now logged as a conflict. The amounts are not summed anywhere.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties" } }
+  ]
+}

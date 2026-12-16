@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-017",
+  "procedure": {
+    "procedure_id": "PROC-GST-017",
+    "procedure_name": "GSTR-10 — Final Return",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / State GST departments; GST portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GSTR-10.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/gstr_10.md",
+      "sources_file": "research/01_raw_sources/gst/gstr_10/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "29(5), 45, 47",
+        "rule": "Rules 44, 81, CGST Rules, 2017",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Late-fee cap (₹2,000 vs ₹10,000).",
+      "Composition-taxpayer exemption.",
+      "Nil-return cap.",
+      "February 2026 GSTR-3B-interest-via-GSTR-10 claim."
+    ],
+    "conflict_refs": [
+      "gstr_10_late_fee_cap_and_composition_exemption"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-017-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-017-GSTR10"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-08-28"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T2-GST",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: gstr_10.md (all sections incl. Applicability, Deadline, Calculations, Late Filing, Consequences, Special Cases)",
+      "conflict: gstr_10_late_fee_cap_and_composition_exemption.md",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED for the filing duty, later-of deadline and ITC-reversal rule. Late-fee cap and composition exemption are in conflict -> cap not encoded; composition routed to review.",
+    "notes": [
+      "Deadline anchored on the order date; where the effective date is later, the deadline is left unresolved rather than guessed."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-CATEGORY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-CANCELLATION-ORDER-DATE",
+      "mandatory": true,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-GST-CANCELLATION-EFFECTIVE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-GSTR10-FILED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-017-01",
+      "procedure_id": "PROC-GST-017",
+      "rule_version": "1.0.0",
+      "title": "A cancelled regular GST registrant files GSTR-10",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REG-STATUS",
+            "op": "equals",
+            "value": "cancelled"
+          },
+          {
+            "fact": "FACT-GST-REG-CATEGORY",
+            "op": "in",
+            "value": [
+              "regular",
+              "composition"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-REG-CATEGORY",
+        "FACT-GST-CANCELLATION-ORDER-DATE",
+        "FACT-GST-CANCELLATION-EFFECTIVE-DATE",
+        "FACT-GSTR10-FILED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-017-GSTR10"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-GST-017-01",
+          "condition": {
+            "fact": "FACT-GST-REG-CATEGORY",
+            "op": "equals",
+            "value": "composition"
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Composition taxpayers are listed as excluded, but the exemption is in the conflict file.",
+          "src": {
+            "file": "research/02_procedures/gst/GSTR-10.md",
+            "section": "Applicability"
+          },
+          "caveat_ids": [
+            "CAV-GST-017-01"
+          ]
+        }
+      ],
+      "dependencies": [
+        "PROC-GST-003"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.45; ISD, NRTP, TDS/TCS registrants excluded.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-10.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [
+        "gstr_10_late_fee_cap_and_composition_exemption"
+      ],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-017-GSTR10",
+      "procedure_id": "PROC-GST-017",
+      "title": "File the final return GSTR-10 within three months of cancellation",
+      "action": "After all GSTR-1/GSTR-3B up to the effective cancellation date are filed, report closing stock as of the day before cancellation, pay the ITC-reversal / output-tax amount (see calculations) in cash only, and file GSTR-10 (nil if nothing to report). Cannot be revised once filed.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-CANCELLATION-ORDER-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-GSTR10-FILED",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-GST-CANCELLATION-ORDER-DATE",
+        "offset": {
+          "months": 3
+        },
+        "stated_result": "Later of three months from the effective date or from the order date",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [
+          {
+            "when": {
+              "fact": "FACT-GST-CANCELLATION-EFFECTIVE-DATE",
+              "op": "date_after",
+              "value": {
+                "fact": "FACT-GST-CANCELLATION-ORDER-DATE"
+              }
+            },
+            "reason": "Effective date is later than the order date — deadline runs three months from the effective date (later-of rule); not computed from the order date.",
+            "src": {
+              "file": "research/02_procedures/gst/GSTR-10.md",
+              "section": "Deadline"
+            }
+          }
+        ],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-017-01"
+        ],
+        "src": {
+          "file": "research/02_procedures/gst/GSTR-10.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GSTR-10",
+          "form_name": "Final return"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Cancellation confirmed by REG-19 (PROC-GST-003); all GSTR-1/GSTR-3B up to the effective date filed.",
+          "src": {
+            "file": "research/02_procedures/gst/GSTR-10.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "ITC reversal / output tax on closing stock and capital goods — Electronic Cash Ledger only.",
+        "calculation_id": "CALC-GST-017-01"
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-GST-017-GSTR10-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-GST-017-02"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "gstr_10_late_fee_cap_and_composition_exemption"
+          ],
+          "caveat_ids": [
+            "CAV-GST-017-01"
+          ],
+          "type": "late_fee",
+          "description": "₹200/day (₹100 CGST + ₹100 SGST); cap disputed (₹2,000 vs ₹10,000).",
+          "src": {
+            "file": "research/02_procedures/gst/GSTR-10.md",
+            "section": "Penalties / Consequences — Late Fee, Interest"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-RETURN-ARN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Filing duty and later-of deadline well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-10.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-017-02"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-GST-017-01",
+      "procedure_id": "PROC-GST-017",
+      "inputs": [
+        {
+          "name": "itc_in_closing_stock_inr",
+          "source": "derived_runtime",
+          "description": "ITC on inputs held, inputs in semi-finished and finished goods, as of the day before cancellation."
+        },
+        {
+          "name": "output_tax_on_stock_inr",
+          "source": "derived_runtime",
+          "description": "Tax payable on the same stock at current transaction value."
+        }
+      ],
+      "units": "INR",
+      "per": "claim",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "GSTR-10 amount payable on stock — higher of ITC involved and output tax on current value",
+      "expression": {
+        "op": "max",
+        "args": [
+          {
+            "var": "itc_in_closing_stock_inr"
+          },
+          {
+            "var": "output_tax_on_stock_inr"
+          }
+        ]
+      },
+      "output": "gstr10_stock_payable_inr",
+      "confidence_basis": "s.29(5)/Rule 44 as corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_10.md",
+        "section": "Calculations — ITC Reversal / Tax Payable"
+      }
+    },
+    {
+      "calculation_id": "CALC-GST-017-02",
+      "procedure_id": "PROC-GST-017",
+      "inputs": [
+        {
+          "name": "itc_availed_inr",
+          "source": "derived_runtime",
+          "description": "ITC availed on the capital good."
+        },
+        {
+          "name": "remaining_life_fraction",
+          "source": "derived_runtime",
+          "description": "(60 − months of use) ÷ 60, deemed 5-year life (the schema has no division operator)."
+        },
+        {
+          "name": "tax_on_transaction_value_inr",
+          "source": "derived_runtime",
+          "description": "Tax on the capital good's current transaction value."
+        }
+      ],
+      "units": "INR",
+      "per": "capital_good",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "GSTR-10 amount payable on a capital good — higher of residual ITC and tax on current value",
+      "expression": {
+        "op": "max",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "itc_availed_inr"
+              },
+              {
+                "var": "remaining_life_fraction"
+              }
+            ]
+          },
+          {
+            "var": "tax_on_transaction_value_inr"
+          }
+        ]
+      },
+      "output": "gstr10_capital_good_payable_inr",
+      "confidence_basis": "Formula as stated in research.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_10.md",
+        "section": "Calculations — ITC Reversal / Tax Payable"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-017-01",
+      "value": 3,
+      "unit": "months",
+      "literal": "three months from the date of the cancellation order",
+      "file": "research/02_procedures/gst/GSTR-10.md",
+      "section": "Deadline",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-GST-017-02",
+      "value": 200,
+      "unit": "per_day_INR",
+      "literal": "₹200/day",
+      "file": "research/02_procedures/gst/GSTR-10.md",
+      "section": "Penalties / Consequences — Late Fee, Interest",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-017-01",
+      "type": "CONFLICT",
+      "text": "Late fee ₹200/day; the cap is ₹10,000 per one source and ₹2,000 per another — not encoded. Composition taxpayers are listed as excluded, but the exemption is also in the conflict file.",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-10.md",
+        "section": "Penalties / Consequences — Late Fee, Interest"
+      },
+      "conflict_ref": "gstr_10_late_fee_cap_and_composition_exemption"
+    },
+    {
+      "caveat_id": "CAV-GST-017-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "A single-sourced claim says that from February 2026 interest on a late final GSTR-3B is collected through GSTR-10. Revocation of a suo motu cancellation does not remove the GSTR-10 obligation. GSTR-10 cannot be edited once filed.",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-10.md",
+        "section": "Penalties / Consequences — Late Fee, Interest"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Capital-goods reversal calculation link",
+      "reason": "Provided as a separate calculation (CALC for capital goods); the obligation payment references the stock calculation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_10.md",
+        "section": "Calculations — ITC Reversal / Tax Payable"
+      }
+    }
+  ]
+}

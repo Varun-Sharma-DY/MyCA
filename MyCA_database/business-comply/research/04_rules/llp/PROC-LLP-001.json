@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-LLP-001",
+  "procedure": {
+    "procedure_id": "PROC-LLP-001",
+    "procedure_name": "LLP Form 8 — Statement of Account & Solvency",
+    "domain": "llp",
+    "compliance_category": "MCA / LLP annual compliance",
+    "authority": "Ministry of Corporate Affairs — Registrar of Companies (MCA V3)",
+    "applicable_entity_types": ["llp"],
+    "source_files": {
+      "procedure_file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md",
+      "sources_file": "research/01_raw_sources/llp/llp_form_8_statement_of_account_solvency/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Limited Liability Partnership Act, 2008", "section": "34(2), 34(3)", "rule": "24, LLP Rules 2009", "notification": "LLP (Amendment) Rules 2022", "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED (Tier 4); PARTIALLY VERIFIED on penalties",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Fee slab.",
+      "Small-LLP reduced additional-fee claim.",
+      "Certification for non-audit LLPs.",
+      "1-Oct incorporation rule.",
+      "s.34(3)–(4) penalty text.",
+      "Revised filing route."
+    ],
+    "conflict_refs": ["llp_form_8_late_filing_consequence", "llp_audit_threshold_and_or_reading"],
+    "requires_human_review": true,
+    "human_review_reasons": ["PROFESSIONAL_JUDGMENT_REQUIRED", "UNRESOLVED_CONFLICT", "CORE_FIGURE_UNVERIFIED"],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-LLP-001-01", "RULE-LLP-001-02"],
+    "emitted_obligation_ids": ["OBL-LLP-001-FORM8", "OBL-LLP-001-CERT"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: Procedure Metadata; Applicability; Legal Basis; Who Must Perform It; Frequency; Deadline; Prerequisites; Required Information; Required Documents; Step-by-Step Procedure; Official Portal; Payment; Records / Acknowledgement; Exceptions; Penalties / Consequences; Professional Escalation; Verification Status; MyCA Extensions; RULE-EXTRACTION CANDIDATES",
+      "extracted: What it is; Legal basis; Who is covered; Audit / certification trigger; Due date & period; Form, portal, attachments; Prerequisites & data required; Fees & late consequences; Interactions; Professional boundary; Current vs historical; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: Tier-4-only note; MCA/IndiaCode 403"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED (Tier 4); PARTIALLY VERIFIED on penalties'. SOURCES.md records 'Act/Rules not opened; MCA/IndiaCode returned 403' -> SECONDARY_SUPPORTED for the filing rule. Penalty figures -> REQUIRES_VERIFICATION, and the uncapped-vs-capped question is now a logged conflict.",
+    "notes": [
+      "Dialect A supplied explicit Deadline/Frequency/Exceptions headings, so the mapping was direct.",
+      "The audit trigger itself lives in PROC-AUDIT-002; Form 8 only consumes it (the audited-accounts attachment). The AND/OR reading conflict therefore also affects which attachments this form needs in the mixed case."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ENTITY-TYPE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "CTX-FY-END", "mandatory": true, "used_for": "deadline" },
+    { "fact_id": "FACT-INCORPORATION-DATE", "mandatory": false, "used_for": "deadline", "note": "Only to detect the unresolved post-1-October incorporation case." },
+    { "fact_id": "FACT-TURNOVER", "mandatory": true, "used_for": "evidence" },
+    { "fact_id": "FACT-LLP-CONTRIBUTION", "mandatory": true, "used_for": "evidence" },
+    { "fact_id": "FACT-HAS-MSME-SUPPLIER-DUES", "mandatory": false, "used_for": "evidence" },
+    { "fact_id": "FACT-PERSONS", "mandatory": true, "used_for": "prerequisite" },
+    { "fact_id": "FACT-PERSON-ROLE", "mandatory": true, "used_for": "prerequisite" },
+    { "fact_id": "FACT-PERSON-DSC-VALID", "mandatory": true, "used_for": "prerequisite" }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-LLP-001-01",
+      "procedure_id": "PROC-LLP-001",
+      "rule_version": "1.0.0",
+      "title": "Every LLP files Form 8 each financial year",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" },
+      "inputs": ["FACT-ENTITY-TYPE"],
+      "outputs": { "obligation_ids": ["OBL-LLP-001-FORM8"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Applies to every registered LLP 'irrespective of whether it has commenced business'; Tier 4 sources only (primary text 403-blocked).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Who is covered" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-LLP-001-02",
+      "procedure_id": "PROC-LLP-001",
+      "rule_version": "1.0.0",
+      "title": "Professional certification of Form 8 — scope unresolved",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" },
+      "inputs": ["FACT-ENTITY-TYPE"],
+      "outputs": { "obligation_ids": ["OBL-LLP-001-CERT"] },
+      "exceptions": [],
+      "dependencies": ["RULE-LLP-001-01"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Sources are inconsistent on whether certification is required for ALL Form 8s or only audit-triggered ones (OQ3). The obligation is surfaced with a caveat rather than silently applied or dropped.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Audit / certification trigger (RULE-EXTRACTION relevant)" },
+      "conflict_refs": [], "caveat_ids": ["CAV-LLP-001-02"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-LLP-001-FORM8",
+      "procedure_id": "PROC-LLP-001",
+      "title": "LLP Form 8 — Statement of Account & Solvency",
+      "action": "File Form 8 on MCA V3 with the statement of accounts and the designated partners' solvency declaration, by 30 October following the financial year end.",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "designated_partners", "company_external": false, "signatory": "Two designated partners (DSC); certifying professional where applicable" },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": { "months": 6, "days": 30 },
+        "stated_result": "30 October",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [
+          {
+            "when": { "fact": "FACT-INCORPORATION-DATE", "op": "date_after", "value": { "fact": "CTX-FY-END", "offset": { "months": -6 } }, "prov": "NP-LLP-001-05" },
+            "reason": "An LLP incorporated after 1 October may file by the immediate due date or next year's — single-sourced and flagged REQUIRES VERIFICATION in the source.",
+            "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Applicability" }
+          }
+        ],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": ["NP-LLP-001-01", "NP-LLP-001-02"],
+        "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Deadline" },
+        "note": "FY = 1 April–31 March, so FY end + 6 months + 30 days = 30 October."
+      },
+      "required_forms": [ { "form_id": "LLP Form 8", "form_name": "LLP Form 8 (Statement of Account & Solvency)" } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Books closed at 31 March; turnover and total contribution computed.", "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Step-by-Step Procedure" } },
+        { "description": "At least 2 designated partners hold valid DSCs to sign the form.", "condition": { "count": { "collection_fact": "FACT-PERSONS", "where": { "op": "AND", "children": [ { "fact": "FACT-PERSON-ROLE", "op": "equals", "value": "designated_partner" }, { "fact": "FACT-PERSON-DSC-VALID", "op": "boolean", "value": true } ] } }, "op": "greater_than_or_equal", "value": 2, "prov": "NP-LLP-001-04" }, "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Audit / certification trigger (RULE-EXTRACTION relevant)" } },
+        { "description": "Accounts audited where the audit trigger applies (see PROC-AUDIT-002).", "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Step-by-Step Procedure" } }
+      ],
+      "required_evidence": ["EVID-LLP-SOLVENCY-STATEMENT", "EVID-LLP-STATEMENT-OF-ACCOUNTS"],
+      "payment_requirement": { "required": true, "description": "Filing fee slab unconfirmed; additional fee if late.", "calculation_id": "CALC-LLP-001-01" },
+      "penalties": [
+        { "penalty_id": "PEN-LLP-001-01", "type": "late_fee", "description": "Additional fee of ₹100 per day of delay until filed, reported as uncapped.", "applies_to": "llp", "calculation_id": "CALC-LLP-001-01", "amount_min": null, "amount_max": null, "prov": ["NP-LLP-001-03"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": ["llp_form_8_late_filing_consequence"], "caveat_ids": ["CAV-LLP-001-01"], "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Penalties / Consequences" } },
+        { "penalty_id": "PEN-LLP-001-02", "type": "penalty", "description": "s.34(5) penalty for failure to file the Statement of Account & Solvency: ₹100/day capped at ₹1,00,000 for the LLP and ₹50,000 per designated partner (from the bare-Act mirror opened for PROC-AUDIT-002). Whether this is in addition to, or instead of, the additional fee above is unresolved — the two are NOT summed.", "applies_to": "llp", "calculation_id": null, "amount_min": null, "amount_max": 100000, "prov": ["NP-LLP-001-06", "NP-LLP-001-07"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": ["llp_form_8_late_filing_consequence"], "caveat_ids": ["CAV-LLP-001-01", "CAV-LLP-001-04"], "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties" } }
+      ],
+      "consequences": [
+        { "type": "blocks_strike_off", "description": "An unfiled Form 8 blocks LLP strike-off via Form 24 and can lead to RoC striking-off action.", "obligation_ids": [], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Fees & late consequences" } }
+      ],
+      "evidence_produced": ["EVID-MCA-SRN"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Due date and filing obligation corroborated across Tier 4 sources; primary text not opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Due date & period" },
+      "conflict_refs": ["llp_form_8_late_filing_consequence"],
+      "caveat_ids": ["CAV-LLP-001-03", "CAV-LLP-001-05"]
+    },
+    {
+      "obligation_id": "OBL-LLP-001-CERT",
+      "procedure_id": "PROC-LLP-001",
+      "title": "Professional certification of Form 8 (scope unresolved)",
+      "action": "Obtain a practising professional's (CA/CS/CWA) certificate for Form 8 — confirm with a professional whether it is required for this LLP.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": { "party": "professional", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END", "anchor": "CTX-FY-END", "offset": { "months": 6, "days": 30 },
+        "stated_result": "30 October", "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-LLP-001-01", "NP-LLP-001-02"],
+        "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Deadline" },
+        "note": "Aligned to the Form 8 deadline it supports."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-PROFESSIONAL-CERTIFICATE"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "One source states certification is required; another limits it to audit-triggered filings (OQ3).",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Audit / certification trigger (RULE-EXTRACTION relevant)" },
+      "conflict_refs": [],
+      "caveat_ids": ["CAV-LLP-001-02"]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-LLP-001-01",
+      "procedure_id": "PROC-LLP-001",
+      "title": "Form 8 additional fee for delay",
+      "inputs": [ { "name": "days_late", "source": "derived_runtime", "description": "Days from 30 October to the filing date (or the evaluation date if unfiled)." } ],
+      "expression": { "op": "mul", "args": [ { "const": 100, "prov": "NP-LLP-001-03" }, { "var": "days_late" } ] },
+      "units": "INR",
+      "per": "llp",
+      "thresholds": [],
+      "rounding": null,
+      "output": "additional_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "₹100/day is consistent across Tier 4 sources, but 'uncapped' conflicts with the s.34(5) capped penalty seen in the bare-Act mirror. The statutory penalty is NOT added here.",
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Fees & late consequences" },
+      "conflict_refs": ["llp_form_8_late_filing_consequence"],
+      "caveat_ids": ["CAV-LLP-001-01"]
+    }
+  ],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-LLP-SOLVENCY-STATEMENT", "obligation_ids": ["OBL-LLP-001-FORM8"], "why_required": "The designated partners' solvency declaration is the core of Form 8.", "when_required": "At filing.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Form, portal, attachments" } },
+    { "evidence_type_id": "EVID-LLP-STATEMENT-OF-ACCOUNTS", "obligation_ids": ["OBL-LLP-001-FORM8"], "why_required": "Statement of accounts and income & expenditure.", "when_required": "At filing.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Form, portal, attachments" } },
+    { "evidence_type_id": "EVID-LLP-AUDITOR-REPORT", "obligation_ids": ["OBL-LLP-001-FORM8"], "why_required": "Audited financials/auditor's report where the audit trigger applies.", "when_required": "Where audit applies. In the mixed-threshold case the requirement depends on the unresolved AND/OR reading — see the logged conflict.", "required_when": { "op": "AND", "children": [ { "fact": "FACT-TURNOVER", "op": "greater_than", "value": 4000000, "prov": "NP-LLP-001-08" }, { "fact": "FACT-LLP-CONTRIBUTION", "op": "greater_than", "value": 2500000, "prov": "NP-LLP-001-09" } ] }, "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Form, portal, attachments" } },
+    { "evidence_type_id": "EVID-LLP-MSME-DISCLOSURE", "obligation_ids": ["OBL-LLP-001-FORM8"], "why_required": "Disclosure of outstanding dues to micro/small suppliers.", "when_required": "Where such dues exist.", "required_when": { "fact": "FACT-HAS-MSME-SUPPLIER-DUES", "op": "boolean", "value": true }, "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Form, portal, attachments" } },
+    { "evidence_type_id": "EVID-PROFESSIONAL-CERTIFICATE", "obligation_ids": ["OBL-LLP-001-CERT"], "why_required": "Certification by a practising CA/CS/CWA.", "when_required": "Scope unresolved (all Form 8s vs audit-triggered only).", "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Required Documents" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-LLP-001-01", "value": 6, "unit": "months", "literal": "6 months", "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Deadline", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-02", "value": 30, "unit": "days", "literal": "30 days", "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Deadline", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-03", "value": 100, "unit": "per_day_INR", "literal": "₹100/day", "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Penalties / Consequences", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-04", "value": 2, "unit": "count", "literal": "≥2 designated partners", "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Audit / certification trigger (RULE-EXTRACTION relevant)", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-05", "value": "1 October of the financial year", "unit": "date", "literal": "after 1 Oct", "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Applicability", "compare": "literal_only", "note": "Encoded as a relative date (FY end minus 6 months), since FY = 1 April–31 March." },
+    { "prov_id": "NP-LLP-001-06", "value": 100000, "unit": "INR", "literal": "capped ₹1,00,000", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-07", "value": 50000, "unit": "INR", "literal": "capped ₹50,000", "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-08", "value": 4000000, "unit": "INR", "literal": "₹40 lakh", "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Applicability", "compare": "numeric" },
+    { "prov_id": "NP-LLP-001-09", "value": 2500000, "unit": "INR", "literal": "₹25 lakh", "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Applicability", "compare": "numeric" }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-LLP-001-01", "type": "CONFLICT", "text": "The late-filing consequence is unresolved: Tier 4 sources report an uncapped ₹100/day additional fee, while the LLP Act s.34(5) text seen in a bare-Act mirror caps the penalty at ₹1,00,000 (LLP) / ₹50,000 (per designated partner). They may be complementary. No combined figure is shown.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Fees & late consequences" }, "conflict_ref": "llp_form_8_late_filing_consequence" },
+    { "caveat_id": "CAV-LLP-001-02", "type": "OPEN_QUESTION", "text": "Whether a professional certificate is required for every Form 8 or only where an audit applies is inconsistent across sources.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Audit / certification trigger (RULE-EXTRACTION relevant)" }, "conflict_ref": null },
+    { "caveat_id": "CAV-LLP-001-03", "type": "OPEN_QUESTION", "text": "For an LLP incorporated after 1 October of the financial year, the due date may shift to the following year — single-sourced and unverified, so no date is asserted for that case.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Due date & period" }, "conflict_ref": null },
+    { "caveat_id": "CAV-LLP-001-04", "type": "CURRENCY", "text": "The s.34(5) figures come from a bare-Act mirror whose currency against the LLP (Amendment) Act 2021 was not checked; the parallel Form 11 conflict notes the 2021 Act may have replaced fixed fines with capped adjudicated penalties.", "src": { "file": "research/02_extracted_knowledge/llp/llp_audit.md", "section": "Penalties" }, "conflict_ref": "llp_form_8_late_filing_consequence" },
+    { "caveat_id": "CAV-LLP-001-05", "type": "OPEN_QUESTION", "text": "The Form 8 filing-fee slab is unconfirmed, so no filing cost is computed.", "src": { "file": "research/02_procedures/llp/LLP-Form-8-Statement-of-Account-Solvency.md", "section": "Payment" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Form 8 fee slab", "reason": "Unconfirmed (OQ1).", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Open questions (REQUIRES VERIFICATION)" } },
+    { "item": "Small-LLP reduced additional fee", "reason": "Claim unverified (OQ2).", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Open questions (REQUIRES VERIFICATION)" } },
+    { "item": "Revised/corrected filing route", "reason": "Not researched (OQ6).", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Corrections" } },
+    { "item": "ITR-5 consistency check", "reason": "An interaction, not an obligation of this procedure.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_8_statement_of_account_solvency.md", "section": "Interactions" } }
+  ]
+}

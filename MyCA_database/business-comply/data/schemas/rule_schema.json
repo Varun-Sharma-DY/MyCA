@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/rule_schema.json",
+  "title": "Rule (v1.1)",
+  "description": "An applicability determination. A rule decides WHETHER something applies; the obligations it outputs describe WHAT must be done. v1.1 changes (Batch 1): outputs.obligation_ids is now an array (v1.0's single obligation_id could not route sibling obligations such as GSTR-3B monthly vs QRMP); inputs are fact_ids; effective_from is nullable because most sources do not state a commencement date and inventing one is an untraced figure; added title, confidence_basis, requires_verification, caveat_ids, conflict_refs, src; exceptions gain exception_id, src and the 'applies_with_review' outcome.",
+  "type": "object",
+  "required": [
+    "rule_id", "procedure_id", "rule_version", "title", "effective_from", "priority",
+    "conditions", "inputs", "outputs", "confidence", "confidence_basis",
+    "requires_verification", "professional_review_required", "src"
+  ],
+  "properties": {
+    "rule_id": { "type": "string", "pattern": "^RULE-[A-Z0-9]+-[0-9]+-[0-9]+$" },
+    "procedure_id": { "type": "string", "pattern": "^PROC-[A-Z0-9]+-[0-9]+$" },
+    "rule_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "title": { "type": "string" },
+    "jurisdiction": {
+      "type": ["object", "null"],
+      "properties": {
+        "level": { "type": "string", "enum": ["central", "state", "state_group", "municipal"] },
+        "states": { "type": ["array", "null"], "items": { "type": "string" } }
+      }
+    },
+    "effective_from": { "type": ["string", "null"], "description": "ISO date the rule version became operative, ONLY if the source states it (with a prov id in effective_from_prov). null = in force, commencement not stated in source." },
+    "effective_from_prov": { "type": ["string", "null"] },
+    "effective_to": { "type": ["string", "null"] },
+    "effective_to_prov": { "type": ["string", "null"] },
+    "priority": { "type": "integer" },
+    "conditions": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+    "inputs": { "type": "array", "items": { "type": "string" }, "description": "fact_ids read by conditions and exceptions (validator cross-checks)." },
+    "outputs": {
+      "type": "object",
+      "required": ["obligation_ids"],
+      "properties": {
+        "obligation_ids": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Evaluation: rule fires -> each listed obligation's own trigger (if any) is then evaluated." }
+      },
+      "additionalProperties": false
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["exception_id", "condition", "resulting_outcome", "note", "src"],
+        "properties": {
+          "exception_id": { "type": "string", "pattern": "^EXC-[A-Z0-9]+-[0-9]+-[0-9]+$" },
+          "condition": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+          "resulting_outcome": {
+            "type": "string",
+            "enum": ["not_applicable", "requires_review", "applies_with_review"],
+            "description": "applies_with_review: the obligation still applies, but a named sub-determination (form, deadline, scope) needs verification — emitted in applicable_compliances with a caveat AND in requires_review."
+          },
+          "note": { "type": "string" },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" },
+          "caveat_ids": { "type": "array", "items": { "type": "string" } },
+          "conflict_refs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "dependencies": { "type": "array", "items": { "type": "string" }, "description": "rule_ids / obligation_ids / procedure_ids that must be evaluated or satisfied first." },
+    "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+    "confidence_basis": { "type": "string", "description": "Why this tier — cites the source-access evidence (see research/04_rules/README.md confidence mapping). Never upgraded by extraction." },
+    "requires_verification": { "type": "boolean" },
+    "professional_review_required": { "type": "boolean", "description": "True forces the engine output into requires_review regardless of how conditions evaluate." },
+    "src": { "$ref": "provenance_schema.json#/definitions/src" },
+    "conflict_refs": { "type": "array", "items": { "type": "string" }, "description": "conflict_id slugs of files under research/05_conflicts_and_review/conflicts/." },
+    "possible_interpretations": {
+      "type": "array",
+      "description": "Mandatory when an UNRESOLVED conflict decides applicability. Each entry is one already-logged position, never a new one.",
+      "items": {
+        "type": "object",
+        "required": ["interpretation", "source", "outcome"],
+        "properties": {
+          "interpretation": { "type": "string" },
+          "source": { "type": "string" },
+          "outcome": { "type": "string" }
+        }
+      }
+    },
+    "caveat_ids": { "type": "array", "items": { "type": "string" } }
+  }
+}

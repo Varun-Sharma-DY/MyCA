@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-TM-001",
+  "procedure": {
+    "procedure_id": "PROC-TM-001",
+    "procedure_name": "Trademark Registration Application",
+    "domain": "other",
+    "compliance_category": "Intellectual property (elective)",
+    "authority": "Controller General of Patents, Designs and Trade Marks (Trade Marks Registry)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Trademark-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/trademark_registration.md",
+      "sources_file": "research/01_raw_sources/other/trademark_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Trade Marks Act, 1999",
+        "section": "9, 11, 18, 21, 23",
+        "rule": "Trade Marks Rules, 2017 (First Schedule)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Examination-report reply period.",
+      "Expedited examination.",
+      "Fee changes after 2024–2026 amendments.",
+      "Effect of the 12-month completion provision.",
+      "India Code text of the Act."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-TM-001-01",
+      "RULE-TM-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-TM-001-TM-A",
+      "OBL-TM-001-COUNTER-STATEMENT"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-04-TRADE-IP-SECTOR",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Who may apply; Application (Form TM-A); Process and timelines; Refusal grounds; Other forms; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (IP India fee and Rules pages opened; Act via WIPO)"
+    ],
+    "confidence_mapping": "Official IP India fee schedule opened (Tier 2) -> SECONDARY_SUPPORTED for fees and the counter-statement rule (the Act is via a WIPO reproduction, not the India Code). The concession eligibility proof (Udyam/DPIIT) is secondary -> caveat.",
+    "notes": [
+      "Elective: fires only on FACT-SEEKS-TRADEMARK. There is no rule creating a deadline to file (\"Elective: no rule creating a deadline to file\").",
+      "Renewal is PROC-TM-002."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-SEEKS-TRADEMARK",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TM-OPPOSITION-NOTICE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-TM-001-01",
+      "procedure_id": "PROC-TM-001",
+      "rule_version": "1.0.0",
+      "title": "A business wanting statutory trademark protection files TM-A",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-SEEKS-TRADEMARK",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-SEEKS-TRADEMARK"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TM-001-TM-A"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Elective registration.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TM-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-TM-001-02",
+      "procedure_id": "PROC-TM-001",
+      "rule_version": "1.0.0",
+      "title": "An opposed trademark applicant files a counter-statement within 2 months",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SEEKS-TRADEMARK",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-TM-OPPOSITION-NOTICE-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-SEEKS-TRADEMARK",
+        "FACT-TM-OPPOSITION-NOTICE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TM-001-COUNTER-STATEMENT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.21.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Process and timelines"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-TM-001-TM-A",
+      "procedure_id": "PROC-TM-001",
+      "title": "File the trademark application (TM-A)",
+      "action": "Search for similar marks, choose classes, and file TM-A online (one application may cover several classes; fee per class) with a representation up to 8 cm × 8 cm and an address for service in India with a valid email. Then respond to the examination report and watch the opposition period (3 months from advertisement, extendable by 1). Registration dates back to the application date.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — elective; file before launch or marketplace listing if protection is wanted",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+          "section": "What it is"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "TM-A",
+          "form_name": "Trade mark application"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Per-class fee: concessional or standard (see calculations).",
+        "calculation_id": null
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-TM-FILINGS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Official fee/Rules pages; Act via WIPO text.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Application (Form TM-A)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TM-001-01",
+        "CAV-TM-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-TM-001-COUNTER-STATEMENT",
+      "procedure_id": "PROC-TM-001",
+      "title": "File a counter-statement to the opposition",
+      "action": "File the counter-statement after receiving a notice of opposition, then attend the hearing. Engage a trademark attorney.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-TM-OPPOSITION-NOTICE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-TM-OPPOSITION-NOTICE-DATE",
+        "offset": {
+          "months": 2
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-TM-001-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+          "section": "Process and timelines"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "The application is deemed abandoned if the counter-statement is not filed in time.",
+          "obligation_ids": [
+            "OBL-TM-001-TM-A"
+          ],
+          "prov": [
+            "NP-TM-001-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+            "section": "Process and timelines"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.21 (WIPO reproduction).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Process and timelines"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TM-001-02"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-TM-001-01",
+      "procedure_id": "PROC-TM-001",
+      "inputs": [
+        {
+          "name": "number_of_classes",
+          "source": "derived_runtime",
+          "description": "Classes in the application; fee is per class."
+        }
+      ],
+      "units": "INR",
+      "per": "application",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TM-001-01"
+      ],
+      "title": "TM-A e-filing fee — individual / startup / small enterprise (per class)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "var": "number_of_classes"
+          },
+          {
+            "const": 4500,
+            "prov": "NP-TM-001-01"
+          }
+        ]
+      },
+      "output": "tm_a_fee_concessional_inr",
+      "confidence_basis": "Official IP India fee schedule.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Application (Form TM-A)"
+      }
+    },
+    {
+      "calculation_id": "CALC-TM-001-02",
+      "procedure_id": "PROC-TM-001",
+      "inputs": [
+        {
+          "name": "number_of_classes",
+          "source": "derived_runtime",
+          "description": "Classes in the application; fee is per class."
+        }
+      ],
+      "units": "INR",
+      "per": "application",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "TM-A e-filing fee — all others (per class)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "var": "number_of_classes"
+          },
+          {
+            "const": 9000,
+            "prov": "NP-TM-001-02"
+          }
+        ]
+      },
+      "output": "tm_a_fee_standard_inr",
+      "confidence_basis": "Official IP India fee schedule.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Application (Form TM-A)"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-TM-001-01",
+      "value": 4500,
+      "unit": "INR",
+      "literal": "e-filing ₹4,500 for individual/startup/small enterprise",
+      "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+      "section": "Application (Form TM-A)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-TM-001-02",
+      "value": 9000,
+      "unit": "INR",
+      "literal": "₹9,000 for all others",
+      "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+      "section": "Application (Form TM-A)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-TM-001-03",
+      "value": 2,
+      "unit": "months",
+      "literal": "counter-statement within two months",
+      "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+      "section": "Process and timelines",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-TM-001-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The concessional ₹4,500 fee applies to individuals, startups and small enterprises; the proof (Udyam certificate or DPIIT recognition) is from a secondary source, and whether a medium enterprise qualifies is not stated. Physical filing costs ₹5,000 / ₹10,000.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Application (Form TM-A)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-TM-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "The examination-report reply period is not confirmed; missing replies can lead to abandonment. Objections, oppositions and hearings need a trademark attorney.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Physical-filing fees; TM-M/TM-O fees",
+      "reason": "Carried in caveats/action text; e-filing is modelled.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Other forms"
+      }
+    },
+    {
+      "item": "12-month completion provision",
+      "reason": "Interpretation REQUIRES VERIFICATION.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Process and timelines"
+      }
+    },
+    {
+      "item": "Examination-report reply deadline",
+      "reason": "Period not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/trademark_registration.md",
+        "section": "Process and timelines"
+      }
+    }
+  ]
+}

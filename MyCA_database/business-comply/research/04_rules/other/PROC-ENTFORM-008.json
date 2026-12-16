@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-008",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-008",
+    "procedure_name": "HUF Creation (Deed + PAN)",
+    "domain": "other",
+    "compliance_category": "Entity formation (tax identity)",
+    "authority": "Income Tax Department (PAN); personal law",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/HUF-Creation.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/huf_creation.md",
+      "sources_file": "research/01_raw_sources/other/huf_creation/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "2(31), 64(2), 171",
+        "rule": null,
+        "notification": null,
+        "successor_provision": "Income-tax Act 2025 counterparts not researched"
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Statute texts and 2025-Act counterparts.",
+      "Mandatory status of the HUF deed.",
+      "Personal-law requirements.",
+      "PAN form numbers under the Income-tax Rules 2026."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-008-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-008-DEED-PAN"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Steps; Corpus and anti-avoidance; Tax profile; Partition; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (one commentary opened)"
+    ],
+    "confidence_mapping": "A single commentary opened; no statute or ITD page -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "An HUF is not created by registration; \"creation\" here means obtaining a tax identity (deed → PAN → bank account). PAN mechanics generally are PROC-PAN-001."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-008-01",
+      "procedure_id": "PROC-ENTFORM-008",
+      "rule_version": "1.0.0",
+      "title": "Forming an HUF tax identity: deed, PAN and bank account",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PLANNED-ENTITY-TYPE",
+        "op": "equals",
+        "value": "huf"
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-008-DEED-PAN"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-PAN-001"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Single commentary.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_creation.md",
+        "section": "Steps (as reported)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-008-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-008-DEED-PAN",
+      "procedure_id": "PROC-ENTFORM-008",
+      "title": "Set up the HUF tax identity: deed, PAN (by the Karta) and bank account",
+      "action": "Execute an HUF deed naming the Karta and coparceners, date of formation and corpus source; apply for the HUF PAN (Form 49A) signed by the Karta with an affidavit listing every coparcener; open a bank account in the HUF name.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — before the HUF starts transacting",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/huf_creation.md",
+          "section": "Steps (as reported)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS",
+        "EVID-ID-ADDRESS-PROOF"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-PAN-ALLOTMENT"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Single commentary.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_creation.md",
+        "section": "Steps (as reported)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-008-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-008-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Based on one commentary: the deed's mandatory status is unverified and PAN form numbers may differ under the Income-tax Rules 2026. Income from property a member transfers out of self-acquired property is clubbed with the transferor (s.64(2)); returns are ITR-2/ITR-3; no s.87A rebate.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_creation.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Clubbing (s.64(2)), tax profile and partition",
+      "reason": "Tax computation / PROC-CLOSURE-003.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_creation.md",
+        "section": "Corpus and anti-avoidance"
+      }
+    }
+  ]
+}

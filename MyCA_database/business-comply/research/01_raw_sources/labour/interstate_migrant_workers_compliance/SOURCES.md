@@ -1,0 +1,53 @@
+# Sources — Inter-State Migrant Workers: Registration, Benefits, Records & Employer/Contractor Compliance
+
+Research date: 2026-09-15. Procedure ID: `PROC-ISMW-001` (**new** — no existing placeholder found). Cross-references `PROC-LC-001` (Labour Codes Transition) and `Contract-Labour-Compliance.md` (`PROC-CLRA-001/002`) given the close overlap between inter-state-migrant-worker engagement and contract-labour arrangements.
+
+## Tier 1–2 (Official / Primary)
+
+| # | Source | Org | URL | Notes |
+|---|---|---|---|---|
+| 1 | Inter-State Migrant Workmen (Regulation of Employment and Conditions of Service) Act, 1979 (HISTORICAL basis, subsumed into the OSH Code) | India Code | https://www.indiacode.nic.in/bitstream/123456789/13209/1/the_inter-state_migrant_workmen_regulation_of_employment_and_conditions__of_service_act_1979.pdf | Bare-Act mirror. 5-or-more-workmen contractor-registration threshold (historical); displacement allowance (50% of monthly wages or ₹75, whichever higher, one-time at recruitment); journey allowance (fare for outward/return journey, wages for journey period). |
+| 2 | Chief Labour Commissioner — Inter-State Migrant Workmen | CLC (Central Govt) | https://clc.gov.in/clc/acts-rules/inter-state-migrant-workmen | Official CLC reference page. |
+| 3 | The Inter-State Migrant Workmen (Regulation of Employment and Conditions of Service) Central Rules, 1980 | Central Govt (mirrored) | https://indiankanoon.org/doc/167189092/ | Form XIII (register of migrant workmen maintained by contractor per establishment) and Form XV (displacement-cum-outward-journey-allowance sheet). |
+| 4 | Occupational Safety, Health and Working Conditions Code, 2020 | Central Govt | Cross-referenced from `PROC-LC-001`'s and `PROC-CLRA-001/002`'s sources | Subsumes the ISMW Act, 1979 among 13 consolidated central labour laws; operationalized centrally 21 November 2025, Central Rules notified 8-9 May 2026. |
+
+## Tier 3–5 (Secondary)
+
+| # | Source | URL | Notes |
+|---|---|---|---|
+| 5 | Bhatt & Joshi Associates — Inter-State Migrant Workers: Enhanced Protections and Registration Mandates | https://bhattandjoshiassociates.com/inter-state-migrant-workers-enhanced-protections-and-registration-mandates/ | **Confirms the OSH Code raises the threshold from 5 to 10 inter-state migrant workers** (except for establishments in hazardous/life-threatening activities, where the Code's protections apply regardless of worker count — a materially important carve-out). |
+| 6 | Vidhi Centre for Legal Policy — New Labour Codes: What Changes for Interstate Migrants? | https://vidhilegalpolicy.in/blog/new-labour-codes-what-changes-for-interstate-migrants/ | Independent legal-policy-think-tank cross-check on the threshold change and the OSH Code's registration model. |
+| 7 | key4comply — Moving Across State Lines: The Real-World Guide to Migrant Worker Benefit Portability Under the New Labour Codes (Implementation Status 2026) | https://www.key4comply.com/blogposts/moving-across-state-lines-the-real-world-guide-to-migrant-worker-benefit-portability-under-the-new-labour-codes-implementation-status-2026/ | **Confirms registration is self-declaration-based via an Aadhaar-linked portal**, for establishments employing 10+ inter-state migrants — either the worker or the employer/contractor may complete registration. **A toll-free grievance helpline for ISMWs is now mandated.** **Journey allowance is payable only after 180 days of continuous service**, at least once every 12 months (a materially more specific eligibility condition than the general 1979-Act description). **New portability innovation**: ISMWs in building and construction work can access benefits from the **building-and-construction cess fund in the destination state** where employed, not only their home state — addressing a long-standing benefit-portability gap under the 1979 Act. |
+| 8 | Ministry of Labour and Employment — FAQs on Occupational Safety, Health and Working Conditions (OSH) Code, 2020 (official PDF, dated January 2026) | https://www.labour.gov.in/static/uploads/2026/01/fb8c6466d0d6a7ed581bcb2bee34694c.pdf | Official Ministry FAQ document — cited as a stronger Tier-2 cross-check on the Code's ISMW provisions, though not independently, exhaustively parsed in this pass. |
+| 9 | Corridalegal — Legal Rights of Inter-State Migrant Workers Under the OSH Code | https://corridalegal.com/legal-rights-of-inter-state-migrant-workers-under-the-osh-code/ | Cross-check on registration/benefit provisions. |
+| 10 | Zfour — Migrant Worker Compliance India 2026: What Employers Must Know | https://www.zfour.in/post/migrant-worker-compliance-india-2026-what-employers-must-know/ | Confirms employers/contractors must provide appointment letters specifying wages, nature of work, and duration, and issue identification cards to registered ISMWs. |
+
+## ⚠️ Expansion 2026-09-16 — Employer/Contractor Records, Returns & Benefits Detail (Historical Forms — OSH Code Continuity Unconfirmed)
+
+| # | Source | URL | Notes |
+|---|---|---|---|
+| 11 | Assam Labour Commissioner — The Inter-State Migrant Workmen (R.E. and Conditions of) Rules, 1981 (official state PDF) | https://labourcommissioner.assam.gov.in/sites/default/files/public_utility/the_interstate_migrant_workmen_rules_1981.pdf | Official state-hosted Rules PDF — the strongest primary citation obtained for this procedure's records/returns detail, though not independently, exhaustively parsed. |
+| 12 | India Code — Tamil Nadu Inter-State Migrant Workmen (RE&CS) Rules, 1983 (official state Rules PDF) | https://www.indiacode.nic.in/ViewFileUploaded?path=AC_TN_85_372_00019_00019_1556784208620%2Frulesindividualfile%2F&file=inter_state_migrant_workmen_regulation_of_employment_and_conditions_of_service_tn_rules_1983.pdf | Official state-hosted Rules PDF, cross-check. |
+| 13 | Meghalaya Government — The Inter-State Migrant Workmen (Regulation of Employment) and Conditions of Service Act, 1979 (official PDF) | https://invest.meghalaya.gov.in/Documents/Rules/Interstate_Migrant_Workmen_Act_%201979.pdf | Official state-government-hosted Act PDF. |
+| 14 | Kerala Labour Commissioner — FAQ under the Inter-State Migrant Workmen (RE & CS) Act | https://lc.kerala.gov.in/sites/default/files/inline-files/FAQ%20under%20the%20Inter%20State%20Migrant%20Workmen%20act_0.pdf | Official state Labour Commissioner FAQ document. |
+| 15 | GreytHR — Labour Law registers & forms modified for easier compliance | https://www.greythr.com/blog/labour-law-registers-and-forms-modified-easier-compliance/ | Confirms the ISMW Act's own **Form XIII** (register maintained by contractors/employers — a DIFFERENT Form XIII from the Contract Labour Act's own Form XIII documented in `contract_labour_compliance.md`; the two Acts independently number their own forms starting from similar points, a genuine naming collision risk MyCA must not conflate) and **Form XIV** (service certificate issued to a migrant workman on termination). |
+| 16 | Multiple cross-corroborating sources — wage registers and half-yearly return | Aggregated from search results | **Forms XIX-XXI**: wage registers with specific entries for wage periods. **Form XXIII**: a **half-yearly return**, submitted in **duplicate to the licensing officer, not later than 30 days from the close of the half year.** Registration required for contractors employing **5+ ISMWs** (historical threshold — cross-referenced to this file's own confirmed OSH Code 10-worker threshold, not re-derived). |
+
+## Search queries run
+
+1. "Inter-State Migrant Workmen Act 1979 registration licence Form displacement allowance journey allowance OSH Code 2020 2026"
+2. **[2026-09-16]** "Inter-State Migrant Workmen Act Form XIII register Form XIV wage slip Form XXII return contractor annual return 2026"
+2. "Inter-State Migrant Workmen Act OSH Code 2020 subsumed current status effective 2026 threshold 10 workers"
+3. "OSH Code 2020 inter-state migrant worker registration process employer helpline card journey allowance benefits current 2026"
+
+## Known limitations (updated 2026-09-16)
+
+- ~~Employer/contractor records and returns were not deeply researched.~~ **PARTIALLY RESOLVED 2026-09-16** — Forms XIII/XIV (registers/service certificate), XIX-XXI (wage registers), and XXIII (half-yearly return, 30 days from half-year close, to the licensing officer in duplicate) are now confirmed, drawn from official state-hosted Rules PDFs (Assam, Tamil Nadu). **These form numbers are confirmed for the historical 1979 Act framework — OSH Code-era continuity was not independently confirmed**, consistent with the same open question already flagged for Contract Labour's own Forms XII-XIX.
+- **⚠️ Naming-collision risk flagged**: the ISMW Act's own "Form XIII" is a DIFFERENT form from the Contract Labour Act's own "Form XIII" (documented in `contract_labour_compliance.md`) — both Acts independently number their forms, and MyCA must not conflate the two despite identical numbering.
+
+- **State-sphere applicability caveat applies in full** (see `PROC-LC-001`) — the OSH Code's 10-worker threshold and self-declaration Aadhaar-portal registration apply once a state notifies its own OSH Code rules; non-notified states likely continue under the historical ISMW Act 1979's 5-worker threshold and Forms XIII/XV register/allowance-sheet process via Repeal-and-Savings.
+- The exact displacement-allowance and journey-allowance FIGURES under the current OSH Code framework were **not independently, separately re-confirmed** — the ₹75-or-50%-of-wages displacement figure and the "fare for the journey" journey-allowance description are carried forward from the 1979 Act's own text as cited by source #1, and their continuity (unchanged vs. revised) under the OSH Code was not independently verified against a primary OSH Code Rules citation.
+- The building-and-construction cess-fund portability innovation (source #7) is single-sourced and not independently cross-corroborated by a second source in this pass — flagged `REQUIRES VERIFICATION`.
+- The hazardous-activity carve-out (OSH Code protections apply regardless of worker count) was confirmed by only one source (#5) — not independently cross-checked against a second source.
+- Whether Forms XIII/XV (historical register/allowance-sheet) have direct OSH Code successor forms, or have been superseded by the Aadhaar-linked self-declaration portal entirely, was **not independently reconciled**.
+- No official OSH Code (Central) Rules 2026 text specific to ISMW mechanics was independently WebFetched in this pass — the official Ministry FAQ PDF (source #8) is cited but not exhaustively parsed.

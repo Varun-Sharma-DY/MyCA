@@ -1,0 +1,811 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-010",
+  "procedure": {
+    "procedure_id": "PROC-MCA-010",
+    "procedure_name": "Company Name Change (RUN / MGT-14 / INC-24)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC), on MCA V3",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/company_name_change.md",
+      "sources_file": "research/01_raw_sources/mca/company_name_change/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "13(2)/(3)",
+        "rule": "Rules 8, 8A, 9, Companies (Incorporation) Rules, 2014",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Form INC-25's procedural role.",
+      "Current INC-24 fee.",
+      "Downstream PAN/TAN/GST amendment triggers and timelines.",
+      "Compulsory (Central-Government-directed) name change.",
+      "Whether the 40/60-day reservation extension figures are totals or extensions."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-010-01",
+      "RULE-MCA-010-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-010-RUN",
+      "OBL-MCA-010-RESERVATION-WINDOW",
+      "OBL-MCA-010-MGT14",
+      "OBL-MCA-010-INC24",
+      "OBL-MCA-010-INC28",
+      "OBL-MCA-010-DOWNSTREAM-REVIEW"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: MCA V2 note; Legal Basis; The Four-Form Sequence; End-to-End Timeline; Scope Boundary; Downstream Cross-Domain Consequences; Professional Escalation; Open Questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED. INC-28's 30-day figure is from a search extract -> REQUIRES_VERIFICATION. Downstream registration amendments are not researched and are a named escalation item -> PROFESSIONAL_REVIEW.",
+    "notes": [
+      "Voluntary procedure: every rule is gated on FACT-NAME-CHANGE-INTENDED, and each step fires once its anchoring event date is recorded.",
+      "Name availability (Rule 8/8A) checks need an existing-name and trademark database; the source classes them as PROFESSIONAL JUDGMENT / MUST COME FROM OFFICIAL RECORDS, so they are not encoded as conditions."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NAME-CHANGE-INTENDED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RUN-APPROVAL-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-NAME-CHANGE-SR-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-NAME-CHANGE-APPROVAL-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-010-01",
+      "procedure_id": "PROC-MCA-010",
+      "rule_version": "1.0.0",
+      "title": "A company changing its name: RUN, MGT-14 and INC-24 within the reservation window",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-NAME-CHANGE-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-NAME-CHANGE-INTENDED",
+        "FACT-RUN-APPROVAL-DATE",
+        "FACT-NAME-CHANGE-SR-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-010-RUN",
+          "OBL-MCA-010-RESERVATION-WINDOW",
+          "OBL-MCA-010-MGT14",
+          "OBL-MCA-010-INC24"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "RUN/MGT-14/INC-24 sequence well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-04"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-010-02",
+      "procedure_id": "PROC-MCA-010",
+      "rule_version": "1.0.0",
+      "title": "After the name-change approval order: INC-28 and downstream updates",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-NAME-CHANGE-INTENDED",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NAME-CHANGE-APPROVAL-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-NAME-CHANGE-INTENDED",
+        "FACT-NAME-CHANGE-APPROVAL-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-010-INC28",
+          "OBL-MCA-010-DOWNSTREAM-REVIEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "INC-28 timing from a search extract.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-010-RUN",
+      "procedure_id": "PROC-MCA-010",
+      "title": "Reserve the new name (RUN)",
+      "action": "After a board meeting authorising the change, file RUN with 1–2 proposed names (₹1,000 non-refundable fee). Approval or rejection takes 1–3 working days.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "First step of the sequence",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+          "section": "The Four-Form Sequence"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RUN",
+          "form_name": "Reserve Unique Name"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "RUN fee.",
+        "calculation_id": "CALC-MCA-010-01"
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "RUN fee/timeline well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-010-RESERVATION-WINDOW",
+      "procedure_id": "PROC-MCA-010",
+      "title": "Name reservation lapses 20 days after RUN approval",
+      "action": "Complete the MGT-14 and INC-24 steps within the 20-day reservation window, extend the reservation before expiry, or re-reserve the name.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RUN-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-RUN-APPROVAL-DATE",
+        "offset": {
+          "days": 20
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-010-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+          "section": "The Four-Form Sequence"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "name_reservation_lapse",
+          "description": "The reserved name lapses; the name must be re-reserved.",
+          "obligation_ids": [
+            "OBL-MCA-010-RUN"
+          ],
+          "prov": [
+            "NP-MCA-010-01"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-MCA-010-03"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "20-day validity well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-010-MGT14",
+      "procedure_id": "PROC-MCA-010",
+      "title": "File MGT-14 for the name-change special resolution",
+      "action": "File MGT-14 with the certified special resolution, notice, explanatory statement and altered MOA/AOA.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-NAME-CHANGE-SR-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-NAME-CHANGE-SR-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-010-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+          "section": "The Four-Form Sequence"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MGT-14",
+          "form_name": "Form MGT-14"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION",
+        "EVID-ALTERED-MOA-AOA"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "MGT-14 30-day timeline well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-010-INC24",
+      "procedure_id": "PROC-MCA-010",
+      "title": "Apply for approval of the name change (INC-24)",
+      "action": "File INC-24 after RUN approval and MGT-14, within the name reservation window. On approval, the ROC issues a fresh Certificate of Incorporation.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RUN-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-RUN-APPROVAL-DATE",
+        "offset": {
+          "days": 20
+        },
+        "stated_result": "Within the 20-day RUN reservation window",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-010-01"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+          "section": "WHAT IF SOMETHING GOES WRONG"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "INC-24",
+          "form_name": "Form INC-24"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-COI"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Sequence well corroborated; INC-24 fee not confirmed.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-02",
+        "CAV-MCA-010-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-010-INC28",
+      "procedure_id": "PROC-MCA-010",
+      "title": "File the name-change approval order (INC-28)",
+      "action": "File INC-28 with the approval order.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-NAME-CHANGE-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-NAME-CHANGE-APPROVAL-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-010-04"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "INC-28",
+          "form_name": "Form INC-28"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Search extract only.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-010-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-010-DOWNSTREAM-REVIEW",
+      "procedure_id": "PROC-MCA-010",
+      "title": "Update registrations that carry the old name",
+      "action": "After the fresh Certificate of Incorporation, coordinate amendments of PAN, TAN, GST registration, bank, FSSAI, IEC and Udyam records, update the name display on premises and letterheads, and update the MOA/AOA name clause. Sequence and timelines are not established in the source.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-NAME-CHANGE-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Downstream amendment coordination is a named professional-escalation item; not researched.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "Downstream Cross-Domain Consequences"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-010-01",
+      "procedure_id": "PROC-MCA-010",
+      "inputs": [],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "RUN reservation fee",
+      "expression": {
+        "const": 1000,
+        "prov": "NP-MCA-010-03"
+      },
+      "output": "run_fee_inr",
+      "confidence_basis": "Non-refundable fee well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      }
+    }
+  ],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-ALTERED-MOA-AOA",
+      "obligation_ids": [
+        "OBL-MCA-010-MGT14"
+      ],
+      "why_required": "MGT-14 attaches the altered MOA/AOA reflecting the new name.",
+      "when_required": "At MGT-14 filing.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "The Four-Form Sequence"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-010-01",
+      "value": 20,
+      "unit": "days",
+      "literal": "20-day reservation validity",
+      "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+      "section": "The Four-Form Sequence",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-010-02",
+      "value": 30,
+      "unit": "days",
+      "literal": "Within 30 days of the resolution",
+      "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+      "section": "The Four-Form Sequence",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-010-03",
+      "value": 1000,
+      "unit": "INR",
+      "literal": "₹1,000 non-refundable fee",
+      "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+      "section": "The Four-Form Sequence",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-010-04",
+      "value": 30,
+      "unit": "days",
+      "literal": "within 30 days (search extract)",
+      "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-010-01",
+      "type": "OPEN_QUESTION",
+      "text": "Late MGT-14 filing attracts an additional fee (standard MCA slabs, not re-verified for this form).",
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-010-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The INC-28 30-day window comes from a search extract; INC-25's role and the INC-24 fee are unresolved.",
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-010-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Reservation can be extended for a fee before expiry, but whether the reported 40/60-day figures are total validity or extension is ambiguous.",
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-010-04",
+      "type": "OPEN_QUESTION",
+      "text": "RUN can be rejected for resemblance to existing names, prohibited or regulated words, or a registered trademark used without consent; the availability check needs professional/official-record input.",
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Rule 8/8A name-availability and prohibited-name tests",
+      "reason": "Need an existing-name/trademark database (PROFESSIONAL JUDGMENT / MUST COME FROM OFFICIAL RECORDS).",
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Data Source Mapping"
+      }
+    },
+    {
+      "item": "Released name cannot be reused for 3 years",
+      "reason": "Search extract; concerns other companies' reuse, not an obligation of this company.",
+      "src": {
+        "file": "research/02_procedures/mca/Company-Name-Change-RUN-INC-24.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Compulsory (Central-Government-directed) name change",
+      "reason": "Out of the source's voluntary-process scope.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/company_name_change.md",
+        "section": "Scope Boundary"
+      }
+    }
+  ]
+}

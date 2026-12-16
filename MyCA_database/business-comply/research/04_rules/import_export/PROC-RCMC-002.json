@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-RCMC-002",
+  "procedure": {
+    "procedure_id": "PROC-RCMC-002",
+    "procedure_name": "RCMC Renewal",
+    "domain": "import_export",
+    "compliance_category": "Export promotion registration maintenance",
+    "authority": "Registering Authority (EPC/Commodity Board) under DGFT",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/import_export/RCMC-Renewal.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+      "sources_file": "research/01_raw_sources/import_export/rcmc_renewal/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Foreign Trade Policy 2023",
+        "section": "para 2.57",
+        "rule": "Handbook of Procedures 2023 paras 2.79–2.85; DGFT e-RCMC guide v4.0",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Renewal fee and any late fee.",
+      "Validity end-date arithmetic.",
+      "Consequence of using an expired RCMC.",
+      "EPC-specific renewal documents."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-RCMC-002-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-RCMC-002-VALIDITY-END",
+      "OBL-RCMC-002-RENEWAL"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Validity cycle; Portal procedure (v4.0); Related actions; Consequences; Interactions; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (HBP 2023, FTP 2023 and DGFT guides opened)"
+    ],
+    "confidence_mapping": "DGFT policy/procedure/user-guide text opened -> SUPPORTED_PRIMARY. Expiry is taken from the certificate (mid-year arithmetic open). The \"expired RCMC blocks FTP applications\" point is an inference in the research -> SECONDARY_SUPPORTED consequence.",
+    "notes": [
+      "Change intimation (HBP 2.82) is encoded in PROC-RCMC-001; not duplicated."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-RCMC-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-SEEKS-FTP-BENEFITS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RCMC-EXPIRY-DATE",
+      "mandatory": true,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-RCMC-002-01",
+      "procedure_id": "PROC-RCMC-002",
+      "rule_version": "1.0.0",
+      "title": "An RCMC holder still seeking FTP benefits tracks validity and renews after expiry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-RCMC-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-SEEKS-FTP-BENEFITS",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-RCMC-HELD",
+        "FACT-SEEKS-FTP-BENEFITS",
+        "FACT-RCMC-EXPIRY-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RCMC-002-VALIDITY-END",
+          "OBL-RCMC-002-RENEWAL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-RCMC-001",
+        "PROC-IEC-002"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.81; e-RCMC guide.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+        "section": "Validity cycle (current) [1][2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-RCMC-002-VALIDITY-END",
+      "procedure_id": "PROC-RCMC-002",
+      "title": "RCMC validity ends — FTP benefit applications need a valid RCMC",
+      "action": "The RCMC is valid for five financial years ending 31 March from the licensing year of issue. Plan any FTP benefit applications around the validity end date.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RCMC-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-RCMC-EXPIRY-DATE",
+        "offset": {
+          "days": 0
+        },
+        "stated_result": "Validity end date shown on the certificate (31 March of the fifth licensing year)",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RCMC-002-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+          "section": "Validity cycle (current) [1][2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "FTP requires a valid RCMC for authorisations/benefits; the research infers an expired RCMC blocks such applications until renewal (not stated in the opened text).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.81.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+        "section": "Validity cycle (current) [1][2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-RCMC-002-RENEWAL",
+      "procedure_id": "PROC-RCMC-002",
+      "title": "Renew the RCMC on the DGFT portal once it has expired",
+      "action": "Services > e-RCMC > Renewal of RCMC: select the expired RCMC (details pre-populated), confirm the IEC profile is updated (PROC-IEC-002), update EPC, product and certification details, attach documents, sign and pay. Early renewal is not available.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "RENEWAL_WINDOW",
+        "anchor": "FACT-RCMC-EXPIRY-DATE",
+        "offset": null,
+        "stated_result": "Opens only after expiry; no closing date stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+          "section": "Validity cycle (current) [1][2]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "DGFT-E-RCMC-RENEWAL",
+          "form_name": "e-RCMC renewal application"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-RCMC"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Portal guide v4.0 and v1.0 agree renewal is only for expired certificates.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+        "section": "Portal procedure (v4.0) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-RCMC-002-01",
+      "value": 5,
+      "unit": "years",
+      "literal": "five (financial) years ending 31 March",
+      "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+      "section": "Validity cycle (current) [1][2]",
+      "compare": "literal_only"
+    }
+  ],
+  "caveats": [],
+  "not_converted": [
+    {
+      "item": "Renewal fee / late fee and gap-period treatment",
+      "reason": "Not stated in opened documents.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/rcmc_renewal.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    }
+  ]
+}

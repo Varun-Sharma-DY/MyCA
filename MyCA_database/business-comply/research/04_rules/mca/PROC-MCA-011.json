@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-011",
+  "procedure": {
+    "procedure_id": "PROC-MCA-011",
+    "procedure_name": "MOA/AOA Alteration (Objects Clause & Articles)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/MOA-AOA-Alteration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+      "sources_file": "research/01_raw_sources/mca/moa_aoa_alteration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "13(1), 14, 117",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Dissenting-shareholder exit mechanics for objects change with unspent prospectus money.",
+      "AOA entrenchment (s.5(4)) alteration mechanics.",
+      "MGT-14 fee structure.",
+      "Approving authority wording for public→private conversion.",
+      "Stamp duty on alteration (state-specific)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-011-01",
+      "RULE-MCA-011-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-011-MGT14-OBJECTS",
+      "OBL-MCA-011-MGT14-AOA"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Scope note and Expansion 2026-09-20",
+      "extracted: Scope Boundary; Legal Basis; Object-Clause Alteration — Section 13(1); AOA Alteration — Section 14; Dependencies; Professional Escalation; Open Questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' (incl. a Tier-3 ICSI note) -> SECONDARY_SUPPORTED. Conversions, entrenched articles and objects changes with unspent prospectus money are named escalation items -> requires_review exceptions.",
+    "notes": [
+      "Name, registered-office and capital clauses are routed to PROC-MCA-010, PROC-MCA-009 and PROC-MCA-012, as the procedure's scope note directs."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-OBJECTS-ALTERATION-SR-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-AOA-ALTERATION-SR-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-AOA-ALTERATION-KIND",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-HAS-UNSPENT-PROSPECTUS-FUNDS",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-011-01",
+      "procedure_id": "PROC-MCA-011",
+      "rule_version": "1.0.0",
+      "title": "A company altering its objects clause files MGT-14 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-OBJECTS-ALTERATION-SR-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-OBJECTS-ALTERATION-SR-DATE",
+        "FACT-HAS-UNSPENT-PROSPECTUS-FUNDS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-011-MGT14-OBJECTS"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-011-01",
+          "condition": {
+            "fact": "FACT-HAS-UNSPENT-PROSPECTUS-FUNDS",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Objects cannot be varied without a special resolution AND an exit opportunity for dissenting shareholders; mechanics not read.",
+          "src": {
+            "file": "research/02_procedures/mca/MOA-AOA-Alteration.md",
+            "section": "Expansion 2026-09-20"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.13(1) special resolution; MGT-14 within 30 days.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+        "section": "Object-Clause Alteration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-011-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-011-02",
+      "procedure_id": "PROC-MCA-011",
+      "rule_version": "1.0.0",
+      "title": "A company altering its Articles files MGT-14 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-AOA-ALTERATION-SR-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-AOA-ALTERATION-SR-DATE",
+        "FACT-AOA-ALTERATION-KIND"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-011-MGT14-AOA"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-011-02",
+          "condition": {
+            "fact": "FACT-AOA-ALTERATION-KIND",
+            "op": "in",
+            "value": [
+              "private_to_public_conversion",
+              "public_to_private_conversion",
+              "entrenched_provision"
+            ]
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Conversions need prior approval and a separate 15-day filing; entrenched provisions need more than an ordinary special resolution. Both are professional-escalation items.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+            "section": "Professional Escalation"
+          },
+          "caveat_ids": [
+            "CAV-MCA-011-03"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.14 special resolution; MGT-14 within 30 days.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+        "section": "AOA Alteration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-011-MGT14-OBJECTS",
+      "procedure_id": "PROC-MCA-011",
+      "title": "File MGT-14 for the objects-clause alteration",
+      "action": "File MGT-14 with the certified special resolution, notice, explanatory statement and altered MOA. The alteration takes effect only when the ROC registers and certifies it — track that registration.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-OBJECTS-ALTERATION-SR-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-OBJECTS-ALTERATION-SR-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-011-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+          "section": "Object-Clause Alteration"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MGT-14",
+          "form_name": "Form MGT-14"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION",
+        "EVID-ALTERED-MOA-AOA"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Special resolution + constitutive registration well corroborated (incl. ICSI).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+        "section": "Object-Clause Alteration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-011-01",
+        "CAV-MCA-011-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-011-MGT14-AOA",
+      "procedure_id": "PROC-MCA-011",
+      "title": "File MGT-14 for the Articles alteration",
+      "action": "File MGT-14 with the certified special resolution and altered AOA.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-AOA-ALTERATION-SR-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-AOA-ALTERATION-SR-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-011-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+          "section": "AOA Alteration"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MGT-14",
+          "form_name": "Form MGT-14"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION",
+        "EVID-ALTERED-MOA-AOA"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.14 special resolution + MGT-14 corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+        "section": "AOA Alteration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-011-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-011-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "Filed via MGT-14 within 30 days of the special resolution",
+      "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+      "section": "Object-Clause Alteration",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-011-02",
+      "value": 30,
+      "unit": "days",
+      "literal": "Also filed via MGT-14 within 30 days",
+      "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+      "section": "AOA Alteration",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-011-01",
+      "type": "OPEN_QUESTION",
+      "text": "Late MGT-14 filing attracts an additional fee (standard MCA slabs, not re-verified for this form).",
+      "src": {
+        "file": "research/02_procedures/mca/MOA-AOA-Alteration.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-011-02",
+      "type": "OPEN_QUESTION",
+      "text": "An objects-clause alteration has no legal effect until the ROC registers and certifies it (the Registrar is reported to register within 30 days of receiving the resolution). Filing MGT-14 alone does not complete it; confirm registration from official records.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/moa_aoa_alteration.md",
+        "section": "Object-Clause Alteration"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-011-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Class conversion needs Central Government (private→public) or Tribunal/Regional Director (public→private) approval — the approving authority is flagged REQUIRES VERIFICATION — then filing within 15 days of the order (INC-27 per search extract). Entrenchment mechanics are unresearched.",
+      "src": {
+        "file": "research/02_procedures/mca/MOA-AOA-Alteration.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Class-conversion approval filing (15 days of approval order; INC-27)",
+      "reason": "Approving authority REQUIRES VERIFICATION; routed to review via the exception.",
+      "src": {
+        "file": "research/02_procedures/mca/MOA-AOA-Alteration.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Stamp duty on MOA/AOA alteration",
+      "reason": "State-specific; not researched.",
+      "src": {
+        "file": "research/02_procedures/mca/MOA-AOA-Alteration.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

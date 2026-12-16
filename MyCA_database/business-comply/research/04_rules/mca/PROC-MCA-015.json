@@ -1,0 +1,1209 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-015",
+  "procedure": {
+    "procedure_id": "PROC-MCA-015",
+    "procedure_name": "Board Meetings, General Meetings, Notices, Quorum & Minutes",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) — governance obligations, largely non-filing",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+      "sources_file": "research/01_raw_sources/mca/board_general_meetings/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "96, 99, 101, 103, 117, 118, 173, 174, 179",
+        "rule": "Rule 24, Companies (Management and Administration) Rules, 2014; Rule 8, Companies (Meetings of Board and its Powers) Rules, 2014",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Secretarial Standards SS-1 / SS-2 (mandatory, unresearched in depth).",
+      "Public-company quorum bands (s.103).",
+      "Which resolutions need MGT-14 and the private-company exemption.",
+      "EGM mechanics (s.100).",
+      "VC participation rules; status of MCA General Circular 03/2025 as of Sept 2026.",
+      "Current meeting/minute default penalties."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-015-01",
+      "RULE-MCA-015-02",
+      "RULE-MCA-015-03",
+      "RULE-MCA-015-04",
+      "RULE-MCA-015-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-015-AGM",
+      "OBL-MCA-015-BOARD-MEETINGS",
+      "OBL-MCA-015-BOARD-MEETINGS-RELAXED",
+      "OBL-MCA-015-MINUTES",
+      "OBL-MCA-015-MGT14"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. SS-1/SS-2 warning and Expansion 2026-09-20 (AGM findings; board resolution findings)",
+      "extracted: Governance obligation note; Legal Basis; Board Meetings — Frequency; General Meetings — AGM Timing; Quorum; Minutes — Section 118; SS-1/SS-2 gap; Dependencies; Professional Escalation; Open Questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' (incl. Taxmann) -> SECONDARY_SUPPORTED for s.96/s.173/s.118 timing. MGT-14 penalty figures are reported with an 'enhanced penalties under certain amendments — unclear' qualifier -> REQUIRES_VERIFICATION. Which resolutions need MGT-14 is a named professional-judgment item.",
+    "notes": [
+      "The first AGM (9 months after the first financial year) is owned by PROC-MCA-018 (OBL-MCA-018-FIRST-AGM). This record covers subsequent AGMs only, via CTX-FY-END date_after FACT-FIRST-FY-END (a fact-to-fact comparison, no derived fact).",
+      "Resolutions with a dedicated MGT-14 obligation (name change PROC-MCA-010; MOA/AOA alteration PROC-MCA-011) are excluded from the generic MGT-14 obligation here by fact design (FACT-OTHER-S117-RESOLUTION-DATE).",
+      "DIR-8/MBP-1 disclosures at the first board meeting of each FY are owned by PROC-MCA-008.",
+      "The AGM date feeds AOC-4 (PROC-MCA-001) and MGT-7/7A (PROC-MCA-002) through FACT-AGM-DATE."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": true,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-FIRST-FY-END",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-COMPANY-STATUS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DIRECTOR-COUNT",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LAST-BOARD-MEETING-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-OTHER-S117-RESOLUTION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-015-01",
+      "procedure_id": "PROC-MCA-015",
+      "rule_version": "1.0.0",
+      "title": "A company other than an OPC holds each AGM (after the first) within 6 months of FY end",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "opc"
+              }
+            ]
+          },
+          {
+            "fact": "CTX-FY-END",
+            "op": "date_after",
+            "value": {
+              "fact": "FACT-FIRST-FY-END"
+            }
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "CTX-FY-END",
+        "FACT-FIRST-FY-END"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-015-AGM"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-018"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.96: OPCs exempt; first AGM owned by PROC-MCA-018.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "General Meetings — AGM Timing"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-015-02",
+      "procedure_id": "PROC-MCA-015",
+      "rule_version": "1.0.0",
+      "title": "A company (not OPC/small/dormant) holds 4 board meetings a year, at most 120 days apart",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "op": "OR",
+                "children": [
+                  {
+                    "fact": "FACT-ENTITY-TYPE",
+                    "op": "equals",
+                    "value": "opc"
+                  },
+                  {
+                    "ref": "PRED-SMALL-COMPANY"
+                  },
+                  {
+                    "fact": "FACT-COMPANY-STATUS",
+                    "op": "equals",
+                    "value": "dormant"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-PAID-UP-CAPITAL",
+        "FACT-TURNOVER",
+        "FACT-COMPANY-STATUS",
+        "FACT-LAST-BOARD-MEETING-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-015-BOARD-MEETINGS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.173(1).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Board Meetings — Frequency"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-015-03",
+      "procedure_id": "PROC-MCA-015",
+      "rule_version": "1.0.0",
+      "title": "An OPC, small or dormant company holds one board meeting in each calendar half-year",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "opc"
+              },
+              {
+                "ref": "PRED-SMALL-COMPANY"
+              },
+              {
+                "fact": "FACT-COMPANY-STATUS",
+                "op": "equals",
+                "value": "dormant"
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-PAID-UP-CAPITAL",
+        "FACT-TURNOVER",
+        "FACT-COMPANY-STATUS",
+        "FACT-DIRECTOR-COUNT"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-015-BOARD-MEETINGS-RELAXED"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-015-01",
+          "condition": {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "opc"
+              },
+              {
+                "fact": "FACT-DIRECTOR-COUNT",
+                "op": "equals",
+                "value": 1,
+                "prov": "NP-MCA-015-08"
+              }
+            ]
+          },
+          "resulting_outcome": "requires_review",
+          "note": "An OPC with only one director is outside the s.173(5) framework entirely; the source does not say what applies instead.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+            "section": "Board Meetings — Frequency"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.173(5).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Board Meetings — Frequency"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-015-04",
+      "procedure_id": "PROC-MCA-015",
+      "rule_version": "1.0.0",
+      "title": "Every company enters minutes of each meeting within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-015-MINUTES"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.118.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Minutes — Section 118"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-015-05",
+      "procedure_id": "PROC-MCA-015",
+      "rule_version": "1.0.0",
+      "title": "A company that passes a special or other s.117(3) resolution files MGT-14 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-OTHER-S117-RESOLUTION-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-OTHER-S117-RESOLUTION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-015-MGT14"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Resolution list/exemptions unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-015-AGM",
+      "procedure_id": "PROC-MCA-015",
+      "title": "Hold the Annual General Meeting",
+      "action": "Hold the AGM within 6 months of the financial year-end and no more than 15 months after the previous AGM, on a working day (not a National Holiday) between 9 a.m. and 6 p.m., at the registered office or a specified place. Give at least 21 clear days' written/electronic notice to members, legal representatives, auditors and directors (shorter notice needs 95% member consent). Record the AGM date — it sets the AOC-4 and MGT-7/7A deadlines.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 6
+        },
+        "stated_result": null,
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-015-01",
+          "NP-MCA-015-02",
+          "NP-MCA-015-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+          "section": "General Meetings — AGM Timing"
+        },
+        "note": "The 15-month gap between AGMs is an additional limit not computed here; the Registrar may extend by up to 3 months for special reasons."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-MINUTES-BOOK"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-015-AGM-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-015-04"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.99: fine up to ₹1 lakh on the company and on each officer in default.",
+          "src": {
+            "file": "research/02_procedures/mca/Board-General-Meetings.md",
+            "section": "Expansion 2026-09-20"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-015-AGM-2",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-015-05"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.99: continuing default — up to ₹5,000 per day.",
+          "src": {
+            "file": "research/02_procedures/mca/Board-General-Meetings.md",
+            "section": "Expansion 2026-09-20"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.96 timing well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "General Meetings — AGM Timing"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-02",
+        "CAV-MCA-015-01",
+        "CAV-MCA-015-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-015-BOARD-MEETINGS",
+      "procedure_id": "PROC-MCA-015",
+      "title": "Hold board meetings — at least 4 a year, no more than 120 days apart",
+      "action": "Hold the next board meeting within 120 days of the last one (at least 4 a year), with at least 7 days' written notice to every director and a quorum of one-third of total strength or 2 directors, whichever is higher.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-LAST-BOARD-MEETING-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "QUARTERLY",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-LAST-BOARD-MEETING-DATE",
+        "offset": {
+          "days": 120
+        },
+        "stated_result": "Next meeting within 120 days of the previous one",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-015-06"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+          "section": "Board Meetings — Frequency"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-MINUTES-BOOK"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.173 frequency well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Board Meetings — Frequency"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-015-BOARD-MEETINGS-RELAXED",
+      "procedure_id": "PROC-MCA-015",
+      "title": "Hold board meetings — one in each half of the calendar year (OPC / small / dormant)",
+      "action": "Hold at least one board meeting in each half of the calendar year, with a gap of not less than 90 days between the two, with 7 days' written notice to every director.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "opc",
+        "private_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "One meeting in each calendar half-year, at least 90 days apart",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-015-07"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+          "section": "Board Meetings — Frequency"
+        },
+        "note": "Two half-year windows; no single due date is computed."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-MINUTES-BOOK"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.173(5) relaxation well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Board Meetings — Frequency"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-015-MINUTES",
+      "procedure_id": "PROC-MCA-015",
+      "title": "Enter minutes of every meeting within 30 days",
+      "action": "Enter the minutes of every board and general meeting in the minutes book within 30 days of the meeting.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Within 30 days of each meeting",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-015-09"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+          "section": "Minutes — Section 118"
+        },
+        "note": "Applies per meeting; no single meeting date is modelled."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MINUTES-BOOK"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.118 30-day rule well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Minutes — Section 118"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-015-MGT14",
+      "procedure_id": "PROC-MCA-015",
+      "title": "File MGT-14 for a special or other s.117(3) resolution",
+      "action": "File MGT-14 with the resolution and explanatory statement — for special resolutions, resolutions requiring a special majority agreed by all members, auditor appointment/variation resolutions, class resolutions, s.180 resolutions, voluntary winding-up and s.179(3) board resolutions (subject to exemptions).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-OTHER-S117-RESOLUTION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-OTHER-S117-RESOLUTION-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-015-10"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Board-General-Meetings.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MGT-14",
+          "form_name": "Form MGT-14",
+          "note": "Revised 21 Jan 2023."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-015-MGT14-1",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-015-01",
+          "amount_min": null,
+          "amount_max": 200000,
+          "prov": [
+            "NP-MCA-015-11",
+            "NP-MCA-015-12",
+            "NP-MCA-015-13"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-015-03"
+          ],
+          "type": "penalty",
+          "description": "Company: ₹10,000 + ₹100/day, up to ₹2,00,000 (as reported).",
+          "src": {
+            "file": "research/02_procedures/mca/Board-General-Meetings.md",
+            "section": "Expansion 2026-09-20"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-015-MGT14-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": "CALC-MCA-015-02",
+          "amount_min": null,
+          "amount_max": 50000,
+          "prov": [
+            "NP-MCA-015-14",
+            "NP-MCA-015-12",
+            "NP-MCA-015-15"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-015-03"
+          ],
+          "type": "penalty",
+          "description": "Each officer in default: ₹10,000 + ₹100/day, up to ₹50,000 (as reported).",
+          "src": {
+            "file": "research/02_procedures/mca/Board-General-Meetings.md",
+            "section": "Expansion 2026-09-20"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "30-day window corroborated; resolution list and exemptions unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-03"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-015-01",
+      "procedure_id": "PROC-MCA-015",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days past the 30-day deadline."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-03"
+      ],
+      "title": "MGT-14 late-filing penalty — company (as reported)",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "const": 10000,
+                "prov": "NP-MCA-015-11"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "var": "days_late"
+                  },
+                  {
+                    "const": 100,
+                    "prov": "NP-MCA-015-12"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "const": 200000,
+            "prov": "NP-MCA-015-13"
+          }
+        ]
+      },
+      "output": "mgt14_penalty_company_inr",
+      "confidence_basis": "Reported with an unclear enhancement qualifier.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "calculation_id": "CALC-MCA-015-02",
+      "procedure_id": "PROC-MCA-015",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days past the 30-day deadline."
+        }
+      ],
+      "units": "INR",
+      "per": "officer_in_default",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-015-03"
+      ],
+      "title": "MGT-14 late-filing penalty — each officer in default (as reported)",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "add",
+            "args": [
+              {
+                "const": 10000,
+                "prov": "NP-MCA-015-14"
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "var": "days_late"
+                  },
+                  {
+                    "const": 100,
+                    "prov": "NP-MCA-015-12"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "const": 50000,
+            "prov": "NP-MCA-015-15"
+          }
+        ]
+      },
+      "output": "mgt14_penalty_officer_inr",
+      "confidence_basis": "Reported with an unclear enhancement qualifier.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-015-01",
+      "value": 6,
+      "unit": "months",
+      "literal": "Within 6 months of financial year-end",
+      "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+      "section": "General Meetings — AGM Timing",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-02",
+      "value": 15,
+      "unit": "months",
+      "literal": "gap between AGMs ≤15 months",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-03",
+      "value": 3,
+      "unit": "months",
+      "literal": "by up to 3 months",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-04",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "fine up to ₹1 lakh on company and each officer in default",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-05",
+      "value": 5000,
+      "unit": "per_day_INR",
+      "literal": "up to ₹5,000/day continuing",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-06",
+      "value": 120,
+      "unit": "days",
+      "literal": "maximum 120-day gap",
+      "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+      "section": "Board Meetings — Frequency",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-07",
+      "value": 90,
+      "unit": "days",
+      "literal": "gap of not less than 90 days",
+      "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+      "section": "Board Meetings — Frequency",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-08",
+      "value": 1,
+      "unit": "count",
+      "literal": "OPC with only one director",
+      "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+      "section": "Board Meetings — Frequency",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-MCA-015-09",
+      "value": 30,
+      "unit": "days",
+      "literal": "entered in the minutes book within 30 days",
+      "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+      "section": "Minutes — Section 118",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-10",
+      "value": 30,
+      "unit": "days",
+      "literal": "file within 30 days of passing",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-11",
+      "value": 10000,
+      "unit": "INR",
+      "literal": "company ₹10,000",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-12",
+      "value": 100,
+      "unit": "per_day_INR",
+      "literal": "₹100/day",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-13",
+      "value": 200000,
+      "unit": "INR",
+      "literal": "up to ₹2,00,000",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-14",
+      "value": 10000,
+      "unit": "INR",
+      "literal": "officer ₹10,000",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-015-15",
+      "value": 50000,
+      "unit": "INR",
+      "literal": "up to ₹50,000",
+      "file": "research/02_procedures/mca/Board-General-Meetings.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-015-01",
+      "type": "OPEN_QUESTION",
+      "text": "Secretarial Standards SS-1/SS-2 (statutory force under s.118(10); revised effective 1 Apr 2024) add mandatory procedure beyond the Act — e.g. agenda with papers at least 7 days before a board meeting, draft minutes within 15 days, +2 days notice by post. They were only partly researched; meeting compliance built on this record alone is incomplete.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "⚠️ Secretarial Standards SS-1 and SS-2"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-015-02",
+      "type": "OPEN_QUESTION",
+      "text": "The Registrar may extend an AGM (other than the first) by up to 3 months for special reasons. AGMs/EGMs by VC/OAVM were permitted by MCA General Circular 03/2025 (not opened); status as of Sept 2026 to be re-checked. The pending Corporate Laws (Amendment) Bill 2026 is not law.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-015-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Which resolutions need MGT-14 (s.117(3)/s.179(3)) and the private-company exemption for board resolutions are unresolved; the penalty figures are reported with an \"enhanced penalties under certain amendments — unclear\" qualifier.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-015-04",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Public-company general-meeting quorum bands (commonly cited 5/15/30 members) are not re-confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Quorum"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Board-meeting-only powers under s.179(3) / Rule 8 (calls, buy-back, securities, borrowing, investment, Board's report, etc.)",
+      "reason": "A list of matters to route through board meetings; the list is not exhaustive in the opened source. Carried in the MGT-14 action text.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Section 8 circulation relief (GSR 466(E)); private-company MGT-14 exemptions",
+      "reason": "Conditions/current status REQUIRES VERIFICATION.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "EGM requisition (s.100), Tribunal-directed AGM (s.97), VC restrictions",
+      "reason": "Unresearched / professional escalation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/board_general_meetings.md",
+        "section": "Open Questions"
+      }
+    },
+    {
+      "item": "14-day notice rule for section 8 companies",
+      "reason": "Single reproduction claim marked 'unverified, not used' in the source.",
+      "src": {
+        "file": "research/02_procedures/mca/Board-General-Meetings.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

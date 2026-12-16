@@ -1,0 +1,740 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-FCRA-001",
+  "procedure": {
+    "procedure_id": "PROC-FCRA-001",
+    "procedure_name": "FCRA Registration / Prior Permission",
+    "domain": "other",
+    "compliance_category": "Foreign contribution regulation",
+    "authority": "Ministry of Home Affairs (FCRA)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/FCRA-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/fcra_registration.md",
+      "sources_file": "research/01_raw_sources/other/fcra_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Foreign Contribution (Regulation) Act, 2010 (amended 2016, 2018, 2020)",
+        "section": "3, 11, 12, 14, 15, 17",
+        "rule": "FCRA Rules 2011 as amended (incl. 2022, 2024–25, 2026)",
+        "notification": "FCRA (Amendment) Rules 2026, notified 22 Jun 2026",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Act/Rules text.",
+      "First-registration expenditure test.",
+      "Current form numbers and fees.",
+      "Renewal timing.",
+      "FC-6F deadline computation.",
+      "Bill 2026 status."
+    ],
+    "conflict_refs": [
+      "fcra_form_numbers_and_eligibility_figures"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-FCRA-001-01",
+      "RULE-FCRA-001-02",
+      "RULE-FCRA-001-03",
+      "RULE-FCRA-001-04"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-FCRA-001-REGISTRATION-OR-PERMISSION",
+      "OBL-FCRA-001-ACCOUNT-AND-USE",
+      "OBL-FCRA-001-RENEWAL",
+      "OBL-FCRA-001-FC-6F"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Purpose and legal basis; What counts as foreign contribution; Who cannot receive (s.3); Two routes; Conditions/eligibility; Bank account rules; Use of funds; 2026 Rules; Renewal and lapse; Consequences of default; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: fcra_form_numbers_and_eligibility_figures.md",
+      "SOURCES.md: access notes (PIB 2026 FAQ/factsheet, MHA FAQ and RS reply opened; portal and Act unreachable)"
+    ],
+    "confidence_mapping": "Official Government FAQ/factsheet (22 Jul 2026) opened -> SUPPORTED_PRIMARY for the 2026-current points (routes, designated SBI account, 20% administrative cap, 5-year validity, ₹10 lakh renewal utilisation, FC-6F). Legacy-FAQ-only points and the renewal timing (title-level) -> REQUIRES_VERIFICATION. Form numbers and first-registration spend figure in conflict -> neutral form IDs, no spend figure.",
+    "notes": [
+      "Pending FCRA Amendment Bill 2026 provisions are not encoded."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-RECEIVES-FOREIGN-CONTRIBUTION",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FCRA-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FCRA-PROHIBITED-PERSON",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ACTIVE-THREE-YEARS",
+      "mandatory": false,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-FCRA-REG-EXPIRY-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-FCRA-REGISTRATION-DATE",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-FCRA-001-01",
+      "procedure_id": "PROC-FCRA-001",
+      "rule_version": "1.0.0",
+      "title": "An entity expecting foreign contribution needs FCRA registration or prior permission first",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-RECEIVES-FOREIGN-CONTRIBUTION",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-FCRA-PROHIBITED-PERSON",
+                "op": "boolean",
+                "value": false
+              }
+            ]
+          },
+          {
+            "fact": "FACT-FCRA-STATUS",
+            "op": "equals",
+            "value": "none"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-RECEIVES-FOREIGN-CONTRIBUTION",
+        "FACT-FCRA-PROHIBITED-PERSON",
+        "FACT-FCRA-STATUS",
+        "FACT-ACTIVE-THREE-YEARS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FCRA-001-REGISTRATION-OR-PERMISSION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FCRA ss.11–12.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Two routes to receive foreign contribution [1][3]"
+      },
+      "conflict_refs": [
+        "fcra_form_numbers_and_eligibility_figures"
+      ],
+      "caveat_ids": [
+        "CAV-FCRA-001-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-FCRA-001-02",
+      "procedure_id": "PROC-FCRA-001",
+      "rule_version": "1.0.0",
+      "title": "An FCRA registrant or permission holder follows the account and utilisation rules",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-FCRA-STATUS",
+        "op": "in",
+        "value": [
+          "registered",
+          "prior_permission"
+        ]
+      },
+      "inputs": [
+        "FACT-FCRA-STATUS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FCRA-001-ACCOUNT-AND-USE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "2020 amendment; Rule 4.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Use of funds [1][3]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-FCRA-001-03",
+      "procedure_id": "PROC-FCRA-001",
+      "rule_version": "1.0.0",
+      "title": "An FCRA registrant renews before expiry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-FCRA-STATUS",
+        "op": "equals",
+        "value": "registered"
+      },
+      "inputs": [
+        "FACT-FCRA-STATUS",
+        "FACT-FCRA-REG-EXPIRY-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FCRA-001-RENEWAL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Rules 10/12 (as summarised).",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Renewal and lapse"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FCRA-001-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-FCRA-001-04",
+      "procedure_id": "PROC-FCRA-001",
+      "rule_version": "1.0.0",
+      "title": "A registrant existing on 22 Jun 2026 files Form FC-6F",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-FCRA-STATUS",
+            "op": "equals",
+            "value": "registered"
+          },
+          {
+            "fact": "FACT-FCRA-REGISTRATION-DATE",
+            "op": "date_before",
+            "value": "2026-06-22",
+            "prov": "NP-FCRA-001-05"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-FCRA-STATUS",
+        "FACT-FCRA-REGISTRATION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FCRA-001-FC-6F"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FCRA (Amendment) Rules 2026.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "2026 Rules (notified 22 Jun 2026, in force) [1][2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-FCRA-001-REGISTRATION-OR-PERMISSION",
+      "procedure_id": "PROC-FCRA-001",
+      "title": "Obtain FCRA registration or prior permission before receiving foreign contribution",
+      "action": "Open the designated FCRA account at SBI, New Delhi Main Branch, then apply to MHA: registration if operational at least three years with reasonable activity (valid 5 years; purposes and States/UTs named on the certificate), otherwise prior permission for a specific amount, donor and project (released in tranches; 75% of each instalment utilised before the next). Office-bearers' identity documents are required.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before accepting any foreign contribution",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+          "section": "Two routes to receive foreign contribution [1][3]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "FCRA-REGISTRATION",
+          "form_name": "FCRA registration application",
+          "note": "Form number in conflict (FC-3 legacy / FC-3A)."
+        },
+        {
+          "form_id": "FCRA-PRIOR-PERMISSION",
+          "form_name": "FCRA prior permission application",
+          "note": "Form number in conflict (FC-4 legacy / FC-3B)."
+        }
+      ],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-FCRA-001-REG",
+            "form_id": "FCRA-REGISTRATION",
+            "when": {
+              "fact": "FACT-ACTIVE-THREE-YEARS",
+              "op": "boolean",
+              "value": true
+            },
+            "confidence": "SUPPORTED_PRIMARY",
+            "src": {
+              "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+              "section": "Two routes to receive foreign contribution [1][3]"
+            }
+          },
+          {
+            "option_id": "OPT-FCRA-001-PP",
+            "form_id": "FCRA-PRIOR-PERMISSION",
+            "when": {
+              "fact": "FACT-ACTIVE-THREE-YEARS",
+              "op": "boolean",
+              "value": false
+            },
+            "confidence": "SUPPORTED_PRIMARY",
+            "src": {
+              "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+              "section": "Two routes to receive foreign contribution [1][3]"
+            }
+          }
+        ]
+      },
+      "prerequisites": [
+        {
+          "description": "Designated FCRA account at State Bank of India, New Delhi Main Branch (banks must not allow inward foreign remittance until registration/permission).",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+            "section": "Bank account rules [1][3]"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FCRA-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "PIB 2026 FAQ + MHA FAQ.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Two routes to receive foreign contribution [1][3]"
+      },
+      "conflict_refs": [
+        "fcra_form_numbers_and_eligibility_figures"
+      ],
+      "caveat_ids": [
+        "CAV-FCRA-001-01",
+        "CAV-FCRA-001-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-FCRA-001-ACCOUNT-AND-USE",
+      "procedure_id": "PROC-FCRA-001",
+      "title": "Receive FC only in the designated SBI account and keep administrative expenses within 20%",
+      "action": "All foreign contribution first arrives in the designated SBI New Delhi Main Branch account; no non-FC funds in FC accounts; spend only on declared purposes; administrative expenses within 20% of annual FC (unspent administrative allocation may be carried forward); no speculative investments; no sub-granting to other associations; assets bought with FC in the association's name.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous; 20% cap tested on annual FC",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FCRA-001-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+          "section": "Use of funds [1][3]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Contraventions can lead to suspension/cancellation (s.14); on cessation or cancellation, assets created from FC vest provisionally in the prescribed authority (s.15).",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+            "section": "Consequences of default"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-FCRA-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "2020 amendment per PIB 2026 FAQ.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Use of funds [1][3]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-FCRA-001-RENEWAL",
+      "procedure_id": "PROC-FCRA-001",
+      "title": "Apply to renew FCRA registration six months before expiry (≥ ₹10 lakh utilised over two years)",
+      "action": "Apply for renewal before expiry (six months before, per title-level evidence), showing utilisation of at least ₹10 lakh of foreign contribution over the prior two years (2026 Rules); compliance is reviewed at renewal. The registration ceases if not renewed before expiry.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FCRA-REG-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": "FACT-FCRA-REG-EXPIRY-DATE",
+        "offset": {
+          "months": -6
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FCRA-001-04",
+          "NP-FCRA-001-03",
+          "NP-FCRA-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+          "section": "Renewal and lapse"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Registration ceases automatically if not renewed before expiry.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+            "section": "2026 Rules (notified 22 Jun 2026, in force) [1][2]"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-FCRA-FILINGS"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Timing title-level; ₹10 lakh test per PIB.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Renewal and lapse"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FCRA-001-03",
+        "CAV-FCRA-001-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-FCRA-001-FC-6F",
+      "procedure_id": "PROC-FCRA-001",
+      "title": "Existing registrants: file Form FC-6F naming purposes and States/UTs within one year of the 2026 Rules",
+      "action": "Furnish, through Form FC-6F, the purposes (from the prescribed Schedule) and States/UTs to be retained on the registration; no re-registration is needed.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Within one year of the 2026 Rules (notified 22 Jun 2026) — exact date computation unverified",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FCRA-001-05"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+          "section": "2026 Rules (notified 22 Jun 2026, in force) [1][2]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "FCRA-FC-6F",
+          "form_name": "Purposes and States/UTs of an existing registrant"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FCRA-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "PIB 2026 FAQ.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "2026 Rules (notified 22 Jun 2026, in force) [1][2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-FCRA-001-01",
+      "value": 5,
+      "unit": "years",
+      "literal": "5 years",
+      "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+      "section": "Two routes to receive foreign contribution [1][3]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-FCRA-001-02",
+      "value": 20,
+      "unit": "percent",
+      "literal": "≤20%",
+      "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+      "section": "Use of funds [1][3]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-FCRA-001-03",
+      "value": 1000000,
+      "unit": "INR",
+      "literal": "₹10 lakh",
+      "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+      "section": "2026 Rules (notified 22 Jun 2026, in force) [1][2]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-FCRA-001-04",
+      "value": 6,
+      "unit": "months",
+      "literal": "six months before expiry",
+      "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+      "section": "Renewal and lapse",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-FCRA-001-05",
+      "value": "2026-06-22",
+      "unit": "date",
+      "literal": "22 Jun 2026",
+      "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+      "section": "RULE-EXTRACTION CANDIDATES",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-FCRA-001-01",
+      "type": "CONFLICT",
+      "text": "Form numbers are unsettled (legacy FC-3 / FC-4 / FC-6 vs FC-3A / FC-3B / FC-3C), and the first-registration spend figure (₹10 lakh vs ₹15 lakh over three years) is unresolved — not encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Two routes to receive foreign contribution [1][3]"
+      },
+      "conflict_ref": "fcra_form_numbers_and_eligibility_figures"
+    },
+    {
+      "caveat_id": "CAV-FCRA-001-02",
+      "type": "OPEN_QUESTION",
+      "text": "Foreign contribution excludes payments for goods/services in the ordinary course and NRI personal-savings donations, but includes donations from foreign citizens (incl. OCI/PIO). s.3-prohibited persons (political parties, news entities, public servants etc.) cannot receive it. Relatives' foreign contribution above ₹10 lakh a year must be intimated to MHA (current form/timing not established).",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Who cannot receive (s.3) [3]; 2020 change [1]"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-FCRA-001-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The six-months-before-expiry renewal timing (FC-3C) rests on title-level evidence; the registration ceases automatically if not renewed before expiry.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Renewal and lapse"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "First-registration expenditure test",
+      "reason": "Conflict fcra_form_numbers_and_eligibility_figures (₹10 lakh vs ₹15 lakh).",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Two routes to receive foreign contribution [1][3]"
+      }
+    },
+    {
+      "item": "Relatives' foreign contribution intimation",
+      "reason": "Current form/timing not established (legacy FC-1 within 30 days).",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Who cannot receive (s.3) [3]; 2020 change [1]"
+      }
+    },
+    {
+      "item": "FCRA Amendment Bill 2026",
+      "reason": "Pending — not law.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/fcra_registration.md",
+        "section": "Purpose and legal basis"
+      }
+    }
+  ]
+}

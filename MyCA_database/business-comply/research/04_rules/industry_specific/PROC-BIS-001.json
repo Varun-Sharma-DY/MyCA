@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-BIS-001",
+  "procedure": {
+    "procedure_id": "PROC-BIS-001",
+    "procedure_name": "BIS Certification (ISI Mark / CRS)",
+    "domain": "industry_specific",
+    "compliance_category": "Product certification",
+    "authority": "Bureau of Indian Standards",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/BIS-Certification.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+      "sources_file": "research/01_raw_sources/industry_specific/bis_certification/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Bureau of Indian Standards Act, 2016",
+        "section": "16, 17, 18, 29",
+        "rule": "BIS (Conformity Assessment) Regulations 2018 (not opened)",
+        "notification": "Quality Control Orders (product-specific)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED (statute primary)",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Conformity Assessment Regulations text.",
+      "Fees and licence validity.",
+      "CRS validity/renewal.",
+      "QCO list and effective dates; MSME/import exemptions."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "EXTERNAL_REFERENCE_LIST_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-BIS-001-01",
+      "RULE-BIS-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-BIS-001-LICENCE",
+      "OBL-BIS-001-CERTIFIED-STOCK"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Who is covered; Schemes; Seller/importer duties (s.18); Consequences (s.29); Process; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (BIS Act Gazette text opened; BIS pages partly dynamic)"
+    ],
+    "confidence_mapping": "BIS Act Gazette text opened -> SUPPORTED_PRIMARY for the s.17 prohibition, s.18 duties and s.29 penalties. QCO applicability is a professional determination (the QCO list is not modelled). Scheme fees/validity unconfirmed -> not encoded.",
+    "notes": [
+      "Voluntary in general; compulsory only for QCO-notified products."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-DEALS-IN-QCO-PRODUCT",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-BIS-SUPPLY-ROLE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-BIS-CERT-HELD",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-BIS-001-01",
+      "procedure_id": "PROC-BIS-001",
+      "rule_version": "1.0.0",
+      "title": "A manufacturer of a QCO product needs a BIS licence or registration",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-DEALS-IN-QCO-PRODUCT",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-BIS-SUPPLY-ROLE",
+            "op": "equals",
+            "value": "manufacturer"
+          },
+          {
+            "fact": "FACT-BIS-CERT-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-DEALS-IN-QCO-PRODUCT",
+        "FACT-BIS-SUPPLY-ROLE",
+        "FACT-BIS-CERT-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-BIS-001-LICENCE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.17(1).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Who is covered (applicability)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-BIS-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-BIS-001-02",
+      "procedure_id": "PROC-BIS-001",
+      "rule_version": "1.0.0",
+      "title": "Anyone dealing in a QCO product deals only in marked, certified goods",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-DEALS-IN-QCO-PRODUCT",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-DEALS-IN-QCO-PRODUCT",
+        "FACT-BIS-SUPPLY-ROLE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-BIS-001-CERTIFIED-STOCK"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.17–18.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Seller/importer duties (s.18) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-BIS-001-LICENCE",
+      "procedure_id": "PROC-BIS-001",
+      "title": "Obtain a BIS licence (Scheme I) or CRS registration before making the QCO product",
+      "action": "Identify the applicable QCO and Indian Standard, apply online (MANAK / CRS portal), complete factory inspection and testing (Scheme I) or recognised-lab testing (CRS), then mark products with the Standard Mark and pay marking fees. The licence holder is responsible for conformance at all times.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before manufacturing, importing or selling the notified goods",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+          "section": "Who is covered (applicability)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-BIS-001-LICENCE-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": 200000,
+          "amount_max": null,
+          "prov": [
+            "NP-BIS-001-01",
+            "NP-BIS-001-02"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.29(3): imprisonment up to two years, or fine not less than ₹2 lakh (first) / ₹5 lakh (subsequent) extending to ten times the value of goods, or both; cognizable.",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+            "section": "Consequences (s.29) [1]"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.16–17.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Who is covered (applicability)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-BIS-001-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-BIS-001-CERTIFIED-STOCK",
+      "procedure_id": "PROC-BIS-001",
+      "title": "Import, stock, sell or exhibit the QCO product only with the Standard Mark under a valid licence",
+      "action": "Buy only from licensed/certified sources and ensure goods carry the Standard Mark and required labels (CRS: reference to www.bis.gov.in on product/package). BIS may inspect, sample, stop supply and direct recall.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+          "section": "Seller/importer duties (s.18) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-BIS-001-CERTIFIED-STOCK-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": 200000,
+          "amount_max": null,
+          "prov": [
+            "NP-BIS-001-01",
+            "NP-BIS-001-02"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.29(3): imprisonment up to two years, or fine not less than ₹2 lakh (first) / ₹5 lakh (subsequent) extending to ten times the value of goods, or both; cognizable.",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+            "section": "Consequences (s.29) [1]"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.17–18.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Seller/importer duties (s.18) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-BIS-001-01",
+      "value": 200000,
+      "unit": "INR",
+      "literal": "₹2 lakh",
+      "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+      "section": "Consequences (s.29) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-BIS-001-02",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "₹5 lakh",
+      "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+      "section": "Consequences (s.29) [1]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-BIS-001-01",
+      "type": "OPEN_QUESTION",
+      "text": "Scheme I (ISI mark licence after factory assessment and testing) vs CRS (self-declaration with BIS-recognised lab reports and R-number) depends on the product. Initial licence validity (two years) and fees (₹1,000 application; ₹7,000 per man-day inspection) are search extracts — not encoded. Foreign manufacturers (FMCS) and hallmarking not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Schemes (as reported)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "QCO product list and effective dates",
+      "reason": "External reference list not modelled.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Who is covered (applicability)"
+      }
+    },
+    {
+      "item": "Scheme fees, validity and renewal",
+      "reason": "Unconfirmed — do not encode (research).",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/bis_certification.md",
+        "section": "Schemes (as reported)"
+      }
+    }
+  ]
+}

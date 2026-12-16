@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-CLOSURE-005",
+  "procedure": {
+    "procedure_id": "PROC-CLOSURE-005",
+    "procedure_name": "Cooperative Society Winding-up (Multi-State)",
+    "domain": "other",
+    "compliance_category": "Closure (cooperative)",
+    "authority": "Central Registrar of Cooperative Societies; RBI (cooperative banks)",
+    "applicable_entity_types": [
+      "cooperative_society"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Cooperative-Society-Winding-Up.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+      "sources_file": "research/01_raw_sources/other/cooperative_society_winding_up/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Multi-State Cooperative Societies Act, 2002",
+        "section": "86 (ss.87–95, 114 headings only)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (s.86); ss.87–95 REQUIRES VERIFICATION",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "ss.87–95 and s.114 text (liquidation mechanics).",
+      "Timeline for the Registrar to act on a member resolution.",
+      "Residual-asset treatment."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-CLOSURE-005-01",
+      "RULE-CLOSURE-005-02",
+      "RULE-CLOSURE-005-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-CLOSURE-005-MEMBER-RESOLUTION",
+      "OBL-CLOSURE-005-NON-COMMENCEMENT-RISK",
+      "OBL-CLOSURE-005-MEMBERSHIP-FLOOR-RISK"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Grounds and process (s.86); Liquidation mechanics (headings only); Process; Consequences; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (s.86 full text opened)"
+    ],
+    "confidence_mapping": "s.86 full text opened -> SUPPORTED_PRIMARY for the grounds and the mandatory order on a 2/3rds resolution; liquidation mechanics unverified -> not converted.",
+    "notes": [
+      "Winding-up is always ordered by the Central Registrar, even on a member vote."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-COOP-MULTI-STATE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CLOSURE-INTENDED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IS-COOPERATIVE-BANK",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-COOP-WORKING-COMMENCED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-INCORPORATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-MEMBER-COUNT",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-CLOSURE-005-01",
+      "procedure_id": "PROC-CLOSURE-005",
+      "rule_version": "1.0.0",
+      "title": "A multi-state cooperative resolving to wind up passes a 2/3rds resolution",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "cooperative_society"
+              },
+              {
+                "fact": "FACT-COOP-MULTI-STATE",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-CLOSURE-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-COOP-MULTI-STATE",
+        "FACT-CLOSURE-INTENDED",
+        "FACT-IS-COOPERATIVE-BANK"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-005-MEMBER-RESOLUTION"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-CLOSURE-005-01",
+          "condition": {
+            "fact": "FACT-IS-COOPERATIVE-BANK",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "A cooperative bank can be wound up only with RBI's prior written sanction.",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+            "section": "Grounds and process (s.86) [2]"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [
+        "PROC-ENTFORM-012"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.86(6).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-005-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-CLOSURE-005-02",
+      "procedure_id": "PROC-CLOSURE-005",
+      "rule_version": "1.0.0",
+      "title": "A multi-state cooperative that has not commenced working risks winding-up after 6 months",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "cooperative_society"
+          },
+          {
+            "fact": "FACT-COOP-MULTI-STATE",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-COOP-MULTI-STATE",
+        "FACT-COOP-WORKING-COMMENCED",
+        "FACT-INCORPORATION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-005-NON-COMMENCEMENT-RISK"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.86.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-CLOSURE-005-03",
+      "procedure_id": "PROC-CLOSURE-005",
+      "rule_version": "1.0.0",
+      "title": "A multi-state cooperative below 50 members risks winding-up",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "cooperative_society"
+              },
+              {
+                "fact": "FACT-COOP-MULTI-STATE",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-MEMBER-COUNT",
+            "op": "less_than",
+            "value": 50,
+            "prov": "NP-CLOSURE-005-02"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-COOP-MULTI-STATE",
+        "FACT-MEMBER-COUNT"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-005-MEMBERSHIP-FLOOR-RISK"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-CLOSURE-005-02",
+          "condition": {
+            "fact": "FACT-IS-COOPERATIVE-BANK",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "RBI sanction required for a cooperative bank.",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+            "section": "Grounds and process (s.86) [2]"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.86 — applies only where 50 members was a registration condition.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-CLOSURE-005-MEMBER-RESOLUTION",
+      "procedure_id": "PROC-CLOSURE-005",
+      "title": "Winding up by member resolution (2/3rds) — Central Registrar must order it",
+      "action": "Pass a winding-up resolution by a 2/3rds majority of members present and voting at a general meeting; the Central Registrar must then order winding-up (communicated by registered post, including to member financial institutions) and appoint a liquidator.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "cooperative_society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Registrar timeline not stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+          "section": "Grounds and process (s.86) [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CLOSURE-FILE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.86(6) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-005-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-CLOSURE-005-NON-COMMENCEMENT-RISK",
+      "procedure_id": "PROC-CLOSURE-005",
+      "title": "Not commenced working within 6 months of registration — winding-up exposure",
+      "action": "Commence working within 6 months of registration (or an extended period allowed by the Central Registrar); otherwise the Registrar may order winding-up after a hearing.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "cooperative_society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-COOP-WORKING-COMMENCED",
+        "op": "boolean",
+        "value": false
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-INCORPORATION-DATE",
+        "offset": {
+          "months": 6
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-CLOSURE-005-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+          "section": "Grounds and process (s.86) [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Own-motion winding-up ground (s.86).",
+          "obligation_ids": [],
+          "prov": [
+            "NP-CLOSURE-005-01"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+            "section": "Grounds and process (s.86) [2]"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.86 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-CLOSURE-005-MEMBERSHIP-FLOOR-RISK",
+      "procedure_id": "PROC-CLOSURE-005",
+      "title": "Membership below 50 (where a registration condition) — winding-up exposure",
+      "action": "Where registration required at least 50 members, restore membership; below that the Central Registrar may order winding-up after a hearing.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "cooperative_society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-CLOSURE-005-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+          "section": "Grounds and process (s.86) [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.86 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-CLOSURE-005-01",
+      "value": 6,
+      "unit": "months",
+      "literal": "has not commenced working within 6 months",
+      "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+      "section": "Grounds and process (s.86) [2]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-CLOSURE-005-02",
+      "value": 50,
+      "unit": "count",
+      "literal": "a minimum of 50 members",
+      "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+      "section": "Grounds and process (s.86) [2]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-CLOSURE-005-01",
+      "type": "OPEN_QUESTION",
+      "text": "The Central Registrar may also wind up after an adverse audit, special audit, inquiry or inspection (after a hearing), and may cancel a winding-up order. Liquidator appointment and powers (ss.87–95) are unverified; engage a cooperative-law consultant/CA.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Grounds and process (s.86) [2]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Liquidation mechanics (ss.87–95, 114)",
+      "reason": "Headings only; text not re-extracted.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_winding_up.md",
+        "section": "Liquidation mechanics (ss.87–95, 114) — headings only"
+      }
+    }
+  ]
+}

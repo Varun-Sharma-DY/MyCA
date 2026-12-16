@@ -1,0 +1,17 @@
+# Sources — Municipal Trade Licence Application and Renewal
+
+Research date: 2026-09-20. Procedure ID: `PROC-TL-001` (existing NOT STARTED row converted; "municipality-by-municipality"). This is a **municipal-law** licence, distinct from the labour-law Shops & Establishments registration (`PROC-SE-001`), FSSAI (`PROC-FSSAI-001`) and GST. No single national authority or rule exists.
+
+| # | Title | Authority | URL | Date | Provision | What it establishes | Current vs historical | Opened? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Trade License Online — Types, Eligibility, How To Renew and Certificate Download | ClearTax (Tier 5) | https://cleartax.in/s/trade-license | 2025–26 | Municipal trade licence | Certificate issued by the Municipal Corporation permitting a particular trade in a specific area; applicant 18+, no criminal record, legal business; types: industries (factories), shops (barber, laundry, medical stores, clinics, computer shops), food establishments; issuing authority = municipal corporation (e.g., BBMP); online and offline application; documents: address proof, ID proof/Aadhaar, PAN, property ownership or lease documents, NOC from pollution board and neighbours where applicable, layout plan; validity one year; renewal between 1 Jan and 31 Mar, application within 30 days before expiry; processing 7–15 days in metros, up to 30 days elsewhere; operating without a renewed licence attracts penalties/closure | CURRENT (secondary) | **Opened** |
+| 2 | Trade Licence in India 2026 — Fees, Renewal, City Rules (CalcGuru) and related guides (IncorpX, Regikart, IndiaFilings Mumbai) | Secondary (Tier 5) | https://calcguru.in/trade-license-india/ | 2026 | City rules | Each State's Municipal Corporation Act has its own licensing section, fee formula and renewal calendar (e.g., Mumbai Municipal Corporation Act 1888; Kolkata Municipal Corporation Act 1980; Karnataka Municipal Corporations Act 1976); every shop/factory/restaurant/office/clinic/warehouse in a municipal area needs a licence; indicative fees (Delhi MCD ₹500–₹50,000 by category; Mumbai BMC from ₹250; Bengaluru BBMP from ₹500); NOC from landlord for rented premises; reported: Delhi Police NOC dropped as a precondition for health trade licences on 24 Jun 2025 for hotels, restaurants, gaming parlours, auditoriums, amusement parks and swimming pools | CURRENT (search extract; page fetch failed) | Snippet only |
+| 3 | Repository: `PROC-SE-001` (State Shops & Establishments), `PROC-FSSAI-001`, `PROC-PCB-001/002` (NOT STARTED), `PROC-FIRE-001` (NOT STARTED) | Project | `../../02_extracted_knowledge/` | — | — | Adjacent licences with separate authorities | CURRENT | Internal |
+
+## Search queries run
+"trade licence municipal corporation India who needs trade licence Mumbai Delhi MCD Bengaluru BBMP Kolkata KMC Chennai health trade licence renewal annual fee online application documents NOC 2026".
+
+## Known limitations
+- No municipal Act, bye-law or municipal portal was opened; all detail is commentary. Fees, renewal windows and exemptions (e.g., home-based businesses, certain professions, areas outside municipal limits/panchayats) vary by city and State and are **not verified**.
+- The "renew 1 Jan–31 Mar" statement is a generalisation; real calendars vary by city.
+- Penalty amounts, health-trade-licence rules, fire/pollution NOC prerequisites and the interplay with Shops & Establishments registration are unresearched or unverified.

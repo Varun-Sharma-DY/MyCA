@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/engine_output_schema.json",
+  "title": "Engine Input/Output Contract",
+  "description": "The API layer returns exactly this shape. The UI reads this contract only and must never import rules/obligations/business_profile schemas directly (the frontend must never contain the authoritative legal rules). See docs/architecture/KNOWLEDGE_ENGINE_ARCHITECTURE.md §8.",
+  "type": "object",
+  "input": {
+    "description": "business_profile_schema.json instance + as_of_date. Rules are date-sensitive (§4).",
+    "properties": {
+      "business_profile": { "$ref": "business_profile_schema.json" },
+      "as_of_date": { "type": "string", "format": "date" }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "customer_id", "evaluated_at", "as_of_date", "applicable_compliances",
+      "not_applicable", "requires_review", "missing_information",
+      "upcoming_deadlines", "overdue_items", "missing_evidence"
+    ],
+    "properties": {
+      "customer_id": { "type": "string" },
+      "evaluated_at": { "type": "string", "format": "date-time" },
+      "as_of_date": { "type": "string", "format": "date" },
+      "applicable_compliances": {
+        "type": "array",
+        "description": "Rules that fired TRUE. A REQUIRES_VERIFICATION-confidence rule may appear here ONLY with a non-null caveat (hard constraint, confidence_and_conflict_schema.json). A PROFESSIONAL_REVIEW-confidence rule can never appear here.",
+        "items": {
+          "type": "object",
+          "required": ["obligation_id", "rule_id", "confidence", "next_deadline", "status"],
+          "properties": {
+            "obligation_id": { "type": "string" },
+            "rule_id": { "type": "string" },
+            "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+            "caveat": { "type": ["string", "null"] },
+            "next_deadline": { "type": ["string", "null"], "format": "date" },
+            "status": { "type": "string" }
+          }
+        }
+      },
+      "not_applicable": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "obligation_id": { "type": "string" },
+            "rule_id": { "type": "string" },
+            "reason": { "type": "string", "description": "The specific condition-tree leaf that failed, human-readable." }
+          }
+        }
+      },
+      "requires_review": {
+        "type": "array",
+        "description": "Every PROFESSIONAL_REVIEW-confidence rule lands here unconditionally, plus any rule with professional_review_required=true regardless of confidence tier.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "obligation_id": { "type": "string" },
+            "rule_id": { "type": "string" },
+            "reason": { "type": "string" },
+            "professional_review_required": { "type": "boolean", "const": true }
+          }
+        }
+      },
+      "missing_information": {
+        "type": "array",
+        "description": "Computed by walking every rule's inputs list against what the business profile actually has. Implements the questionnaire's own progressive-collection principle at evaluation time.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "field": { "type": "string" },
+            "blocks_rules": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "upcoming_deadlines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "obligation_id": { "type": "string" },
+            "due_date": { "type": "string", "format": "date" },
+            "days_remaining": { "type": "integer" }
+          }
+        }
+      },
+      "overdue_items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "obligation_id": { "type": "string" },
+            "due_date": { "type": "string", "format": "date" },
+            "days_overdue": { "type": "integer" }
+          }
+        }
+      },
+      "missing_evidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "evidence_type_id": { "type": "string" },
+            "required_by": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

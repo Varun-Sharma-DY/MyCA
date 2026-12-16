@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/obligation_schema.json",
+  "title": "Obligation (v1.1)",
+  "description": "WHAT must be done, by whom, by when, with what, and what happens if not. v1.1 changes (Batch 1): added obligation_kind, action, responsible_party (ADT-3 is filed by the auditor, not the company), applicable_entity_types, instance_scope (DIR-3 KYC is per director, not per company), form_selection (AOC-4 vs AOC-4 XBRL and MGT-7 vs MGT-7A share one deadline, so they are one obligation with a selected form), prerequisites, structured penalties (with confidence, conflict refs, calculation refs, min/max), non-monetary consequences, confidence/caveats/src.",
+  "type": "object",
+  "required": [
+    "obligation_id", "procedure_id", "title", "action", "obligation_kind", "responsible_party",
+    "applicable_entity_types", "instance_scope", "frequency", "deadline",
+    "confidence", "confidence_basis", "requires_verification", "professional_review_required", "src"
+  ],
+  "properties": {
+    "obligation_id": { "type": "string", "pattern": "^OBL-[A-Z0-9-]+$" },
+    "procedure_id": { "type": "string" },
+    "title": { "type": "string" },
+    "action": { "type": "string", "description": "Imperative, user-facing: what must be done." },
+    "obligation_kind": {
+      "type": "string",
+      "enum": ["FILING", "ACTION", "PAYMENT", "RECORD_KEEPING", "RISK_WINDOW", "REVIEW"],
+      "description": "RISK_WINDOW: not a filing duty, but a statutory exposure with a clock (e.g. s.248(1) non-commencement). REVIEW: a professional-review task the engine must route, never resolve."
+    },
+    "responsible_party": {
+      "type": "object",
+      "required": ["party"],
+      "properties": {
+        "party": { "type": "string", "enum": ["company", "board_of_directors", "shareholders", "director", "llp", "designated_partners", "auditor", "professional", "business"], "description": "'business' (added Batch 2, 2026-09-23, additive only): the customer entity itself, whatever its legal form — used where the source addresses the taxpayer / employer / deductor / applicant generally rather than a Companies Act or LLP Act role. The v1.1 values stay exactly as they were." },
+        "company_external": { "type": "boolean", "description": "True when the filer is outside the customer (e.g. resigning auditor files ADT-3): MyCA can track but not perform it." },
+        "signatory": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "applicable_entity_types": { "type": "array", "items": { "type": "string" } },
+    "instance_scope": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "type": "string", "enum": ["entity", "person"] },
+        "collection_fact": { "type": "string" },
+        "where": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" }
+      }
+    },
+    "trigger": {
+      "description": "null = applies whenever an outputting rule fires. Otherwise a condition evaluated after the rule fires (per instance for person scope).",
+      "oneOf": [ { "type": "null" }, { "$ref": "condition_tree_schema.json#/definitions/conditionNode" } ]
+    },
+    "frequency": { "type": "string", "enum": ["MONTHLY", "QUARTERLY", "ANNUAL", "EVENT_BASED", "ONE_TIME", "CONTINUOUS", "TRIENNIAL"] },
+    "deadline": { "$ref": "date_deadline_schema.json" },
+    "required_forms": {
+      "type": "array",
+      "items": { "type": "object", "required": ["form_id", "form_name"], "properties": { "form_id": { "type": "string" }, "form_name": { "type": "string" }, "note": { "type": "string" } } }
+    },
+    "form_selection": {
+      "type": ["object", "null"],
+      "description": "Exactly-one form choice among alternatives sharing this obligation's deadline. Engine: exactly one option TRUE -> that form; some UNKNOWN -> form pending (missing facts); none TRUE -> error.",
+      "properties": {
+        "mode": { "const": "exactly_one" },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["option_id", "form_id", "when", "confidence", "src"],
+            "properties": {
+              "option_id": { "type": "string" },
+              "form_id": { "type": ["string", "null"], "description": "null = the source does not settle which form applies in this branch." },
+              "form_name": { "type": "string" },
+              "when": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+              "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+              "caveat_ids": { "type": "array", "items": { "type": "string" } },
+              "src": { "$ref": "provenance_schema.json#/definitions/src" }
+            }
+          }
+        }
+      }
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "src"],
+        "properties": {
+          "description": { "type": "string" },
+          "condition": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" }
+        }
+      }
+    },
+    "required_evidence": { "type": "array", "items": { "type": "string" }, "description": "evidence_type_ids always required. Conditionally-required evidence is listed in the record's evidence_used[] with required_when." },
+    "payment_requirement": {
+      "type": ["object", "null"],
+      "properties": { "required": { "type": "boolean" }, "description": { "type": "string" }, "calculation_id": { "type": ["string", "null"] } }
+    },
+    "penalties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["penalty_id", "type", "description", "applies_to", "confidence", "src"],
+        "properties": {
+          "penalty_id": { "type": "string" },
+          "type": { "type": "string", "enum": ["late_fee", "penalty", "fine", "interest", "relief"] },
+          "description": { "type": "string" },
+          "applies_to": { "type": "string", "enum": ["company", "officer_in_default", "llp", "designated_partner", "auditor", "director", "business"], "description": "'business' added Batch 2 (additive): the liable customer entity when it is not a company or LLP (proprietor, firm, employer, deductor)." },
+          "calculation_id": { "type": ["string", "null"] },
+          "amount_min": { "type": ["number", "null"] },
+          "amount_max": { "type": ["number", "null"] },
+          "prov": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+          "conflict_refs": { "type": "array", "items": { "type": "string" } },
+          "caveat_ids": { "type": "array", "items": { "type": "string" } },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" }
+        }
+      }
+    },
+    "consequences": {
+      "type": "array",
+      "description": "Non-monetary consequences of default.",
+      "items": {
+        "type": "object",
+        "required": ["type", "description", "confidence", "src"],
+        "properties": {
+          "type": { "type": "string", "enum": ["director_disqualification", "blocks_obligations", "strike_off_exposure", "name_reservation_lapse", "din_deactivation", "business_restriction", "blocks_strike_off", "other"] },
+          "description": { "type": "string" },
+          "obligation_ids": { "type": "array", "items": { "type": "string" } },
+          "prov": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+          "caveat_ids": { "type": "array", "items": { "type": "string" } },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" }
+        }
+      }
+    },
+    "evidence_produced": { "type": "array", "items": { "type": "string" } },
+    "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+    "confidence_basis": { "type": "string" },
+    "requires_verification": { "type": "boolean" },
+    "professional_review_required": { "type": "boolean" },
+    "src": { "$ref": "provenance_schema.json#/definitions/src" },
+    "conflict_refs": { "type": "array", "items": { "type": "string" } },
+    "caveat_ids": { "type": "array", "items": { "type": "string" } },
+    "runtime_status_values": {
+      "const": ["NOT_YET_DUE", "UPCOMING", "DUE", "OVERDUE", "FILED_ON_TIME", "FILED_LATE", "WAIVED", "NOT_APPLICABLE"],
+      "description": "Per-business-instance status (engine output), not part of the static definition."
+    }
+  }
+}

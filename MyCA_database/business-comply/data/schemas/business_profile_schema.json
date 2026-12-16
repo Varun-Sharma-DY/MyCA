@@ -1,0 +1,2766 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/business_profile_schema.json",
+  "title": "Canonical Business Profile (Knowledge Engine input model)",
+  "description": "Derived from research/00_master/BUSINESS_PROFILE_QUESTIONNAIRE.md's existing BP-### inventory, not a replacement for it. Every field below either carries a bp_source_id pointing at an existing question, or is flagged new_field: true where the procedure layer needed a fact with no existing BP-ID (see docs/architecture/KNOWLEDGE_ENGINE_ARCHITECTURE.md §1.1). Most fields are nullable/optional: this mirrors the questionnaire's own progressive-collection design (Phase 1 = ~15 mandatory fields; everything else fires only when a rule's `inputs` list needs it). v1.1 (Batch 1): added the fields listed with introduced_by. Evaluation context (as_of date, FY end under evaluation) is NOT part of the profile — it is supplied by the engine call (fact scope 'context').",
+  "type": "object",
+  "required": [
+    "customer_id",
+    "entity"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Opaque internal identifier. Never a PAN/Aadhaar/GSTIN itself."
+    },
+    "profile_version": {
+      "type": "integer",
+      "description": "Incremented on every material change; obligation_instances reference the version in effect when they were generated."
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entity": {
+      "type": "object",
+      "description": "ENTITY domain.",
+      "required": [
+        "entity_type"
+      ],
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "bp_source_id": "BP-001",
+          "enum": [
+            "proprietorship",
+            "partnership_firm",
+            "llp",
+            "opc",
+            "private_company",
+            "public_company",
+            "section_8_company",
+            "huf",
+            "trust",
+            "society",
+            "cooperative_society",
+            "foreign_company_office",
+            "other"
+          ],
+          "description": "Single highest-leverage field in the model — gates which ENTITY_TYPES.md branch and most downstream rules apply."
+        },
+        "entity_subtype": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "bp_source_id": "BP-202",
+          "description": "e.g. GST regular/composition/CTP/NRTP category; company public/private already covered by entity_type."
+        },
+        "registered_name": {
+          "type": "string",
+          "bp_source_id": "BP-002"
+        },
+        "pan": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "bp_source_id": "BP-003",
+          "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]$"
+        },
+        "incorporation_or_commencement_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "bp_source_id": "BP-004"
+        },
+        "ownership_structure": {
+          "type": "array",
+          "bp_source_id": "Phase 11",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "director",
+                  "designated_partner",
+                  "partner",
+                  "proprietor",
+                  "karta",
+                  "trustee",
+                  "member",
+                  "shareholder"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "din_or_dpin": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "is_resident": {
+                "type": "boolean"
+              },
+              "shareholding_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "din_allotment_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "new_field": true,
+                "introduced_by": "PROC-MCA-004",
+                "description": "Date the DIN was allotted (triennial-cycle applicability test: DIN held as of 31 March)."
+              },
+              "din_status": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "active",
+                  "deactivated",
+                  null
+                ],
+                "new_field": true,
+                "introduced_by": "PROC-MCA-004",
+                "description": "DIN status on MCA."
+              },
+              "kyc_ever_filed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "new_field": true,
+                "introduced_by": "PROC-MCA-004",
+                "description": "Whether this DIN holder has ever filed DIR-3 KYC (distinguishes first-time filers)."
+              },
+              "last_kyc_financial_year": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]{4}-[0-9]{2}$",
+                "new_field": true,
+                "introduced_by": "PROC-MCA-004",
+                "description": "Financial year of the last DIR-3 KYC filing, e.g. '2024-25'."
+              },
+              "kyc_particulars_last_changed_on": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "new_field": true,
+                "introduced_by": "PROC-MCA-004",
+                "description": "Date mobile/email/residential address last changed (Rule 12A(2) 30-day clock)."
+              },
+              "dsc_valid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "new_field": true,
+                "introduced_by": "PROC-LLP-001",
+                "description": "Person holds a valid DSC (LLP Form 8 needs ≥2 designated partners' DSCs)."
+              },
+              "is_authorised_signatory": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "new_field": true,
+                "introduced_by": "PROC-MCA-027",
+                "description": "Only persons who sign e-forms need a DSC — not every director (PROC-MCA-027). Profile gap: authorised signatory list per company/LLP."
+              }
+            }
+          }
+        },
+        "resident_status_of_entity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "resident",
+            "non_resident_foreign_office"
+          ],
+          "bp_source_id": "ENTITY_TYPES.md §12"
+        },
+        "group_structure": {
+          "type": "object",
+          "bp_source_id": "new_field",
+          "new_field": true,
+          "description": "Needed by PROC-ACCT-002 (Ind AS roadmap) and Companies Act deemed-public rules; no existing single BP-ID captures this precisely.",
+          "properties": {
+            "is_holding_company": {
+              "type": "boolean"
+            },
+            "is_subsidiary_of": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "customer_id or external identifier of the parent, where known."
+            },
+            "is_subsidiary_of_public_company": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "is_subsidiary": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-002",
+              "description": "Company is a subsidiary of another company (excluded from small-company status)."
+            },
+            "is_subsidiary_of_listed_company": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-001",
+              "description": "Company is an Indian subsidiary of a company listed in India (XBRL Rule 3 limb). EXTERNAL data — not derivable from the company's own financials (PROC-MCA-001 Data Source Mapping)."
+            }
+          }
+        },
+        "first_financial_year_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "new_field": true,
+          "introduced_by": "PROC-MCA-018",
+          "description": "End date of the company's first financial year (anchors the s.96 first-AGM clock). Listed as an input in PROC-MCA-018's business-profile gaps."
+        },
+        "has_share_capital": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-019",
+          "description": "Company incorporated with share capital (gates s.10A INC-20A)."
+        },
+        "is_listed_in_india": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-001",
+          "description": "Equity listed on an Indian stock exchange (XBRL Rule 3 limb; s.139(2) rotation)."
+        },
+        "is_special_act_company": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-002",
+          "description": "Company governed by a special Act (excluded from s.2(85) small-company status)."
+        },
+        "has_foreign_subscriber_or_director": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-018",
+          "description": "Any foreign subscriber/director at incorporation (professional-review trigger)."
+        },
+        "llp_partners_opted_for_audit": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-AUDIT-002",
+          "description": "LLP partners resolved to have accounts audited although below the Rule 24(8) limits (voluntary-audit proviso)."
+        },
+        "has_body_corporate_partner": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-LLP-002",
+          "description": "LLP has a body-corporate partner (Form 11 requires nominee details)."
+        },
+        "current_auditor": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-003",
+          "description": "Current statutory auditor of a company. Per-auditor tenure history beyond consecutive_years is a known gap (PROC-MCA-003 MyCA Applicability Connection #1).",
+          "properties": {
+            "appointment_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-003",
+              "description": "Date of the current auditor's appointment."
+            },
+            "appointment_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "first_auditor_board",
+                "agm_shareholders",
+                "casual_vacancy",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-003",
+              "description": "Route of appointment. MyCA vocabulary mirroring s.139(6)/(1)/(8) as described in PROC-MCA-003."
+            },
+            "auditor_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "individual",
+                "firm",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-003",
+              "description": "Individual or audit firm (s.139(2) tenure limits differ)."
+            },
+            "consecutive_years": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-003",
+              "description": "Consecutive years served at this company (rotation tracking)."
+            }
+          }
+        },
+        "pan_holder_aadhaar_eligible": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PAN-001",
+          "description": "s.139AA applies to every PAN holder eligible for Aadhaar. The research layer does not enumerate who is eligible, so the user must confirm it; it is not inferred from entity type."
+        },
+        "pan_aadhaar_linked": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PAN-001",
+          "description": "Data Source Mapping: AUTOMATABLE given portal-integration access; no verified integration exists, so USER_INPUT today. PROC-PAN-001 gap #1 (no structure tracks PAN operative status)."
+        },
+        "pan_tan_record_mismatch": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PAN-001",
+          "description": "PROC-PAN-001 gap #4: whether PAN/TAN official-record details (name, address, DOB etc.) differ from the business's current records. Data Source Mapping: detecting which fields differ is AUTOMATABLE once both datasets exist."
+        },
+        "has_whole_time_company_secretary": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-008",
+          "description": "Section 203 / Rule 8A: mandatory for listed companies and companies with paid-up share capital of ₹10 crore or more."
+        },
+        "aoa_authorises_capital_alteration": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-012",
+          "description": "If the articles do not authorise it, they must first be altered by special resolution (s.14)."
+        },
+        "is_government_company": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-017",
+          "description": "Government companies are the only confirmed carve-out from DPT-3 (Rule 16, Deposit Rules)."
+        },
+        "books_kept_electronically": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ACCT-001",
+          "description": "Companies (Accounts) Rules 2014, Rule 3 conditions apply (India-located backup servers)."
+        },
+        "formed_by_splitting_or_reconstruction": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-DPIIT-001",
+          "description": "Ineligibility for DPIIT recognition and s.80-IAC."
+        },
+        "member_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ENTFORM-006",
+          "description": "Public company floor of 7 members (s.3(1)(a)); s.3A several liability if it falls below."
+        },
+        "trust_kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "private",
+            "public_charitable",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ENTFORM-009",
+          "description": "Routes trust formation to the correct procedure."
+        },
+        "trust_property_includes_immovable": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ENTFORM-009",
+          "description": "A trust of immovable property is valid only by a registered instrument (or will) — s.5 Indian Trusts Act."
+        },
+        "foreign_office_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "branch_office",
+            "liaison_office",
+            "project_office",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ENTFORM-013",
+          "description": "Selects eligibility tests and validity rules."
+        },
+        "liaison_office_nbfc_or_construction": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ENTFORM-013",
+          "description": "Such LOs get 2 years with no further extension."
+        },
+        "government_member_or_contributor": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-CLOSURE-004",
+          "description": "Dissolution then needs that Government's consent (s.13 Societies Registration Act)."
+        },
+        "is_cooperative_bank": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-CLOSURE-005",
+          "description": "Winding-up needs RBI's prior written sanction."
+        },
+        "tax_residential_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "resident_ordinarily_resident",
+            "resident_not_ordinarily_resident",
+            "non_resident",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ITAX-028",
+          "description": "Day-count tests per PROC-ITAX-031 (not converted). Schedule FA is tied to ROR status for individuals/HUFs."
+        }
+      }
+    },
+    "jurisdiction": {
+      "type": "object",
+      "description": "JURISDICTION domain.",
+      "properties": {
+        "registered_office_state": {
+          "type": "string",
+          "bp_source_id": "BP-005"
+        },
+        "states_of_operation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "bp_source_id": "BP-005 / BP-801 / BP-802"
+        },
+        "is_special_category_state": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Derived, not asked directly — see conflicts/gst_special_category_states_threshold.md (UNRESOLVED reference list)."
+        },
+        "local_municipal_authority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Deliberately coarse — PROC-FIRE-001/Trade Licence remain PROFESSIONAL_REVIEW by design; not force-fit into a lookup table."
+        }
+      }
+    },
+    "business": {
+      "type": "object",
+      "description": "BUSINESS domain.",
+      "properties": {
+        "industry_sector": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "bp_source_id": "BP-006"
+        },
+        "business_activity": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "bp_source_id": "BP-007"
+        },
+        "nature_of_supply": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "goods",
+            "services",
+            "both"
+          ],
+          "bp_source_id": "BP-210"
+        },
+        "import_export_flag": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "bp_source_id": "BP-011"
+        },
+        "turnover": {
+          "type": "object",
+          "bp_source_id": "BP-012",
+          "description": "Single most-reused financial threshold in the dataset (GST, QRMP, tax audit s.44AB, Ind AS, SMC, Udyam).",
+          "properties": {
+            "amount_inr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "financial_year": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "e.g. '2025-26'."
+            },
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "USER_INPUT",
+                "DOCUMENT_UPLOAD",
+                "SYSTEM_DERIVED",
+                "INTEGRATION_DERIVED"
+              ]
+            }
+          }
+        },
+        "regulated_financial_sector": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "none",
+            "nbfc",
+            "housing_finance_company",
+            "banking",
+            "insurance",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-001",
+          "description": "Regulated financial-sector classification. Values are exactly the sectors the XBRL Rule 3(1) proviso names (PROC-MCA-001)."
+        },
+        "seeks_msme_status": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-UDYAM-001",
+          "description": "PROC-UDYAM-001 applicability: 'Enterprise wanting MSME status/benefits'. Udyam registration is not universally mandatory, so the rule only fires on this stated intent."
+        },
+        "turnover_excluding_exports_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-UDYAM-001",
+          "description": "MSME classification turnover: exports are excluded (PROC-UDYAM-001). The source uses the previous year's turnover; facts are not yet period-indexed, so the caller must supply that year's figure."
+        },
+        "epf_schedule_i_establishment": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-EPFO-001",
+          "description": "EPF covers Schedule-I industries/classes plus establishments the Central Government notifies. The Schedule-I list is not in the knowledge base (an open question); a 'no' answer is routed to professional review, not treated as exemption."
+        },
+        "is_seasonal_factory": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ESIC-001",
+          "description": "ESI applies to every establishment employing 10 or more persons other than a seasonal factory. PROC-ESIC-001 gap: 'Establishment category (factory / shop / other) and seasonal flag'."
+        },
+        "has_commercial_premises": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-SE-001",
+          "description": "Shops & Establishments trigger: 'Commencing business operations at a commercial premises'. Factories are regulated separately (PROC-FAC-001)."
+        },
+        "has_multiple_premises": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-SE-001",
+          "description": "Shops & Establishments registration is per premises, per state; MyCA models a single premises, so multi-premises businesses are routed to review. PROC-SE-001 gap: 'Premises list with state and city (per premises)'."
+        },
+        "seeks_lower_tds_certificate": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-TDS-003",
+          "description": "Voluntary intent: the business, as a payee, expects lower/nil tax than withholding would imply and wants relief at source (Form 128 under s.395, or Form 121 under s.393(6) where eligible)."
+        },
+        "establishment_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "shop_commercial",
+            "other",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-LWF-001",
+          "description": "Kerala's LWF rate and cycle differ by establishment type — the only researched state with this split."
+        },
+        "exports_services_seeking_ftp_benefits": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-IEC-001",
+          "description": "For services/technology, an IEC is necessary on the date of rendering services only for availing FTP benefits (para 2.05(a))."
+        },
+        "seeks_trademark_registration": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-TM-001",
+          "description": "Trademark registration is elective (no legal duty to register). PROC-TM-001 gap: brand names/logos used or planned."
+        },
+        "is_food_business": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-FSSAI-001",
+          "description": "Manufacture, processing, storage, distribution, sale or import of food (FSS Act 2006 s.31). PROC-FSSAI-001 data mapping: food_business flag."
+        },
+        "zero_rated_supply_without_igst": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-GST-026",
+          "description": "Exports of goods/services or supplies to SEZ without paying IGST upfront (Rule 96A). The alternative is exporting with IGST and claiming a refund. PROC-GST-026 gap: export status."
+        },
+        "seeks_dpiit_recognition": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-DPIIT-001",
+          "description": "Recognition is elective (the founder elects to seek it)."
+        },
+        "is_deeptech_startup": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-DPIIT-001",
+          "description": "New scientific/engineering knowledge, high R&D share, significant novel IP, long gestation (G.S.R. 108(E) as reported). Certification mechanics unconfirmed."
+        },
+        "seeks_startup_tax_holiday": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ITAX-040",
+          "description": "Elective; needs DPIIT recognition and a separate Inter-Ministerial Board certificate."
+        },
+        "buys_from_micro_small_suppliers": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MSME-001",
+          "description": "Buyer-side s.15/s.16 obligations. PROC-MSME-001 gap: supplier MSME-status register."
+        },
+        "premises_in_municipal_area": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-TL-001",
+          "description": "Municipal trade licensing applies within municipal limits; panchayat areas are unresearched."
+        },
+        "cooperative_objects_span_multiple_states": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ENTFORM-012",
+          "description": "Multi-State Cooperative Societies Act 2002 route (CRCS) vs state cooperative Acts (unresearched)."
+        },
+        "holds_foreign_investment_or_liabilities": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-RBIFEMA-002",
+          "description": "FLA return trigger (position at 31 March)."
+        },
+        "holds_overseas_direct_investment": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-RBIFEMA-003",
+          "description": "Annual Performance Report trigger (per foreign entity / UIN)."
+        },
+        "imports_goods": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-CUSTOMS-001",
+          "description": "Direction split of FACT-IMPORTS-EXPORTS-GOODS (PROC-CUSTOMS-001 data mapping: imports_goods)."
+        },
+        "exports_goods": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-CUSTOMS-001",
+          "description": "Direction split of FACT-IMPORTS-EXPORTS-GOODS (PROC-CUSTOMS-001 data mapping: exports_goods)."
+        },
+        "export_shipment_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "sea_or_air",
+            "land",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-CUSTOMS-001",
+          "description": "Selects the export entry document."
+        },
+        "seeks_ftp_benefits": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-RCMC-001",
+          "description": "RCMC is required for FTP authorisations (other than Restricted items) or any FTP benefit — not to export as such (FTP 2023 para 2.57)."
+        },
+        "seeks_charitable_income_exemption": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-NONPROFIT-001",
+          "description": "s.12A/12AB (1961 Act) / s.332 RNPO registration (2025 Act) is a precondition for the exemption."
+        },
+        "seeks_80g_approval": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-NONPROFIT-002",
+          "description": "Elective; separate from exemption registration."
+        },
+        "bis_supply_chain_role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "manufacturer",
+            "importer",
+            "distributor_or_seller",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-BIS-001",
+          "description": "Who holds the licence (manufacturer) vs who must ensure marked, certified stock."
+        },
+        "sells_or_distributes_drugs": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-DL-001",
+          "description": "D&C Act s.18(c); licence per place of sale/stocking."
+        },
+        "drug_trade_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "retail",
+            "wholesale",
+            "retail_and_wholesale",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-DL-001",
+          "description": "Selects licence form and premises-area condition."
+        },
+        "packs_or_imports_prepackaged_commodities": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-LM-001",
+          "description": "LMPC Rules 2011 registration and label declarations; exemption list unverified."
+        },
+        "polluting_industrial_activity": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PCB-001",
+          "description": "Water Act s.25 / Air Act s.21 consent regime."
+        },
+        "cpcb_category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "red",
+            "orange",
+            "green",
+            "white",
+            "blue",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PCB-001",
+          "description": "Category determination typically needs an environmental consultant."
+        },
+        "plant_in_ecologically_fragile_area": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PCB-001",
+          "description": "No Red-category industry is normally permitted there (CPCB 2016 Directions)."
+        },
+        "industrial_plant_operating": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PCB-002",
+          "description": "Consent to Operate trigger."
+        },
+        "receives_foreign_contribution": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-FCRA-001",
+          "description": "Donations/articles/currency/securities from a foreign source; payments for goods/services in the ordinary course and NRI personal-savings donations are excluded."
+        }
+      }
+    },
+    "people": {
+      "type": "object",
+      "description": "PEOPLE domain.",
+      "properties": {
+        "employee_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "bp_source_id": "BP-008"
+        },
+        "employee_categories": {
+          "type": "array",
+          "bp_source_id": "Phase 6",
+          "items": {
+            "type": "string",
+            "enum": [
+              "regular",
+              "contract_labour",
+              "apprentice",
+              "casual"
+            ]
+          }
+        },
+        "wage_bands": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "bp_source_id": "Phase 6"
+        },
+        "director_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "bp_source_id": "derived from entity.ownership_structure"
+        },
+        "has_nonresident_directors_or_partners": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "epf_voluntary_coverage_consent": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-EPFO-001",
+          "description": "A below-threshold establishment that wants voluntary EPF coverage and has majority-employee consent (PROC-EPFO-001)."
+        },
+        "employees_in_multiple_states": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PT-001",
+          "description": "PT (and other state labour levies) are assessed per state of employment. PROC-PT-001 gap: 'Employee locations (work-state) per employee'. Multi-state employers are a named professional-escalation item."
+        },
+        "has_pt_liable_employees": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PT-001",
+          "description": "Employer/deductor PT registration trigger. Data Source Mapping (PROC-PT-002): AUTOMATABLE given per-employee wages (and gender in Maharashtra) plus a per-state slab table; per-employee data is not modelled, so user-supplied today."
+        },
+        "uses_contract_labour": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-EPFO-002",
+          "description": "Triggers the EPF principal-employer Forms X/XI/XII chain (PROC-EPFO-002). PROC-EPFO-002 gap #2: contractor EPFO-registration status per contract is not tracked."
+        }
+      }
+    },
+    "registrations": {
+      "type": "array",
+      "description": "REGISTRATIONS domain — repeating, one entry per REGISTRATION_UNIVERSE.md item plus PAN/TAN. Deliberately separate from applicability (business.*): whether GST SHOULD apply and whether it IS held can diverge (Phase 13 design principle 3).",
+      "bp_source_id": "Phase 13",
+      "items": {
+        "type": "object",
+        "required": [
+          "registration_type",
+          "held"
+        ],
+        "properties": {
+          "registration_type": {
+            "type": "string",
+            "description": "e.g. 'gst', 'pan', 'tan', 'epfo', 'esic', 'fssai_licence', 'udyam'."
+          },
+          "held": {
+            "type": "boolean"
+          },
+          "registration_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date_obtained": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "active",
+              "suspended",
+              "cancelled",
+              "expired"
+            ]
+          },
+          "validity_expiry_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "bp_source_id": "BP-202",
+            "description": "Registration sub-category. GST values are enumerated because rule conditions branch on them directly (see 04_rules/gst/PROC-GST-004.json).",
+            "examples": [
+              "regular",
+              "composition",
+              "casual_taxable_person",
+              "non_resident_taxable_person",
+              "input_service_distributor",
+              "tds_deductor",
+              "tcs_collector",
+              "fssai_registration",
+              "fssai_state_licence",
+              "fssai_central_licence"
+            ]
+          },
+          "filing_frequency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "bp_source_id": "BP-204",
+            "enum": [
+              null,
+              "monthly",
+              "quarterly",
+              "qrmp",
+              "annual"
+            ],
+            "description": "ADDED 2026-09-22 after the extraction audit found the GSTR-3B worked example referencing registrations[type=gst].filing_frequency without this field being defined here. Selects between sibling obligations that share one applicability rule but differ in cadence/deadline (e.g. OBL-GST-004 monthly vs OBL-GST-004-QRMP)."
+          },
+          "current_period_start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "new_field": true,
+            "introduced_by": "PROC-DL-001",
+            "description": "Registration-item field. Start of the current validity/retention period (e.g. drug licence five-year retention cycle)."
+          },
+          "cancellation_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "voluntary",
+              "suo_motu",
+              null
+            ],
+            "new_field": true,
+            "introduced_by": "PROC-GST-003",
+            "description": "Registration-item field. How the registration was cancelled (GST: REG-16 voluntary or officer suo motu)."
+          },
+          "cancellation_order_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "new_field": true,
+            "introduced_by": "PROC-GST-003",
+            "description": "Registration-item field. Date of the cancellation order (GST REG-19)."
+          },
+          "cancellation_effective_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "new_field": true,
+            "introduced_by": "PROC-GST-003",
+            "description": "Registration-item field. Effective date of cancellation stated in the order."
+          }
+        }
+      }
+    },
+    "financial": {
+      "type": "object",
+      "description": "FINANCIAL domain. turnover is cross-referenced from business.turnover, not duplicated.",
+      "properties": {
+        "paid_up_capital_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "net_worth_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Companies Act s.2(57) figure — gates Ind AS roadmap (PROC-ACCT-002), ODI financial-commitment limit (PROC-RBIFEMA-003)."
+        },
+        "borrowings_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Incl. public deposits — SMC test (PROC-ACCT-002)."
+        },
+        "llp_contribution_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "LLP-specific; gates PROC-AUDIT-002's ₹25L exemption test."
+        },
+        "foreign_investment_flag": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "public_borrowings_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-003",
+          "description": "Borrowings from financial institutions/banks/public deposits (s.139(2) rotation limb), as described in PROC-MCA-003."
+        },
+        "accounting_framework": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "ind_as",
+            "accounting_standards",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-001",
+          "description": "Ind AS preparer or not (XBRL Rule 3 limb; Ind AS roadmap)."
+        },
+        "has_outstanding_msme_supplier_dues": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-LLP-001",
+          "description": "Outstanding dues to micro/small suppliers (LLP Form 8 MSME disclosure attachment)."
+        },
+        "plant_machinery_investment_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-UDYAM-001",
+          "description": "MSME classification input. PROC-UDYAM-001 gap: 'no BP-ID for P&M investment'. Data mapping: user/ITR-derived."
+        },
+        "pt_prior_year_liability_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PT-002",
+          "description": "Maharashtra PTRC: prior-year liability above ₹50,000 makes the following year's filing monthly. PROC-PT-002 gap #2: a stateful, year-over-year field."
+        },
+        "has_unspent_prospectus_funds": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-011",
+          "description": "Objects cannot be varied without a special resolution and an exit opportunity for dissenting shareholders (s.13)."
+        },
+        "highest_annual_turnover_since_incorporation_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-DPIIT-001",
+          "description": "DPIIT test: turnover below the ceiling in every FY. PROC-DPIIT-001 gap: turnover history per FY."
+        },
+        "free_reserves_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-023",
+          "description": "Per latest audited financial statements; s.180/s.186 limit bases. Borderline 'free reserves' computation escalates to a professional."
+        },
+        "securities_premium_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-023",
+          "description": "s.186 limit base."
+        },
+        "net_profit_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-025",
+          "description": "CSR applicability limb (s.135). KNOWN LIMITATION: facts are not period-indexed; supply the preceding FY's audited figure."
+        },
+        "csr_average_net_profit_3fy_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-025",
+          "description": "Fewer years if the company has not completed 3. The CSR net-profit computation is not researched; professional input."
+        },
+        "holds_foreign_assets_or_signing_authority": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ITAX-028",
+          "description": "Foreign bank accounts, signing authority, foreign securities, immovable property, trust/entity interests. No value threshold for disclosure."
+        },
+        "foreign_tax_paid_on_foreign_income": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ITAX-028",
+          "description": "Triggers the Foreign Tax Credit claim (Form 67 / Form 44)."
+        },
+        "npo_max_income_two_preceding_years_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-NONPROFIT-001",
+          "description": "10-year regular validity where income did not exceed ₹5 crore in each of the two immediately preceding years."
+        }
+      }
+    },
+    "transactions": {
+      "type": "object",
+      "description": "TRANSACTIONS domain — event flags plus dates, NOT a general ledger.",
+      "properties": {
+        "related_party_transaction_flag": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "bp_source_id": "BP-1004"
+        },
+        "foreign_remittance_flag": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Gates PROC-TDS-* s.195/145/146 branch."
+        },
+        "partner_payment_flag": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Section 194T."
+        },
+        "asset_transfer_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "dividend_distribution_flag": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "transfer_pricing_signal": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "bp_source_id": "BP-1005"
+        },
+        "deducts_or_collects_tax_at_source": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-PAN-001",
+          "description": "Whether the business deducts or collects tax at source (salary, contractor, rent, professional fees, TCS on sales, foreign remittance) — the TAN trigger. PROC-PAN-001 business-profile gaps: 'Does the business deduct/collect tax (which nature)?'"
+        },
+        "makes_tds_liable_payments": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-TDS-003",
+          "description": "Pays salary above the basic exemption limit (s.392), or makes s.393 payments (contractors, professional/technical fees, rent, commission, interest, etc.) above the category threshold. Narrower than FACT-DEDUCTS-OR-COLLECTS-TAX, which also covers TCS. PROC-TDS-003 gap #1: 'No BP question captures which categories of payments a business regularly makes'."
+        },
+        "makes_payments_to_non_residents": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-TDS-006",
+          "description": "PROC-TDS-006 gap: no structure tracks payee residency / foreign vendor master."
+        },
+        "nr_payee_cumulative_taxable_remittance_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-TDS-006",
+          "description": "Ledger-driven sum of taxable remittances to the payee in the Tax Year. ₹5 lakh Form 145 part threshold is per payee per year, not per transaction."
+        },
+        "international_transactions_aggregate_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ITAX-016",
+          "description": "Rule 10D documentation de minimis (₹1 crore)."
+        },
+        "specified_domestic_transactions_aggregate_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-ITAX-016",
+          "description": "s.92BA / new s.164 — regime applies above ₹20 crore. SDT categories not itemised in the research."
+        },
+        "received_donations_in_fy": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-NONPROFIT-002",
+          "description": "Form 10BD / 10BE duty for 80G-approved institutions."
+        }
+      }
+    },
+    "compliance_state": {
+      "type": "object",
+      "description": "COMPLIANCE STATE domain — the one the task brief names but BUSINESS_PROFILE_QUESTIONNAIRE.md only partially covers. Primarily populated at runtime (obligation_instances in the recommended DB structure), summarized here for engine convenience.",
+      "properties": {
+        "previous_filing_dates": {
+          "type": "array",
+          "new_field": true,
+          "description": "Needed by date-engine SEQUENTIAL_DEPENDENCY type — e.g. GSTR-3B's Rule 59(6) block depends on whether the immediately preceding period was filed. No existing BP-ID captured this at the required granularity.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "obligation_id": {
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "filed_on": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            }
+          }
+        },
+        "outstanding_notices": {
+          "type": "array",
+          "new_field": true,
+          "description": "Feeds PROC-MCA-028's 60-day appeal / 90-day payment clocks.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "received_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "company_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "active",
+            "dormant",
+            "strike_off_initiated",
+            null
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-MCA-001",
+          "description": "MyCA vocabulary. Used only to route companies to review where a procedure notes dormant/strike-off exceptions it did not research (PROC-MCA-001)."
+        },
+        "events": {
+          "type": "object",
+          "new_field": true,
+          "introduced_by": "Batch 1",
+          "description": "Dated compliance events that anchor deadlines.",
+          "properties": {
+            "agm_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-001",
+              "description": "Date of the AGM that adopted the financial statements for the FY under evaluation (anchors AOC-4 +30 days, MGT-7 +60 days)."
+            },
+            "spice_part_a_approval_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-018",
+              "description": "SPICe+ Part A (name reservation) approval date (anchors the 20-day Part B window)."
+            },
+            "business_commenced_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-018",
+              "description": "Date business actually commenced (s.248(1) one-year ground)."
+            },
+            "auditor_resignation_letter_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-003",
+              "description": "Date of the resigning auditor's letter (anchors ADT-3 +30 days)."
+            },
+            "auditor_removal_before_term_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-003",
+              "description": "Company proposes removing its auditor before term expiry (s.140(1))."
+            },
+            "firm_particulars_changed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-002",
+              "description": "A change of firm name/principal place (s.60), branches (s.61), partner name/address (s.62) or constitution (s.63) that must be notified to the Registrar."
+            },
+            "epf_threshold_crossed_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-EPFO-001",
+              "description": "Anchors the one-month EPF registration deadline and back-dated liability. PROC-EPFO-001 business-profile gaps."
+            },
+            "esic_threshold_crossed_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ESIC-001",
+              "description": "Anchors the 15-day ESIC registration deadline and the backdated coverage date."
+            },
+            "pt_liability_arose_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-PT-001",
+              "description": "Anchors Karnataka's 30-day registration deadline. PROC-PT-001 RULE-EXTRACTION inputs: 'date liability arose'."
+            },
+            "se_material_change_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-SE-001",
+              "description": "Name, address, nature of business, employer or closure change (Maharashtra list). Anchors the 30-day change notification in perpetual-model states; what counts as 'material' can need professional judgment."
+            },
+            "director_kmp_change_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-008",
+              "description": "Appointment date, date a resignation notice was received, removal, designation change, or KMP appointment/cessation. Anchors the DIR-12 30-day deadline. PROC-MCA-008 gap #1: director/KMP events are not first-class dated facts."
+            },
+            "registered_office_change_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-009",
+              "description": "PROC-MCA-009 gap #2: registered-office-change events are not first-class dated facts."
+            },
+            "registered_office_change_scope": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "same_city",
+                "different_city_same_roc",
+                "different_roc_same_state",
+                "different_state",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-009",
+              "description": "Determines the approval tier. PROC-MCA-009 gap #1: no structure maps addresses to ROC jurisdictions, so the user supplies the classification."
+            },
+            "name_change_intended": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-010",
+              "description": "Voluntary, discretionary trigger for PROC-MCA-010 (RUN → MGT-14 → INC-24)."
+            },
+            "run_name_approval_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-010",
+              "description": "Starts the 20-day reservation window for an existing company's name change. PROC-MCA-010 gap #1."
+            },
+            "name_change_special_resolution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-010",
+              "description": "Anchors the MGT-14 30-day deadline."
+            },
+            "name_change_approval_order_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-010",
+              "description": "Anchors INC-28 (search extract: within 30 days)."
+            },
+            "objects_alteration_special_resolution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-011",
+              "description": "Anchors MGT-14; the alteration has no legal effect until the ROC registers it (s.13)."
+            },
+            "aoa_alteration_special_resolution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-011",
+              "description": "Anchors MGT-14 for an s.14 AOA alteration."
+            },
+            "aoa_alteration_kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "general",
+                "private_to_public_conversion",
+                "public_to_private_conversion",
+                "entrenched_provision",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-011",
+              "description": "Routes conversions and entrenched-article changes to professional review."
+            },
+            "capital_alteration_resolution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-012",
+              "description": "Anchors the SH-7 30-day deadline (s.64)."
+            },
+            "capital_alteration_kind": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "increase_authorised",
+                "consolidation_or_division",
+                "conversion_to_or_from_stock",
+                "sub_division",
+                "cancellation_of_unissued",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-012",
+              "description": "Consolidation/division that changes voting percentages needs NCLT approval."
+            },
+            "share_allotment_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-013",
+              "description": "Anchors PAS-3. PROC-MCA-013 gap: allotment log."
+            },
+            "share_allotment_route": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "private_placement",
+                "preferential",
+                "rights_issue",
+                "esop",
+                "public_issue",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-013",
+              "description": "Determines the PAS-3 deadline and penalty cap. PROC-MCA-013 gap #1."
+            },
+            "share_allotment_non_cash": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-013",
+              "description": "Triggers the mandatory registered-valuer report."
+            },
+            "private_placement_names_recorded_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-013",
+              "description": "Anchors the PAS-4 30-day window."
+            },
+            "private_placement_application_money_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-013",
+              "description": "Anchors the 60-day allotment window (else refund within 15 days with 12% p.a. interest)."
+            },
+            "preferential_issue_special_resolution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-013",
+              "description": "Allotment must be made within 12 months of the resolution (Rule 13)."
+            },
+            "ben1_received_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-014",
+              "description": "Anchors the BEN-2 30-day deadline. PROC-MCA-014 gap #3: the BEN-1-received → BEN-2-due chain is not tracked."
+            },
+            "charge_created_or_modified_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-006",
+              "description": "The 30/60/120-day clock runs from instrument execution. PROC-MCA-006 gap #1."
+            },
+            "charge_relates_to_debentures": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-006",
+              "description": "CHG-9 for debenture-related charges; CHG-1 otherwise."
+            },
+            "charge_amount_inr": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-006",
+              "description": "Base for the day 61–120 ad valorem fee."
+            },
+            "charge_satisfaction_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-006",
+              "description": "Anchors CHG-4 (30 days, s.82)."
+            },
+            "last_board_meeting_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-015",
+              "description": "Anchors the 120-day maximum gap to the next board meeting and the 30-day minutes deadline. PROC-MCA-015 gap #2: no meetings calendar."
+            },
+            "other_s117_resolution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-015",
+              "description": "Special resolutions and other s.117(3)/s.179(3) resolutions other than those with their own MGT-14 obligation (name change PROC-MCA-010, MOA/AOA alteration PROC-MCA-011). Which resolutions need MGT-14 is itself a professional-judgment question."
+            },
+            "strike_off_intended": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-005",
+              "description": "Voluntary closure trigger: company strike-off under s.248(2) STK-2 (PROC-MCA-005) or LLP strike-off via Form 24 (PROC-LLP-003), routed by entity type. PROC-MCA-005 gap: intent to exit and exit route chosen."
+            },
+            "share_transfer_instrument_received_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-026",
+              "description": "Anchors the 1-month certificate deadline and the private-company 30-day refusal notice. PROC-MCA-026 gap: transfer-event log."
+            },
+            "share_transfer_refused": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-026",
+              "description": "A private company may refuse per its articles but must give notice within 30 days (s.58(1)); refusals are a professional-escalation item."
+            },
+            "iec_details_change_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-IEC-002",
+              "description": "Change in constitution, address, bank details or other primary details; anchors the 30-day IEC modification (HBP 2.14(b))."
+            },
+            "succession_new_pan_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-IEC-002",
+              "description": "Merger, acquisition, liquidation, inheritance or business transfer giving a different PAN; a new IEC is needed within 30 days (HBP 2.14(e))."
+            },
+            "tm_opposition_notice_received_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-TM-001",
+              "description": "Anchors the 2-month counter-statement deadline (s.21)."
+            },
+            "gst_refund_category": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "export_goods_igst_paid",
+                "export_goods_lut",
+                "export_services_lut",
+                "export_services_igst_paid",
+                "sez_supply",
+                "deemed_export",
+                "inverted_duty",
+                "excess_cash_ledger",
+                "excess_or_wrong_head_payment",
+                "other_s54_8e",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-023",
+              "description": "Refunds are claimant-initiated; the category decides the route (RFD-01 vs shipping bill), the relevant date and the formula. PROC-GST-023 gap: refund history and pending claims."
+            },
+            "gst_refund_relevant_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-GST-023",
+              "description": "Category-specific s.54 relevant date (e.g. shipping date for goods exports, foreign-exchange receipt for services, date of payment for excess/mistaken payment). The portal does not validate it."
+            },
+            "gst_refund_amount_inr": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-023",
+              "description": "Claims above ₹2 lakh need a CA/CWA unjust-enrichment certificate (Annexure 2 to RFD-01)."
+            },
+            "temporary_gst_registration_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "casual_taxable_person",
+                "non_resident_taxable_person",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-050",
+              "description": "CTP: occasional supply in a State with no fixed place of business, but a presence elsewhere in India. NRTP: no fixed place of business or residence in India. Classification at the margins needs professional judgment."
+            },
+            "temporary_supply_commencement_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-GST-050",
+              "description": "Registration must be applied for at least 5 days before this date. PROC-GST-050 gap: planned temporary events in other States."
+            },
+            "temporary_gst_registration_effective_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-GST-050",
+              "description": "Validity is the requested period or 90 days from this date, whichever is earlier; one 90-day extension via REG-11."
+            },
+            "books_alternate_location_board_decision_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ACCT-001",
+              "description": "Triggers the 7-day Registrar notice under s.128(1). PROC-ACCT-001 gap: location of books."
+            },
+            "mse_receivable_delayed_beyond_45_days": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MSME-001",
+              "description": "Supplier-side trigger for an MSEFC reference."
+            },
+            "planned_entity_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "proprietorship",
+                "partnership_firm",
+                "llp",
+                "opc",
+                "private_company",
+                "public_company",
+                "section_8_company",
+                "huf",
+                "trust",
+                "society",
+                "cooperative_society",
+                "foreign_company_office",
+                "other",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-003",
+              "description": "Formation procedures (PROC-ENTFORM-*) fire on the entity type the user is setting up. Profile gap across ENTFORM procedures: proposed entity type."
+            },
+            "run_llp_approval_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-003",
+              "description": "RUN-LLP name valid 90 days."
+            },
+            "llp_agreement_form3_filed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-003",
+              "description": "Form 3 is due within 30 days of incorporation."
+            },
+            "founder_is_indian_citizen": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-004",
+              "description": "OPC eligibility (resident or NRI since 1 Apr 2021)."
+            },
+            "members_below_statutory_minimum_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-006",
+              "description": "Anchors the 6-month s.3A several-liability window."
+            },
+            "trust_deed_execution_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-009",
+              "description": "Registration Act s.23: present for registration within 4 months of execution."
+            },
+            "society_objects_alteration_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-011",
+              "description": "Triggers the s.12 two-meeting 3/5ths procedure."
+            },
+            "coop_registration_application_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-012",
+              "description": "4-month disposal / deemed-registration clock (s.7)."
+            },
+            "foreign_office_approval_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-013",
+              "description": "Office must open within 6 months; LO validity 3 years (2 for NBFC/construction)."
+            },
+            "foreign_office_established_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-013",
+              "description": "Anchors the 30-day FC-1 filing (s.380)."
+            },
+            "fc1_particulars_change_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-013",
+              "description": "Alterations to be notified within 30 days (s.380)."
+            },
+            "closure_intended": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-CLOSURE-002",
+              "description": "Voluntary closure trigger for non-company exits (partnership dissolution, society dissolution, cooperative winding-up, foreign-office closure). Company/LLP strike-off uses FACT-STRIKE-OFF-INTENDED."
+            },
+            "huf_partition_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "total",
+                "partial",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-CLOSURE-003",
+              "description": "Partition means actual physical division where property admits; mere severance of status is not partition."
+            },
+            "coop_working_commenced": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-CLOSURE-005",
+              "description": "Not commencing working within 6 months of registration is a winding-up ground (s.86)."
+            },
+            "related_party_transaction_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-022",
+              "description": "Related-party identification under s.2(76) is professional judgment (PROC-MCA-022 Data Source Mapping). Set only once the counterparty has been identified as a related party."
+            },
+            "rpt_between_holding_and_wholly_owned_subsidiary": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-022",
+              "description": "First proviso to s.188(1): no shareholder resolution needed."
+            },
+            "loan_to_director_or_interested_person_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-023",
+              "description": "s.185 screen. Identifying director-connected persons is professional judgment at the margins."
+            },
+            "s186_loan_investment_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-023",
+              "description": "Any loan to any person or body corporate, guarantee/security for a loan, or acquisition of securities of another body corporate."
+            },
+            "undertaking_disposal_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-023",
+              "description": "s.180(1)(a): undertaking = investment > 20% of net worth or generating > 20% of total income."
+            },
+            "csr_unspent_ongoing_project": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-025",
+              "description": "Unspent-CSR classification is professional judgment."
+            },
+            "csr_unspent_not_allocated": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-025",
+              "description": "Goes to a Schedule VII fund within 6 months of FY end."
+            },
+            "mca_show_cause_notice_received": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-028",
+              "description": "s.454(4) hearing opportunity before any penalty order."
+            },
+            "mca_adjudication_order_received_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-028",
+              "description": "Anchors the 60-day appeal and 90-day payment deadlines (s.454(5), (8))."
+            },
+            "mca_adjudication_appeal_intended": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-028",
+              "description": "Appeal via Form ADJ."
+            },
+            "mca_rd_appeal_order_received_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-MCA-028",
+              "description": "Anchors the 90-day payment deadline where the order was appealed."
+            },
+            "mca_adjudicated_penalty_paid": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-028",
+              "description": "s.454(8) escalation gate."
+            },
+            "nr_ao_certificate_held": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-TDS-006",
+              "description": "Routes Form 145 to Part B instead of Part C + Form 146."
+            },
+            "nr_dtaa_rate_claimed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-TDS-006",
+              "description": "Treaty-rate eligibility is professional judgment; needs TRC + Form 41 from the payee."
+            },
+            "nr_payee_pan_furnished": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-TDS-006",
+              "description": "s.206AA / s.397(2) 20% floor applies only where no lower substantiated DTAA rate applies."
+            },
+            "fdi_issue_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-002",
+              "description": "Only FDI-reckoned issues of equity/compulsorily convertible instruments (or FDI capital contribution to an LLP) — not every foreign receipt is FDI; classification precedes reporting (PROC-RBIFEMA-002)."
+            },
+            "fdi_transfer_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-002",
+              "description": "Anchors the 60-day FC-TRS window."
+            },
+            "odi_financial_commitment_proposed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-003",
+              "description": "ODI classification (unlisted equity, MOA subscription, ≥10% or control of listed equity) is professional judgment."
+            },
+            "odi_restructuring_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-003",
+              "description": "Form FC Section F within 30 days."
+            },
+            "odi_disinvestment_proceeds_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-003",
+              "description": "Form FC within 30 days; each tranche reported separately."
+            },
+            "odi_target_restricted_activity": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-003",
+              "description": "ODI prohibited without specific RBI approval (real estate excludes townships/construction/development)."
+            },
+            "import_unloading_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-CUSTOMS-001",
+              "description": "s.48: clear, warehouse or tranship within 30 days (extendable)."
+            },
+            "import_goods_cleared": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-CUSTOMS-001",
+              "description": "Closes the s.48 30-day exposure."
+            },
+            "rcmc_particulars_change_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-RCMC-001",
+              "description": "Intimate within one month (HBP para 2.82)."
+            },
+            "rcmc_deregistration_order_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-RCMC-001",
+              "description": "Appeal to DGFT within 45 days (HBP para 2.84)."
+            },
+            "needs_indian_tax_residency_certificate": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ITAX-016",
+              "description": "Form 10FA application → Form 10FB certificate (Rule 21AB)."
+            },
+            "equalisation_levy_historical_exposure": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ITAX-025",
+              "description": "The levy is repealed (2%: 1 Aug 2024; 6%: 1 Apr 2025); only historical periods remain live."
+            },
+            "foreign_asset_disclosure_omitted_earlier": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ITAX-028",
+              "description": "Correction via revised/updated return or the FAST Disclosure Scheme 2026 (window to 31 Dec 2026)."
+            },
+            "form_10ab_80g_renewal_filed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-NONPROFIT-002",
+              "description": "Gate for the reported condonation route (approvals expiring 31 Mar 2026)."
+            },
+            "plant_establishment_or_expansion_planned": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-PCB-001",
+              "description": "Consent to Establish trigger."
+            },
+            "gst_voluntary_cancellation_intended": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-003",
+              "description": "E.g. business closed, below threshold, constitution change (Form GST REG-16)."
+            },
+            "gst_cancellation_scn_served_date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "new_field": true,
+              "introduced_by": "PROC-GST-003",
+              "description": "Reply in REG-18 within 7 working days."
+            },
+            "gst_revocation_intended": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-003",
+              "description": "Form GST REG-21."
+            },
+            "gstr10_filed": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-017",
+              "description": "Terminal return; cannot be revised."
+            }
+          }
+        },
+        "determinations": {
+          "type": "object",
+          "new_field": true,
+          "introduced_by": "Batch 1",
+          "description": "Facts that are themselves professional determinations and must be supplied/confirmed by a professional or by the owning procedure, never guessed.",
+          "properties": {
+            "csr_section_135_applicable": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-001",
+              "description": "Whether s.135 CSR applies (owned by PROC-MCA-025; PROFESSIONAL JUDGMENT at the margins per PROC-MCA-001)."
+            },
+            "no_business_two_preceding_fy": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-005",
+              "description": "s.248(1) Registrar-initiated strike-off ground (together with not having applied for dormant status under s.455)."
+            },
+            "llp_inactive_one_year": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-LLP-003",
+              "description": "Form 24 eligibility: no business commenced within one year of incorporation, or no business/operation for one year or more (s.75 LLP Act; Rule 37)."
+            },
+            "prosecuted_tax_evasion_amount_inr": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-GST-026",
+              "description": "LUT ineligibility where prosecuted for evasion above ₹250 lakh under the CGST/IGST Acts or existing law (bond route instead). PROC-GST-026 gap: prosecution history flag."
+            },
+            "fema_regulation5_rbi_approval_case": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ENTFORM-013",
+              "description": "Pakistan applicants; sensitive-origin applicants in J&K/NE/A&N; Defence, Telecom, Private Security, I&B sectors; NGOs/NPOs/foreign-government bodies."
+            },
+            "rpt_ordinary_course_and_arms_length": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-022",
+              "description": "Both conditions are required; either alone is insufficient. Fact-specific professional judgment."
+            },
+            "rpt_exceeds_rule15_threshold": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-022",
+              "description": "Category-specific thresholds measured on the preceding year's audited financial statements (Rule 15, Companies (Meetings of Board and its Powers) Rules 2014). Threshold computation is listed as professional judgment in PROC-MCA-022."
+            },
+            "s185_exception_applies": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-023",
+              "description": "Exception qualification is professional judgment."
+            },
+            "s186_limit_exceeded": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-023",
+              "description": "Limit = higher of 60% of (paid-up capital + free reserves + securities premium) or 100% of (free reserves + securities premium). Whether tested cumulatively is an open question in the source."
+            },
+            "s180_borrowing_limit_exceeded": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-MCA-023",
+              "description": "s.180(1)(c). The temporary-loan exclusion's capital-expenditure carve-out is unverified."
+            },
+            "nr_remittance_taxability": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "taxable",
+                "not_taxable",
+                "exempt_category",
+                null
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-TDS-006",
+              "description": "Chargeability, characterization, DTAA/PE and exempt-list applicability are professional judgment; the exempt list itself is in conflict (form_145_146_rule_number_and_exemption_list)."
+            },
+            "odi_apr_exempt": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-003",
+              "description": "Form APR instructions."
+            },
+            "npa_wilful_defaulter_or_under_investigation": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-RBIFEMA-003",
+              "description": "ODI NOC gate (FEM (Overseas Investment) Rules 2022)."
+            },
+            "international_transaction_with_associated_enterprise": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-ITAX-016",
+              "description": "Associated-enterprise status and transaction classification (s.92A/92B; new ss.162/163) are professional judgment."
+            },
+            "deals_in_bis_qco_product": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-BIS-001",
+              "description": "Product-by-product QCO mapping is a specialised judgment (PROC-BIS-001); the QCO list is not modelled."
+            },
+            "pcb_white_exempt_sector": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-PCB-001",
+              "description": "Notification conditions/footnotes apply."
+            },
+            "fcra_section3_prohibited": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-FCRA-001",
+              "description": "Political parties, organisations of a political nature, news entities, public servants etc."
+            },
+            "operational_three_years_with_activity": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "new_field": true,
+              "introduced_by": "PROC-FCRA-001",
+              "description": "FCRA registration route; the first-registration spend figure is in conflict and not encoded."
+            }
+          }
+        },
+        "filings": {
+          "type": "object",
+          "new_field": true,
+          "introduced_by": "Batch 1",
+          "description": "Runtime filing state keyed by obligation_id (and person key for person-scoped obligations): { filed_on, period }. Read by the engine to set FILED_ON_TIME / FILED_LATE / OVERDUE.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "filed_on": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "period": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "gst_continuous_nonfiling_months": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "new_field": true,
+          "introduced_by": "PROC-GST-003",
+          "description": "Rule 21 suo motu cancellation ground at a continuous period of 6 months."
+        }
+      }
+    }
+  }
+}

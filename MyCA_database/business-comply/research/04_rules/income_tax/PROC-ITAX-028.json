@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ITAX-028",
+  "procedure": {
+    "procedure_id": "PROC-ITAX-028",
+    "procedure_name": "Foreign Assets/Income, Schedule FA & Foreign Tax Credit (Form 67/Form 44)",
+    "domain": "income_tax",
+    "compliance_category": "Income Tax",
+    "authority": "Income Tax Department / CBDT; Black Money Act administered separately",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/Foreign-Assets-Schedule-FA-FTC.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+      "sources_file": "research/01_raw_sources/income_tax/foreign_assets_schedule_fa_ftc/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "90/90A/91",
+        "rule": "Rule 128 (Income-tax Rules 1962) / Rule 76 (Income-tax Rules 2026)",
+        "notification": null,
+        "successor_provision": "Income-tax Act, 2025 s.159"
+      },
+      {
+        "act": "Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015",
+        "section": "42, 43",
+        "rule": null,
+        "notification": "FAST Disclosure Scheme 2026 (Finance Act 2026)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Schedule FA complete category list.",
+      "Form 44 transition timing (Tax Year 2026-27 vs from 2027).",
+      "Calendar-year vs financial-year reporting period.",
+      "FAST-DS full category structure.",
+      "Schedule FA for non-individual assessees."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ITAX-028-01",
+      "RULE-ITAX-028-02",
+      "RULE-ITAX-028-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ITAX-028-FTC-CLAIM",
+      "OBL-ITAX-028-SCHEDULE-FA",
+      "OBL-ITAX-028-FAST-DS-2026"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-16"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: Legal Basis; ⚠️ Central Finding: FTC Claim and Asset Disclosure Are Independent; Foreign Tax Credit — Form 67 → Form 44; ⚠️ Expansion 2026-09-16 — FTC Computation Mechanics; Schedule FA Disclosure & the Black Money Act; Trigger; Deadline; Calculations; Step-by-Step; Exceptions; Corrections; Consequences; Professional Escalation; Verification Status; Open Questions; Expansion 2026-09-20 (Findings)",
+      "SOURCES.md: access notes (23 secondary incl. IndianKanoon Rule 128 mirror and KPMG; ITD Schedule FA page 403)"
+    ],
+    "confidence_mapping": "Well-corroborated secondary sources -> SECONDARY_SUPPORTED for FTC mechanics, Schedule FA independence and the ₹10 lakh / ₹20 lakh figures. Form 67 vs 44 timing unreconciled -> no form selection encoded. Schedule FA encoded only for individuals (proprietorship) and HUFs, where the ROR test is stated.",
+    "notes": [
+      "FTC (income side) and Schedule FA (asset side) are independent obligations; neither satisfies the other.",
+      "FAST Disclosure Scheme 2026 is time-limited (window to 31 December 2026)."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RESIDENTIAL-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-HOLDS-FOREIGN-ASSETS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FOREIGN-TAX-PAID",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FOREIGN-ASSET-PRIOR-OMISSION",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-AS-OF",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ITAX-028-01",
+      "procedure_id": "PROC-ITAX-028",
+      "rule_version": "1.0.0",
+      "title": "Foreign tax paid on foreign-source income — claim FTC",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-FOREIGN-TAX-PAID",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-FOREIGN-TAX-PAID"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-028-FTC-CLAIM"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.90/91 / s.159; Rule 128 / 76.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Foreign Tax Credit — Form 67 → Form 44"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-028-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-ITAX-028-02",
+      "procedure_id": "PROC-ITAX-028",
+      "rule_version": "1.0.0",
+      "title": "A resident and ordinarily resident individual/HUF with foreign assets files Schedule FA",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "proprietorship",
+              "huf"
+            ]
+          },
+          {
+            "fact": "FACT-RESIDENTIAL-STATUS",
+            "op": "equals",
+            "value": "resident_ordinarily_resident"
+          },
+          {
+            "fact": "FACT-HOLDS-FOREIGN-ASSETS",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-RESIDENTIAL-STATUS",
+        "FACT-HOLDS-FOREIGN-ASSETS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-028-SCHEDULE-FA"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Schedule FA: ROR; no value threshold.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-028-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-ITAX-028-03",
+      "procedure_id": "PROC-ITAX-028",
+      "rule_version": "1.0.0",
+      "title": "Past foreign-asset omissions — FAST Disclosure Scheme 2026 window (to 31 Dec 2026)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-FOREIGN-ASSET-PRIOR-OMISSION",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "CTX-AS-OF",
+            "op": "date_on_or_before",
+            "value": "2026-12-31",
+            "prov": "NP-ITAX-028-03"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-FOREIGN-ASSET-PRIOR-OMISSION",
+        "CTX-AS-OF"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ITAX-028-FAST-DS-2026"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Time-limited amnesty.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Schedule FA Disclosure & the Black Money Act"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-028-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ITAX-028-FTC-CLAIM",
+      "procedure_id": "PROC-ITAX-028",
+      "title": "Claim Foreign Tax Credit in Form 67 / Form 44 with the return",
+      "action": "Compute FTC country by country (see calculation), convert at the TT buying rate, and claim it through Form 67 (AY 2026-27 and earlier) or Form 44 (Tax Year 2026-27 onward) with proof of foreign tax paid; complete Schedules FSI and TR. Excess credit lapses — no carry-forward.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "With the ITR filing process (held procedural, not fatal, if late)",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-67",
+          "form_name": "Foreign Tax Credit statement (AY 2026-27 and earlier)"
+        },
+        {
+          "form_id": "IT-FORM-44",
+          "form_name": "Foreign Tax Credit statement (Tax Year 2026-27 onward)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": false,
+        "description": "Credit amount — see calculation.",
+        "calculation_id": "CALC-ITAX-028-01"
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INTL-TAX-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Foreign Tax Credit — Form 67 → Form 44"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-028-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ITAX-028-SCHEDULE-FA",
+      "procedure_id": "PROC-ITAX-028",
+      "title": "Disclose all foreign assets in Schedule FA of the return (no minimum value)",
+      "action": "Report foreign bank accounts, signing authority, foreign securities, immovable property and trust/entity interests in Schedule FA (ITR-2/ITR-3), whether or not any income arose. Disclosure is independent of FTC and of taxability.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "proprietorship",
+        "huf"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Same as the general ITR due date",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-ITAX-028-SCHEDULE-FA-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 1000000,
+          "prov": [
+            "NP-ITAX-028-01",
+            "NP-ITAX-028-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "Black Money Act s.43: ₹10 lakh per year for failure to furnish or inaccurate Schedule FA particulars; not attracted where aggregate movable (non-immovable) foreign assets are within ₹20 lakh — disclosure is still required. On assessment of undisclosed assets: 30% tax plus 300% penalty (~120% effective); prosecution provisions apply.",
+          "src": {
+            "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+            "section": "Schedule FA Disclosure & the Black Money Act"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INTL-TAX-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Well corroborated; ROR limb per expansion.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Schedule FA Disclosure & the Black Money Act"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-028-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ITAX-028-FAST-DS-2026",
+      "procedure_id": "PROC-ITAX-028",
+      "title": "Evaluate regularising past foreign-asset omissions (FAST Disclosure Scheme 2026 closes 31 December 2026)",
+      "action": "Review past Schedule FA omissions with a CA/counsel: correct via revised/updated return or declare under the FAST Disclosure Scheme 2026 within its window.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FOREIGN-ASSET-PRIOR-OMISSION",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "31 December 2026 (scheme window 16 August – 31 December 2026)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ITAX-028-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+          "section": "Schedule FA Disclosure & the Black Money Act"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": false,
+        "description": "Fixed ₹1 lakh fee for one confirmed tier (aggregate qualifying assets up to ₹5 crore).",
+        "calculation_id": null
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Time-limited scheme; eligibility needs professional review.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Schedule FA Disclosure & the Black Money Act"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ITAX-028-03"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-ITAX-028-01",
+      "procedure_id": "PROC-ITAX-028",
+      "inputs": [
+        {
+          "name": "foreign_tax_paid_inr",
+          "source": "derived_runtime",
+          "description": "Foreign tax paid on income from that country, converted at the TT buying rate on the date of deduction/payment."
+        },
+        {
+          "name": "indian_tax_on_income_inr",
+          "source": "derived_runtime",
+          "description": "Tax payable under the Act on that income (a parallel computation applies against MAT/AMT)."
+        }
+      ],
+      "units": "INR",
+      "per": "country",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "Foreign Tax Credit for one country — lower of foreign tax paid and Indian tax on that income (sum across countries; no carry-forward)",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "var": "foreign_tax_paid_inr"
+          },
+          {
+            "var": "indian_tax_on_income_inr"
+          }
+        ]
+      },
+      "output": "ftc_for_country_inr",
+      "confidence_basis": "Rule 128 mirror and multiple sources.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "⚠️ Expansion 2026-09-16 — FTC Computation Mechanics Resolved"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ITAX-028-01",
+      "value": 1000000,
+      "unit": "INR",
+      "literal": "₹10 lakh",
+      "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+      "section": "Schedule FA Disclosure & the Black Money Act",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ITAX-028-02",
+      "value": 2000000,
+      "unit": "INR",
+      "literal": "₹20 lakh",
+      "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+      "section": "Schedule FA Disclosure & the Black Money Act",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ITAX-028-03",
+      "value": "2026-12-31",
+      "unit": "date",
+      "literal": "31 December 2026",
+      "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+      "section": "Schedule FA Disclosure & the Black Money Act",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ITAX-028-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Form 67 applies for AY 2026-27 and earlier and Form 44 (Rule 76) for Tax Year 2026-27 onward; sources disagree slightly on whether the Form 44 transition is \"Tax Year 2026-27\" or \"from 2027\". Courts have treated Form 67 as procedural — FTC allowed if the form is available when the ITR is processed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Foreign Tax Credit — Form 67 → Form 44"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ITAX-028-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "For AY 2026-27, foreign assets held at any time in the calendar year ended 31 Dec 2025 are reported (income per financial year) — flagged as uncertain. AIS now shows AEOI (CRS/FATCA) foreign-account data (CBDT order 8 Jul 2026, single source): reconcile AIS with Schedule FA.",
+      "src": {
+        "file": "research/02_procedures/income_tax/Foreign-Assets-Schedule-FA-FTC.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ITAX-028-03",
+      "type": "TIME_LIMITED",
+      "text": "FAST Disclosure Scheme 2026: window 16 August – 31 December 2026, valuation date 31 March 2026; one confirmed tier lets certain defaults be regularised for a fixed ₹1 lakh fee where aggregate qualifying assets do not exceed ₹5 crore. Full category structure not catalogued.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Schedule FA Disclosure & the Black Money Act"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Schedule FA for companies, firms and other non-individual assessees",
+      "reason": "Research states the ROR limb (individuals/HUF) and ITR-2/3 only.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Findings"
+      }
+    },
+    {
+      "item": "FAST scheme ₹1 lakh / ₹5 crore tier as a calculation",
+      "reason": "Only one tier confirmed; eligibility is professional.",
+      "src": {
+        "file": "research/02_extracted_knowledge/income_tax/foreign_assets_schedule_fa_ftc.md",
+        "section": "Schedule FA Disclosure & the Black Money Act"
+      }
+    }
+  ]
+}

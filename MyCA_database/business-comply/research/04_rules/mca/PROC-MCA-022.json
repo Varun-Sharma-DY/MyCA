@@ -1,0 +1,786 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-022",
+  "procedure": {
+    "procedure_id": "PROC-MCA-022",
+    "procedure_name": "Related Party Transactions — Section 188 & AOC-2",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Related-Party-Transactions-Section-188.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+      "sources_file": "research/01_raw_sources/mca/related_party_transactions_section188/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "188 (read with s.2(76))",
+        "rule": "Rule 15, Companies (Meetings of Board and its Powers) Rules, 2014",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Shareholder resolution type above Rule 15 thresholds — ordinary (original section) vs special (2026-09-20 expansion); internal inconsistency, no conflict file.",
+      "Whether Board approval is needed for ordinary-course + arm's-length transactions — original section says always; expansion says outside s.188(1).",
+      "s.177 Audit Committee and SEBI LODR Reg 23 overlay (listed companies).",
+      "Voting-exclusion mechanics for private companies.",
+      "Scope of the private-company limb exemption."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-022-01",
+      "RULE-MCA-022-02",
+      "RULE-MCA-022-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-022-BOARD-APPROVAL",
+      "OBL-MCA-022-BOARD-APPROVAL-EXEMPT",
+      "OBL-MCA-022-SHAREHOLDER-APPROVAL",
+      "OBL-MCA-022-AOC2"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: ⚠️ The Governing Definition Was Not Researched; Legal Basis; The Exemption — Both Conditions Required; Approval Tiers; Form AOC-2 — Disclosure; Related-Party Voting Exclusion; Section 177 Audit Committee Layer; Dependencies; Professional Escalation; Verification Status; Open Questions; Expansion 2026-09-20 (Findings, RULE-EXTRACTION CANDIDATES, Business-profile gaps)",
+      "SOURCES.md: access notes (CAIRR reproductions of s.2(76), s.188, Rule 15 opened; official bare text not fetched)"
+    ],
+    "confidence_mapping": "Convergent secondary sources and Tier-3 CAIRR reproductions -> SECONDARY_SUPPORTED for Board approval, AOC-2 and the both-conditions exemption. The file contradicts itself on the shareholder resolution type and on Board approval for exempt transactions -> REQUIRES_VERIFICATION with CONFLICT caveats (not resolved). Related-party identification, the ordinary-course/arm's-length test and Rule 15 threshold computation are professional determinations.",
+    "notes": [
+      "PROC-RPT-001 is consolidated into this procedure (per the research file); no separate record.",
+      "Rule 15 thresholds are carried as caveat text, not encoded: the threshold computation is listed as professional judgment and depends on transaction category and cumulative FY value."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RPT-PROPOSED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RPT-ABOVE-RULE15-THRESHOLD",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RPT-HOLDING-WOS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IS-LISTED-IN-INDIA",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-022-01",
+      "procedure_id": "PROC-MCA-022",
+      "rule_version": "1.0.0",
+      "title": "A non-exempt related party transaction needs Board approval and AOC-2 disclosure",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "ref": "PRED-COMPANY"
+              },
+              {
+                "fact": "FACT-RPT-PROPOSED",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-RPT-PROPOSED",
+        "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH",
+        "FACT-IS-LISTED-IN-INDIA"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-022-BOARD-APPROVAL",
+          "OBL-MCA-022-AOC2"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-022-01",
+          "condition": {
+            "fact": "FACT-IS-LISTED-IN-INDIA",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Audit Committee (s.177) and SEBI LODR overlay not researched.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Section 177 Audit Committee Layer — Not Researched, a Significant Gap"
+          },
+          "caveat_ids": [
+            "CAV-MCA-022-05"
+          ]
+        }
+      ],
+      "dependencies": [
+        "PROC-MCA-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.188(1); AOC-2.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "The Exemption — Both Conditions Required (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-022-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-022-02",
+      "procedure_id": "PROC-MCA-022",
+      "rule_version": "1.0.0",
+      "title": "An ordinary-course, arm's-length RPT — Board-approval requirement unconfirmed",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "ref": "PRED-COMPANY"
+              },
+              {
+                "fact": "FACT-RPT-PROPOSED",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-RPT-PROPOSED",
+        "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-022-BOARD-APPROVAL-EXEMPT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Internal inconsistency.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Approval Tiers (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-022-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-022-03",
+      "procedure_id": "PROC-MCA-022",
+      "rule_version": "1.0.0",
+      "title": "A non-exempt RPT above its Rule 15 threshold needs shareholder approval",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "ref": "PRED-COMPANY"
+              },
+              {
+                "fact": "FACT-RPT-PROPOSED",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          {
+            "fact": "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH",
+            "op": "boolean",
+            "value": false
+          },
+          {
+            "fact": "FACT-RPT-ABOVE-RULE15-THRESHOLD",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-RPT-PROPOSED",
+        "FACT-RPT-ORDINARY-COURSE-ARMS-LENGTH",
+        "FACT-RPT-ABOVE-RULE15-THRESHOLD",
+        "FACT-RPT-HOLDING-WOS",
+        "FACT-IS-LISTED-IN-INDIA"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-022-SHAREHOLDER-APPROVAL"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-022-02",
+          "condition": {
+            "fact": "FACT-RPT-HOLDING-WOS",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "Holding company–wholly owned subsidiary transactions (accounts consolidated and placed before shareholders) need no shareholder resolution (first proviso).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Findings"
+          },
+          "caveat_ids": []
+        },
+        {
+          "exception_id": "EXC-MCA-022-03",
+          "condition": {
+            "fact": "FACT-IS-LISTED-IN-INDIA",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Audit Committee (s.177) and SEBI LODR overlay not researched.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Section 177 Audit Committee Layer — Not Researched, a Significant Gap"
+          },
+          "caveat_ids": [
+            "CAV-MCA-022-05"
+          ]
+        }
+      ],
+      "dependencies": [
+        "PROC-MCA-015"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Threshold tier consistent; resolution type conflicts.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-022-02",
+        "CAV-MCA-022-04"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-022-BOARD-APPROVAL",
+      "procedure_id": "PROC-MCA-022",
+      "title": "Approve the related party transaction by Board resolution, with full disclosure",
+      "action": "Before entering into the contract/arrangement, obtain the Board's consent by resolution at a meeting, with full disclosure of the related party, relationship and terms.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "board_of_directors",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before entering into the contract or arrangement",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+          "section": "Approval Tiers (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-022-BOARD-APPROVAL-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-022-01",
+            "NP-MCA-022-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "s.188 contravention: ₹25,000 to ₹5 lakh for the company; for listed companies also up to 1 year imprisonment (per CAIRR summary).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Findings"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "A contract entered without the required consent is voidable at the Board's option; directors may have to indemnify the company (s.188(5) as reported).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Findings"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Board approval for non-exempt RPTs is consistent across both sections.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Approval Tiers (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-022-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-022-BOARD-APPROVAL-EXEMPT",
+      "procedure_id": "PROC-MCA-022",
+      "title": "Confirm whether Board approval is needed for an ordinary-course, arm's-length RPT (research conflict)",
+      "action": "The research disagrees on whether an ordinary-course + arm's-length RPT still needs a Board resolution. Confirm with a company secretary before relying on the exemption. Such transactions do not need AOC-2 disclosure.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before entering into the contract or arrangement",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+          "section": "Approval Tiers (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Internal inconsistency in the research file.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Approval Tiers (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-022-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-022-SHAREHOLDER-APPROVAL",
+      "procedure_id": "PROC-MCA-022",
+      "title": "Obtain shareholder approval for an RPT above the Rule 15 threshold (resolution type unconfirmed)",
+      "action": "Where the transaction is not both ordinary-course and arm's-length and its value (with previous transactions in the FY) exceeds the Rule 15 threshold, obtain shareholder approval, with the related party / interested members not voting. The research conflicts on whether an ordinary or special resolution is required; a special resolution also needs MGT-14 (PROC-MCA-015).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "shareholders",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before entering into the contract or arrangement",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+          "section": "Findings"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-022-SHAREHOLDER-APPROVAL-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-022-01",
+            "NP-MCA-022-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "s.188 contravention: ₹25,000 to ₹5 lakh for the company; for listed companies also up to 1 year imprisonment (per CAIRR summary).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Findings"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "A contract entered without the required consent is voidable at the Board's option; directors may have to indemnify the company (s.188(5) as reported).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+            "section": "Findings"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Resolution type conflicts within the research file.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-022-02",
+        "CAV-MCA-022-06",
+        "CAV-MCA-022-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-022-AOC2",
+      "procedure_id": "PROC-MCA-022",
+      "title": "Disclose the RPT in Form AOC-2 (Board's Report, filed with AOC-4)",
+      "action": "Disclose particulars of the contract/arrangement, including the justification for entering into it, in Form AOC-2 annexed to the Board's Report filed with AOC-4. Transactions that are both ordinary-course and arm's-length need not be reported.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "With the Board's Report / AOC-4 for the year (PROC-MCA-001)",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+          "section": "Form AOC-2 — Disclosure (Current)"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MCA-AOC-2",
+          "form_name": "Particulars of contracts/arrangements with related parties (Board's Report annexure)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "AOC-2 disclosure-exemption mirroring is well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Form AOC-2 — Disclosure (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-022-01",
+      "value": 25000,
+      "unit": "INR",
+      "literal": "₹25,000",
+      "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+      "section": "Findings",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-022-02",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "₹5 lakh",
+      "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+      "section": "Findings",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-022-01",
+      "type": "OPEN_QUESTION",
+      "text": "Whether a counterparty is a \"related party\" (s.2(76): directors/KMP and relatives; firms/private companies where a director or relative is partner/member/director; public companies where a director with relatives holds > 2%; holding/subsidiary/associate companies; etc.) is a professional determination. Specified IFSC public companies have an exemption; the scope of a private-company limb exemption is unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-022-02",
+      "type": "CONFLICT",
+      "text": "The research file is internally inconsistent on the shareholder resolution type: the original section says \"Shareholder ordinary resolution\"; the 2026-09-20 expansion (CAIRR s.188 reproduction) says \"special resolution\". Not resolved here — confirm the current s.188(1) text before passing the resolution.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Approval Tiers (Current)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-022-03",
+      "type": "CONFLICT",
+      "text": "The research file is internally inconsistent on ordinary-course + arm's-length transactions: the original section says Board approval is still always required (\"The exemption removes the shareholder-approval layer, not the board-approval layer\"); the 2026-09-20 expansion says such transactions are \"outside s.188(1) approval requirements\". Not resolved here.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Approval Tiers (Current)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-022-04",
+      "type": "EXTRACTION_NOTE",
+      "text": "Rule 15 thresholds (preceding year's audited figures, individually or with previous transactions in the FY): goods > 10% of turnover; property sale/purchase > 10% of net worth; leasing > 10% of net worth or turnover; services > 10% of turnover; office or place of profit > ₹2.5 lakh monthly remuneration; underwriting > 1% of net worth. Not encoded — the threshold determination is a professional input.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-022-05",
+      "type": "OPEN_QUESTION",
+      "text": "Listed and prescribed-class companies also need Audit Committee approval (s.177) and are subject to SEBI LODR Reg 23 — not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Section 177 Audit Committee Layer — Not Researched, a Significant Gap"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-022-06",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Interested members cannot vote on the resolution (per the expansion); whether and how the exclusion applies to private companies is unconfirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Related-Party Voting Exclusion — Identified, Not Deeply Researched"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "s.2(76) related-party identification",
+      "reason": "Professional judgment by default; no related-party master in the profile.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "⚠️ The Governing Definition Was Not Researched — the Central Gap of This File"
+      }
+    },
+    {
+      "item": "Audit Committee approval and SEBI LODR Reg 23 (listed companies)",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Section 177 Audit Committee Layer — Not Researched, a Significant Gap"
+      }
+    },
+    {
+      "item": "Corporate Laws (Amendment) Bill 2026 changes",
+      "reason": "Pending law; no RPT-specific change identified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/related_party_transactions_section188.md",
+        "section": "Findings"
+      }
+    }
+  ]
+}

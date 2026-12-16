@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-006",
+  "procedure": {
+    "procedure_id": "PROC-GST-006",
+    "procedure_name": "GSTR-9 — Annual Return",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / State GST departments; GSTN portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GSTR-9.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/gstr_9.md",
+      "sources_file": "research/01_raw_sources/gst/gstr_9/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "44, 47(2)",
+        "rule": "Rule 80, CGST Rules, 2017",
+        "notification": "Notification 15/2025–CT (permanent ₹2 crore exemption); 07/2023–CT (tiered late fee); 12/2024 and 20/2024–CT (Table 8A from GSTR-2B)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      ">₹20 crore late-fee cap (0.5% vs 0.25%).",
+      "GSTR-9 non-filing blocking GSTR-3B from FY 2025-26 (thin sourcing).",
+      "FY 2024-25 extended date.",
+      "Table-wise optional status.",
+      "GSTR-9A status."
+    ],
+    "conflict_refs": [
+      "gstr_9_late_fee_cap_above_20cr"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-006-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-006-GSTR9"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-08-21"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T2-GST",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: gstr_9.md (Applicability incl. CURRENT vs HISTORICAL exemption; Due Date and Extension Provisions; GSTR-9C Relationship; Relationship with GSTR-1/3B; Table Structure; ITC Reconciliation; Previous-Period Corrections; Interest / Late Fee / Payment; Portal Workflow; Corrections / Revisions; Consequences; Special Cases; Open Questions)",
+      "conflict: gstr_9_late_fee_cap_above_20cr.md",
+      "SOURCES.md: access notes (no direct primary fetch)"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED for the ₹2 crore applicability and 31 December due date. The >₹20 crore late-fee cap is in conflict -> the cap calculation is encoded only for turnover up to ₹20 crore. The GSTR-3B blocking claim is explicitly not to be encoded (research instruction).",
+    "notes": [
+      "GSTR-9C (PROC-GST-008) depends on this record."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-STATUS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-CATEGORY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TURNOVER",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": true,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-006-01",
+      "procedure_id": "PROC-GST-006",
+      "rule_version": "1.0.0",
+      "title": "An active regular GST registrant with aggregate turnover above ₹2 crore files GSTR-9",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-GST-REG-HELD",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-GST-REG-STATUS",
+                "op": "equals",
+                "value": "active"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-GST-REG-CATEGORY",
+            "op": "equals",
+            "value": "regular"
+          },
+          {
+            "fact": "FACT-TURNOVER",
+            "op": "greater_than",
+            "value": 20000000,
+            "prov": "NP-GST-006-01"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-REG-CATEGORY",
+        "FACT-TURNOVER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-006-GSTR9"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-GST-005",
+        "PROC-GST-004"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.44 / Rule 80; Notification 15/2025-CT (up to ₹2 crore exempt, voluntary filing permitted); ISD, TDS/TCS, casual, NRTP and composition excluded.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-006-GSTR9",
+      "procedure_id": "PROC-GST-006",
+      "title": "File the GST annual return GSTR-9 by 31 December after the financial year",
+      "action": "Review the auto-populated GSTR-1/GSTR-3B data, reconcile ITC (Table 8 against GSTR-2B), pay any additional liability via DRC-03, and file with DSC (companies/LLPs) or EVC. GSTR-9 cannot be revised after filing.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 9
+        },
+        "stated_result": "31 December following the financial year end",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-006-02"
+        ],
+        "src": {
+          "file": "research/02_procedures/gst/GSTR-9.md",
+          "section": "Deadline"
+        },
+        "note": "Check for a year-specific extension notification."
+      },
+      "required_forms": [
+        {
+          "form_id": "GSTR-9",
+          "form_name": "Annual return"
+        },
+        {
+          "form_id": "DRC-03",
+          "form_name": "Voluntary payment (additional liability)",
+          "note": "Only where the annual reconciliation finds additional liability."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-GST-006-GSTR9-1",
+          "applies_to": "business",
+          "calculation_id": "CALC-GST-006-01",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-GST-006-03",
+            "NP-GST-006-04",
+            "NP-GST-006-05",
+            "NP-GST-006-06"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "gstr_9_late_fee_cap_above_20cr"
+          ],
+          "caveat_ids": [
+            "CAV-GST-006-01"
+          ],
+          "type": "late_fee",
+          "description": "s.47(2): ₹50/day (≤ ₹5 crore) or ₹100/day (₹5–20 crore), capped at 0.04% of turnover (see cap calculation); ₹200/day above ₹20 crore with a disputed cap.",
+          "src": {
+            "file": "research/02_procedures/gst/GSTR-9.md",
+            "section": "Penalties / Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-ANNUAL-RETURN-ARN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Threshold, exclusions and due date well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-006-02"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-GST-006-01",
+      "procedure_id": "PROC-GST-006",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days from the due date to the filing date."
+        },
+        {
+          "name": "turnover",
+          "source": "fact",
+          "fact_id": "FACT-TURNOVER",
+          "description": "Turnover in the State/UT for the FY."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "GSTR-9 late fee before cap — per-day rate by turnover tier × days late",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "op": "slab",
+            "var": "turnover",
+            "bands": [
+              {
+                "upto": 50000000,
+                "value": 50,
+                "prov": "NP-GST-006-03"
+              },
+              {
+                "upto": 200000000,
+                "value": 100,
+                "prov": "NP-GST-006-04"
+              }
+            ],
+            "above": {
+              "value": 200,
+              "prov": "NP-GST-006-05"
+            },
+            "boundary_note": "Tiers stated as ≤ ₹5 crore, ₹5–20 crore, > ₹20 crore."
+          },
+          {
+            "var": "days_late"
+          }
+        ]
+      },
+      "output": "gstr9_late_fee_uncapped_inr",
+      "confidence_basis": "Notification 07/2023-CT tiers consistent across sources.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_9.md",
+        "section": "Interest / Late Fee / Payment"
+      }
+    },
+    {
+      "calculation_id": "CALC-GST-006-02",
+      "procedure_id": "PROC-GST-006",
+      "inputs": [
+        {
+          "name": "turnover",
+          "source": "fact",
+          "fact_id": "FACT-TURNOVER"
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-006-01"
+      ],
+      "title": "GSTR-9 late-fee cap for turnover up to ₹20 crore — 0.04% of turnover (0.04% applied as 0.0004)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 0.0004,
+            "prov": "NP-GST-006-06"
+          },
+          {
+            "var": "turnover"
+          }
+        ]
+      },
+      "output": "gstr9_late_fee_cap_inr",
+      "confidence_basis": "Cap for the two lower tiers; > ₹20 crore cap in conflict.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_9.md",
+        "section": "Interest / Late Fee / Payment"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-006-01",
+      "value": 20000000,
+      "unit": "INR",
+      "literal": "aggregate turnover above ₹2 crore",
+      "file": "research/02_procedures/gst/GSTR-9.md",
+      "section": "Applicability",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-006-02",
+      "value": 9,
+      "unit": "months",
+      "literal": "31 December following the end of the financial year",
+      "file": "research/02_procedures/gst/GSTR-9.md",
+      "section": "Deadline",
+      "compare": "literal_only",
+      "note": "31 March FY end + 9 months = 31 December."
+    },
+    {
+      "prov_id": "NP-GST-006-03",
+      "value": 50,
+      "unit": "per_day_INR",
+      "literal": "₹50/day",
+      "file": "research/02_procedures/gst/GSTR-9.md",
+      "section": "Penalties / Consequences",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-006-04",
+      "value": 100,
+      "unit": "per_day_INR",
+      "literal": "₹100/day",
+      "file": "research/02_procedures/gst/GSTR-9.md",
+      "section": "Penalties / Consequences",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-006-05",
+      "value": 200,
+      "unit": "per_day_INR",
+      "literal": "₹200/day",
+      "file": "research/02_procedures/gst/GSTR-9.md",
+      "section": "Penalties / Consequences",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-006-06",
+      "value": 0.04,
+      "unit": "percent",
+      "literal": "0.04%",
+      "file": "research/02_procedures/gst/GSTR-9.md",
+      "section": "Penalties / Consequences",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-006-01",
+      "type": "CONFLICT",
+      "text": "Above ₹20 crore turnover the late fee is ₹200/day capped at either 0.5% or 0.25% of turnover — disputed; the cap is not computed for that tier.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_9.md",
+        "section": "Interest / Late Fee / Payment"
+      },
+      "conflict_ref": "gstr_9_late_fee_cap_above_20cr"
+    },
+    {
+      "caveat_id": "CAV-GST-006-02",
+      "type": "OPEN_QUESTION",
+      "text": "Due-date extensions are historically common (check for a year-specific notification). GSTR-9 cannot be revised once filed; additional liability or ITC reversal found is paid via DRC-03 with interest (one-directional). Two lower-tier sources claim GSTR-9 non-filing will block later GSTR-3B from FY 2025-26 — unverified and not encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_9.md",
+        "section": "Consequences of Non-Compliance"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "GSTR-9A (composition annual return)",
+      "reason": "Status not verified in research.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_9.md",
+        "section": "Special Cases"
+      }
+    },
+    {
+      "item": "GSTR-9 non-filing blocks GSTR-3B (FY 2025-26)",
+      "reason": "Research: do not encode without primary confirmation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gstr_9.md",
+        "section": "Consequences of Non-Compliance"
+      }
+    }
+  ]
+}

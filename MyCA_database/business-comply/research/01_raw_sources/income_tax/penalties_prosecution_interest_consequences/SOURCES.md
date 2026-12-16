@@ -1,0 +1,41 @@
+# Sources — Income Tax Penalties, Prosecution, Interest & Consequences (General Taxpayer-Side)
+
+Research date: 2026-09-16. Procedure ID: `PROC-ITAX-020` (**new** — no existing placeholder; confirmed absent via dedicated pre-research grep, which found only TDS/TCS-deductor-side penalty content in `interest_penalties_defaults.md`, `tds_returns_certificates.md`, and `sft_reporting_285ba.md` — none covering the GENERAL taxpayer-side penalty/prosecution/interest regime this procedure documents). ⚠️ Read `Advance-Tax.md` (`PROC-ITAX-006`) and `Self-Assessment-Tax.md` (`PROC-ITAX-007`) for the 234A/234B/234C interest mechanics already documented at the computation level — this file does NOT re-derive those, only cross-references and confirms their continuation.
+
+## Tier 1–2 (Official / Primary)
+
+| # | Source | Org | URL | Notes |
+|---|---|---|---|---|
+| 1 | Income Tax Department — Penalties and Prosecutions | Income Tax Department (incometaxindia.gov.in) | https://www.incometaxindia.gov.in/w/penalties-and-prosecutions | Official portal page confirming the general penalty/prosecution framework exists as described by secondary sources; **not independently WebFetched for full content in this pass** — cited as an authoritative anchor point, content taken from secondary summaries pending a full direct read. |
+
+## Tier 4–5 (Secondary)
+
+| # | Source | URL | Notes |
+|---|---|---|---|
+| 2 | ClearTax — Section 270A of Income Tax Act: Penalty For Under-reporting and Misreporting of Income | https://cleartax.in/s/section-270a-of-income-tax-act | Confirms **under-reporting: 50% of tax on under-reported income; misreporting/concealment with misleading information: 200%**. |
+| 3 | Calcguru — Penalties and Prosecution Under the Income-tax Act 2025: The Renumbered Sections That Matter | https://calcguru.in/income-tax-act-2025-penalties-prosecution-sections/ | **Direct WebFetch blocked (HTTP 403)** — content reached this file only via WebSearch's aggregated synthesis. States: **old Section 270A → new Section 439** (under-reporting/misreporting penalty, rates unchanged per Finance Bill 2026 amendment); other new-Act penalty numbers offered ("448" TDS defaults, "450" cash-related, "428" late fee) are **not independently corroborated against a second source** and are treated as `REQUIRES VERIFICATION`, not settled. |
+| 4 | VisaVerge — India Income Tax Penalties 2026: Under-reporting vs Misreporting | https://www.visaverge.com/news/tax-authorities-target-under-reporting-and-misreporting-with-section-270a-penalties/ | Cross-check on the 50%/200% rate structure. |
+| 5 | TaxPremia — Income Tax Penalty Notice 2026: Types of Penalties, How to Reply, Waiver Request | https://www.taxpremia.com/2026/05/income-tax-penalty-notice-2026-types-of.html | General cross-check on penalty-notice-response mechanics. |
+| 6 | VisaVerge — India Income-tax Act 2025: New Penalty Rules & 2026 Transition | https://www.visaverge.com/news/income-tax-department-clarifies-234b-is-interest-not-penalty-as-cbdt-updates-rules/ | **Confirms an important classification clarification**: CBDT has clarified that Section 234B is INTEREST, not a penalty — a distinction with practical consequences (interest is generally not waivable/compoundable the way a penalty can be, and does not carry the same "reasonable cause" defenses). |
+| 7 | DisyTax — Income-Tax Penalties & Proceedings – Sections 270A & 271 Explained | https://disytax.com/penalty-proceedings/ | Confirms Section 271(1)(c) (concealment/inaccurate particulars) has been **superseded in practice by Section 270A from AY 2017-18 onward** for under-reporting/misreporting cases — a historical-vs-current distinction: 271(1)(c) is now largely of historical relevance for pre-2017-18 years. |
+| 8 | Harchandani.in — Decoding Penalty under Section 270A: A Technical Guide | https://harchandani.in/articles/decoding-penalty-under-section-270a-of-the-income-tax-act-a-technical-guide-to-under-reporting-and-misreporting | Deep-dive cross-check on the under-reporting/misreporting distinction and its computation mechanics. |
+| 9 | Tricity Advocates — Penalties & Prosecution Under the Income Tax Act: What You Need to Know | https://tricityadvocates.com/penalties-prosecution-under-the-income-tax-act-what-you-need-to-know-2/ | General cross-check. |
+| 10 | Aggregated search synthesis — Section 276C prosecution | Surfaced via WebSearch, no single URL isolated | **Section 276C**: deliberate tax evasion, punishable by up to 7 years' imprisonment plus fine where the tax sought to be evaded exceeds ₹25 lakh (a lower term applies below that threshold, exact lower figure not independently confirmed in this pass). |
+| 11 | Aggregated search synthesis — Section 476/479 mapping | Surfaced via WebSearch (via calcguru's own synthesis, cross-referenced separately) | **Old Section 276B (failure to pay deducted TDS to government) → new Section 476.** **Old Section 276CC (wilful failure to furnish return) → new Section 479.** These two specific mappings were independently repeated by two different search-synthesis passes and are treated as better-corroborated than the single-sourced 448/450/428 figures above. |
+| 12 | Aggregated search synthesis — prosecution sanction requirement | Surfaced via WebSearch, no single URL isolated | Prosecution under Sections 275A, 275B, 276, 276A, 276B, 276BB, 276C, 276CC, 276D, 277, 277A, and 278 requires **previous sanction of the Principal Director General/Principal Chief Commissioner/Principal Commissioner/Director General/Chief Commissioner/Commissioner** — a procedural safeguard against arbitrary prosecution. |
+| 13 | Aggregated search synthesis — transitional savings clause | Surfaced via WebSearch, no single URL isolated | A penalty or prosecution proceeding already alive/pending on 1 April 2026 (the Income-tax Act 2025's effective date) **continues under the OLD 1961 Act** — the Act's own savings provisions preserve pending proceedings rather than restarting them under new numbering. |
+
+## Search queries run
+
+1. "Income-tax Act 2025 penalty Section 270A 271 prosecution 276 interest 234A 234B 234C successor section numbers current rates 2026-27"
+2. "\"Income-tax Act 2025\" section 439 271B 271C 271D 272A 276B 276C 277 penalty prosecution new section number mapping"
+
+## Known limitations
+
+- **The single official Tier 1-2 source found was not independently fetched for full content in this pass** — cited as an anchor, not as directly-verified.
+- **The most detailed secondary source (Calcguru) could not be directly fetched** (HTTP 403, the same blocking pattern encountered for the Appeals procedure researched in this same batch) — its section-mapping content is treated with reduced confidence, especially the single-sourced 448/450/428 figures, which are explicitly flagged `REQUIRES VERIFICATION` rather than repeated as settled.
+- **271-series sections (271AAB search-related penalty, 271B tax-audit default, 271C TDS-deduction default, 271D/271DA cash-transaction penalties, 272A general-default penalty)** — new-Act successor numbers were **not confirmed for any of these** in this pass, a significant gap given how frequently these specific sections recur across other already-drafted procedures in this project (e.g., tax-audit-default penalties cross-referenced from `Tax-Audit.md`).
+- **Interest sections 234A (late filing), 234B (advance-tax shortfall), 234C (installment deferment)** — this file does NOT re-derive their computation mechanics (already documented in `advance_tax.md`/`self_assessment_tax.md`), but their Income-tax Act 2025 successor section numbers were **not found** in this pass either, despite a dedicated search — flagged as an open item shared with those two procedures.
+- **Immunity/relief provisions** (270AA immunity on additional-tax payment, 273A Commissioner's waiver, 273AA, 273B reasonable-cause defense) — old-Act numbers only; new-Act successors not found.
+- **Compounding of offences** (CBDT compounding guidelines) — existence confirmed via general tax-law context, not independently re-sourced with a dedicated citation in this pass; flagged `REQUIRES VERIFICATION`.
+- No official bare-Act PDF of the Income-tax Act 2025's penalty/prosecution chapter was independently WebFetched.

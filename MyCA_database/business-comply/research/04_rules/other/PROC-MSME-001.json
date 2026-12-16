@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MSME-001",
+  "procedure": {
+    "procedure_id": "PROC-MSME-001",
+    "procedure_name": "MSME Delayed Payment / Samadhaan",
+    "domain": "other",
+    "compliance_category": "MSME (MSMED Act)",
+    "authority": "Micro and Small Enterprises Facilitation Council (State/UT); Ministry of MSME portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/MSME-Delayed-Payment-Samadhaan.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+      "sources_file": "research/01_raw_sources/other/msme_delayed_payment_samadhaan/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "MSMED Act, 2006",
+        "section": "15–24 (esp. 15, 16, 18, 19, 22)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Income-tax Act",
+        "section": "43B(h)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Act text for ss.15–23 (scan unreadable).",
+      "Appointed-day and deemed-acceptance rules.",
+      "MSME Form 1 scope and penalty (\"specified company\").",
+      "Supplier limitation period.",
+      "ODR portal mechanics.",
+      "Current bank rate."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MSME-001-01",
+      "RULE-MSME-001-02",
+      "RULE-MSME-001-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MSME-001-MSEFC-REFERENCE",
+      "OBL-MSME-001-PAY-WITHIN-45-DAYS",
+      "OBL-MSME-001-MSME-FORM-1"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Two sides; Legal basis; Applicability/eligibility (supplier); Payment timeline; Interest (s.16); Forum and process; Buyer-side compliance; Consequences; Professional boundary; Interactions; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (Samadhaan portal opened; Act scan unreadable)"
+    ],
+    "confidence_mapping": "Official Samadhaan portal (Tier 2) opened -> SECONDARY_SUPPORTED for the 45-day limit, the supplier remedy and compound interest. MSME Form 1 dates and s.22 disclosure come from an academic blog -> REQUIRES_VERIFICATION. The source states \"No penalty amounts or limitation period extractable\".",
+    "notes": [
+      "Supplier and buyer sides are kept distinct, as the source requires.",
+      "Mahakali Foods (registration must predate the contract) is reported via commentary only -> caveat."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-UDYAM-HELD",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-UDYAM-CATEGORY",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MSE-RECEIVABLE-DELAYED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-BUYS-FROM-MSE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-HAS-MSME-SUPPLIER-DUES",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MSME-001-01",
+      "procedure_id": "PROC-MSME-001",
+      "rule_version": "1.0.0",
+      "title": "A micro/small Udyam holder may refer payments delayed beyond 45 days to the MSEFC",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-UDYAM-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-UDYAM-CATEGORY",
+            "op": "in",
+            "value": [
+              "micro",
+              "small"
+            ]
+          },
+          {
+            "fact": "FACT-MSE-RECEIVABLE-DELAYED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-UDYAM-HELD",
+        "FACT-UDYAM-CATEGORY",
+        "FACT-MSE-RECEIVABLE-DELAYED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MSME-001-MSEFC-REFERENCE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-UDYAM-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Supplier remedy per portal.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Two sides — keep distinct"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MSME-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MSME-001-02",
+      "procedure_id": "PROC-MSME-001",
+      "rule_version": "1.0.0",
+      "title": "A buyer from micro/small enterprises pays within 45 days of acceptance",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-BUYS-FROM-MSE",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-BUYS-FROM-MSE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MSME-001-PAY-WITHIN-45-DAYS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.15 as reported.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Two sides — keep distinct"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MSME-001-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-MSME-001-03",
+      "procedure_id": "PROC-MSME-001",
+      "rule_version": "1.0.0",
+      "title": "A company with outstanding MSE supplier dues files MSME Form 1 and discloses dues",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-HAS-MSME-SUPPLIER-DUES",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-HAS-MSME-SUPPLIER-DUES"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MSME-001-MSME-FORM-1"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Secondary.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Buyer-side compliance [4][7]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MSME-001-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MSME-001-MSEFC-REFERENCE",
+      "procedure_id": "PROC-MSME-001",
+      "title": "Refer the delayed payment to the MSE Facilitation Council (optional remedy)",
+      "action": "Gather the PO/contract, invoices, delivery/acceptance proof, ledger and reminders, and file on MSME Samadhaan (new applications go to the MSME ODR portal). The State MSEFC runs conciliation/arbitration (reference to be decided within 90 days); a buyer appealing an award must deposit 75% of it.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-MSE-RECEIVABLE-DELAYED",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Optional; available once payment is delayed beyond 45 days of acceptance (limitation period not researched)",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MSME-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+          "section": "Consequences"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-MSME-DELAYED-PAYMENT-FILE",
+        "EVID-UDYAM-CERTIFICATE"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Samadhaan portal (opened).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Forum and process (supplier) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MSME-001-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MSME-001-PAY-WITHIN-45-DAYS",
+      "procedure_id": "PROC-MSME-001",
+      "title": "Pay micro/small suppliers within the agreed period (never beyond 45 days of acceptance)",
+      "action": "Keep a register of MSE suppliers with Udyam dates; pay within the agreed period, which cannot exceed 45 days from acceptance or deemed acceptance. Late payment attracts compound interest (monthly rests) at three times the RBI bank rate, and the expense is deductible for income tax only when paid (s.43B(h)).",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Per invoice: within the agreed period, at most 45 days from acceptance",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MSME-001-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+          "section": "Two sides — keep distinct"
+        },
+        "note": "Invoice-level dates are not modelled."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-MSME-DELAYED-PAYMENT-FILE"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MSME-001-PAY-WITHIN-45-DAYS-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MSME-001-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "interest",
+          "description": "s.16: compound interest with monthly rests at three times the RBI-notified bank rate.",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+            "section": "Interest (s.16)"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "45-day cap per portal and commentary.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Two sides — keep distinct"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MSME-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MSME-001-MSME-FORM-1",
+      "procedure_id": "PROC-MSME-001",
+      "title": "MSME Form 1 (half-yearly) and s.22 disclosure of unpaid MSE dues",
+      "action": "If a specified company has MSE dues outstanding beyond 45 days, file MSME Form 1 for each half-year (Apr–Sep by 31 Oct; Oct–Mar by 30 Apr), and disclose unpaid principal and interest at year end in the annual accounts (s.22).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "31 October (Apr–Sep) and 30 April (Oct–Mar)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MSME-001-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+          "section": "Buyer-side compliance [4][7]"
+        },
+        "note": "Two half-yearly dates; the schema has no half-yearly frequency."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Secondary (academic blog); \"specified company\" undefined.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Buyer-side compliance [4][7]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MSME-001-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MSME-001-01",
+      "value": 45,
+      "unit": "days",
+      "literal": "delayed beyond 45 days from acceptance",
+      "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+      "section": "Two sides — keep distinct",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MSME-001-02",
+      "value": 45,
+      "unit": "days",
+      "literal": "never more than 45 days from acceptance",
+      "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+      "section": "Two sides — keep distinct",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MSME-001-03",
+      "value": 3,
+      "unit": "count",
+      "literal": "three times the RBI-notified bank rate",
+      "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+      "section": "Interest (s.16)",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-MSME-001-04",
+      "value": 31,
+      "unit": "count",
+      "literal": "due 31 Oct (Apr–Sep) and 30 Apr (Oct–Mar)",
+      "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+      "section": "Buyer-side compliance [4][7]",
+      "compare": "literal_only"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MSME-001-01",
+      "type": "OPEN_QUESTION",
+      "text": "Only micro and small enterprises with a valid Udyam registration can file; per commentary on Mahakali Foods, the supplier must be registered on the contract date (later registration is prospective). Medium enterprises are not eligible. The filing limitation period is not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Applicability / eligibility (supplier)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MSME-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "MSME Form 1 (half-yearly, 31 Oct and 30 Apr) applies to \"specified companies\" with MSE dues beyond 45 days; the definition, form mechanics and penalties are unverified (academic blog source).",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Buyer-side compliance [4][7]"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MSME-001-03",
+      "type": "OPEN_QUESTION",
+      "text": "Interest is compound with monthly rests at three times the RBI bank rate; the bank-rate value must be checked at computation time. Where there is no written agreement, the \"appointed day\" period is unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Interest (s.16)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Supplier filing limitation; penalty amounts",
+      "reason": "Source: 'No penalty amounts or limitation period extractable'.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "RULE-EXTRACTION CANDIDATES"
+      }
+    },
+    {
+      "item": "Appeal deposit (75% of award, s.19)",
+      "reason": "Applies to a buyer appealing an award; contested cases need an advocate.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/msme_delayed_payment_samadhaan.md",
+        "section": "Forum and process (supplier) [1]"
+      }
+    }
+  ]
+}

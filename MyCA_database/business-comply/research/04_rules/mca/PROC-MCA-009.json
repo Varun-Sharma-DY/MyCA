@@ -1,0 +1,628 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-009",
+  "procedure": {
+    "procedure_id": "PROC-MCA-009",
+    "procedure_name": "Registered Office Change (INC-22 and Escalation Tiers)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC) / Regional Director",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Registered-Office-Company-Details-Event-Based-Changes.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+      "sources_file": "research/01_raw_sources/mca/registered_office_event_changes/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "12, 13",
+        "rule": "Rules 25–28, Companies (Incorporation) Rules, 2014",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "INC-22/INC-23/INC-28 fee structure.",
+      "Regional Director approval timeline.",
+      "Resolution type for tiers (1)/(2) and which Rule 26/27/28 timelines apply.",
+      "INC-22 change-notice period: 30 days (tier table) vs 15 days (s.12 reproduction)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-009-01",
+      "RULE-MCA-009-02",
+      "RULE-MCA-009-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-009-INC22",
+      "OBL-MCA-009-SHIFT-REVIEW",
+      "OBL-MCA-009-DISPLAY"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Scope note and Expansion 2026-09-20",
+      "extracted: Scope Note; Legal Basis; Registered-Office-Change Tiers; INC-22 Filing Timeline and Documents; Dependencies; Professional Escalation; Open Questions; Expansion 2026-09-20 (Findings; RULE-EXTRACTION CANDIDATES)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED for the tier split. The INC-22 notice period is stated as 30 days in the tier material but 15 days in the s.12 reproduction; this is not reconciled in the research, so the deadline is left UNRESOLVED_IN_SOURCE with both figures cited -> REQUIRES_VERIFICATION. Tier 3/4 moves are a named professional-escalation item -> PROFESSIONAL_REVIEW.",
+    "notes": [
+      "Scope is registered-office change only, as the procedure itself states. Name change, MOA alteration and capital changes are separate procedures (PROC-MCA-010/011/012).",
+      "The 30-day vs 15-day INC-22 inconsistency is internal to this research file and has no conflict file under 05_conflicts_and_review. It is recorded here as a caveat and reported, not resolved.",
+      "The one-time INC-22 verification within 30 days of incorporation (s.12 reproduction) is not encoded: without an incorporation-recency gate it would fire for every established company."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-RO-CHANGE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-RO-CHANGE-SCOPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-009-01",
+      "procedure_id": "PROC-MCA-009",
+      "rule_version": "1.0.0",
+      "title": "Registered-office move within the same ROC jurisdiction: INC-22 (with MGT-14 where a special resolution is needed)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-RO-CHANGE-SCOPE",
+            "op": "in",
+            "value": [
+              "same_city",
+              "different_city_same_roc"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-RO-CHANGE-SCOPE",
+        "FACT-RO-CHANGE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-009-INC22"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Tier 1/2 corroborated; notice period and resolution type flagged.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Registered-Office-Change Tiers"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-009-01",
+        "CAV-MCA-009-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-009-02",
+      "procedure_id": "PROC-MCA-009",
+      "rule_version": "1.0.0",
+      "title": "Registered-office move to another ROC jurisdiction or State: professional review",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-RO-CHANGE-SCOPE",
+            "op": "in",
+            "value": [
+              "different_roc_same_state",
+              "different_state"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-RO-CHANGE-SCOPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-009-SHIFT-REVIEW"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Regional Director / Central Government approval: PROFESSIONAL JUDGMENT REQUIRED / NOT AUTOMATABLE (Data Source Mapping).",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/mca/Registered-Office-Company-Details-Event-Based-Changes.md",
+        "section": "Data Source Mapping"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-MCA-009-03",
+      "procedure_id": "PROC-MCA-009",
+      "rule_version": "1.0.0",
+      "title": "Every company displays its name and registered-office address",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-009-DISPLAY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.12 display requirement.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-009-INC22",
+      "procedure_id": "PROC-MCA-009",
+      "title": "File INC-22 for a registered-office change (same ROC jurisdiction)",
+      "action": "Pass the required approval — a board resolution for a move within the same city/town/village; a special resolution (filed on MGT-14) for a move to a different city within the same ROC jurisdiction — then file INC-22 with a utility bill (not older than 2 months), ownership/rent proof with NOC, and a photograph of the premises showing the name board.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RO-CHANGE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Within 30 days (tier material) or 15 days (s.12 reproduction) of the change/approving resolution — inconsistent in the research",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-009-01",
+          "NP-MCA-009-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+          "section": "INC-22 Filing Timeline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "INC-22",
+          "form_name": "Form INC-22",
+          "note": "Revised January 2023."
+        },
+        {
+          "form_id": "MGT-14",
+          "form_name": "Form MGT-14",
+          "note": "Different-city move within the same ROC (special resolution)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RO-PROOF",
+        "EVID-RO-GPS-PHOTO",
+        "EVID-RESOLUTION"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Tier split corroborated; notice period internally inconsistent.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Registered-Office-Change Tiers"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-009-01",
+        "CAV-MCA-009-02",
+        "CAV-MCA-009-03",
+        "CAV-MCA-009-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-009-SHIFT-REVIEW",
+      "procedure_id": "PROC-MCA-009",
+      "title": "Registered-office move to another ROC jurisdiction or State — professional handling required",
+      "action": "Have a professional run the approval process. A different ROC within the same State needs Regional Director confirmation (INC-23; INC-28). A move to another State needs a special resolution altering the MOA and Central Government approval under s.13(4), with creditor notification and advertisement in a vernacular and an English newspaper; it takes effect only after registration. No shift is allowed while an inquiry, inspection, investigation or prosecution is pending.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-RO-CHANGE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+          "section": "Professional Escalation"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "INC-23",
+          "form_name": "Form INC-23",
+          "note": "Regional Director application."
+        },
+        {
+          "form_id": "INC-28",
+          "form_name": "Form INC-28",
+          "note": "Filing of the order."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Tier 3/4 moves are a named professional-escalation item; Rule 26–28 timelines unverified.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Professional Escalation"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-009-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-009-DISPLAY",
+      "procedure_id": "PROC-MCA-009",
+      "title": "Display the company name and registered-office address",
+      "action": "Display the company name and registered-office address on the premises and on business letters.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-009-DISPLAY-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-009-03",
+            "NP-MCA-009-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-009-05"
+          ],
+          "type": "penalty",
+          "description": "s.12 default: ₹1,000 per day, up to ₹1 lakh (single reproduction).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+            "section": "Expansion 2026-09-20"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Display duty from the s.12 reproduction.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-009-05"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-RO-PROOF",
+      "obligation_ids": [
+        "OBL-MCA-009-INC22"
+      ],
+      "why_required": "Utility bill (≤2 months), ownership/lease proof with NOC.",
+      "when_required": "At filing.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "INC-22 Filing Timeline"
+      }
+    },
+    {
+      "evidence_type_id": "EVID-RO-GPS-PHOTO",
+      "obligation_ids": [
+        "OBL-MCA-009-INC22"
+      ],
+      "why_required": "Photograph of the premises with the name board (V3-era standard).",
+      "when_required": "At filing.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "INC-22 Filing Timeline"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-009-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "Filed within 30 days of the address change",
+      "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+      "section": "INC-22 Filing Timeline",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-009-02",
+      "value": 15,
+      "unit": "days",
+      "literal": "Notice of change within 15 days of the change",
+      "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-009-03",
+      "value": 1000,
+      "unit": "per_day_INR",
+      "literal": "₹1,000 per day up to ₹1 lakh",
+      "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-009-04",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "up to ₹1 lakh",
+      "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-009-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The INC-22 notice period is recorded as 30 days in the tier material but 15 days in the s.12 reproduction; the research does not reconcile them. File as early as possible and confirm with a professional.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-009-02",
+      "type": "OPEN_QUESTION",
+      "text": "Late INC-22 filing attracts additional fees (higher where INC-22 is delayed two or more times within 365 days); the fee structure is not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-009-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The exact resolution type for same-city and different-city moves within one ROC is flagged REQUIRES VERIFICATION beyond the tier table.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-009-04",
+      "type": "OPEN_QUESTION",
+      "text": "Companies incorporated before 31 Dec 2017 that did not file ACTIVE (INC-22A) particulars are restricted from filing registered-office changes.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-009-05",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The s.12 display penalty (₹1,000 per day up to ₹1 lakh) comes from a single reproduction.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "INC-22 verification within 30 days of incorporation (s.12)",
+      "reason": "One-time post-incorporation step; encoding it without an incorporation-recency gate would fire for every established company.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "ACTIVE (INC-22A) tagging for pre-2018 companies",
+      "reason": "A historical one-time filing (due 25 April 2019); carried as a caveat on change filings.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "INC-22/INC-23/INC-28 fees and repeat-delay additional fees",
+      "reason": "Fee structure not confirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/registered_office_event_changes.md",
+        "section": "Open Questions"
+      }
+    }
+  ]
+}

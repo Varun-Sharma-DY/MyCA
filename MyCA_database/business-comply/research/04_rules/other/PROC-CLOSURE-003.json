@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-CLOSURE-003",
+  "procedure": {
+    "procedure_id": "PROC-CLOSURE-003",
+    "procedure_name": "HUF Partition (Section 171 Recognition)",
+    "domain": "other",
+    "compliance_category": "HUF (income tax)",
+    "authority": "Assessing Officer (Income Tax Department)",
+    "applicable_entity_types": [
+      "huf"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/HUF-Partition.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/huf_partition.md",
+      "sources_file": "research/01_raw_sources/other/huf_partition/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "171",
+        "rule": null,
+        "notification": null,
+        "successor_provision": "Clause 315, Income-tax Act 2025 (secondary summary; not opened)"
+      }
+    ],
+    "verification_status": "SUPPORTED (s.171); PARTIALLY VERIFIED (2025 successor)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Bare text of Clause 315 (2025 Act).",
+      "Registration/stamp duty on partition deeds.",
+      "2005 coparcenary implications.",
+      "Any form for the partition claim."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-CLOSURE-003-01",
+      "RULE-CLOSURE-003-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-CLOSURE-003-S171-CLAIM",
+      "OBL-CLOSURE-003-PARTIAL-NOT-RECOGNISED"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; CURRENT RULE — s.171; HISTORICAL/TRANSITION NOTE; Practical process; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (s.171 full text opened)"
+    ],
+    "confidence_mapping": "s.171 full text opened -> SUPPORTED_PRIMARY for the legal effects; the claim itself is \"not a self-service filing\" -> PROFESSIONAL_REVIEW.",
+    "notes": [
+      "Partition has no tax effect until the AO records a s.171 finding; post-31-Dec-1978 partial partitions can never be recognised."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-HUF-PARTITION-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-CLOSURE-003-01",
+      "procedure_id": "PROC-CLOSURE-003",
+      "rule_version": "1.0.0",
+      "title": "An HUF that has effected a total partition claims s.171 recognition",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "huf"
+          },
+          {
+            "fact": "FACT-HUF-PARTITION-TYPE",
+            "op": "equals",
+            "value": "total"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-HUF-PARTITION-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-003-S171-CLAIM"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-ENTFORM-008"
+      ],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "s.171(2)–(3).",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_partition.md",
+        "section": "CURRENT RULE — s.171, Income-tax Act 1961 [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-003-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-CLOSURE-003-02",
+      "procedure_id": "PROC-CLOSURE-003",
+      "rule_version": "1.0.0",
+      "title": "A partial HUF partition (post-1978) is disregarded for tax",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "huf"
+          },
+          {
+            "fact": "FACT-HUF-PARTITION-TYPE",
+            "op": "equals",
+            "value": "partial"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-HUF-PARTITION-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-003-PARTIAL-NOT-RECOGNISED"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "s.171(9).",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_partition.md",
+        "section": "CURRENT RULE — s.171, Income-tax Act 1961 [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-CLOSURE-003-S171-CLAIM",
+      "procedure_id": "PROC-CLOSURE-003",
+      "title": "Claim recognition of the total partition before the Assessing Officer (s.171)",
+      "action": "At assessment for the relevant year, the Karta or a member claims the partition; the AO notifies all members, inquires and records a finding of the partition and its date. Engage a CA/advocate.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "huf"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "At the assessment for the relevant year",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/huf_partition.md",
+          "section": "Practical process (reconstructed; not a prescribed step-by-step from the section itself)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Until a s.171 finding is recorded, the family continues to be assessed as an undivided HUF.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/huf_partition.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Not a self-service filing.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_partition.md",
+        "section": "CURRENT RULE — s.171, Income-tax Act 1961 [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-003-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-CLOSURE-003-PARTIAL-NOT-RECOGNISED",
+      "procedure_id": "PROC-CLOSURE-003",
+      "title": "Partial partition cannot be recognised — HUF continues to be assessed as undivided",
+      "action": "A partial partition after 31 December 1978 cannot be inquired into or recognised under s.171(9); the family continues to be assessed as undivided. Review with a professional before relying on the partition for tax.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "huf"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/huf_partition.md",
+          "section": "CURRENT RULE — s.171, Income-tax Act 1961 [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "s.171(9).",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_partition.md",
+        "section": "CURRENT RULE — s.171, Income-tax Act 1961 [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-CLOSURE-003-01",
+      "type": "OPEN_QUESTION",
+      "text": "Income up to the partition date is assessed as undivided; members are jointly and severally liable, apportioned by property allotted. The Income-tax Act 2025 successor (Clause 315) is reported to carry the same scheme but was not opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_partition.md",
+        "section": "CURRENT RULE — s.171, Income-tax Act 1961 [1]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Hindu-law partition and partition-deed registration/stamp duty",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/huf_partition.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    }
+  ]
+}

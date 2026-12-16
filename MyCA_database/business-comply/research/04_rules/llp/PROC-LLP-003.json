@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-LLP-003",
+  "procedure": {
+    "procedure_id": "PROC-LLP-003",
+    "procedure_name": "LLP Form 24 — Strike-off of Defunct LLP",
+    "domain": "llp",
+    "compliance_category": "Business closure (LLP)",
+    "authority": "MCA — Registrar of Companies (C-PACE)",
+    "applicable_entity_types": [
+      "llp"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/llp/LLP-Form-24-Strike-Off.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+      "sources_file": "research/01_raw_sources/llp/llp_form_24_strike_off/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Limited Liability Partnership Act, 2008",
+        "section": "75",
+        "rule": "Rule 37, LLP Rules 2009",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Form 24 fee (₹500 / ₹1,000 / ₹50–₹3,000 reported).",
+      "Processing timeline (25–30 days vs 3–5 months).",
+      "Official document list (MCA kit not opened, HTTP 403).",
+      "Whether the nil-balance requirement is absolute.",
+      "Voluntary winding-up alternative (s.63–64)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-LLP-003-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-LLP-003-FORM24"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections (Applicability; Legal Basis; Deadline; Prerequisites; Required Documents; Step-by-Step; Exceptions; Penalties / Consequences; Professional Escalation; MyCA Extensions)",
+      "extracted: What it is; Legal basis; Eligibility; Documents; Process and timeline; Fee; Consequences after strike-off; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "PARTIALLY VERIFIED (Tier 4/5; official kit not opened) -> SECONDARY_SUPPORTED for the eligibility conjunction and document set, which are corroborated by the search synthesis. The fee and timeline are inconsistent across sources -> not encoded.",
+    "notes": [
+      "Voluntary: fires only on FACT-STRIKE-OFF-INTENDED for an LLP (the same intent fact routes companies to PROC-MCA-005).",
+      "There is no statutory deadline (\"No statutory deadline; prerequisite filings (Form 8/11) have their own\"), so the deadline is UNRESOLVED_IN_SOURCE with a \"None\" stated result.",
+      "Form 8 and Form 11 filings are owned by PROC-LLP-001 and PROC-LLP-002 and appear here only as prerequisites."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-STRIKE-OFF-INTENDED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LLP-INACTIVE-ONE-YEAR",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-LLP-003-01",
+      "procedure_id": "PROC-LLP-003",
+      "rule_version": "1.0.0",
+      "title": "An inactive LLP whose partners decide to close applies for strike-off via Form 24",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "llp"
+          },
+          {
+            "fact": "FACT-STRIKE-OFF-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-STRIKE-OFF-INTENDED",
+        "FACT-LLP-INACTIVE-ONE-YEAR"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-LLP-003-FORM24"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-LLP-003-01",
+          "condition": {
+            "fact": "FACT-LLP-INACTIVE-ONE-YEAR",
+            "op": "boolean",
+            "value": false
+          },
+          "resulting_outcome": "requires_review",
+          "note": "An LLP with operations or liabilities must wind up instead (s.63–64 / NCLT — not researched); Form 24 is not available.",
+          "src": {
+            "file": "research/02_procedures/llp/LLP-Form-24-Strike-Off.md",
+            "section": "Applicability"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [
+        "PROC-LLP-001",
+        "PROC-LLP-002"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.75 / Rule 37 route (secondary).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Eligibility (all must hold — source #2)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LLP-003-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-LLP-003-FORM24",
+      "procedure_id": "PROC-LLP-003",
+      "title": "Apply to strike off the defunct LLP (Form 24)",
+      "action": "File all pending Form 8 and Form 11, close all bank accounts, pass a partner resolution, execute affidavits and indemnity bonds, obtain a CA-certified nil statement of accounts (prepared within 30 days before filing), then file Form 24 with DSC on MCA V3. The Registrar issues a public notice with a 30-day objection window; confirm the Gazette notification, then cancel GST, TAN, PT and other registrations.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "designated_partners",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — no statutory deadline; prerequisite Form 8/11 filings have their own",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/llp/LLP-Form-24-Strike-Off.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "LLP-FORM-24",
+          "form_name": "LLP Form 24"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "All Form 8 and Form 11 filed up to date (PROC-LLP-001, PROC-LLP-002); bank accounts closed; partner resolution; LLPIN, DPIN and DSC.",
+          "src": {
+            "file": "research/02_procedures/llp/LLP-Form-24-Strike-Off.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-LLP-CLOSURE-DOCUMENTS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Partners' liability continues after strike-off (s.75); undisclosed assets vest in the Central Government.",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-LLP-003-03"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+            "section": "Consequences after strike-off"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Eligibility conjunction and document set from secondary sources (official kit not opened).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Eligibility (all must hold — source #2)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-LLP-003-01",
+        "CAV-LLP-003-02",
+        "CAV-LLP-003-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-LLP-003-01",
+      "type": "OPEN_QUESTION",
+      "text": "All conditions must hold: consent of all partners; nil assets and nil liabilities (even a small bank balance disqualifies, per one source); all Form 8 and Form 11 filed; all bank accounts closed; no pending criminal/court proceedings; not adjudicated insolvent.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Eligibility (all must hold — source #2)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LLP-003-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The Form 24 fee (₹500 / ₹1,000 / ₹50–₹3,000 reported) and the processing timeline (25–30 days vs 3–5 months) are inconsistent across sources; the official instruction kit was not opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Fee"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-LLP-003-03",
+      "type": "OPEN_QUESTION",
+      "text": "After strike-off the partners' liability continues as if the LLP had not been dissolved (s.75); undisclosed assets vest in the Central Government; restoration via NCLT within 5 years (single source). GST, TAN, Professional Tax and other registrations must be cancelled separately.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Consequences after strike-off"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Form 24 fee and processing timeline",
+      "reason": "Inconsistent across sources (REQUIRES VERIFICATION).",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Fee"
+      }
+    },
+    {
+      "item": "Voluntary winding-up (s.63–64) / NCLT",
+      "reason": "Not researched; routed via the review exception.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Interactions"
+      }
+    },
+    {
+      "item": "Restoration within 5 years via NCLT",
+      "reason": "Single-sourced; carried as a caveat.",
+      "src": {
+        "file": "research/02_extracted_knowledge/llp/llp_form_24_strike_off.md",
+        "section": "Consequences after strike-off"
+      }
+    }
+  ]
+}

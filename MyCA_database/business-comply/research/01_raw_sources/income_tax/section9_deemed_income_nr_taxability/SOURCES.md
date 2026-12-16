@@ -1,0 +1,31 @@
+# Sources — Section 9 Deemed Income & Non-Resident Taxability
+
+Research date: 2026-09-16. Procedure ID: `PROC-ITAX-024` (**new** — deepens the gap `International-Tax-DTAA-Transfer-Pricing.md` (`PROC-ITAX-016`) explicitly flagged: "Section 9 deeming provisions... entirely unresearched"). ⚠️ Read `International-Tax-DTAA-Transfer-Pricing.md` and `TDS-Non-Resident-Section-195.md` first.
+
+## Tier 4–5 (Secondary — no official Tier 1–2 source independently fetched in this pass)
+
+| # | Source | URL | Notes |
+|---|---|---|---|
+| 1 | eztax.in — Section-9: Income deemed to accrue or arise in India (Income-tax Act 2025) | https://eztax.in/income-tax-act-2025/section-9 | **Notable finding**: this source's own page is titled for "Section 9" under the **Income-tax Act 2025** specifically — suggesting the new Act may have RETAINED section number 9 for this exact provision, an apparent exception to this project's now-repeated finding that most provisions are renumbered. **Single-sourced; not independently cross-corroborated** — flagged as a plausible but unconfirmed finding, not asserted as settled. |
+| 2 | ClearTax — Section 9 of the Income Tax Act - Income Deemed to Accrue or Arise in India | https://cleartax.in/s/section-9-of-income-tax-act | General mechanics cross-check (old-Act framing): income is "deemed to accrue or arise in India" under sub-sections (2) to (8) of Section 9, covering business connection, property/asset situated in India, capital gains on Indian assets, salary for Indian services, dividend from Indian companies, and interest/royalty/fees-for-technical-services (FTS) paid by specified Indian payers. |
+| 3 | TaxBuddy — Section 9 of Income Tax Act: Income Deemed to Accrue in India | https://www.taxbuddy.com/blog/section-9-of-the-income-tax-act | Cross-check. |
+| 4 | TaxTMI — Income Deemed to Accrue/Arise in India for Non-Resident | https://www.taxtmi.com/article/detailed?id=11368 | Cross-check on the general framework. |
+| 5 | Sorting Tax — Income Deemed to Accrue or Arise in India: Section 9 | https://sortingtax.com/income-deemed-to-accrue-or-arise-in-india-section-9/ | Cross-check, deeper technical treatment. |
+| 6 | EaseValue — Section 9 Income-tax Act 2025: Income Deemed to Arise in India | https://easevalue.com/income-tax-act-2025/section-9-income-deemed-accrue-arise | Cross-corroborates source #1's framing that the 2025 Act's own Section 9 covers this topic — a second, independent source using the same section number for the new Act, **strengthening (but not fully confirming) the "number retained" finding.** Confirms: the **2025 Act reorganises the sub-heads into separate sub-sections**, **merges Significant Economic Presence (SEP) into the main business-connection definition** (previously a separate limb), **expressly covers data-driven income**, and uses clearer language ("transfer or grant" of rights; "export out of India"). |
+| 7 | Aggregated search synthesis — SEP thresholds | Surfaced via WebSearch, cross-referencing multiple sources within the Section 9/SEP search results | **Significant Economic Presence (SEP) thresholds**: a non-resident's transactions in India (goods/services/property/data/facilities) exceeding **₹2 crore** in aggregate, OR **systematic and continuous business/interaction with over 300,000 Indian users**, create an SEP — and therefore a taxable presence in India — **regardless of physical presence.** |
+| 8 | Aggregated search synthesis — royalty/interest/FTS deeming | Surfaced via WebSearch, general corroboration | Interest, royalty, and fees-for-technical-services income is **deemed to accrue in India regardless of the non-resident's physical presence or business connection**, when paid by specified Indian payers (government, resident, or in connection with an Indian business/source) — a structurally different (source-based, not presence-based) deeming rule from the general business-connection/SEP test. |
+| 9 | Aggregated search synthesis — business-income attribution | Surfaced via WebSearch, general corroboration | For a business WITHOUT SEP, only the portion of income **reasonably attributable to operations carried out in India** is deemed to accrue/arise in India — income not attributable to Indian operations is not taxable in India. This "attribution" principle is the general default rule for ordinary business-connection cases (as opposed to SEP's presence-independent full-transaction-value trigger). |
+
+## Search queries run
+
+1. "Income-tax Act 2025 Section 9 deemed to accrue or arise in India non-resident taxability new section number business connection significant economic presence"
+
+## Known limitations
+
+- **No official Tier 1-2 source was independently fetched in this pass.**
+- **The "Section 9 number retained in the new Act" finding is plausible (corroborated by two independent secondary sources using that section number for the 2025 Act) but not conclusively confirmed** against a primary bare-Act text — flagged as the most notable, but still unconfirmed, finding in this procedure. If true, it would be a genuine, rare exception to this project's now-repeated finding that most Income-tax Act provisions were renumbered.
+- **The exact new sub-section structure** (i.e., which of old 9(1) through 9(8)'s specific limbs map to which new sub-section) was described only in general terms ("reorganised into separate sub-sections") — no specific new-numbering table was found.
+- **The interaction between SEP and DTAA treaty protection** (i.e., whether a DTAA can override an SEP-triggered Indian tax liability for a resident of a treaty country) was **not independently researched** — a materially important practical question left open.
+- **Business connection's own detailed definition** (agency PE-equivalent concepts, dependent/independent agent distinctions) was not independently detailed beyond the general "business connection" label.
+- **Royalty and FTS's own detailed definitions** (what specifically qualifies, especially in software/digital-service contexts) were not independently researched in this pass — cross-reference the not-yet-researched detailed royalty/FTS-definition question as a future gap.
+- The interaction between Section 9's deeming rules and Section 195's withholding obligation (`PROC-TDS-006`) was not independently re-examined — cross-referenced conceptually, not re-derived.

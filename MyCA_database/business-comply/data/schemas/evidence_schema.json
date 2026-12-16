@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/evidence_schema.json",
+  "title": "Evidence / Document type (v1.1)",
+  "description": "Registry entry (research/04_rules/_shared/evidence_registry.json). Formalizes the procedure files' 'Data Source Mapping' classifications. v1.1 changes (Batch 1): added provided_by, myca_can_verify, verification_status, src; per-procedure usage (why required, when required, required_when condition) moved to each rule record's evidence_used[] so one document type (e.g. audited financial statements) can serve several procedures without duplication.",
+  "type": "object",
+  "required": ["evidence_type_id", "title", "description", "source_type", "automatable", "requires_professional_input", "provided_by", "myca_can_verify", "src"],
+  "properties": {
+    "evidence_type_id": { "type": "string", "pattern": "^EVID-[A-Z0-9-]+$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "source_type": { "type": "string", "enum": ["USER_INPUT", "DOCUMENT_UPLOAD", "SYSTEM_DERIVED", "INTEGRATION_DERIVED", "THIRD_PARTY_FILING"] },
+    "automatable": {
+      "description": "Mirrors the procedure's Data Source Mapping: true (AUTOMATABLE), false (MANUAL / CA-only), PARTIAL.",
+      "oneOf": [ { "type": "boolean" }, { "type": "string", "const": "PARTIAL" } ]
+    },
+    "requires_professional_input": { "type": "boolean", "description": "True where producing the document is a licensed-professional function (statutory audit, certification) — MyCA prepares data only." },
+    "provided_by": { "type": "string", "enum": ["company", "llp", "directors", "designated_partners", "auditor", "professional", "government_portal", "bank", "business"], "description": "'business' added Batch 2 (additive): the customer entity when it is not a company or LLP." },
+    "myca_can_verify": {
+      "type": "string",
+      "enum": ["AUTOMATIC", "PARTIAL", "PRESENCE_ONLY", "NO"],
+      "description": "What MyCA can itself confirm about an uploaded instance. No live government-portal integration exists in this project, so nothing is AUTOMATIC against official records yet."
+    },
+    "verification_status": { "type": "string", "description": "What the research layer established about this document requirement (e.g. SUPPORTED — secondary)." },
+    "retention": {
+      "type": ["object", "null"],
+      "properties": { "years": { "type": ["number", "null"] }, "prov": { "type": ["string", "null"] }, "note": { "type": "string" } }
+    },
+    "src": { "$ref": "provenance_schema.json#/definitions/src" },
+    "note": { "type": "string" }
+  }
+}

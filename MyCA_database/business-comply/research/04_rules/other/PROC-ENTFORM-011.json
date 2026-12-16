@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-011",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-011",
+    "procedure_name": "Society Registration (Societies Registration Act 1860)",
+    "domain": "other",
+    "compliance_category": "Entity formation",
+    "authority": "Registrar of Societies (State)",
+    "applicable_entity_types": [
+      "society"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Society-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/society_registration.md",
+      "sources_file": "research/01_raw_sources/other/society_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Societies Registration Act, 1860",
+        "section": "1–4, 12, 20",
+        "rule": null,
+        "notification": null,
+        "successor_provision": "State amendment Acts / state Societies Acts may apply"
+      }
+    ],
+    "verification_status": "SUPPORTED (central Act); state variation REQUIRES VERIFICATION",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "State registration fees.",
+      "State amendment procedures.",
+      "Penalty for not filing the annual list.",
+      "States that replaced the central Act."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-011-01",
+      "RULE-ENTFORM-011-02",
+      "RULE-ENTFORM-011-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-011-REGISTER",
+      "OBL-ENTFORM-011-ANNUAL-LIST",
+      "OBL-ENTFORM-011-ALTERATION-PROCEDURE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Eligible purposes; Formation and registration; Annual compliance; Altering objects / amalgamation; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (central bare-Act text opened)"
+    ],
+    "confidence_mapping": "Central bare-Act text opened -> SUPPORTED_PRIMARY, with a caveat that state amendments may change fees and procedure.",
+    "notes": [
+      "Dissolution is PROC-CLOSURE-004."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-AGM-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-SOCIETY-ALTERATION-PROPOSED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-011-01",
+      "procedure_id": "PROC-ENTFORM-011",
+      "rule_version": "1.0.0",
+      "title": "Forming a society: register with at least 7 members",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PLANNED-ENTITY-TYPE",
+        "op": "equals",
+        "value": "society"
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-011-REGISTER"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.1–3, 20.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Formation and registration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-011-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-ENTFORM-011-02",
+      "procedure_id": "PROC-ENTFORM-011",
+      "rule_version": "1.0.0",
+      "title": "A registered society files its annual governing-body list",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-ENTITY-TYPE",
+        "op": "equals",
+        "value": "society"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-AGM-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-011-ANNUAL-LIST"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.4.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Annual compliance"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-011-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-ENTFORM-011-03",
+      "procedure_id": "PROC-ENTFORM-011",
+      "rule_version": "1.0.0",
+      "title": "A society altering objects or amalgamating follows the s.12 procedure",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "society"
+          },
+          {
+            "fact": "FACT-SOCIETY-ALTERATION-PROPOSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-SOCIETY-ALTERATION-PROPOSED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-011-ALTERATION-PROCEDURE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.12.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Altering objects"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-011-REGISTER",
+      "procedure_id": "PROC-ENTFORM-011",
+      "title": "Register the society with the Registrar",
+      "action": "At least 7 persons associated for an eligible s.20 purpose (charitable, scientific, literary, fine arts, education, libraries, museums, etc.) subscribe a memorandum (name, objects, governing body names/addresses/occupations) and file it with a certified copy of the rules and the State fee.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — one-time",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-011-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/society_registration.md",
+          "section": "Formation and registration"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.1–3 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Formation and registration"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-011-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-011-ANNUAL-LIST",
+      "procedure_id": "PROC-ENTFORM-011",
+      "title": "File the annual list of the governing body",
+      "action": "File with the Registrar the list of the governing body's names, addresses and occupations — within 14 days after the AGM, or in January if the rules provide for no AGM.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-AGM-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-AGM-DATE",
+        "offset": {
+          "days": 14
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-011-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/society_registration.md",
+          "section": "Annual compliance"
+        },
+        "note": "If the society's rules provide for no AGM, the list is due in January."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.4 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Annual compliance"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-011-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-011-ALTERATION-PROCEDURE",
+      "procedure_id": "PROC-ENTFORM-011",
+      "title": "Alter objects / amalgamate: two special meetings with 3/5ths votes",
+      "action": "Circulate a written report to every member at least 10 days before a special meeting; obtain approval by 3/5ths of members voting; confirm by another 3/5ths vote at a second special meeting held one month later.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-SOCIETY-ALTERATION-PROPOSED",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Report at least 10 days before the first special meeting",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-011-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/society_registration.md",
+          "section": "Altering objects"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.12 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Altering objects"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ENTFORM-011-01",
+      "value": 7,
+      "unit": "count",
+      "literal": "Minimum 7 persons",
+      "file": "research/02_extracted_knowledge/other/society_registration.md",
+      "section": "Formation and registration",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-011-02",
+      "value": 14,
+      "unit": "days",
+      "literal": "within 14 days after the day",
+      "file": "research/02_extracted_knowledge/other/society_registration.md",
+      "section": "Annual compliance",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-011-03",
+      "value": 10,
+      "unit": "days",
+      "literal": "at least 10 days before a special meeting",
+      "file": "research/02_extracted_knowledge/other/society_registration.md",
+      "section": "Altering objects",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-011-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "State amendment Acts (e.g. Uttar Pradesh) add procedures and fees; some States have their own Societies Acts. Non-filing penalties are not quantified in the central Act sections opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_registration.md",
+        "section": "Consequences"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": []
+}

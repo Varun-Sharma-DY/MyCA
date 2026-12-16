@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-PCB-002",
+  "procedure": {
+    "procedure_id": "PROC-PCB-002",
+    "procedure_name": "Pollution Control Board — Consent to Operate (CTO)",
+    "domain": "industry_specific",
+    "compliance_category": "Environmental consent",
+    "authority": "State Pollution Control Board / Pollution Control Committee",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/PCB-Consent-to-Operate.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+      "sources_file": "research/01_raw_sources/industry_specific/pcb_consent_to_operate/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Air (Prevention and Control of Pollution) Act, 1981 (as amended 2023)",
+        "section": "21, 21A, 37",
+        "rule": null,
+        "notification": "G.S.R. 761(E)/762(E), 17 Oct 2025; CPCB Directions 2016",
+        "successor_provision": null
+      },
+      {
+        "act": "Water (Prevention and Control of Pollution) Act, 1974",
+        "section": "25, 27A",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "State CTO forms, fees, timelines.",
+      "Current validity guidelines (s.21A / s.27A).",
+      "Renewal windows.",
+      "White-category intimation practice.",
+      "Annual environment statement."
+    ],
+    "conflict_refs": [
+      "cpcb_pollution_index_category_bands"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-PCB-002-01",
+      "RULE-PCB-002-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-PCB-002-CTO",
+      "OBL-PCB-002-CTO-RENEWAL"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Legal basis; Applicability; Validity and renewal; Conditions and enforcement; Prerequisites; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: cpcb_pollution_index_category_bands.md",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "Air Act and Gazette text opened -> SUPPORTED_PRIMARY for the consent-to-operate requirement. Two-stage CTE/CTO naming, renewal timing and validity (5/10/15-year 2016 baseline) are State practice / unverified -> caveat and unresolved deadline.",
+    "notes": [
+      "Existing plants in a newly declared air pollution control area (apply within the prescribed period, deemed consent until refusal) are not encoded — no fact for the declaration."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PLANT-OPERATING",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CPCB-CATEGORY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-WHITE-EXEMPT-SECTOR",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CTO-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CTO-EXPIRY-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-CTE-HELD",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-PCB-002-01",
+      "procedure_id": "PROC-PCB-002",
+      "rule_version": "1.0.0",
+      "title": "A non-exempt Red/Orange/Green plant needs Consent to Operate",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-PLANT-OPERATING",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-CPCB-CATEGORY",
+                "op": "in",
+                "value": [
+                  "red",
+                  "orange",
+                  "green"
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-CTO-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+        "FACT-PLANT-OPERATING",
+        "FACT-CPCB-CATEGORY",
+        "FACT-WHITE-EXEMPT-SECTOR",
+        "FACT-CTO-HELD",
+        "FACT-CTE-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-PCB-002-CTO"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-PCB-002-01",
+          "condition": {
+            "fact": "FACT-WHITE-EXEMPT-SECTOR",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "Notified white-category sectors are exempt from consent (any intimation expected is State practice — verify).",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+            "section": "Applicability"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [
+        "PROC-PCB-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Air s.21 / Water s.25.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [
+        "cpcb_pollution_index_category_bands"
+      ],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-PCB-002-02",
+      "procedure_id": "PROC-PCB-002",
+      "rule_version": "1.0.0",
+      "title": "A Consent to Operate holder renews before expiry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-PLANT-OPERATING",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-CPCB-CATEGORY",
+                "op": "in",
+                "value": [
+                  "red",
+                  "orange",
+                  "green"
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-CTO-HELD",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-POLLUTING-INDUSTRIAL-ACTIVITY",
+        "FACT-PLANT-OPERATING",
+        "FACT-CPCB-CATEGORY",
+        "FACT-CTO-HELD",
+        "FACT-CTO-EXPIRY-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-PCB-002-CTO-RENEWAL"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-PCB-002-02",
+          "condition": {
+            "fact": "FACT-WHITE-EXEMPT-SECTOR",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "Notified white-category sectors are exempt from consent (any intimation expected is State practice — verify).",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+            "section": "Applicability"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "State practice.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Validity and renewal"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-PCB-002-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-PCB-002-CTO",
+      "procedure_id": "PROC-PCB-002",
+      "title": "Obtain the State Board's Consent to Operate before commissioning",
+      "action": "Apply to the SPCB/PCC for Consent to Operate before commissioning/operating the plant, with pollution control systems installed as per the CTE conditions; operate in compliance with consent conditions (approved control equipment in running condition, chimney, etc.).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before commissioning / operating",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+          "section": "Applicability"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Consent to Establish for a new or expanded plant (PROC-PCB-001).",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Consent may be cancelled or further consent refused for breach of conditions, after a hearing.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+            "section": "Conditions and enforcement"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Air Act s.21 as amended.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-PCB-002-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-PCB-002-CTO-RENEWAL",
+      "procedure_id": "PROC-PCB-002",
+      "title": "Renew the Consent to Operate before it expires",
+      "action": "Apply to the State Board for renewal before the consent validity ends (timing, forms and fees per State practice).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CTO-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "RENEWAL_WINDOW",
+        "anchor": "FACT-CTO-EXPIRY-DATE",
+        "offset": null,
+        "stated_result": "Before expiry — State-specific window",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+          "section": "Validity and renewal"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-INDUSTRY-LICENCES"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Renewal is State practice; validity guidance unverified.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Validity and renewal"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-PCB-002-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-PCB-002-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "CPCB 2016 Directions allowed consent validity of 5 years (Red), 10 years (Orange) and 15 years (Green); Central guidelines on validity under Air s.21A / Water s.27A were not located. Renewal timing, forms and fees are State-specific.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Validity and renewal"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-PCB-002-02",
+      "type": "OPEN_QUESTION",
+      "text": "Air Act s.37: ₹10,000–₹15 lakh plus ₹10,000 per continuing day for breach of s.22 emission standards or s.31A directions; Water Act consent penalties are from Bill text only.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Conditions and enforcement"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Consent validity periods (5/10/15 years)",
+      "reason": "2016 baseline; current Central guidelines not located.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/pcb_consent_to_operate.md",
+        "section": "Validity and renewal"
+      }
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-025",
+  "procedure": {
+    "procedure_id": "PROC-MCA-025",
+    "procedure_name": "Corporate Social Responsibility (CSR) — Section 135",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/CSR-Compliance-Section-135.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "sources_file": "research/01_raw_sources/mca/csr_compliance/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "135",
+        "rule": "Companies (CSR Policy) Rules, 2014 as amended 2021 (not re-opened)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Enactment status of the Companies (Amendment) Bill 2025 and Corporate Laws (Amendment) Bill 2026.",
+      "CSR-1 mechanics.",
+      "Schedule VII list.",
+      "Section 8 nuance.",
+      "CSR Committee exemption at ₹50 lakh (per Bill article).",
+      "CSR net-profit computation."
+    ],
+    "conflict_refs": [
+      "csr_pending_bills_threshold_proposals"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-025-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-025-GOVERNANCE",
+      "OBL-MCA-025-SPEND",
+      "OBL-MCA-025-UNSPENT-ONGOING",
+      "OBL-MCA-025-UNSPENT-OTHER"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: ⚠️ A Threshold-Lowering Bill Is Pending, Not Law; Legal Basis; Applicability — Any One of Three Thresholds; The 2% Spending Obligation; Governance Requirements; Unspent CSR — Two Different Transfer Rules; CSR-1 and CSR-2 — Scope Note; Dependencies; Professional Escalation; Verification Status; Open Questions; Expansion 2026-09-20",
+      "conflict: csr_pending_bills_threshold_proposals.md",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "Current thresholds, 2% obligation and two-track unspent rules are well corroborated across secondary sources (statute mirrored, not opened directly) -> SECONDARY_SUPPORTED. Pending Bills are not encoded (conflict referenced). Committee exemption per a Bill article -> caveat only.",
+    "notes": [
+      "CSR-2 (with AOC-4) is requested by PROC-MCA-001 when FACT-CSR-APPLICABLE is true; not duplicated. This record fires on either the thresholds or that professional determination."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NET-WORTH",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TURNOVER",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NET-PROFIT",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CSR-APPLICABLE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CSR-AVG-NET-PROFIT",
+      "mandatory": false,
+      "used_for": "calculation"
+    },
+    {
+      "fact_id": "FACT-CSR-UNSPENT-ONGOING",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CSR-UNSPENT-OTHER",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-025-01",
+      "procedure_id": "PROC-MCA-025",
+      "rule_version": "1.0.0",
+      "title": "A company meeting any one CSR threshold in the preceding FY (or determined in scope) must comply with s.135",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-NET-WORTH",
+                "op": "greater_than_or_equal",
+                "value": 5000000000,
+                "prov": "NP-MCA-025-01"
+              },
+              {
+                "fact": "FACT-TURNOVER",
+                "op": "greater_than_or_equal",
+                "value": 10000000000,
+                "prov": "NP-MCA-025-02"
+              },
+              {
+                "fact": "FACT-NET-PROFIT",
+                "op": "greater_than_or_equal",
+                "value": 50000000,
+                "prov": "NP-MCA-025-03"
+              },
+              {
+                "fact": "FACT-CSR-APPLICABLE",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-NET-WORTH",
+        "FACT-TURNOVER",
+        "FACT-NET-PROFIT",
+        "FACT-CSR-APPLICABLE",
+        "FACT-CSR-AVG-NET-PROFIT",
+        "FACT-CSR-UNSPENT-ONGOING",
+        "FACT-CSR-UNSPENT-OTHER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-025-GOVERNANCE",
+          "OBL-MCA-025-SPEND",
+          "OBL-MCA-025-UNSPENT-ONGOING",
+          "OBL-MCA-025-UNSPENT-OTHER"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.135(1): any one of three thresholds in the immediately preceding FY. Figures must be the preceding FY's (facts are not period-indexed).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "Applicability — Any One of Three Thresholds (Current, Enacted Law)"
+      },
+      "conflict_refs": [
+        "csr_pending_bills_threshold_proposals"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-025-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-025-GOVERNANCE",
+      "procedure_id": "PROC-MCA-025",
+      "title": "Constitute a CSR Committee and adopt a CSR Policy",
+      "action": "Constitute a CSR Committee of the Board and formulate a CSR Policy for spending on Schedule VII activities; disclose CSR in the Board's Report (CSR-2 with AOC-4 — PROC-MCA-001).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "board_of_directors",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "For the financial year following the year the threshold was met — time limit not stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+          "section": "Governance Requirements (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CSR-RECORDS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Governance requirements well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "Governance Requirements (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-025-02",
+        "CAV-MCA-025-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-025-SPEND",
+      "procedure_id": "PROC-MCA-025",
+      "title": "Spend at least 2% of average net profits on CSR (Schedule VII activities)",
+      "action": "The Board ensures the company spends at least 2% of the average net profits of the preceding 3 financial years (or of the years completed) on Schedule VII activities under its CSR Policy.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "board_of_directors",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "During the financial year; unspent amounts are dealt with after year end",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-025-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+          "section": "The 2% Spending Obligation (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Minimum CSR spend — see calculation.",
+        "calculation_id": "CALC-MCA-025-01"
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CSR-RECORDS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "2% obligation well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "The 2% Spending Obligation (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-025-03",
+        "CAV-MCA-025-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-025-UNSPENT-ONGOING",
+      "procedure_id": "PROC-MCA-025",
+      "title": "Transfer unspent CSR for ongoing projects to the Unspent CSR Account within 30 days of FY end",
+      "action": "Transfer the unspent amount allocated to ongoing projects to a dedicated \"Unspent CSR Account\" within 30 days of the financial-year end, and spend it within 3 financial years.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CSR-UNSPENT-ONGOING",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": "30 April following the financial year end",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-025-05",
+          "NP-MCA-025-07"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+          "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CSR-RECORDS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Two-track unspent rules well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-025-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-025-UNSPENT-OTHER",
+      "procedure_id": "PROC-MCA-025",
+      "title": "Transfer other unspent CSR to a Schedule VII fund within 6 months of FY end",
+      "action": "Transfer any unspent amount not allocated to an ongoing project to a Schedule VII fund (e.g. PM CARES, PM National Relief Fund, Clean Ganga Fund) within 6 months of the financial-year end.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CSR-UNSPENT-OTHER",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 6
+        },
+        "stated_result": "30 September following the financial year end",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-025-06"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+          "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CSR-RECORDS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Two-track unspent rules well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-025-01"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-025-01",
+      "procedure_id": "PROC-MCA-025",
+      "inputs": [
+        {
+          "name": "avg_net_profit",
+          "source": "fact",
+          "fact_id": "FACT-CSR-AVG-NET-PROFIT"
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-025-03"
+      ],
+      "title": "Minimum CSR spend — 2% of average net profit of the preceding 3 financial years (2% applied as 0.02)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 0.02,
+            "prov": "NP-MCA-025-04"
+          },
+          {
+            "var": "avg_net_profit"
+          }
+        ]
+      },
+      "output": "csr_minimum_spend_inr",
+      "confidence_basis": "2% obligation well corroborated; net-profit computation not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "The 2% Spending Obligation (Current)"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-025-01",
+      "value": 5000000000,
+      "unit": "INR",
+      "literal": "₹500 crore",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "Applicability — Any One of Three Thresholds (Current, Enacted Law)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-025-02",
+      "value": 10000000000,
+      "unit": "INR",
+      "literal": "₹1,000 crore",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "Applicability — Any One of Three Thresholds (Current, Enacted Law)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-025-03",
+      "value": 50000000,
+      "unit": "INR",
+      "literal": "₹5 crore",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "Applicability — Any One of Three Thresholds (Current, Enacted Law)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-025-04",
+      "value": 2,
+      "unit": "percent",
+      "literal": "2%",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "The 2% Spending Obligation (Current)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-025-05",
+      "value": 30,
+      "unit": "days",
+      "literal": "30 days",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-025-06",
+      "value": 6,
+      "unit": "months",
+      "literal": "6 months",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-025-07",
+      "value": 3,
+      "unit": "years",
+      "literal": "3 financial years",
+      "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+      "section": "Unspent CSR — Two Different Transfer Rules Depending on Project Status (Current)",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-025-01",
+      "type": "PENDING_LAW",
+      "text": "Two pending Bills propose different CSR thresholds (Companies (Amendment) Bill 2025: ₹100 crore / ₹500 crore / ₹3 crore; Corporate Laws (Amendment) Bill 2026: net profit ₹10 crore, 90-day unspent window). Neither is law; current thresholds apply. Re-check before each year's applicability test.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "⚠️ A Threshold-Lowering Bill Is Pending, Not Law"
+      },
+      "conflict_ref": "csr_pending_bills_threshold_proposals"
+    },
+    {
+      "caveat_id": "CAV-MCA-025-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Companies whose CSR obligation is ₹50 lakh or less are reported (in a 2026 Bill article) to be exempt from constituting a CSR Committee, the Board discharging its functions. Verify against the Act before relying on it.",
+      "src": {
+        "file": "research/02_procedures/mca/CSR-Compliance-Section-135.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-025-03",
+      "type": "OPEN_QUESTION",
+      "text": "The CSR net-profit computation and Schedule VII activity list are not researched; the 2% obligation needs the professional-computed average (fewer years if the company has not completed 3). Section 8 nuance unresolved.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "The 2% Spending Obligation (Current)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Pending CSR Bill thresholds, 90-day window and ₹50,000 penalty proposal",
+      "reason": "Not law (conflict csr_pending_bills_threshold_proposals).",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "⚠️ A Threshold-Lowering Bill Is Pending, Not Law"
+      }
+    },
+    {
+      "item": "CSR-1 implementing-agency registration; impact assessment",
+      "reason": "Not researched; impact-assessment threshold explicitly not to be encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/csr_compliance.md",
+        "section": "CSR-1 and CSR-2 — Scope Note"
+      }
+    },
+    {
+      "item": "Consequences of CSR shortfall",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_procedures/mca/CSR-Compliance-Section-135.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      }
+    }
+  ]
+}

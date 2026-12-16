@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#374151"/></marker></defs><rect width="900" height="430" fill="#FFFFFF"/><rect x="10.0" y="10.0" width="270.0" height="330.0" rx="8" fill="none" stroke="#2F4A7A" stroke-width="1.6"/>
+<text x="20.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#2F4A7A">Client tier (implemented)</text>
+<rect x="22.0" y="46.0" width="246.0" height="56.0" rx="6" fill="#E6EEF9" stroke="#2F4A7A" stroke-width="1.5"/>
+<text x="145.0" y="70.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">MyCA single-page application</text>
+<text x="145.0" y="86.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">React 19 · TypeScript · Vite</text>
+<rect x="22.0" y="116.0" width="246.0" height="56.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="145.0" y="140.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">39 service modules</text>
+<text x="145.0" y="156.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">domain logic, unchanged</text>
+<rect x="22.0" y="186.0" width="246.0" height="56.0" rx="6" fill="#F3EDF8" stroke="#6B3FA0" stroke-width="1.5"/>
+<text x="145.0" y="210.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Repository contracts</text>
+<text x="145.0" y="226.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">the seam between tiers</text>
+<rect x="22.0" y="256.0" width="246.0" height="70.0" rx="6" fill="#F3EDF8" stroke="#6B3FA0" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="145.0" y="279.3" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">HTTP repository adapters</text>
+<text x="145.0" y="295.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">replace the browser-storage</text>
+<text x="145.0" y="311.8" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">implementations</text>
+<path d="M145.0,102.0 L145.0,116.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M145.0,172.0 L145.0,186.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M145.0,242.0 L145.0,256.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="305.0" y="10.0" width="290.0" height="330.0" rx="8" fill="none" stroke="#B45309" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="315.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#B45309">Application tier (proposed)</text>
+<rect x="317.0" y="46.0" width="266.0" height="48.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.5"/>
+<text x="450.0" y="66.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Node.js REST API (Express)</text>
+<text x="450.0" y="82.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">/api/v1 · 25-endpoint catalogue</text>
+<rect x="317.0" y="104.0" width="266.0" height="48.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.5"/>
+<text x="450.0" y="124.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Authentication</text>
+<text x="450.0" y="140.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">hashed passwords · server sessions</text>
+<rect x="317.0" y="162.0" width="266.0" height="48.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.5"/>
+<text x="450.0" y="182.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Authorisation middleware</text>
+<text x="450.0" y="198.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">same 6-role × 20-permission table</text>
+<rect x="317.0" y="220.0" width="266.0" height="48.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.5"/>
+<text x="450.0" y="240.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Audit service</text>
+<text x="450.0" y="256.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">hash chain + server-held key</text>
+<rect x="317.0" y="278.0" width="266.0" height="48.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.5"/>
+<text x="450.0" y="298.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Rule-engine service</text>
+<text x="450.0" y="314.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">existing evaluator behind its port</text>
+<path d="M268.0,291.0 L292.0,291.0 L292.0,70.0 L317.0,70.0" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<rect x="274.0" y="173.0" width="36.0" height="17" fill="#FFFFFF" opacity="0.9"/>
+<text x="292.0" y="185.0" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151">HTTPS</text>
+<rect x="620.0" y="10.0" width="270.0" height="330.0" rx="8" fill="none" stroke="#B45309" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="630.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#B45309">Data and processing tier (proposed)</text>
+<path d="M632,53 a123.0,9 0 0 1 246,0 v48 a123.0,9 0 0 1 -246,0 z" fill="#FBF3DC" stroke="#8A6A12" stroke-width="1.5"/><path d="M632,53 a123.0,9 0 0 0 246,0" fill="none" stroke="#8A6A12" stroke-width="1.5"/>
+<text x="755.0" y="77.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">PostgreSQL</text>
+<text x="755.0" y="94.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">entities of the ER model</text>
+<path d="M632,129 a123.0,9 0 0 1 246,0 v48 a123.0,9 0 0 1 -246,0 z" fill="#FBF3DC" stroke="#8A6A12" stroke-width="1.5"/><path d="M632,129 a123.0,9 0 0 0 246,0" fill="none" stroke="#8A6A12" stroke-width="1.5"/>
+<text x="755.0" y="153.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Object storage</text>
+<text x="755.0" y="170.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">documents + SHA-256 digests</text>
+<rect x="632.0" y="198.0" width="246.0" height="60.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="755.0" y="224.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Python extraction service</text>
+<text x="755.0" y="240.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">OCR: value + confidence + location</text>
+<rect x="632.0" y="270.0" width="246.0" height="60.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="755.0" y="296.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Python import parser</text>
+<text x="755.0" y="312.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">CSV / XLSX statements and ledgers</text>
+<path d="M595.0,77.0 L632.0,77.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M595.0,153.0 L632.0,153.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M595.0,228.0 L632.0,228.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="305.0" y="362.0" width="290.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="450.0" y="386.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Accounting software</text>
+<text x="450.0" y="402.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">read-only connectors</text>
+<rect x="620.0" y="362.0" width="270.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="755.0" y="386.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Government portals</text>
+<text x="755.0" y="402.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">the user files there; no submission</text>
+<rect x="10.0" y="362.0" width="270.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.5"/>
+<text x="145.0" y="386.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Users in six roles</text>
+<text x="145.0" y="402.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">browser on any device</text>
+<path d="M450.0,362.0 L450.0,340.0" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<path d="M145.0,362.0 L145.0,340.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/></svg>

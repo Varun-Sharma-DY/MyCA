@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-CUSTOMS-001",
+  "procedure": {
+    "procedure_id": "PROC-CUSTOMS-001",
+    "procedure_name": "Customs Compliance — Import/Export Clearance",
+    "domain": "import_export",
+    "compliance_category": "Import/Export / Customs",
+    "authority": "CBIC / Customs (ICEGATE); DGFT for IEC",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/import_export/Customs-Import-Export-Clearance.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+      "sources_file": "research/01_raw_sources/import_export/customs_import_export_clearance/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Customs Act, 1962",
+        "section": "17, 46, 47, 48, 50, 111, 112, 114, 114AA, 117",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Customs Tariff Act, 1975",
+        "section": null,
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "s.46 Bill of Entry timing (conflict).",
+      "s.47 duty-payment wording.",
+      "Penalty amounts.",
+      "CBIC notices.",
+      "Broker requirement.",
+      "Valuation, tariff, drawback, warehousing, EOU/SEZ."
+    ],
+    "conflict_refs": [
+      "customs_bill_of_entry_filing_time"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-CUSTOMS-001-01",
+      "RULE-CUSTOMS-001-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-CUSTOMS-001-BILL-OF-ENTRY",
+      "OBL-CUSTOMS-001-CLEAR-30-DAYS",
+      "OBL-CUSTOMS-001-SHIPPING-BILL"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Scope boundary; Legal basis; Applicability; Registration / status dependencies; Import flow (Bill of Entry); Export flow (Shipping Bill); Responsibilities; Deadlines; Consequences; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: customs_bill_of_entry_filing_time.md",
+      "SOURCES.md: access notes (IndianKanoon reproductions of ss.46/48/50; Chennai Customs and DGFT CIEP; CBIC not opened)"
+    ],
+    "confidence_mapping": "Statutory sections via Tier-3 reproductions and Tier-2 field-formation pages -> SECONDARY_SUPPORTED for the per-consignment entries and the s.48 30-day rule. Bill of Entry deadline is in conflict and NOT encoded (conflict file: \"MyCA must not encode a BoE deadline until resolved\"). Penalty amounts unverified except the secondary s.117 figure.",
+    "notes": [
+      "IEC (PROC-IEC-001) and GST import/export overlays (PROC-GST-026, PROC-GST-046) are dependencies, not duplicated.",
+      "Obligations are per consignment; the profile has no consignment log, so event facts describe the consignment being tracked."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-IMPORTS-GOODS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-EXPORTS-GOODS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-EXPORT-MODE",
+      "mandatory": false,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-IMPORT-UNLOADING-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-IMPORT-GOODS-CLEARED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IEC-HELD",
+      "mandatory": false,
+      "used_for": "prerequisite"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-CUSTOMS-001-01",
+      "procedure_id": "PROC-CUSTOMS-001",
+      "rule_version": "1.0.0",
+      "title": "An importer files a Bill of Entry per consignment and clears goods within 30 days of unloading",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-IMPORTS-GOODS",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-IMPORTS-GOODS",
+        "FACT-IEC-HELD",
+        "FACT-IMPORT-UNLOADING-DATE",
+        "FACT-IMPORT-GOODS-CLEARED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CUSTOMS-001-BILL-OF-ENTRY",
+          "OBL-CUSTOMS-001-CLEAR-30-DAYS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-IEC-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "ss.46, 48.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Import flow (Bill of Entry) [1][3][4][6]"
+      },
+      "conflict_refs": [
+        "customs_bill_of_entry_filing_time"
+      ],
+      "caveat_ids": [
+        "CAV-CUSTOMS-001-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-CUSTOMS-001-02",
+      "procedure_id": "PROC-CUSTOMS-001",
+      "rule_version": "1.0.0",
+      "title": "An exporter files a Shipping Bill or Bill of Export per consignment",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-EXPORTS-GOODS",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-EXPORTS-GOODS",
+        "FACT-IEC-HELD",
+        "FACT-EXPORT-MODE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CUSTOMS-001-SHIPPING-BILL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-IEC-001",
+        "PROC-GST-026"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.50.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Export flow (Shipping Bill) [2][7]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-CUSTOMS-001-BILL-OF-ENTRY",
+      "procedure_id": "PROC-CUSTOMS-001",
+      "title": "File a Bill of Entry for each import consignment and clear it through customs",
+      "action": "For each consignment, file the Bill of Entry electronically (home consumption or warehousing — mutually exclusive) with invoice, packing list, bill of lading/AWB and other prescribed documents; self-assess classification, value and duty (s.17); pay duty; present goods for examination if selected; obtain the out-of-charge order. The importer is responsible for accuracy, authenticity of documents and compliance with restrictions (s.46(4A)).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Not encoded — Bill of Entry timing is in conflict",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+          "section": "Deadlines"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "CUSTOMS-BOE",
+          "form_name": "Bill of Entry (home consumption or warehousing)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "IEC (PROC-IEC-001), with IEC data received by the customs EDI system, and ICEGATE registration.",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+            "section": "Registration / status dependencies [6][7][8]"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-CUSTOMS-001-BILL-OF-ENTRY-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-CUSTOMS-001-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-CUSTOMS-001-03"
+          ],
+          "type": "penalty",
+          "description": "s.117 residual penalty up to ₹1 lakh (secondary commentary); late-presentation charges also apply (amount not stated).",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CUSTOMS-ENTRIES"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Per-consignment BoE well supported; timing conflicted.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Import flow (Bill of Entry) [1][3][4][6]"
+      },
+      "conflict_refs": [
+        "customs_bill_of_entry_filing_time"
+      ],
+      "caveat_ids": [
+        "CAV-CUSTOMS-001-01",
+        "CAV-CUSTOMS-001-02",
+        "CAV-CUSTOMS-001-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-CUSTOMS-001-CLEAR-30-DAYS",
+      "procedure_id": "PROC-CUSTOMS-001",
+      "title": "Clear, warehouse or tranship imported goods within 30 days of unloading",
+      "action": "Goods not cleared, warehoused or transhipped within 30 days of unloading (extendable by the proper officer) may be sold by the custodian after notice (s.48).",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-IMPORT-UNLOADING-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-IMPORT-GOODS-CLEARED",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-IMPORT-UNLOADING-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-CUSTOMS-001-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+          "section": "Deadlines"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Uncleared goods may be sold by the custodian after notice.",
+          "obligation_ids": [],
+          "prov": [
+            "NP-CUSTOMS-001-01"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.48 reproduction opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Import flow (Bill of Entry) [1][3][4][6]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-CUSTOMS-001-SHIPPING-BILL",
+      "procedure_id": "PROC-CUSTOMS-001",
+      "title": "File a Shipping Bill / Bill of Export for each export consignment",
+      "action": "Present a Shipping Bill (vessel/aircraft) or Bill of Export (land) with the truth declaration; ensure accuracy, authenticity of documents and compliance with restrictions (s.50(3)); present the goods. Drawback and GST export benefits follow their own procedures.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Per consignment before export — timing not stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+          "section": "Export flow (Shipping Bill) [2][7]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "CUSTOMS-SHIPPING-BILL",
+          "form_name": "Shipping Bill (vessel/aircraft)"
+        },
+        {
+          "form_id": "CUSTOMS-BILL-OF-EXPORT",
+          "form_name": "Bill of Export (land)"
+        }
+      ],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-CUSTOMS-001-SB",
+            "form_id": "CUSTOMS-SHIPPING-BILL",
+            "when": {
+              "fact": "FACT-EXPORT-MODE",
+              "op": "equals",
+              "value": "sea_or_air"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+              "section": "Export flow (Shipping Bill) [2][7]"
+            }
+          },
+          {
+            "option_id": "OPT-CUSTOMS-001-BOX",
+            "form_id": "CUSTOMS-BILL-OF-EXPORT",
+            "when": {
+              "fact": "FACT-EXPORT-MODE",
+              "op": "equals",
+              "value": "land"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+              "section": "Export flow (Shipping Bill) [2][7]"
+            }
+          }
+        ]
+      },
+      "prerequisites": [
+        {
+          "description": "IEC and ICEGATE registration; bank AD Code registered at the port; designated bank current account registered for drawback credit (if claiming).",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+            "section": "Registration / status dependencies [6][7][8]"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-CUSTOMS-ENTRIES"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.50 reproduction opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Export flow (Shipping Bill) [2][7]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CUSTOMS-001-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-CUSTOMS-001-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "30 days of unloading",
+      "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+      "section": "Deadlines",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-CUSTOMS-001-02",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1 lakh",
+      "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+      "section": "Consequences",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-CUSTOMS-001-01",
+      "type": "CONFLICT",
+      "text": "Bill of Entry timing is unresolved: (a) advance up to 30 days before arrival, otherwise by the end of the next day after arrival; or (b) before the end of the day preceding arrival (Finance Act 2021 formulation). Check with a customs broker / CBIC public notice — no BoE deadline is encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Deadlines"
+      },
+      "conflict_ref": "customs_bill_of_entry_filing_time"
+    },
+    {
+      "caveat_id": "CAV-CUSTOMS-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Duty is payable within one working day after the Bill of Entry is returned for payment, with interest on delay, per an unopened s.47 extract.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Import flow (Bill of Entry) [1][3][4][6]"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-CUSTOMS-001-03",
+      "type": "OPEN_QUESTION",
+      "text": "Misdeclaration may lead to confiscation (s.111(m)) and penalty (s.112(a) / s.114AA); amounts are not verified. Classification, valuation, origin, drawback and notices go to a customs broker or counsel.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Consequences"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Bill of Entry deadline",
+      "reason": "Conflict customs_bill_of_entry_filing_time — must not be encoded until resolved.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Deadlines"
+      }
+    },
+    {
+      "item": "Tariff, valuation, drawback, warehousing, refunds, appeals, EOU/SEZ/AEO, courier/baggage",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Scope boundary (importer/exporter registration vs transaction)"
+      }
+    },
+    {
+      "item": "ACP self-assessed clearance without examination",
+      "reason": "Facilitation, not an obligation; no ACP status fact.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/customs_import_export_clearance.md",
+        "section": "Import flow (Bill of Entry) [1][3][4][6]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+import React from 'react';
+import { RecordPeriod } from '../../types';
+import { 
+  Calendar, 
+  CheckCircle2, 
+  AlertTriangle, 
+  Clock, 
+  FileText, 
+  ArrowUpRight,
+  ChevronDown
+} from 'lucide-react';
+
+interface RecordCompletenessWidgetProps {
+  periods: RecordPeriod[];
+  selectedPeriod: RecordPeriod;
+  onSelectPeriod: (p: RecordPeriod) => void;
+  completeness: {
+    percentage: number;
+    totalExpected: number;
+    receivedCount: number;
+    needsReviewCount: number;
+    missingCount: number;
+  };
+  nextWindow: {
+    start: string;
+    end: string;
+    periodLabel: string;
+  };
+  onOpenUpload: () => void;
+  onFilterMissing: () => void;
+}
+
+export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> = ({
+  periods,
+  selectedPeriod,
+  onSelectPeriod,
+  completeness,
+  nextWindow,
+  onOpenUpload,
+  onFilterMissing
+}) => {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        {/* Period Selector */}
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+            <Calendar size={18} />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider font-mono">
+                Record Cycle & Period
+              </span>
+              {selectedPeriod.isCurrent && (
+                <span className="text-[10px] font-bold font-mono px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded">
+                  CURRENT CYCLE
+                </span>
+              )}
+            </div>
+            <div className="relative mt-0.5">
+              <select
+                value={selectedPeriod.id}
+                onChange={e => {
+                  const found = periods.find(p => p.id === e.target.value);
+                  if (found) onSelectPeriod(found);
+                }}
+                className="font-bold text-slate-900 text-base bg-transparent border-0 focus:ring-0 cursor-pointer pr-6 appearance-none hover:text-indigo-600 transition-colors"
+              >
+                {periods.map(p => (
+                  <option key={p.id} value={p.id}>
+                    {p.label} ({p.financialYear})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={14} className="absolute right-0 top-1.5 text-slate-400 pointer-events-none" />
+            </div>
+          </div>
+        </div>
+
+        {/* Next Collection Window Notification */}
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          <Clock size={14} className="text-indigo-600 shrink-0" />
+          <span>
+            Next collection window: <strong className="text-slate-800 font-semibold">{nextWindow.start} – {nextWindow.end}</strong> (for {nextWindow.periodLabel})
+          </span>
+        </div>
+      </div>
+
+      {/* Metrics Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+        {/* 1. Completeness Progress */}
+        <div className="col-span-2 sm:col-span-1 border-r border-slate-100 pr-2">
+          <div className="text-xs text-slate-500 font-semibold mb-1">
+            Period Completeness
+          </div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-3xl font-extrabold text-slate-900 font-mono">
+              {completeness.percentage}%
+            </span>
+            <span className="text-xs text-slate-500">
+              ({completeness.receivedCount}/{completeness.totalExpected} records)
+            </span>
+          </div>
+          <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mt-2">
+            <div
+              className={`h-full transition-all duration-500 ${
+                completeness.percentage >= 80 
+                  ? 'bg-emerald-500' 
+                  : completeness.percentage >= 50 
+                  ? 'bg-amber-500' 
+                  : 'bg-rose-500'
+              }`}
+              style={{ width: `${completeness.percentage}%` }}
+            />
+          </div>
+        </div>
+
+        {/* 2. Received Records */}
+        <div className="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs text-emerald-800">
+            <span className="font-semibold">Received & Parsed</span>
+            <CheckCircle2 size={14} className="text-emerald-600" />
+          </div>
+          <div className="mt-1">
+            <span className="text-2xl font-bold font-mono text-emerald-900">
+              {completeness.receivedCount}
+            </span>
+            <span className="text-[11px] text-emerald-700 ml-1.5">records stored</span>
+          </div>
+        </div>
+
+        {/* 3. Needs Review / Conflicts */}
+        <div className="p-2.5 rounded-lg bg-amber-50/60 border border-amber-100 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs text-amber-800">
+            <span className="font-semibold">Needs Review</span>
+            <AlertTriangle size={14} className="text-amber-600" />
+          </div>
+          <div className="mt-1">
+            <span className="text-2xl font-bold font-mono text-amber-900">
+              {completeness.needsReviewCount}
+            </span>
+            <span className="text-[11px] text-amber-700 ml-1.5">action items</span>
+          </div>
+        </div>
+
+        {/* 4. Missing Records */}
+        <div className="p-2.5 rounded-lg bg-rose-50/60 border border-rose-100 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs text-rose-800">
+            <span className="font-semibold">Missing Records</span>
+            <FileText size={14} className="text-rose-600" />
+          </div>
+          <div className="mt-1 flex items-baseline justify-between">
+            <div>
+              <span className="text-2xl font-bold font-mono text-rose-900">
+                {completeness.missingCount}
+              </span>
+              <span className="text-[11px] text-rose-700 ml-1.5">required</span>
+            </div>
+            {completeness.missingCount > 0 && (
+              <button
+                type="button"
+                onClick={onFilterMissing}
+                className="text-[11px] font-bold text-rose-700 hover:text-rose-900 inline-flex items-center gap-0.5 underline"
+              >
+                <span>Upload</span>
+                <ArrowUpRight size={12} />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-IEC-002",
+  "procedure": {
+    "procedure_id": "PROC-IEC-002",
+    "procedure_name": "IEC Annual Profile Update / Confirmation and Modification",
+    "domain": "import_export",
+    "compliance_category": "Import/export registration maintenance",
+    "authority": "DGFT",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/import_export/IEC-Update-Annual-Confirmation.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+      "sources_file": "research/01_raw_sources/import_export/iec_update_annual_confirmation/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Foreign Trade Policy 2023",
+        "section": "para 2.05(d)–(f)",
+        "rule": "Handbook of Procedures 2023 paras 2.10, 2.12–2.15",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Portal mechanics and exact deactivation date.",
+      "Update/modification fees.",
+      "Whether a Trade Notice sets the April–June window each year.",
+      "Effect of deactivation on customs clearances and RCMC."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-IEC-002-01",
+      "RULE-IEC-002-02",
+      "RULE-IEC-002-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-IEC-002-ANNUAL-UPDATE",
+      "OBL-IEC-002-MODIFY",
+      "OBL-IEC-002-NEW-PAN-SUCCESSION"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-04-TRADE-IP-SECTOR",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Current rules; Corrections to earlier repository statements; Consequences; Interactions; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (FTP 2023 Ch.2 and HBP 2023 Ch.2 opened)"
+    ],
+    "confidence_mapping": "FTP 2023 and HBP 2023 text opened (primary, not cross-checked) -> SUPPORTED_PRIMARY.",
+    "notes": [
+      "Numeric-IEC PAN changes, cancellation and surrender (Regional Authority requests) are not converted: they are request routes, not deadlines."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-IEC-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IEC-DETAILS-CHANGE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-SUCCESSION-NEW-PAN-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-IEC-002-01",
+      "procedure_id": "PROC-IEC-002",
+      "rule_version": "1.0.0",
+      "title": "An IEC holder updates or confirms IEC details every April–June",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-IEC-HELD",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-IEC-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-IEC-002-ANNUAL-UPDATE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-IEC-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FTP 2.05(d).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-IEC-002-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-IEC-002-02",
+      "procedure_id": "PROC-IEC-002",
+      "rule_version": "1.0.0",
+      "title": "An IEC holder modifies the IEC within 30 days of a change",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-IEC-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-IEC-DETAILS-CHANGE-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-IEC-HELD",
+        "FACT-IEC-DETAILS-CHANGE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-IEC-002-MODIFY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.14(b).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-IEC-002-03",
+      "procedure_id": "PROC-IEC-002",
+      "rule_version": "1.0.0",
+      "title": "A successor with a different PAN obtains a new IEC within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-IEC-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-SUCCESSION-NEW-PAN-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-IEC-HELD",
+        "FACT-SUCCESSION-NEW-PAN-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-IEC-002-NEW-PAN-SUCCESSION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2.14(e).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-IEC-002-ANNUAL-UPDATE",
+      "procedure_id": "PROC-IEC-002",
+      "title": "Update or confirm IEC details (April–June)",
+      "action": "Between April and June every year, log in to DGFT and update the IEC details, or confirm online that nothing has changed. Also address any system risk flag in time.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "30 June each year (window April–June)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-IEC-002-01"
+        ],
+        "src": {
+          "file": "research/02_procedures/import_export/IEC-Update-Annual-Confirmation.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "IEC is de-activated if not updated within the period, and re-activated on successful updation (FTP 2.05(e)); a de-activated IEC cannot be used for import/export until then.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+            "section": "Current rules"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-IEC-CERTIFICATE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FTP 2023 para 2.05(d)–(e) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-IEC-002-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-IEC-002-MODIFY",
+      "procedure_id": "PROC-IEC-002",
+      "title": "Modify IEC after a change in details",
+      "action": "Update the IEC online (with applicable fees and documents) after a change in constitution, address, bank details or other primary details; update the ANF-1 profile at the same time.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-IEC-DETAILS-CHANGE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-IEC-DETAILS-CHANGE-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-IEC-002-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+          "section": "Current rules"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-IEC-CERTIFICATE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2023 para 2.14(a),(b) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-IEC-002-NEW-PAN-SUCCESSION",
+      "procedure_id": "PROC-IEC-002",
+      "title": "Obtain a new IEC after a succession with a different PAN",
+      "action": "After a merger, acquisition, liquidation, inheritance or business transfer that results in a different PAN, obtain an IEC against the new PAN (the previous IEC may be operationally linked); unredeemed authorisations may be transferred with Regional Authority approval.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-SUCCESSION-NEW-PAN-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-SUCCESSION-NEW-PAN-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-IEC-002-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+          "section": "Current rules"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-IEC-CERTIFICATE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "HBP 2023 para 2.14(e),(f) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-IEC-002-01",
+      "value": 30,
+      "unit": "count",
+      "literal": "30 June each year",
+      "file": "research/02_procedures/import_export/IEC-Update-Annual-Confirmation.md",
+      "section": "Deadline",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-IEC-002-02",
+      "value": 30,
+      "unit": "days",
+      "literal": "update IEC online within 30 days of the change",
+      "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+      "section": "Current rules",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-IEC-002-03",
+      "value": 30,
+      "unit": "days",
+      "literal": "obtain an IEC against the new PAN within 30 days",
+      "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+      "section": "Current rules",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-IEC-002-01",
+      "type": "OPEN_QUESTION",
+      "text": "Portal mechanics, the exact deactivation date after 30 June, update fees and whether a Trade Notice sets the window each year are not stated in the FTP/HBP.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Cancellation, surrender, numeric-IEC PAN change",
+      "reason": "Regional Authority request routes without deadlines; surrender needs all authorisations closed/transferred.",
+      "src": {
+        "file": "research/02_extracted_knowledge/import_export/iec_update_annual_confirmation.md",
+        "section": "Current rules"
+      }
+    }
+  ]
+}

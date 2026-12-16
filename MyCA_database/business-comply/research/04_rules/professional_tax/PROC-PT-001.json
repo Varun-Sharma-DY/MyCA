@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-PT-001",
+  "procedure": {
+    "procedure_id": "PROC-PT-001",
+    "procedure_name": "Professional Tax Registration & Enrollment",
+    "domain": "professional_tax",
+    "compliance_category": "Professional Tax",
+    "authority": "State Government (Commercial Taxes/Professional Tax Department, or local municipal body in Tamil Nadu)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md",
+      "sources_file": "research/01_raw_sources/professional_tax/pt_registration_enrollment/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Constitution of India", "section": "Article 276 (₹2,500/person/year ceiling)", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "State Professional Tax Acts (Maharashtra, Karnataka, West Bengal and others)", "section": null, "rule": null, "notification": null, "successor_provision": null },
+      { "act": "Tamil Nadu Municipal Laws (Second Amendment) Act, 1998 (local-body levy)", "section": null, "rule": null, "notification": null, "successor_provision": null }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "The full list of PT-levying states/UTs beyond the 5 researched.",
+      "Exact registration deadlines/document requirements for Maharashtra, West Bengal, Gujarat and Tamil Nadu (only Karnataka's 30-day deadline confirmed).",
+      "Registration-stage penalty/consequence structure.",
+      "Whether every researched state requires both self/enrollment AND employer/deductor registration for a business with employees."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": ["STATE_VARIANT_DATA_ABSENT", "PROFESSIONAL_JUDGMENT_REQUIRED"],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-PT-001-01", "RULE-PT-001-02", "RULE-PT-001-03"],
+    "emitted_obligation_ids": ["OBL-PT-001-EMPLOYER-REG", "OBL-PT-001-SELF-ENROL", "OBL-PT-001-STATE-REVIEW"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: State-Dependency Warning; WHAT / WHY; WHEN (Trigger); WHAT DOCUMENTS ARE REQUIRED; HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Expansion 2026-09-20 (scope note; RULE-EXTRACTION CANDIDATES; Business-profile gaps)",
+      "extracted: State-Dependency Warning; Legal Basis; Two Distinct Registration Types; Applicability (by researched state); Trigger; Deadline; Exceptions; Professional Escalation; Verification Status; Open Questions",
+      "SOURCES.md: source-access notes"
+    ],
+    "confidence_mapping": "Research label 'PARTIALLY VERIFIED' (core distinctions SUPPORTED for 5 states). SOURCES.md: 'No official state-government bare-Act/Gazette text was independently WebFetched for any of the 5 states' -> SECONDARY_SUPPORTED. Self-enrolment applicability per state is an open question (OQ4) -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "Scoped to the 5 researched states exactly as the source instructs ('nothing here is an India-wide rule'). A business in any other state is routed to review — never told PT does not apply.",
+      "Tamil Nadu's local-body model and multi-state employers are named professional-escalation items and route to review.",
+      "State conditions key on FACT-REGISTERED-OFFICE-STATE and assume a single-state business; the multi-state exception covers the rest."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-REGISTERED-OFFICE-STATE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-HAS-PT-LIABLE-EMPLOYEES", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-PT-EMPLOYER-REG-HELD", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-PT-SELF-ENROLLED", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-MULTI-STATE-EMPLOYER", "mandatory": false, "used_for": "applicability", "note": "Only a 'yes' changes the outcome (routed to review)." },
+    { "fact_id": "FACT-PT-LIABILITY-DATE", "mandatory": false, "used_for": "deadline", "note": "Karnataka only." }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-PT-001-01",
+      "procedure_id": "PROC-PT-001",
+      "rule_version": "1.0.0",
+      "title": "An employer in a researched PT state with PT-liable employees must obtain employer/deductor PT registration",
+      "jurisdiction": { "level": "state", "states": ["Maharashtra", "Karnataka", "West Bengal", "Gujarat", "Tamil Nadu"] },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-REGISTERED-OFFICE-STATE", "op": "in", "value": ["Maharashtra", "Karnataka", "West Bengal", "Gujarat", "Tamil Nadu"] },
+        { "fact": "FACT-HAS-PT-LIABLE-EMPLOYEES", "op": "boolean", "value": true },
+        { "fact": "FACT-PT-EMPLOYER-REG-HELD", "op": "boolean", "value": false }
+      ] },
+      "inputs": ["FACT-REGISTERED-OFFICE-STATE", "FACT-HAS-PT-LIABLE-EMPLOYEES", "FACT-PT-EMPLOYER-REG-HELD", "FACT-MULTI-STATE-EMPLOYER"],
+      "outputs": { "obligation_ids": ["OBL-PT-001-EMPLOYER-REG"] },
+      "exceptions": [
+        { "exception_id": "EXC-PT-001-01", "condition": { "fact": "FACT-MULTI-STATE-EMPLOYER", "op": "boolean", "value": true }, "resulting_outcome": "requires_review", "note": "Multi-state employers reconciling several state PT regimes are a named professional-judgment item.", "src": { "file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md", "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED" }, "caveat_ids": [] },
+        { "exception_id": "EXC-PT-001-02", "condition": { "fact": "FACT-REGISTERED-OFFICE-STATE", "op": "equals", "value": "Tamil Nadu" }, "resulting_outcome": "requires_review", "note": "Tamil Nadu PT is levied by local bodies; identifying the correct authority is PROFESSIONAL JUDGMENT REQUIRED (Data Source Mapping).", "src": { "file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md", "section": "Data Source Mapping" }, "caveat_ids": [] }
+      ],
+      "dependencies": ["PROC-PAN-001"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Employer/deductor registration types SUPPORTED across the 5 researched states via convergent secondary reporting; no state bare-Act text fetched.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Two Distinct Registration Types" },
+      "conflict_refs": [], "caveat_ids": ["CAV-PT-001-01"]
+    },
+    {
+      "rule_id": "RULE-PT-001-02",
+      "procedure_id": "PROC-PT-001",
+      "rule_version": "1.0.0",
+      "title": "A business in a researched PT state may need self/enrolment PT registration for its own liability",
+      "jurisdiction": { "level": "state", "states": ["Maharashtra", "Karnataka", "West Bengal", "Gujarat", "Tamil Nadu"] },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-REGISTERED-OFFICE-STATE", "op": "in", "value": ["Maharashtra", "Karnataka", "West Bengal", "Gujarat", "Tamil Nadu"] },
+        { "fact": "FACT-PT-SELF-ENROLLED", "op": "boolean", "value": false }
+      ] },
+      "inputs": ["FACT-REGISTERED-OFFICE-STATE", "FACT-PT-SELF-ENROLLED", "FACT-MULTI-STATE-EMPLOYER"],
+      "outputs": { "obligation_ids": ["OBL-PT-001-SELF-ENROL"] },
+      "exceptions": [
+        { "exception_id": "EXC-PT-001-03", "condition": { "fact": "FACT-MULTI-STATE-EMPLOYER", "op": "boolean", "value": true }, "resulting_outcome": "requires_review", "note": "Multi-state businesses are a named professional-judgment item.", "src": { "file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md", "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED" }, "caveat_ids": [] },
+        { "exception_id": "EXC-PT-001-04", "condition": { "fact": "FACT-REGISTERED-OFFICE-STATE", "op": "equals", "value": "Tamil Nadu" }, "resulting_outcome": "requires_review", "note": "Tamil Nadu local-body model — authority depends on municipal jurisdiction.", "src": { "file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md", "section": "Data Source Mapping" }, "caveat_ids": [] }
+      ],
+      "dependencies": ["PROC-PAN-001"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "The self/enrolment registration type is SUPPORTED, but whether every researched state requires it for a business with employees (or only one type depending on entity) is an open question (OQ4).",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Two Distinct Registration Types" },
+      "conflict_refs": [], "caveat_ids": ["CAV-PT-001-02"]
+    },
+    {
+      "rule_id": "RULE-PT-001-03",
+      "procedure_id": "PROC-PT-001",
+      "rule_version": "1.0.0",
+      "title": "PT position in a state outside the 5 researched states must be checked by a professional",
+      "jurisdiction": { "level": "state", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 40,
+      "conditions": { "fact": "FACT-REGISTERED-OFFICE-STATE", "op": "not_in", "value": ["Maharashtra", "Karnataka", "West Bengal", "Gujarat", "Tamil Nadu"] },
+      "inputs": ["FACT-REGISTERED-OFFICE-STATE"],
+      "outputs": { "obligation_ids": ["OBL-PT-001-STATE-REVIEW"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Other PT states/UTs, and states with no PT, are NOT researched; the non-PT-state list was not catalogued. MyCA cannot answer for these states.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": { "file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md", "section": "Expansion 2026-09-20 — RULE-EXTRACTION CANDIDATES" },
+      "conflict_refs": [], "caveat_ids": ["CAV-PT-001-03"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-PT-001-EMPLOYER-REG",
+      "procedure_id": "PROC-PT-001",
+      "title": "PT employer/deductor registration (PTRC or state equivalent)",
+      "action": "Register as a PT employer/deductor on the state portal (Maharashtra GRAS; Karnataka Commercial Taxes Dept.; West Bengal wbprofessiontax.gov.in) before deducting PT from employee salaries.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT", "anchor": "FACT-PT-LIABILITY-DATE", "offset": { "days": 30 }, "stated_result": null, "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [
+          { "when": { "fact": "FACT-REGISTERED-OFFICE-STATE", "op": "not_equals", "value": "Karnataka" }, "reason": "Only Karnataka's 30-day registration deadline is confirmed; other researched states' registration timelines are REQUIRES VERIFICATION.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Deadline" } }
+        ],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-PT-001-01"],
+        "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Deadline" }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Business PAN/registration proof, address proof, employee list with wages, bank details.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Prerequisites" } }
+      ],
+      "required_evidence": ["EVID-PAN-ALLOTMENT", "EVID-ID-ADDRESS-PROOF", "EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": ["EVID-PT-CERTIFICATE"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Registration type and portals SUPPORTED for the researched states; registration-stage penalties not researched.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Step-by-Step Procedure" },
+      "conflict_refs": [], "caveat_ids": ["CAV-PT-001-01"]
+    },
+    {
+      "obligation_id": "OBL-PT-001-SELF-ENROL",
+      "procedure_id": "PROC-PT-001",
+      "title": "PT self/enrolment registration (PTEC or state equivalent)",
+      "action": "Enrol for the business's own PT liability as a taxable person (Maharashtra PTEC; West Bengal Certificate of Enrolment) on the state portal.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null, "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Deadline" }, "note": "No enrolment deadline is confirmed for any researched state." },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-PAN-ALLOTMENT", "EVID-ID-ADDRESS-PROOF"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": ["EVID-PT-CERTIFICATE"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Whether each researched state requires self enrolment in addition to employer registration is unresolved (OQ4).",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Two Distinct Registration Types" },
+      "conflict_refs": [], "caveat_ids": ["CAV-PT-001-02"]
+    },
+    {
+      "obligation_id": "OBL-PT-001-STATE-REVIEW",
+      "procedure_id": "PROC-PT-001",
+      "title": "Confirm Professional Tax position for this state",
+      "action": "Have a professional confirm whether this state levies Professional Tax and, if so, which registrations, cycle and due dates apply.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": { "party": "professional", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null, "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Open Questions" } },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "State not researched.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Open Questions" },
+      "conflict_refs": [], "caveat_ids": ["CAV-PT-001-03"]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    { "prov_id": "NP-PT-001-01", "value": 30, "unit": "days", "literal": "within 30 days of becoming liable", "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Deadline", "compare": "numeric", "note": "Karnataka only." }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-PT-001-01", "type": "EXTRACTION_NOTE", "text": "PT is a state levy capped at ₹2,500 per person per year (Article 276). Only Maharashtra, Karnataka, West Bengal, Gujarat and Tamil Nadu were researched, and the rules assume the business employs staff only in its registered-office state.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "⚠️ State-Dependency Warning" }, "conflict_ref": null },
+    { "caveat_id": "CAV-PT-001-02", "type": "OPEN_QUESTION", "text": "Whether every researched state requires both self/enrolment and employer/deductor registration for a business with employees — or only one depending on entity type — is unresolved.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Open Questions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-PT-001-03", "type": "OPEN_QUESTION", "text": "Only 5 states were researched; other states/UTs (including those that levy no PT) are not catalogued, so MyCA cannot say whether PT applies here.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Open Questions" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Registration deadlines for Maharashtra, West Bengal, Gujarat and Tamil Nadu", "reason": "Not confirmed (REQUIRES VERIFICATION per state); encoded as unresolved via unresolved_when.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Deadline" } },
+    { "item": "Registration-stage penalties", "reason": "Not independently researched.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Consequences" } },
+    { "item": "Gujarat registration mechanics", "reason": "'Mechanics not independently detailed in this pass'.", "src": { "file": "research/02_extracted_knowledge/professional_tax/pt_registration_enrollment.md", "section": "Applicability (by researched state)" } },
+    { "item": "Per-employee work-state routing", "reason": "No per-employee location data is modelled; multi-state employers route to review instead.", "src": { "file": "research/02_procedures/professional_tax/PT-Registration-Enrollment.md", "section": "Data Source Mapping" } }
+  ]
+}

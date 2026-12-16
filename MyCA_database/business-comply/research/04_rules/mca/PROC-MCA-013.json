@@ -1,0 +1,1219 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-013",
+  "procedure": {
+    "procedure_id": "PROC-MCA-013",
+    "procedure_name": "Share Allotment, Private Placement & Related PAS Filings",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "sources_file": "research/01_raw_sources/mca/share_allotment_private_placement_pas/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "39, 42, 62",
+        "rule": "Rules 13, 14, Companies (Prospectus and Allotment of Securities) Rules, 2014 / Share Capital and Debentures Rules, 2014",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "PAS-3 period for private placement: 15 days (s.42) vs 30 days (Rule 14(4)) — conflict logged.",
+      "Rights-issue and ESOP mechanics.",
+      "Complete PAS-3 attachment list.",
+      "Private-company exemptions under GSR 464(E)."
+    ],
+    "conflict_refs": [
+      "pas3_private_placement_filing_period_15_vs_30_days"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT",
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-013-01",
+      "RULE-MCA-013-02",
+      "RULE-MCA-013-03",
+      "RULE-MCA-013-04",
+      "RULE-MCA-013-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-013-PAS3-PP",
+      "OBL-MCA-013-PAS3-GEN",
+      "OBL-MCA-013-PAS4",
+      "OBL-MCA-013-ALLOT-60D",
+      "OBL-MCA-013-PREF-12M",
+      "OBL-MCA-013-VALUER",
+      "OBL-MCA-013-ALLOTMENT-CERTIFICATES"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20 (route table, private placement, exemptions, consequences)",
+      "extracted: Scope; Legal Basis; PAS-3 Filing Timeline; Section 42(4) Fund Lock-Up; PAS-4; PAS-5 and Registered-Valuer; Penalty Structure; Scope Limitation; Professional Escalation; Open Questions",
+      "conflict: pas3_private_placement_filing_period_15_vs_30_days.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED. The private-placement PAS-3 period has an UNRESOLVED conflict; the research says 'The existing repo (15 days for s.42…) is retained pending resolution', so 15 days is used as the working deadline with the conflict referenced -> REQUIRES_VERIFICATION. Rights/ESOP mechanics are not deeply researched -> applies_with_review.",
+    "notes": [
+      "The 15-day private-placement deadline is the research's own stated working position pending resolution — not a resolution made here.",
+      "A preferential offer to identified persons must also meet the s.42 private-placement conditions, so it shares the private-placement PAS-3 path.",
+      "Rights issue and ESOP allotments follow the general-allotment PAS-3 path (the source's route table puts only s.42 on the 15-day path), with a review exception because their mechanics are not deeply researched."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ALLOTMENT-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-ALLOTMENT-ROUTE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ALLOTMENT-NON-CASH",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PP-NAMES-RECORDED-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-PP-APPLICATION-MONEY-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-PREFERENTIAL-SR-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-013-01",
+      "procedure_id": "PROC-MCA-013",
+      "rule_version": "1.0.0",
+      "title": "Private placement or preferential allotment: PAS-3 (15 days, conflict), PAS-4 and the 60-day allotment window",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-ALLOTMENT-ROUTE",
+            "op": "in",
+            "value": [
+              "private_placement",
+              "preferential"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ALLOTMENT-ROUTE",
+        "FACT-ALLOTMENT-DATE",
+        "FACT-PP-NAMES-RECORDED-DATE",
+        "FACT-PP-APPLICATION-MONEY-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-013-PAS3-PP",
+          "OBL-MCA-013-PAS4",
+          "OBL-MCA-013-ALLOT-60D"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "PAS-3 period conflict unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-3 Filing Timeline"
+      },
+      "conflict_refs": [
+        "pas3_private_placement_filing_period_15_vs_30_days"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-013-01",
+        "CAV-MCA-013-03",
+        "CAV-MCA-013-04"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-013-02",
+      "procedure_id": "PROC-MCA-013",
+      "rule_version": "1.0.0",
+      "title": "Preferential allotment: allot within 12 months of the special resolution",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-ALLOTMENT-ROUTE",
+            "op": "equals",
+            "value": "preferential"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ALLOTMENT-ROUTE",
+        "FACT-PREFERENTIAL-SR-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-013-PREF-12M"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.62(1)(c) / Rule 13 reproduction.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-MCA-013-03",
+      "procedure_id": "PROC-MCA-013",
+      "rule_version": "1.0.0",
+      "title": "General allotment (public issue, rights issue, ESOP): PAS-3 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-ALLOTMENT-ROUTE",
+            "op": "in",
+            "value": [
+              "public_issue",
+              "rights_issue",
+              "esop"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ALLOTMENT-ROUTE",
+        "FACT-ALLOTMENT-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-013-PAS3-GEN"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-013-01",
+          "condition": {
+            "fact": "FACT-ALLOTMENT-ROUTE",
+            "op": "in",
+            "value": [
+              "rights_issue",
+              "esop"
+            ]
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Section 62 rights/ESOP mechanics are not deeply researched; rights-issue offer windows (15–30 days; 3 days' notice) apply before allotment.",
+          "src": {
+            "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+            "section": "Expansion 2026-09-20"
+          },
+          "caveat_ids": [
+            "CAV-MCA-013-02"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.39(4) 30-day period.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-3 Filing Timeline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-013-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-013-04",
+      "procedure_id": "PROC-MCA-013",
+      "rule_version": "1.0.0",
+      "title": "Any allotment: share certificates within 2 months",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-ALLOTMENT-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ALLOTMENT-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-013-ALLOTMENT-CERTIFICATES"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.56(4) as reported.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-MCA-013-05",
+      "procedure_id": "PROC-MCA-013",
+      "rule_version": "1.0.0",
+      "title": "Non-cash allotment needs a registered valuer's report",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-ALLOTMENT-NON-CASH",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-ALLOTMENT-NON-CASH"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-013-VALUER"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Registered-valuer requirement well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-5 and the Registered-Valuer Requirement"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-013-PAS3-PP",
+      "procedure_id": "PROC-MCA-013",
+      "title": "File PAS-3 (return of allotment) — private placement / preferential",
+      "action": "File PAS-3 with the resolutions, allottee list, PAS-5 and valuation report (where applicable). Money raised stays unutilised in a separate account until allotment is made and PAS-3 is filed (s.42(4)).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ALLOTMENT-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-ALLOTMENT-DATE",
+        "offset": {
+          "days": 15
+        },
+        "stated_result": "15 days from allotment (s.42) — conflicts with 30 days under Rule 14(4); research retains 15 days pending resolution",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-013-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+          "section": "PAS-3 Filing Timeline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "PAS-3",
+          "form_name": "Return of allotment"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION",
+        "EVID-PAS-4-5"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-013-PAS3-PP-1",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-013-01",
+          "amount_min": null,
+          "amount_max": 2500000,
+          "prov": [
+            "NP-MCA-013-04",
+            "NP-MCA-013-06"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "Late PAS-3 (private placement, s.42(9)): ₹1,000 per day, up to ₹25,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+            "section": "Penalty Structure"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Deadline subject to an unresolved conflict.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-3 Filing Timeline"
+      },
+      "conflict_refs": [
+        "pas3_private_placement_filing_period_15_vs_30_days"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-013-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-013-PAS3-GEN",
+      "procedure_id": "PROC-MCA-013",
+      "title": "File PAS-3 (return of allotment) — general allotment",
+      "action": "File PAS-3 with the resolutions, allottee list and valuation report (where applicable).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ALLOTMENT-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-ALLOTMENT-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-013-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+          "section": "PAS-3 Filing Timeline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "PAS-3",
+          "form_name": "Return of allotment"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-RESOLUTION"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-013-PAS3-GEN-1",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-013-02",
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-013-04",
+            "NP-MCA-013-05"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "Late PAS-3 (general allotment, s.39(5)): ₹1,000 per day, up to ₹1,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+            "section": "Penalty Structure"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.39(4) 30-day period well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-3 Filing Timeline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-013-PAS4",
+      "procedure_id": "PROC-MCA-013",
+      "title": "Issue PAS-4 private-placement offer letters",
+      "action": "Send each identified offeree a serially numbered PAS-4 offer letter and application form, and maintain the PAS-5 record of offers.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-PP-NAMES-RECORDED-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-PP-NAMES-RECORDED-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-013-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+          "section": "PAS-4"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-PAS-4-5"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "PAS-4 30-day window corroborated; mandatory only for s.42 private placement/preferential.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-4"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-013-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-013-ALLOT-60D",
+      "procedure_id": "PROC-MCA-013",
+      "title": "Allot within 60 days of receiving private-placement application money",
+      "action": "Allot within 60 days of receiving the application money. Otherwise, refund within 15 days; interest at 12% p.a. runs from the 60th day if the money is not repaid.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-PP-APPLICATION-MONEY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-PP-APPLICATION-MONEY-DATE",
+        "offset": {
+          "days": 60
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-013-07"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-013-ALLOT-60D-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-013-09",
+            "NP-MCA-013-08"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "interest",
+          "description": "Interest at 12% p.a. from the 60th day on application money not allotted and not refunded within 15 days.",
+          "src": {
+            "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+            "section": "Expansion 2026-09-20"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 14 reproduction (opened) — previously an open question, now reported.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-013-PREF-12M",
+      "procedure_id": "PROC-MCA-013",
+      "title": "Complete a preferential allotment within 12 months of the special resolution",
+      "action": "Complete the preferential allotment within 12 months of the special resolution, priced on a registered valuer's report, with the securities fully paid on allotment.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-PREFERENTIAL-SR-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-PREFERENTIAL-SR-DATE",
+        "offset": {
+          "months": 12
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-013-10"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-VALUER-REPORT"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 13 reproduction (opened).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-013-VALUER",
+      "procedure_id": "PROC-MCA-013",
+      "title": "Obtain a registered valuer's report for a non-cash allotment",
+      "action": "Engage a registered valuer before allotting for consideration other than cash; PAS-3 valuation fields must match the report exactly.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the allotment / PAS-3",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+          "section": "PAS-5 and the Registered-Valuer Requirement"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-VALUER-REPORT"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Mandatory valuer report well corroborated; the valuation itself is a licensed function.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "PAS-5 and the Registered-Valuer Requirement"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-013-ALLOTMENT-CERTIFICATES",
+      "procedure_id": "PROC-MCA-013",
+      "title": "Issue share certificates for the allotment",
+      "action": "Issue share certificates to allottees within 2 months of allotment (s.56(4)).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-ALLOTMENT-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-ALLOTMENT-DATE",
+        "offset": {
+          "months": 2
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-013-11"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-SHARE-CERTIFICATES"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.56(4) as reported in the private-placement expansion (cross-referenced to the share-transfer procedure, which does not itself restate it).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-013-01",
+      "procedure_id": "PROC-MCA-013",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days past the PAS-3 deadline."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "PAS-3 late-filing penalty — private placement (s.42(9))",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "days_late"
+              },
+              {
+                "const": 1000,
+                "prov": "NP-MCA-013-04"
+              }
+            ]
+          },
+          {
+            "const": 2500000,
+            "prov": "NP-MCA-013-06"
+          }
+        ]
+      },
+      "output": "pas3_penalty_private_placement_inr",
+      "confidence_basis": "Route-dependent caps well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "Penalty Structure"
+      }
+    },
+    {
+      "calculation_id": "CALC-MCA-013-02",
+      "procedure_id": "PROC-MCA-013",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days past the PAS-3 deadline."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [],
+      "title": "PAS-3 late-filing penalty — general allotment (s.39(5))",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "days_late"
+              },
+              {
+                "const": 1000,
+                "prov": "NP-MCA-013-04"
+              }
+            ]
+          },
+          {
+            "const": 100000,
+            "prov": "NP-MCA-013-05"
+          }
+        ]
+      },
+      "output": "pas3_penalty_general_inr",
+      "confidence_basis": "Route-dependent caps well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+        "section": "Penalty Structure"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-013-01",
+      "value": 15,
+      "unit": "days",
+      "literal": "15 days from allotment",
+      "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "section": "PAS-3 Filing Timeline",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-02",
+      "value": 30,
+      "unit": "days",
+      "literal": "30 days from allotment",
+      "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "section": "PAS-3 Filing Timeline",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-03",
+      "value": 30,
+      "unit": "days",
+      "literal": "Issued within 30 days of recording the names",
+      "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "section": "PAS-4",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-04",
+      "value": 1000,
+      "unit": "per_day_INR",
+      "literal": "₹1,000/day",
+      "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "section": "Penalty Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-05",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "capped at ₹1,00,000",
+      "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "section": "Penalty Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-06",
+      "value": 2500000,
+      "unit": "INR",
+      "literal": "capped at ₹25,00,000",
+      "file": "research/02_extracted_knowledge/mca/share_allotment_private_placement_pas.md",
+      "section": "Penalty Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-07",
+      "value": 60,
+      "unit": "days",
+      "literal": "Allotment within 60 days of receipt of application money",
+      "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-08",
+      "value": 15,
+      "unit": "days",
+      "literal": "refund within 15 days",
+      "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-09",
+      "value": 12,
+      "unit": "percent",
+      "literal": "interest 12% p.a. from the 60th day",
+      "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-10",
+      "value": 12,
+      "unit": "months",
+      "literal": "allotment within 12 months of the resolution",
+      "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-013-11",
+      "value": 2,
+      "unit": "months",
+      "literal": "within 2 months of allotment",
+      "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-013-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Private-placement PAS-3: the s.42 reproduction says 15 days, the Rule 14(4) reproduction says 30 days. The research keeps 15 days pending resolution; confirm before relying on the later date.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": "pas3_private_placement_filing_period_15_vs_30_days"
+    },
+    {
+      "caveat_id": "CAV-MCA-013-02",
+      "type": "OPEN_QUESTION",
+      "text": "Rights-issue (offer open 15–30 days, notice at least 3 days before) and ESOP mechanics are only partly researched; ESOP is not researched in detail.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-013-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Private companies without filing defaults may have reduced formalities (GSR 464(E)), and Nidhi companies are exempt (GSR 465(E)); which provisions are covered is unverified — do not assume private companies skip s.42/Rule 14.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-013-04",
+      "type": "OPEN_QUESTION",
+      "text": "Private placement: at most 200 offerees per financial year (excluding QIBs and ESOP employees), at least ₹20,000 face value per offer, payment only via the subscriber's own bank account. A breach means deemed public-offer treatment. Offeree limits and PAS-4 drafting need professional input.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Offeree limit (200 per FY), minimum ₹20,000 face value, bank-channel payment",
+      "reason": "Per-offer data MyCA does not hold; carried as a caveat.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Rights-issue offer window and notice mechanics",
+      "reason": "Pre-allotment offer mechanics without an anchoring fact; carried in the review exception.",
+      "src": {
+        "file": "research/02_procedures/mca/Share-Allotment-Private-Placement-PAS.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

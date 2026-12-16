@@ -1,0 +1,517 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-026",
+  "procedure": {
+    "procedure_id": "PROC-MCA-026",
+    "procedure_name": "Share Transfer / Transmission Compliance",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies) — event-based",
+    "authority": "MCA (Companies Act 2013); the company itself administers registration",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Share-Transfer-Transmission.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+      "sources_file": "research/01_raw_sources/mca/share_transfer_transmission/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "56, 58",
+        "rule": "Rule 11, Companies (Share Capital and Debentures) Rules, 2014 (Forms SH-4, SH-5)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Gazette text of s.56/58 and Rule 11 (\"delivered\" vs \"registered\" within 60 days).",
+      "Stamp duty rates by state.",
+      "Dematerialisation duty for private companies.",
+      "Transmission documentation; s.59 rectification.",
+      "FC-TRS mechanics for non-resident transfers.",
+      "Listed-company (SEBI LODR) route."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-026-01",
+      "RULE-MCA-026-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-026-TRANSFER-CERTIFICATE",
+      "OBL-MCA-026-REFUSAL-NOTICE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections (Applicability; Legal Basis; Deadline; Step-by-Step; Official Portal; Exceptions; Penalties / Consequences; Professional Escalation)",
+      "extracted: Transfer vs transmission; Legal basis; Applicability; Trigger events; Procedure — physical shares; Transmission; Deadlines; Consequences; Related filings/records; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "SUPPORTED (Tier-3 statute/rule reproductions opened; no Gazette text) -> SECONDARY_SUPPORTED. Refusals, disputed transmission and articles restrictions are professional-escalation items.",
+    "notes": [
+      "There is no routine MCA e-filing for a transfer in the opened sources; the obligations are company-level registration duties.",
+      "The SH-4 delivery within 60 days of execution is the transferor/transferee's duty, not the company's, so it is carried in the action text and not_converted.",
+      "SBO consequences of a transfer (BEN-1/BEN-2) are owned by PROC-MCA-014."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-SHARE-TRANSFER-REFUSED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-026-01",
+      "procedure_id": "PROC-MCA-026",
+      "rule_version": "1.0.0",
+      "title": "A company receiving a transfer instrument registers it and issues a certificate within 1 month",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+        "FACT-SHARE-TRANSFER-REFUSED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-026-TRANSFER-CERTIFICATE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.56 reproduction.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Deadlines"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-026-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-026-02",
+      "procedure_id": "PROC-MCA-026",
+      "rule_version": "1.0.0",
+      "title": "A private company refusing to register a transfer gives notice within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "opc"
+            ]
+          },
+          {
+            "fact": "FACT-SHARE-TRANSFER-REFUSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-SHARE-TRANSFER-REFUSED",
+        "FACT-SHARE-TRANSFER-RECEIVED-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-026-REFUSAL-NOTICE"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-026-01",
+          "condition": {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "opc"
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "OPC transfers are not separately researched.",
+          "src": {
+            "file": "research/02_procedures/mca/Share-Transfer-Transmission.md",
+            "section": "Applicability"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.58(1) reproduction.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-026-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-026-TRANSFER-CERTIFICATE",
+      "procedure_id": "PROC-MCA-026",
+      "title": "Register the transfer/transmission and deliver the new share certificate",
+      "action": "Have the Board (or an authorised committee/officer) approve registration, enter the transfer or transmission in the register of members, and deliver the new certificate. For transmission by operation of law, the company may register on intimation from the person entitled, without an instrument.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "fact": "FACT-SHARE-TRANSFER-REFUSED",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+        "offset": {
+          "months": 1
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-026-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+          "section": "Deadlines"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "SH-4",
+          "form_name": "Securities transfer form",
+          "note": "Executed by transferor and transferee; amended 4 May 2022."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-SH4-TRANSFER"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-026-TRANSFER-CERTIFICATE-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-026-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.56(6): company fine ₹25,000 to ₹5 lakh.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+            "section": "Consequences"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-026-TRANSFER-CERTIFICATE-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 10000,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-026-04"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.56(6): each officer in default ₹10,000 to ₹1 lakh.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-SHARE-CERTIFICATES"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.56 reproduction (opened).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Procedure — physical shares (transfer)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-026-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-026-REFUSAL-NOTICE",
+      "procedure_id": "PROC-MCA-026",
+      "title": "Private company refusing a transfer: send reasoned notice",
+      "action": "Send notice of refusal, with reasons, to the transferor and the transferee. The transferee may appeal to the Tribunal (30 days from notice, or 60 days from delivery if no notice).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "opc"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-SHARE-TRANSFER-REFUSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-SHARE-TRANSFER-RECEIVED-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-026-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+          "section": "Deadlines"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.58(1) reproduction (opened).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-026-02"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-026-01",
+      "value": 1,
+      "unit": "months",
+      "literal": "1 month from receipt of instrument",
+      "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+      "section": "Deadlines",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-026-02",
+      "value": 30,
+      "unit": "days",
+      "literal": "Private company refusal notice | 30 days",
+      "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+      "section": "Deadlines",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-026-03",
+      "value": 25000,
+      "unit": "INR",
+      "literal": "Company fine ₹25,000–₹5 lakh",
+      "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+      "section": "Consequences",
+      "compare": "numeric",
+      "note": "Range ₹25,000 to ₹5 lakh; value is the lower bound."
+    },
+    {
+      "prov_id": "NP-MCA-026-04",
+      "value": 10000,
+      "unit": "INR",
+      "literal": "officers in default ₹10,000–₹1 lakh",
+      "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+      "section": "Consequences",
+      "compare": "numeric",
+      "note": "Range ₹10,000 to ₹1 lakh; value is the lower bound."
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-026-01",
+      "type": "OPEN_QUESTION",
+      "text": "A transfer without a duly stamped instrument cannot be registered; stamp duty rates by state are not researched. SH-4 must reach the company within 60 days of execution (whether \"delivered\" or \"registered\" is unverified). Partly paid shares need an SH-5 notice with a two-week objection window.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Procedure — physical shares (transfer)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-026-02",
+      "type": "OPEN_QUESTION",
+      "text": "Refusals (articles restrictions, ROFR/pre-emption), disputed transmission and Tribunal appeals (private: 30/60 days; public: 60/90 days) need a company secretary or lawyer. Non-resident transfers carry FEMA (FC-TRS) and tax overlays not researched here.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Professional boundary"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "SH-4 delivery to the company within 60 days of execution",
+      "reason": "The transferor/transferee's obligation, not the company's.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Deadlines"
+      }
+    },
+    {
+      "item": "Public-company refusal and Tribunal appeals (s.58(2)–(6))",
+      "reason": "Appeal rights of the parties; professional escalation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Deadlines"
+      }
+    },
+    {
+      "item": "Listed companies (SEBI LODR), demat transfers, FC-TRS, stamp duty",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/share_transfer_transmission.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    }
+  ]
+}

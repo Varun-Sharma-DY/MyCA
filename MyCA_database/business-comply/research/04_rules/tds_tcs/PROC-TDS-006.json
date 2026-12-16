@@ -1,0 +1,958 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-TDS-006",
+  "procedure": {
+    "procedure_id": "PROC-TDS-006",
+    "procedure_name": "TDS on Non-Resident Payments & Section 195 Compliance (Forms 145/146)",
+    "domain": "tds_tcs",
+    "compliance_category": "TDS/TCS",
+    "authority": "Income Tax Department / CBDT",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/income_tax/TDS-Non-Resident-Section-195.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+      "sources_file": "research/01_raw_sources/tds_tcs/tds_non_resident_195/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Income-tax Act, 1961",
+        "section": "195; 206AA",
+        "rule": "Forms 145/146 governing rule disputed (Rule 37BB of Rules 2026 vs Rule 220)",
+        "notification": null,
+        "successor_provision": "Income-tax Act, 2025 s.393(2) Sl. No. 17; s.397(2)"
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Rates by income characterization.",
+      "TRC / Form 41 / no-PE declaration sequencing.",
+      "Exempt list (unchanged vs expanded).",
+      "Grossing-up mechanics.",
+      "Governing rule and section numbers for Forms 145/146."
+    ],
+    "conflict_refs": [
+      "form_145_146_rule_number_and_exemption_list"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-TDS-006-01",
+      "RULE-TDS-006-02",
+      "RULE-TDS-006-03",
+      "RULE-TDS-006-04",
+      "RULE-TDS-006-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-TDS-006-DEDUCT",
+      "OBL-TDS-006-FORM-145",
+      "OBL-TDS-006-FORM-146",
+      "OBL-TDS-006-DTAA-DOCS",
+      "OBL-TDS-006-NO-PAN-RATE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-15"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: Legal Basis; Core Rule; Forms — Confirmed 2025-Act Renumbering; Form 145 — The Four Parts; Form 146 — CA-Certification Requirement; DTAA / Treaty Rate Application; Section 197 Lower/Nil Deduction Certificate; ⚠️ PAN, Section 206AA/397(2), and the DTAA-Rate Interaction; Equalisation Levy — Fully Repealed; Dependencies; Professional Escalation; Open Questions; Expansion 2026-09-20",
+      "conflict: form_145_146_rule_number_and_exemption_list.md",
+      "SOURCES.md: access notes (bare text not fetched; TaxGarden/BVACA explainers opened)"
+    ],
+    "confidence_mapping": "Secondary explainers opened, bare text not fetched -> SECONDARY_SUPPORTED for the deduction duty, Form 145 parts and Form 146 conditions. Rate/characterization/DTAA -> PROFESSIONAL_REVIEW. ₹1 lakh per-instance penalty and exempt list -> REQUIRES_VERIFICATION (conflict referenced, not resolved).",
+    "notes": [
+      "Quarterly Form 144 return and TDS deposit belong to PROC-TDS-001 (not converted); lower/nil deduction certificates to PROC-TDS-003.",
+      "Rule and section numbers for Forms 145/146 are not encoded, per the conflict file's handling note."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PAYS-NON-RESIDENTS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NR-REMITTANCE-TAXABILITY",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+      "mandatory": false,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-NR-AO-CERTIFICATE-HELD",
+      "mandatory": false,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-NR-DTAA-CLAIM",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NR-PAYEE-PAN-FURNISHED",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-TDS-006-01",
+      "procedure_id": "PROC-TDS-006",
+      "rule_version": "1.0.0",
+      "title": "A taxable payment to a non-resident requires TDS at the rates in force",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PAYS-NON-RESIDENTS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+            "op": "equals",
+            "value": "taxable"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PAYS-NON-RESIDENTS",
+        "FACT-NR-REMITTANCE-TAXABILITY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TDS-006-DEDUCT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-TDS-003"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.195 / s.393(2) Sl. 17.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Core Rule (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-TDS-006-02",
+      "procedure_id": "PROC-TDS-006",
+      "rule_version": "1.0.0",
+      "title": "A non-exempt remittance to a non-resident needs Form 145 (part by taxability and amount)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PAYS-NON-RESIDENTS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+            "op": "in",
+            "value": [
+              "taxable",
+              "not_taxable"
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PAYS-NON-RESIDENTS",
+        "FACT-NR-REMITTANCE-TAXABILITY",
+        "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+        "FACT-NR-AO-CERTIFICATE-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TDS-006-FORM-145"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-TDS-006-01",
+          "condition": {
+            "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+            "op": "equals",
+            "value": "exempt_category"
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "Exempt categories need neither Form 145 nor Form 146 — but the exempt list is itself in conflict.",
+          "src": {
+            "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+            "section": "Findings"
+          },
+          "caveat_ids": [
+            "CAV-TDS-006-01"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Form 145 routing.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Form 145 (15CA) — The Four Parts (Current)"
+      },
+      "conflict_refs": [
+        "form_145_146_rule_number_and_exemption_list"
+      ],
+      "caveat_ids": [
+        "CAV-TDS-006-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-TDS-006-03",
+      "procedure_id": "PROC-TDS-006",
+      "rule_version": "1.0.0",
+      "title": "A taxable remittance above ₹5 lakh to the payee without an AO certificate needs Form 146",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PAYS-NON-RESIDENTS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+            "op": "equals",
+            "value": "taxable"
+          },
+          {
+            "fact": "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+            "op": "greater_than",
+            "value": 500000,
+            "prov": "NP-TDS-006-01"
+          },
+          {
+            "fact": "FACT-NR-AO-CERTIFICATE-HELD",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PAYS-NON-RESIDENTS",
+        "FACT-NR-REMITTANCE-TAXABILITY",
+        "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+        "FACT-NR-AO-CERTIFICATE-HELD"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TDS-006-FORM-146"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Three conditions for Form 146.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TDS-006-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-TDS-006-04",
+      "procedure_id": "PROC-TDS-006",
+      "rule_version": "1.0.0",
+      "title": "A treaty-rate claim needs the payee's TRC and Form 41",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PAYS-NON-RESIDENTS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+            "op": "equals",
+            "value": "taxable"
+          },
+          {
+            "fact": "FACT-NR-DTAA-CLAIM",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PAYS-NON-RESIDENTS",
+        "FACT-NR-REMITTANCE-TAXABILITY",
+        "FACT-NR-DTAA-CLAIM"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TDS-006-DTAA-DOCS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "DTAA conditions.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "DTAA / Treaty Rate Application (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-TDS-006-05",
+      "procedure_id": "PROC-TDS-006",
+      "rule_version": "1.0.0",
+      "title": "A payee without PAN — DTAA rate checked before the 20% floor",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PAYS-NON-RESIDENTS",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+            "op": "equals",
+            "value": "taxable"
+          },
+          {
+            "fact": "FACT-NR-PAYEE-PAN-FURNISHED",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PAYS-NON-RESIDENTS",
+        "FACT-NR-REMITTANCE-TAXABILITY",
+        "FACT-NR-PAYEE-PAN-FURNISHED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-TDS-006-NO-PAN-RATE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "DTAA overrides the no-PAN floor.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "⚠️ PAN, Section 206AA/397(2), and the DTAA-Rate Interaction — RESOLVED 2026-09-15: DTAA Wins"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-TDS-006-DEDUCT",
+      "procedure_id": "PROC-TDS-006",
+      "title": "Deduct TDS on the payment to the non-resident at the rates in force",
+      "action": "Deduct TDS at the rate for the income's characterization (interest, royalty, FTS, business profits, capital gains, other) under the Act or any applicable DTAA, at the time of credit or payment, whichever is earlier; then deposit and report in the quarterly Form 144 return (PROC-TDS-001). A lower/nil deduction certificate may apply (PROC-TDS-003).",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "At the time of credit or payment, whichever is earlier",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+          "section": "Core Rule (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Under-deduction makes the deductor liable (interest and penalty consequences — PROC-TDS-001 / TDS defaults procedure).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_procedures/income_tax/TDS-Non-Resident-Section-195.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-NR-REMITTANCE-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Core rule corroborated; rate is professional.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Core Rule (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-TDS-006-FORM-145",
+      "procedure_id": "PROC-TDS-006",
+      "title": "File Form 145 (ex-15CA) before the bank processes the remittance",
+      "action": "File the applicable part of Form 145 on the e-filing portal before remittance: Part A — taxable, aggregate to the payee up to ₹5 lakh in the year; Part B — taxable, above ₹5 lakh, with an AO certificate/order; Part C — taxable, above ₹5 lakh, citing the Form 146 acknowledgement; Part D — not chargeable to tax. The AD bank processes the remittance only on evidence of compliance.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the authorised dealer bank processes the remittance",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+          "section": "Findings"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-145-A",
+          "form_name": "Form 145 Part A (ex-15CA)"
+        },
+        {
+          "form_id": "IT-FORM-145-B",
+          "form_name": "Form 145 Part B (ex-15CA)"
+        },
+        {
+          "form_id": "IT-FORM-145-C",
+          "form_name": "Form 145 Part C (ex-15CA)"
+        },
+        {
+          "form_id": "IT-FORM-145-D",
+          "form_name": "Form 145 Part D (ex-15CA)"
+        }
+      ],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-TDS-006-145A",
+            "form_id": "IT-FORM-145-A",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+                  "op": "equals",
+                  "value": "taxable"
+                },
+                {
+                  "fact": "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+                  "op": "less_than_or_equal",
+                  "value": 500000,
+                  "prov": "NP-TDS-006-01"
+                }
+              ]
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+              "section": "Form 145 (15CA) — The Four Parts (Current)"
+            }
+          },
+          {
+            "option_id": "OPT-TDS-006-145B",
+            "form_id": "IT-FORM-145-B",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+                  "op": "equals",
+                  "value": "taxable"
+                },
+                {
+                  "fact": "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+                  "op": "greater_than",
+                  "value": 500000,
+                  "prov": "NP-TDS-006-01"
+                },
+                {
+                  "fact": "FACT-NR-AO-CERTIFICATE-HELD",
+                  "op": "boolean",
+                  "value": true
+                }
+              ]
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+              "section": "Form 145 (15CA) — The Four Parts (Current)"
+            }
+          },
+          {
+            "option_id": "OPT-TDS-006-145C",
+            "form_id": "IT-FORM-145-C",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+                  "op": "equals",
+                  "value": "taxable"
+                },
+                {
+                  "fact": "FACT-NR-PAYEE-CUMULATIVE-TAXABLE",
+                  "op": "greater_than",
+                  "value": 500000,
+                  "prov": "NP-TDS-006-01"
+                },
+                {
+                  "fact": "FACT-NR-AO-CERTIFICATE-HELD",
+                  "op": "boolean",
+                  "value": false
+                }
+              ]
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+              "section": "Form 145 (15CA) — The Four Parts (Current)"
+            }
+          },
+          {
+            "option_id": "OPT-TDS-006-145D",
+            "form_id": "IT-FORM-145-D",
+            "when": {
+              "fact": "FACT-NR-REMITTANCE-TAXABILITY",
+              "op": "equals",
+              "value": "not_taxable"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+              "section": "Form 145 (15CA) — The Four Parts (Current)"
+            }
+          }
+        ]
+      },
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-TDS-006-FORM-145-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-TDS-006-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "form_145_146_rule_number_and_exemption_list"
+          ],
+          "caveat_ids": [],
+          "type": "penalty",
+          "description": "₹1,00,000 per instance for failure to furnish (one source; section number disputed — verify).",
+          "src": {
+            "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+            "section": "Findings"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "blocks_obligations",
+          "description": "The remitting bank typically will not process the remittance without Form 145 (and Form 146 where required).",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_procedures/income_tax/TDS-Non-Resident-Section-195.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-NR-REMITTANCE-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Parts and threshold unchanged across sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Form 145 (15CA) — The Four Parts (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-TDS-006-03",
+        "CAV-TDS-006-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-TDS-006-FORM-146",
+      "procedure_id": "PROC-TDS-006",
+      "title": "Obtain the chartered accountant's certificate in Form 146 (ex-15CB) before Form 145 Part C",
+      "action": "Where the remittance is taxable, the aggregate to the payee exceeds ₹5 lakh and there is no AO certificate, a CA files Form 146 (with UDIN) certifying the nature of payment, TDS rate, DTAA applicability (with TRC and Form 41) and deduction; Form 145 Part C cannot be filed without its acknowledgement number.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": true,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before Form 145 Part C",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-TDS-006-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+          "section": "Findings"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "IT-FORM-146",
+          "form_name": "Chartered accountant certificate (ex-15CB)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-NR-REMITTANCE-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "CA-only certification; conditions consistent across sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Form 146 (15CB) — CA-Certification Requirement (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-TDS-006-DTAA-DOCS",
+      "procedure_id": "PROC-TDS-006",
+      "title": "Collect the payee's Tax Residency Certificate and Form 41 before applying a treaty rate",
+      "action": "Obtain a valid TRC from the payee's home tax authority and the payee's Form 41 (ex-10F, e-filed) before applying a lower DTAA rate. Treaty-rate eligibility and any no-PE declaration are professional questions.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before deduction at the treaty rate",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+          "section": "DTAA / Treaty Rate Application (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-NR-REMITTANCE-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "TRC + Form 41 requirement well corroborated; sequencing with no-PE declaration open.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "DTAA / Treaty Rate Application (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-TDS-006-NO-PAN-RATE",
+      "procedure_id": "PROC-TDS-006",
+      "title": "Payee has no PAN — check the DTAA rate before applying the 20% floor",
+      "action": "The s.206AA / s.397(2) 20% no-PAN floor applies only where no lower, substantiated DTAA rate is available; a lower treaty rate prevails even without PAN (Supreme Court dismissal of SLPs, confirming Danisco). Have a professional confirm the treaty rate for this payee.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before deduction",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-TDS-006-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+          "section": "⚠️ PAN, Section 206AA/397(2), and the DTAA-Rate Interaction — RESOLVED 2026-09-15: DTAA Wins"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Precedence rule settled; application is treaty- and payee-specific.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "⚠️ PAN, Section 206AA/397(2), and the DTAA-Rate Interaction — RESOLVED 2026-09-15: DTAA Wins"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-TDS-006-01",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "₹5 lakh",
+      "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+      "section": "Form 145 (15CA) — The Four Parts (Current)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-TDS-006-02",
+      "value": 20,
+      "unit": "percent",
+      "literal": "20%",
+      "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+      "section": "⚠️ PAN, Section 206AA/397(2), and the DTAA-Rate Interaction — RESOLVED 2026-09-15: DTAA Wins",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-TDS-006-03",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1,00,000",
+      "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+      "section": "Findings",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-TDS-006-01",
+      "type": "CONFLICT",
+      "text": "Sources disagree on whether the old Rule 37BB exemption list (about 33 RBI purpose-coded categories; individual LRS remittances; IFSC units) is unchanged or was expanded for AY 2026-27, and on the governing rule/section numbers. Exempt-category status is a professional determination.",
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Findings"
+      },
+      "conflict_ref": "form_145_146_rule_number_and_exemption_list"
+    },
+    {
+      "caveat_id": "CAV-TDS-006-02",
+      "type": "HISTORICAL",
+      "text": "Forms 15CA/15CB (and 10F) were replaced by Forms 145/146 (and 41) from 1 Apr 2026; 15CA/15CB filed up to 31 Mar 2026 remain valid for pre-April remittances. The Equalisation Levy is repealed and is not evaluated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-TDS-006-03",
+      "type": "EXTRACTION_NOTE",
+      "text": "The ₹5 lakh threshold is the aggregate of taxable remittances to the same payee in the year, not per transaction (expansion); the original section words Part A as \"Remittance ≤₹5 lakh in the Tax Year\".",
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "TDS rates by income characterization",
+      "reason": "Not catalogued in the research; professional determination.",
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Open Questions"
+      }
+    },
+    {
+      "item": "Rule/section numbering for Forms 145/146 and the exempt list",
+      "reason": "Conflict form_145_146_rule_number_and_exemption_list — handling note says do not encode.",
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Findings"
+      }
+    },
+    {
+      "item": "Quarterly Form 144 return and TDS deposit",
+      "reason": "Owned by PROC-TDS-001 (TDS returns), not yet converted.",
+      "src": {
+        "file": "research/02_extracted_knowledge/tds_tcs/tds_non_resident_195.md",
+        "section": "Dependencies on Other Procedures"
+      }
+    }
+  ]
+}

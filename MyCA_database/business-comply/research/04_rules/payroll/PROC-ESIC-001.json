@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ESIC-001",
+  "procedure": {
+    "procedure_id": "PROC-ESIC-001",
+    "procedure_name": "ESIC Registration, Applicability & Employer/Employee Contribution Compliance",
+    "domain": "payroll",
+    "compliance_category": "ESIC",
+    "authority": "Employees' State Insurance Corporation (ESIC), Ministry of Labour and Employment",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/payroll/ESIC-Registration-Applicability-Contribution.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md",
+      "sources_file": "research/01_raw_sources/payroll/esic_registration_applicability_contribution/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Code on Social Security, 2020", "section": "ESI applicability provisions (section number REQUIRES VERIFICATION)", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "Employees' State Insurance Act, 1948", "section": "85 (prosecution), 85-B (damages) — transitionally current until 20 November 2026", "rule": null, "notification": null, "successor_provision": "Code on Social Security, 2020 (successor to s.85-B not found addressed)" }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether every state's historical 20-employee extension notification has been superseded by the SS Code's uniform 10-employee threshold, or continues to apply during the transition period to 20 November 2026.",
+      "Whether Section 85-B's damages slabs have been reproduced or changed under the SS Code's successor provision.",
+      "Current status of the reported ₹25,000–₹30,000 wage-ceiling revision proposal.",
+      "The exact SS Code section number for the 10-employee ESI threshold."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": ["STATE_VARIANT_DATA_ABSENT", "PROFESSIONAL_JUDGMENT_REQUIRED"],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-ESIC-001-01", "RULE-ESIC-001-02"],
+    "emitted_obligation_ids": ["OBL-ESIC-001-REGISTER", "OBL-ESIC-001-EMPLOYEE-DATA"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: Transition Note; WHAT / WHY; WHEN (Trigger); WHAT DOCUMENTS ARE REQUIRED; HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Expansion 2026-09-20 (RULE-EXTRACTION CANDIDATES; Business-profile gaps)",
+      "extracted: Governing-Law Transition; Legal Basis; Applicability; Employer and Employee Contribution; Deadline; Prerequisites; Step-by-Step Procedure; Exceptions; Consequences; Professional Escalation; Verification Status; Open Questions",
+      "SOURCES.md: Tier 1–2 table; Known limitations"
+    ],
+    "confidence_mapping": "Research label 'PARTIALLY VERIFIED' (core figures SUPPORTED). SOURCES.md: the SS Code provision is 'cited via' a law-firm analysis and the rate reference is 'cross-checked across' secondary sources; no bare text recorded as opened -> SECONDARY_SUPPORTED. The state 10-vs-20 question is 'not conclusively resolved' -> the divergent 10–19 band is applies_with_review.",
+    "notes": [
+      "Where the recorded SS Code framework (10 or more) and the historical state 20-employee extension agree — 20 or more employees — registration applies outright. In the divergent band (10–19) it applies with review, as the researcher's candidate directs ('the state-specific 10-vs-20 split is unresolved → escalate'). The historical extension is never silently treated as current.",
+      "The monthly contribution filing/payment and its late-payment interest/damages belong to PROC-ESIC-002 per the source; the contribution rates are defined here for reuse."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-EMPLOYEE-COUNT", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-ESIC-REG-HELD", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-IS-SEASONAL-FACTORY", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-ESIC-THRESHOLD-CROSSED-DATE", "mandatory": false, "used_for": "deadline" }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ESIC-001-01",
+      "procedure_id": "PROC-ESIC-001",
+      "rule_version": "1.0.0",
+      "title": "An establishment (other than a seasonal factory) employing 10 or more persons must register with ESIC within 15 days",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-EMPLOYEE-COUNT", "op": "greater_than_or_equal", "value": 10, "prov": "NP-ESIC-001-01" },
+        { "fact": "FACT-IS-SEASONAL-FACTORY", "op": "boolean", "value": false },
+        { "fact": "FACT-ESIC-REG-HELD", "op": "boolean", "value": false }
+      ] },
+      "inputs": ["FACT-EMPLOYEE-COUNT", "FACT-IS-SEASONAL-FACTORY", "FACT-ESIC-REG-HELD"],
+      "outputs": { "obligation_ids": ["OBL-ESIC-001-REGISTER"] },
+      "exceptions": [
+        { "exception_id": "EXC-ESIC-001-01", "condition": { "fact": "FACT-EMPLOYEE-COUNT", "op": "less_than", "value": 20, "prov": "NP-ESIC-001-02" }, "resulting_outcome": "applies_with_review", "note": "Between 10 and 19 employees the recorded SS Code threshold says ESI applies, but whether a state's historical 20-employee extension for certain establishment categories still governs during the transition period (to 20 November 2026) is unresolved.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Open Questions" }, "caveat_ids": ["CAV-ESIC-001-01"] }
+      ],
+      "dependencies": ["PROC-PAN-001"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "10-employee threshold and seasonal-factory carve-out 'well-corroborated (SUPPORTED)' from secondary analysis of the SS Code.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Applicability" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ESIC-001-02"]
+    },
+    {
+      "rule_id": "RULE-ESIC-001-02",
+      "procedure_id": "PROC-ESIC-001",
+      "rule_version": "1.0.0",
+      "title": "A registered establishment must register covered employees and maintain ESI coverage data",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "fact": "FACT-ESIC-REG-HELD", "op": "boolean", "value": true },
+      "inputs": ["FACT-ESIC-REG-HELD"],
+      "outputs": { "obligation_ids": ["OBL-ESIC-001-EMPLOYEE-DATA"] },
+      "exceptions": [],
+      "dependencies": ["RULE-ESIC-001-01"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Wage ceilings, apprentice exclusion and the contribution-period rule are well-corroborated (the contribution-period rule confirmed via the ESI (General) Regulations 1950 mechanism as reported).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Exceptions" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ESIC-001-03"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ESIC-001-REGISTER",
+      "procedure_id": "PROC-ESIC-001",
+      "title": "ESIC employer registration",
+      "action": "Register the establishment on esic.gov.in (employer sign-up, Employer Registration Form-1, document upload) within 15 days of reaching 10 employees. No government fee.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": "Authorised signatory (DSC or Aadhaar OTP)" },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": "FACT-ESIC-THRESHOLD-CROSSED-DATE", "offset": { "days": 15 }, "stated_result": null, "determinability": "REQUIRES_EVENT_FACT", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": ["NP-ESIC-001-03"], "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Deadline" } },
+      "required_forms": [ { "form_id": "ESIC-FORM-1", "form_name": "Employer Registration Form-1" } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "PAN; incorporation/establishment certificate; GST certificate where applicable; address proof; employee list with salaries; bank details; DSC or Aadhaar OTP of the authorised signatory.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Prerequisites" } }
+      ],
+      "required_evidence": ["EVID-PAN-ALLOTMENT", "EVID-ID-ADDRESS-PROOF", "EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": { "required": false, "description": "No government fee for registration.", "calculation_id": null },
+      "penalties": [],
+      "consequences": [
+        { "type": "other", "description": "Registering late does not avoid liability: the coverage and contribution obligation is backdated to the date the threshold was crossed. Continued default may lead to prosecution (ESI Act s.85).", "obligation_ids": [], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_procedures/payroll/ESIC-Registration-Applicability-Contribution.md", "section": "WHAT IF SOMETHING GOES WRONG" } }
+      ],
+      "evidence_produced": ["EVID-ESIC-EMPLOYER-CODE"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "15-day deadline and portal process reported consistently; secondary only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Deadline" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ESIC-001-02"]
+    },
+    {
+      "obligation_id": "OBL-ESIC-001-EMPLOYEE-DATA",
+      "procedure_id": "PROC-ESIC-001",
+      "title": "Register covered employees and maintain ESI coverage data",
+      "action": "Register each covered employee for an Insurance (IP) number, and classify every employee against the wage ceiling (₹21,000/month gross; ₹25,000 for persons with disability) and the apprentice exclusion. An employee whose wages cross the ceiling during a contribution period (1 April–30 September or 1 October–31 March) stays covered until that period ends.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": { "deadline_type": "CYCLE", "anchor": null, "offset": null, "stated_result": "On each employee's joining and at the start of each contribution period", "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Exceptions" }, "note": "No date of its own; feeds the monthly filing in PROC-ESIC-002." },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Ceilings unchanged since January 2017 as of April 2026; contribution-period rule confirmed as reported.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Applicability" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ESIC-001-03", "CAV-ESIC-001-04"]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-ESIC-001-01",
+      "procedure_id": "PROC-ESIC-001",
+      "title": "ESI employer contribution, per covered employee per month",
+      "inputs": [ { "name": "esi_wages", "source": "derived_runtime", "description": "ESI wages of a covered employee (SS Code uniform wage definition, shared with EPF)." } ],
+      "expression": { "op": "mul", "args": [ { "const": 0.0325, "prov": "NP-ESIC-001-04" }, { "var": "esi_wages" } ] },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": ["Coverage limited to wages up to ₹21,000/month (₹25,000 for persons with disability)"],
+      "rounding": null,
+      "output": "employer_esi_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rate unchanged since July 2019, confirmed as of 2026 across secondary sources.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-ESIC-001-02",
+      "procedure_id": "PROC-ESIC-001",
+      "title": "ESI employee contribution, per covered employee per month",
+      "inputs": [ { "name": "esi_wages", "source": "derived_runtime", "description": "ESI wages of a covered employee." } ],
+      "expression": { "op": "mul", "args": [ { "const": 0.0075, "prov": "NP-ESIC-001-05" }, { "var": "esi_wages" } ] },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "employee_esi_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Deducted from wages; rate unchanged since July 2019.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-EMPLOYEE-WAGE-MASTER", "obligation_ids": ["OBL-ESIC-001-REGISTER", "OBL-ESIC-001-EMPLOYEE-DATA"], "why_required": "Headcount and wages establish coverage and the per-employee ceiling test.", "when_required": "At registration and each contribution period.", "src": { "file": "research/02_procedures/payroll/ESIC-Registration-Applicability-Contribution.md", "section": "WHAT DOCUMENTS ARE REQUIRED" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-ESIC-001-01", "value": 10, "unit": "count", "literal": "10 or more persons", "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Applicability", "compare": "numeric" },
+    { "prov_id": "NP-ESIC-001-02", "value": 20, "unit": "count", "literal": "only above 20 employees", "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Applicability", "compare": "numeric", "note": "The historical state extension — used only to bound the review band, never as the current threshold." },
+    { "prov_id": "NP-ESIC-001-03", "value": 15, "unit": "days", "literal": "within 15 days of crossing the threshold", "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Deadline", "compare": "numeric" },
+    { "prov_id": "NP-ESIC-001-04", "value": 3.25, "unit": "percent", "literal": "Employer contribution | 3.25%", "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-ESIC-001-05", "value": 0.75, "unit": "percent", "literal": "Employee contribution | 0.75%", "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-ESIC-001-01", "type": "OPEN_QUESTION", "text": "For 10–19 employees: whether a state's historical 20-employee ESI extension for certain establishment categories has been superseded by the SS Code's uniform 10-employee threshold, or still applies during the transition period to 20 November 2026, is unresolved. Confirm with a professional.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Open Questions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ESIC-001-02", "type": "TIME_LIMITED", "text": "ESI currently runs on a dual framework: SS Code definitions over ESI Act 1948 mechanics until the transition period ends on 20 November 2026. Re-check after that date.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "⚠️ Governing-Law Transition" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ESIC-001-03", "type": "CURRENCY", "text": "The ₹21,000/₹25,000 wage ceilings are confirmed unchanged as of April 2026; a proposed revision to ₹25,000–₹30,000 was reported as under review with no notification found.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Applicability" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ESIC-001-04", "type": "OPEN_QUESTION", "text": "How an employee crossing the ceiling mid-year is treated is a named professional-judgment item in the procedure, although the extracted file records the contribution-period rule as resolved.", "src": { "file": "research/02_procedures/payroll/ESIC-Registration-Applicability-Contribution.md", "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Late-payment interest (12% p.a. simple) and s.85-B damages (5%/10%/15%/25% by months overdue)", "reason": "They attach to late contribution payment, owned by PROC-ESIC-002; and whether the s.85-B slabs survive under the SS Code is an unresolved gap.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Consequences" } },
+    { "item": "Per-employee wage-ceiling and apprentice tests as evaluable conditions", "reason": "MyCA has no per-employee collection fact; the tests are stated in the record-keeping obligation's action instead.", "src": { "file": "research/02_procedures/payroll/ESIC-Registration-Applicability-Contribution.md", "section": "Data Source Mapping" } },
+    { "item": "50% wage-definition rule", "reason": "Shared with EPF; needs salary-component data not modelled (see PROC-EPFO-001).", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Applicability" } },
+    { "item": "Employer Code allotment time (7–15 working days)", "reason": "Operational expectation, not a legal deadline.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_registration_applicability_contribution.md", "section": "Step-by-Step Procedure" } }
+  ]
+}

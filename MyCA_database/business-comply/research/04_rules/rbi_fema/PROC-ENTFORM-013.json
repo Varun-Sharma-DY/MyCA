@@ -1,0 +1,1073 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-013",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-013",
+    "procedure_name": "Foreign Company Office Registration (Branch/Liaison/Project Office)",
+    "domain": "rbi_fema",
+    "compliance_category": "FEMA / Companies Act",
+    "authority": "RBI / AD Category-I bank; Registrar of Companies",
+    "applicable_entity_types": [
+      "foreign_company_office"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/rbi_fema/Foreign-Company-Office-Registration-BO-LO-PO.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "sources_file": "research/01_raw_sources/rbi_fema/foreign_company_office_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "FEMA 1999 — Establishment in India of a branch office or a liaison office or a project office Regulations, 2016 (FEMA 22(R)/2016)",
+        "section": "Reg. 3, 4, 5",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Companies Act, 2013",
+        "section": "380",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Form FNC fields and Annex B schedules.",
+      "Master Direction detail.",
+      "FC-1 instruction kit.",
+      "Penalty quantum for Reg.3 / s.380.",
+      "Post-2019 amendments to FEMA 22(R)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-013-01",
+      "RULE-ENTFORM-013-02",
+      "RULE-ENTFORM-013-03",
+      "RULE-ENTFORM-013-04",
+      "RULE-ENTFORM-013-05",
+      "RULE-ENTFORM-013-06"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-013-FNC-APPROVAL",
+      "OBL-ENTFORM-013-OPEN-WITHIN-6-MONTHS",
+      "OBL-ENTFORM-013-FC1",
+      "OBL-ENTFORM-013-FC1-ALTERATION",
+      "OBL-ENTFORM-013-ANNUAL-ACTIVITY-CERTIFICATE",
+      "OBL-ENTFORM-013-LO-VALIDITY",
+      "OBL-ENTFORM-013-LO-VALIDITY-2Y",
+      "OBL-ENTFORM-013-REG5-RBI-APPROVAL"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Definitions; Step 1 — FEMA/RBI approval; Step 2 — Companies Act registration (s.380); Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (FEMA Regulations and s.380 opened in full)"
+    ],
+    "confidence_mapping": "FEMA Regulations and s.380 opened in full -> SUPPORTED_PRIMARY. Eligibility thresholds are in USD, which the provenance schema cannot express (units are INR only), so they are carried as text; Regulation 5 routing is a professional determination.",
+    "notes": [
+      "Closure is PROC-RBIFEMA-001.",
+      "Net-worth thresholds (USD 100,000 BO; USD 50,000 LO) and track-record years are in the action text, not conditions: the provenance unit vocabulary has no USD."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FOREIGN-OFFICE-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FEMA-REG5-CASE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-FOREIGN-OFFICE-ESTABLISHED-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-FC1-PARTICULARS-CHANGE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-LO-NBFC-OR-CONSTRUCTION",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-013-01",
+      "procedure_id": "PROC-ENTFORM-013",
+      "rule_version": "1.0.0",
+      "title": "A foreign company setting up a BO/LO/PO needs RBI/AD-bank approval and must open within 6 months",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PLANNED-ENTITY-TYPE",
+        "op": "equals",
+        "value": "foreign_company_office"
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-FOREIGN-OFFICE-TYPE",
+        "FACT-FOREIGN-OFFICE-APPROVAL-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-013-FNC-APPROVAL",
+          "OBL-ENTFORM-013-OPEN-WITHIN-6-MONTHS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Reg.3–4.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-013-01",
+        "CAV-ENTFORM-013-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-ENTFORM-013-02",
+      "procedure_id": "PROC-ENTFORM-013",
+      "rule_version": "1.0.0",
+      "title": "A Regulation 5 case needs RBI's own approval",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-PLANNED-ENTITY-TYPE",
+                "op": "equals",
+                "value": "foreign_company_office"
+              },
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "foreign_company_office"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-FEMA-REG5-CASE",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-ENTITY-TYPE",
+        "FACT-FEMA-REG5-CASE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-013-REG5-RBI-APPROVAL"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Reg.5.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ENTFORM-013-03",
+      "procedure_id": "PROC-ENTFORM-013",
+      "rule_version": "1.0.0",
+      "title": "An established foreign-company office files FC-1 within 30 days and notifies alterations",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "OR",
+        "children": [
+          {
+            "fact": "FACT-PLANNED-ENTITY-TYPE",
+            "op": "equals",
+            "value": "foreign_company_office"
+          },
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "foreign_company_office"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-ENTITY-TYPE",
+        "FACT-FOREIGN-OFFICE-ESTABLISHED-DATE",
+        "FACT-FC1-PARTICULARS-CHANGE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-013-FC1",
+          "OBL-ENTFORM-013-FC1-ALTERATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.380.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 2 — Companies Act registration (s.380) [4]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ENTFORM-013-04",
+      "procedure_id": "PROC-ENTFORM-013",
+      "rule_version": "1.0.0",
+      "title": "A foreign-company office submits the Annual Activity Certificate",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-ENTITY-TYPE",
+        "op": "equals",
+        "value": "foreign_company_office"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "CTX-FY-END"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-013-ANNUAL-ACTIVITY-CERTIFICATE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ENTFORM-013-05",
+      "procedure_id": "PROC-ENTFORM-013",
+      "rule_version": "1.0.0",
+      "title": "A Liaison Office renews every 3 years (2 years, no extension, for NBFC/construction)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-PLANNED-ENTITY-TYPE",
+                "op": "equals",
+                "value": "foreign_company_office"
+              },
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "foreign_company_office"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-FOREIGN-OFFICE-TYPE",
+            "op": "equals",
+            "value": "liaison_office"
+          },
+          {
+            "fact": "FACT-LO-NBFC-OR-CONSTRUCTION",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-FOREIGN-OFFICE-TYPE",
+        "FACT-LO-NBFC-OR-CONSTRUCTION",
+        "FACT-FOREIGN-OFFICE-APPROVAL-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-013-LO-VALIDITY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-ENTFORM-013-06",
+      "procedure_id": "PROC-ENTFORM-013",
+      "rule_version": "1.0.0",
+      "title": "An NBFC or construction Liaison Office has 2 years and no extension",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-PLANNED-ENTITY-TYPE",
+                "op": "equals",
+                "value": "foreign_company_office"
+              },
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "foreign_company_office"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-FOREIGN-OFFICE-TYPE",
+            "op": "equals",
+            "value": "liaison_office"
+          },
+          {
+            "fact": "FACT-LO-NBFC-OR-CONSTRUCTION",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-FOREIGN-OFFICE-TYPE",
+        "FACT-LO-NBFC-OR-CONSTRUCTION",
+        "FACT-FOREIGN-OFFICE-APPROVAL-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-013-LO-VALIDITY-2Y"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-013-FNC-APPROVAL",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Obtain RBI / AD-bank approval for the BO/LO/PO (Form FNC)",
+      "action": "Apply in Form FNC to an AD Category-I bank, meeting the eligibility for the office type. No BO/LO/PO may be opened without prior approval.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before opening the office",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 1 — FEMA/RBI approval [1]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "FNC",
+          "form_name": "Form FNC"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-OFFICE-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-013-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-OPEN-WITHIN-6-MONTHS",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Open the office within 6 months of approval",
+      "action": "Open the office within 6 months of the approval letter, or the approval is cancelled.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+        "offset": {
+          "months": 6
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-013-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 1 — FEMA/RBI approval [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-013-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-FC1",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Register with the ROC (Form FC-1)",
+      "action": "Deliver FC-1 with the charter/MOA-AOA, addresses, director/secretary particulars, Indian process-agent, principal place of business, earlier Indian places of business, a no-conviction declaration and the RBI/AD-bank approval.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FOREIGN-OFFICE-ESTABLISHED-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FOREIGN-OFFICE-ESTABLISHED-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-013-05"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 2 — Companies Act registration (s.380) [4]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "FC-1",
+          "form_name": "Form FC-1"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN",
+        "EVID-FEMA-OFFICE-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.380 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 2 — Companies Act registration (s.380) [4]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-FC1-ALTERATION",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Notify alterations to FC-1 particulars",
+      "action": "Notify the Registrar of any change in the particulars delivered with FC-1.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FC1-PARTICULARS-CHANGE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FC1-PARTICULARS-CHANGE-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-013-06"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 2 — Companies Act registration (s.380) [4]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.380 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 2 — Companies Act registration (s.380) [4]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-ANNUAL-ACTIVITY-CERTIFICATE",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Submit the Annual Activity Certificate",
+      "action": "Submit the Annual Activity Certificate as at 31 March with audited financials (or within 6 months of a non-March year-end).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 6
+        },
+        "stated_result": "30 September (for a 31 March year-end)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-013-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 1 — FEMA/RBI approval [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-OFFICE-FILINGS"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-LO-VALIDITY",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Liaison Office validity ends 3 years after approval (renewable)",
+      "action": "Renew through the AD bank for a further 3-year block before validity ends. NBFC and construction/development LOs get only 2 years with no extension and must close or convert to a JV/WOS.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+        "offset": {
+          "years": 3
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-013-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 1 — FEMA/RBI approval [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-LO-VALIDITY-2Y",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "NBFC / construction Liaison Office — 2 years, no extension",
+      "action": "Close the LO or convert to a JV/WOS by the end of the 2-year validity; no extension is available.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FOREIGN-OFFICE-APPROVAL-DATE",
+        "offset": {
+          "years": 2
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-013-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 1 — FEMA/RBI approval [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "FEMA 22(R) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-013-REG5-RBI-APPROVAL",
+      "procedure_id": "PROC-ENTFORM-013",
+      "title": "Regulation 5 case: RBI's own prior approval needed",
+      "action": "Route the application to RBI (not just the AD bank) — Pakistan applicants; sensitive-origin applicants for J&K, North-East or A&N; Defence, Telecom, Private Security or I&B sectors; NGOs/NPOs/foreign-government bodies.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "foreign_company_office"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+          "section": "Step 1 — FEMA/RBI approval [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Sector/country gating needs a FEMA consultant.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Professional boundary"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ENTFORM-013-01",
+      "value": 6,
+      "unit": "months",
+      "literal": "must open within 6 months of the approval letter",
+      "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "section": "Step 1 — FEMA/RBI approval [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-013-02",
+      "value": 3,
+      "unit": "years",
+      "literal": "granted for 3 years",
+      "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "section": "Step 1 — FEMA/RBI approval [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-013-03",
+      "value": 2,
+      "unit": "years",
+      "literal": "2-year LO",
+      "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "section": "Step 1 — FEMA/RBI approval [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-013-04",
+      "value": 6,
+      "unit": "months",
+      "literal": "by 30 September",
+      "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "section": "Step 1 — FEMA/RBI approval [1]",
+      "compare": "literal_only",
+      "note": "31 March + 6 months = 30 September."
+    },
+    {
+      "prov_id": "NP-ENTFORM-013-05",
+      "value": 30,
+      "unit": "days",
+      "literal": "Within 30 days of establishing the place of business",
+      "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "section": "Step 2 — Companies Act registration (s.380) [4]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ENTFORM-013-06",
+      "value": 30,
+      "unit": "days",
+      "literal": "notified within 30 days of the alteration",
+      "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+      "section": "Step 2 — Companies Act registration (s.380) [4]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-013-01",
+      "type": "OPEN_QUESTION",
+      "text": "Eligibility: Branch Office — profit track record in the preceding 5 years and net worth of at least USD 100,000; Liaison Office — 3 years and USD 50,000 (a Letter of Comfort from a qualifying parent may be used). Project Office needs a qualifying Indian project contract. Applicants from Bangladesh, Sri Lanka, Afghanistan, Iran, China, Hong Kong or Macau register with State Police.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ENTFORM-013-02",
+      "type": "OPEN_QUESTION",
+      "text": "If the office cannot open within 6 months, the AD bank may extend once by 6 months for reasons beyond the applicant's control; further extension needs RBI approval. NGOs/NPOs doing FCRA-covered activity must use FCRA registration instead.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "BO/LO net-worth (USD) and track-record eligibility as conditions",
+      "reason": "Provenance units have no USD; carried in the caveat and action text.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Step 1 — FEMA/RBI approval [1]"
+      }
+    },
+    {
+      "item": "Penalty quantum for Reg.3 / s.380",
+      "reason": "Not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/foreign_company_office_registration.md",
+        "section": "Consequences"
+      }
+    }
+  ]
+}

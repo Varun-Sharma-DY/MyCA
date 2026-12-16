@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/rule_record_schema.json",
+  "title": "Rule Record — one file per procedure (v1.1, new in Batch 1)",
+  "description": "The canonical storage unit of research/04_rules/<domain>/<PROC-ID>.json. It is a CONTAINER that composes the existing schemas (procedure, rule, obligation, calculation, provenance, confidence) — not a competing schema. It formalizes the ad-hoc container used by the v1.0 worked example (PROC-GST-004), which has been migrated to it. Shared definitions live in research/04_rules/_shared/ (fact_registry.json, evidence_registry.json, predicates.json) and are referenced by id.",
+  "type": "object",
+  "required": ["schema_version", "record_id", "procedure", "extraction", "facts_used", "rules", "obligations", "numeric_provenance", "caveats", "not_converted"],
+  "properties": {
+    "schema_version": { "const": "1.1.0" },
+    "record_id": { "type": "string", "description": "Equals procedure.procedure_id." },
+    "procedure": { "$ref": "procedure_schema.json" },
+    "extraction": {
+      "type": "object",
+      "required": ["batch", "extracted_on", "dialect_mapping", "sections_read", "confidence_mapping"],
+      "properties": {
+        "batch": { "type": "string" },
+        "extracted_on": { "type": "string", "format": "date" },
+        "dialect_mapping": { "type": "string", "enum": ["A_template", "B_userfacing", "unclassified"] },
+        "sections_read": { "type": "array", "items": { "type": "string" }, "description": "Source files and headings actually read, in extraction-priority order." },
+        "confidence_mapping": { "type": "string", "description": "How the research label was mapped to the canonical tier, citing SOURCES.md evidence." },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "facts_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact_id", "mandatory", "used_for"],
+        "properties": {
+          "fact_id": { "type": "string" },
+          "mandatory": { "type": "boolean", "description": "Mandatory = without it this procedure's applicability cannot be decided (the engine reports it in missing_information)." },
+          "used_for": { "type": "string", "enum": ["applicability", "form_selection", "deadline", "calculation", "instance_scope", "prerequisite", "evidence"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "predicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["predicate_id", "title", "condition", "confidence", "src"],
+        "properties": {
+          "predicate_id": { "type": "string", "pattern": "^PRED-" },
+          "title": { "type": "string" },
+          "condition": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+          "effective_from": { "type": ["string", "null"] },
+          "effective_from_prov": { "type": ["string", "null"] },
+          "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" },
+          "caveat_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "rules": { "type": "array", "items": { "$ref": "rule_schema.json" } },
+    "obligations": { "type": "array", "items": { "$ref": "obligation_schema.json" } },
+    "calculations": { "type": "array", "items": { "$ref": "calculation_schema.json" } },
+    "evidence_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_type_id", "obligation_ids", "why_required", "when_required", "src"],
+        "properties": {
+          "evidence_type_id": { "type": "string" },
+          "obligation_ids": { "type": "array", "items": { "type": "string" } },
+          "why_required": { "type": "string" },
+          "when_required": { "type": "string" },
+          "required_when": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" }
+        }
+      }
+    },
+    "numeric_provenance": { "type": "array", "items": { "$ref": "provenance_schema.json#/definitions/numericProvenance" } },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["caveat_id", "type", "text", "src"],
+        "properties": {
+          "caveat_id": { "type": "string", "pattern": "^CAV-[A-Z0-9]+-[0-9]+-[0-9]+$" },
+          "type": { "type": "string", "enum": ["REQUIRES_VERIFICATION", "OPEN_QUESTION", "CURRENCY", "PENDING_LAW", "HISTORICAL", "TIME_LIMITED", "EXTRACTION_NOTE", "PROVENANCE_CORRECTION", "CONFLICT"] },
+          "text": { "type": "string", "description": "User-renderable. Carried verbatim into engine output." },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" },
+          "conflict_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "not_converted": {
+      "type": "array",
+      "description": "Facts present in the source but deliberately NOT encoded (unverified figure, out of batch scope, operational SLA rather than law, …). Nothing is silently dropped.",
+      "items": {
+        "type": "object",
+        "required": ["item", "reason", "src"],
+        "properties": { "item": { "type": "string" }, "reason": { "type": "string" }, "src": { "$ref": "provenance_schema.json#/definitions/src" } }
+      }
+    }
+  }
+}

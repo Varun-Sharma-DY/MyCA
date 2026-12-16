@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-050",
+  "procedure": {
+    "procedure_id": "PROC-GST-050",
+    "procedure_name": "GST Registration of Casual Taxable Person & Non-Resident Taxable Person",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / GST Portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GST-CTP-NRTP-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+      "sources_file": "research/01_raw_sources/gst/ctp_nrtp_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "2(20), 2(77), 27",
+        "rule": "Rules 11(2), 13, 15, CGST Rules, 2017",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "CTP's ITC eligibility scope.",
+      "Whether CTP always uses REG-01.",
+      "GSTR-10 applicability to expired CTP/NRTP registrations.",
+      "Amendment/cancellation mechanics for CTP/NRTP."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-050-01",
+      "RULE-GST-050-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-050-APPLY",
+      "OBL-GST-050-VALIDITY-EXTENSION"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20 (official NRTP FAQ; extension cap resolved)",
+      "extracted: Legal Basis; CTP vs NRTP; Section 27(2) advance deposit; Validity and Extension; NRTP mechanics; Refund of Unutilized Advance Deposit; Dependencies; Professional Escalation; Open Questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED'; the official NRTP FAQ (Tier 2) was opened and resolves the extension cap -> SECONDARY_SUPPORTED. The 5-day lead time is official for NRTP but from extracts for CTP (caveat). Deposit estimation and classification at the margins are professional.",
+    "notes": [
+      "Event-driven: fires once a temporary registration type and commencement/effective dates are recorded.",
+      "NRTP returns (GSTR-5, PROC-GST-012) and the advance-deposit refund (PROC-GST-023 cash-ledger category) are owned elsewhere."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-TEMP-GST-REG-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TEMP-SUPPLY-START-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-TEMP-GST-REG-EFFECTIVE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-050-01",
+      "procedure_id": "PROC-GST-050",
+      "rule_version": "1.0.0",
+      "title": "A casual or non-resident taxable person registers at least 5 days before starting",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-TEMP-GST-REG-TYPE",
+        "op": "is_set",
+        "value": true
+      },
+      "inputs": [
+        "FACT-TEMP-GST-REG-TYPE",
+        "FACT-TEMP-SUPPLY-START-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-050-APPLY"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.27; Rule 13.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-050-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-GST-050-02",
+      "procedure_id": "PROC-GST-050",
+      "rule_version": "1.0.0",
+      "title": "A temporary GST registration must be extended before day 90 or wound up",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-TEMP-GST-REG-TYPE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-TEMP-GST-REG-EFFECTIVE-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-TEMP-GST-REG-TYPE",
+        "FACT-TEMP-GST-REG-EFFECTIVE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-050-VALIDITY-EXTENSION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-GST-023"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Validity and extension per the official FAQ.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-050-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-050-APPLY",
+      "procedure_id": "PROC-GST-050",
+      "title": "Apply for casual / non-resident GST registration and make the advance deposit",
+      "action": "Apply (REG-01 for a casual taxable person; REG-09 for a non-resident, signed by an India-resident authorised signatory with PAN, Indian mobile and email), then deposit tax in advance equal to the estimated liability for the period using the temporary reference number. The certificate issues only after the deposit.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-TEMP-SUPPLY-START-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": "FACT-TEMP-SUPPLY-START-DATE",
+        "offset": {
+          "days": -5
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-050-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-REG-01",
+          "form_name": "Registration application (CTP)"
+        },
+        {
+          "form_id": "GST-REG-09",
+          "form_name": "NRTP registration application"
+        }
+      ],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-GST-050-REG01",
+            "form_id": "GST-REG-01",
+            "when": {
+              "fact": "FACT-TEMP-GST-REG-TYPE",
+              "op": "equals",
+              "value": "casual_taxable_person"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+              "section": "CTP vs. NRTP — the Core Distinction"
+            }
+          },
+          {
+            "option_id": "OPT-GST-050-REG09",
+            "form_id": "GST-REG-09",
+            "when": {
+              "fact": "FACT-TEMP-GST-REG-TYPE",
+              "op": "equals",
+              "value": "non_resident_taxable_person"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+              "section": "CTP vs. NRTP — the Core Distinction"
+            }
+          }
+        ]
+      },
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Advance tax deposit equal to the estimated liability for the registration period (no fixed minimum).",
+        "calculation_id": null
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Official NRTP FAQ opened; CTP from extracts.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-050-01",
+        "CAV-GST-050-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-050-VALIDITY-EXTENSION",
+      "procedure_id": "PROC-GST-050",
+      "title": "Temporary registration expires after 90 days — extend once (REG-11) or wind up",
+      "action": "The registration is valid for the requested period or 90 days, whichever is earlier. To continue, file REG-11 before expiry with a further advance deposit (one extension of up to 90 days; 180 days in total). At the end, file all returns for the whole period (CTP: GSTR-1/GSTR-3B; NRTP: GSTR-5) and then claim refund of the unused deposit as excess cash-ledger balance.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-TEMP-GST-REG-EFFECTIVE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-TEMP-GST-REG-EFFECTIVE-DATE",
+        "offset": {
+          "days": 90
+        },
+        "stated_result": "Expiry: 90 days from the effective date or the requested period, whichever is earlier",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-050-02",
+          "NP-GST-050-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+          "section": "Expansion 2026-09-20"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-REG-11",
+          "form_name": "Extension of registration period"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Supplying beyond the validity window without an extension risks operating without valid registration.",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_procedures/gst/GST-CTP-NRTP-Registration.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Extension cap confirmed by the official FAQ.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-050-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-050-01",
+      "value": 5,
+      "unit": "days",
+      "literal": "apply at least 5 days before commencement of business",
+      "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-050-02",
+      "value": 90,
+      "unit": "days",
+      "literal": "90 days from the effective date",
+      "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-050-03",
+      "value": 90,
+      "unit": "days",
+      "literal": "extension only once, for a further 90 days",
+      "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+      "section": "Expansion 2026-09-20",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-050-01",
+      "type": "OPEN_QUESTION",
+      "text": "The registration certificate issues only after an advance deposit equal to the estimated tax liability reaches the Electronic Cash Ledger; estimating it is professional judgment (under-estimate = gap; over-estimate = cash locked until the post-period refund).",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Section 27(2) — The Advance Tax Deposit (Shared Mechanism)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-GST-050-02",
+      "type": "OPEN_QUESTION",
+      "text": "The 5-day lead time is from the official FAQ for NRTP but only from extracts for CTP; whether CTP always uses REG-01 is unverified. NRTP ITC is restricted to imported goods; CTP ITC scope is unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Open Questions"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "OIDAR non-resident providers (REG-10)",
+      "reason": "A different regime (GSTR-5A), not NRTP.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "GSTR-5 filing for NRTPs",
+      "reason": "Owned by PROC-GST-012 (not yet converted).",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/ctp_nrtp_registration.md",
+        "section": "Dependencies on Other GST Procedures"
+      }
+    }
+  ]
+}

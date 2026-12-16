@@ -1,0 +1,794 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-006",
+  "procedure": {
+    "procedure_id": "PROC-MCA-006",
+    "procedure_name": "Creation, Modification & Satisfaction of Charges (CHG Forms)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Charges-Creation-Satisfaction-CHG.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "sources_file": "research/01_raw_sources/mca/charges_creation_satisfaction_chg/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "77, 78, 82",
+        "rule": "Companies (Registration of Charges) Rules, 2014",
+        "notification": "Timeline regime effective 2 November 2018 (Companies (Amendment) Act 2019)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "CHG-8 condonation for delayed CHG-4.",
+      "Current extended window for delayed satisfaction filings.",
+      "Modification-specific nuances.",
+      "CHG-6 mechanics.",
+      "Exhaustive list of registrable security types.",
+      "Rules 3/4 text still describing 300 days (conflict logged)."
+    ],
+    "conflict_refs": [
+      "charges_registration_extension_300_vs_120_days"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-006-01",
+      "RULE-MCA-006-02"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-006-CHG1",
+      "OBL-MCA-006-CHG-120-DAY-LIMIT",
+      "OBL-MCA-006-CHG4"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. 120-day cliff warning and Expansion 2026-09-20",
+      "extracted: The 120-Day Cliff; Legal Basis; Forms; Timeline and Fee Structure; Historical Regime; Satisfaction of Charge; Dependencies; Professional Escalation; Open Questions",
+      "conflict: charges_registration_extension_300_vs_120_days.md (UNRESOLVED, statutory preference for 120 days)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' (incl. ICAI study module) -> SECONDARY_SUPPORTED for the 30-day filing and CHG-4. The 120-day limit is the research's statutory preference, but the conflict with the Rules text is UNRESOLVED -> the 120-day risk window is REQUIRES_VERIFICATION with the conflict referenced.",
+    "notes": [
+      "Only charges created on/after 2 November 2018 are encoded; the pre-2018 300-day regime is marked HISTORICAL in the source and must not be used for current guidance.",
+      "The 31–60 day additional fee is a multiple (3× / 6×) of the normal ROC fee, which the source does not state, so only the day 61–120 ad valorem component is computed."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CHARGE-CREATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-CHARGE-IS-DEBENTURE",
+      "mandatory": false,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-CHARGE-AMOUNT",
+      "mandatory": false,
+      "used_for": "calculation"
+    },
+    {
+      "fact_id": "FACT-CHARGE-SATISFACTION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-006-01",
+      "procedure_id": "PROC-MCA-006",
+      "rule_version": "1.0.0",
+      "title": "A company creating or modifying a charge (on/after 2 Nov 2018) registers it within 30 days, and never later than 120 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-CHARGE-CREATION-DATE",
+            "op": "date_on_or_after",
+            "value": "2018-11-02",
+            "prov": "NP-MCA-006-03"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-CHARGE-CREATION-DATE",
+        "FACT-CHARGE-IS-DEBENTURE",
+        "FACT-CHARGE-AMOUNT"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-006-CHG1",
+          "OBL-MCA-006-CHG-120-DAY-LIMIT"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "30-day filing corroborated; 120-day limit subject to an unresolved Rules-text conflict.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Timeline and Fee Structure"
+      },
+      "conflict_refs": [
+        "charges_registration_extension_300_vs_120_days"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-006-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-006-02",
+      "procedure_id": "PROC-MCA-006",
+      "rule_version": "1.0.0",
+      "title": "A company whose registered charge is satisfied files CHG-4 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-CHARGE-SATISFACTION-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-CHARGE-SATISFACTION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-006-CHG4"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.82 CHG-4 within 30 days.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Satisfaction of Charge"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-006-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-006-CHG1",
+      "procedure_id": "PROC-MCA-006",
+      "title": "Register the charge (CHG-1, or CHG-9 for debentures)",
+      "action": "File CHG-1 (or CHG-9 for a debenture-related charge), signed by the company and the charge-holder, with the charge instrument. Within 30 days only the normal fee applies; days 31–60 add a 3×/6× additional fee; days 61–120 add an ad valorem fee as well. Maintain the CHG-7 register of charges.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CHARGE-CREATION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-CHARGE-CREATION-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": "30 days from creation for the normal fee",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-006-01"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/Charges-Creation-Satisfaction-CHG.md",
+          "section": "HOW — Step-by-Step"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "CHG-1",
+          "form_name": "Form CHG-1",
+          "note": "Charges other than debentures."
+        },
+        {
+          "form_id": "CHG-9",
+          "form_name": "Form CHG-9",
+          "note": "Debenture-related charges."
+        }
+      ],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-MCA-006-CHG9",
+            "form_id": "CHG-9",
+            "when": {
+              "fact": "FACT-CHARGE-IS-DEBENTURE",
+              "op": "boolean",
+              "value": true
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+              "section": "Forms"
+            }
+          },
+          {
+            "option_id": "OPT-MCA-006-CHG1",
+            "form_id": "CHG-1",
+            "when": {
+              "fact": "FACT-CHARGE-IS-DEBENTURE",
+              "op": "boolean",
+              "value": false
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+              "section": "Forms"
+            }
+          }
+        ]
+      },
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CHARGE-INSTRUMENT",
+        "EVID-RESOLUTION"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-006-CHG1-1",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-006-01",
+          "amount_min": null,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-006-05",
+            "NP-MCA-006-06"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "late_fee",
+          "description": "Days 61–120: ad valorem fee of 0.025% of the charge amount, max ₹1 lakh (small companies/OPCs), on top of the additional fee.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+            "section": "Timeline and Fee Structure"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-006-CHG1-2",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-006-02",
+          "amount_min": null,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-006-07",
+            "NP-MCA-006-08"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "late_fee",
+          "description": "Days 61–120: ad valorem fee of 0.05% of the charge amount, max ₹5 lakh (other companies), on top of the additional fee.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+            "section": "Timeline and Fee Structure"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "30/60/120 structure well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Timeline and Fee Structure"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-006-02",
+        "CAV-MCA-006-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-006-CHG-120-DAY-LIMIT",
+      "procedure_id": "PROC-MCA-006",
+      "title": "120-day limit: an unregistered charge can no longer be filed",
+      "action": "Register the charge before day 120. After that the portal blocks filing, no condonation is available, and the charge is void against the liquidator and other creditors (s.77(3)). Escalate any charge approaching this point.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CHARGE-CREATION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-CHARGE-CREATION-DATE",
+        "offset": {
+          "days": 120
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-006-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+          "section": "⚠️ The 120-Day Cliff"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "Filing blocked, no condonation; the charge is disregarded by the liquidator and creditors — the lender becomes unsecured (the debt itself remains valid, s.77(4)).",
+          "obligation_ids": [
+            "OBL-MCA-006-CHG1"
+          ],
+          "prov": [
+            "NP-MCA-006-02"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "caveat_ids": [
+            "CAV-MCA-006-01"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+            "section": "⚠️ The 120-Day Cliff"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Statute-preferred 120 days; Rules-text conflict unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "⚠️ The 120-Day Cliff"
+      },
+      "conflict_refs": [
+        "charges_registration_extension_300_vs_120_days"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-006-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-006-CHG4",
+      "procedure_id": "PROC-MCA-006",
+      "title": "Report satisfaction of the charge (CHG-4)",
+      "action": "File CHG-4 with evidence of repayment after the charge is paid or satisfied.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-CHARGE-SATISFACTION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-CHARGE-SATISFACTION-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-006-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+          "section": "Satisfaction of Charge"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "CHG-4",
+          "form_name": "Form CHG-4",
+          "note": "Satisfaction of charge (s.82)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CHARGE-INSTRUMENT"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "CHG-4 30-day window corroborated; delayed-filing window unconfirmed.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Satisfaction of Charge"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-006-03"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-006-01",
+      "procedure_id": "PROC-MCA-006",
+      "inputs": [
+        {
+          "name": "charge_amount",
+          "source": "fact",
+          "fact_id": "FACT-CHARGE-AMOUNT"
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-006-02"
+      ],
+      "title": "Ad valorem fee, days 61–120 — small company / OPC",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "charge_amount"
+              },
+              {
+                "const": 0.00025,
+                "prov": "NP-MCA-006-05"
+              }
+            ]
+          },
+          {
+            "const": 100000,
+            "prov": "NP-MCA-006-06"
+          }
+        ]
+      },
+      "output": "chg_ad_valorem_fee_small_inr",
+      "confidence_basis": "Fee tiers well corroborated (ICAI + specialist analysis).",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Timeline and Fee Structure"
+      }
+    },
+    {
+      "calculation_id": "CALC-MCA-006-02",
+      "procedure_id": "PROC-MCA-006",
+      "inputs": [
+        {
+          "name": "charge_amount",
+          "source": "fact",
+          "fact_id": "FACT-CHARGE-AMOUNT"
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-006-02"
+      ],
+      "title": "Ad valorem fee, days 61–120 — other companies",
+      "expression": {
+        "op": "min",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "var": "charge_amount"
+              },
+              {
+                "const": 0.0005,
+                "prov": "NP-MCA-006-07"
+              }
+            ]
+          },
+          {
+            "const": 500000,
+            "prov": "NP-MCA-006-08"
+          }
+        ]
+      },
+      "output": "chg_ad_valorem_fee_other_inr",
+      "confidence_basis": "Fee tiers well corroborated.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Timeline and Fee Structure"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-006-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "within 30 days for the normal fee",
+      "file": "research/02_procedures/mca/Charges-Creation-Satisfaction-CHG.md",
+      "section": "HOW — Step-by-Step",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-02",
+      "value": 120,
+      "unit": "days",
+      "literal": "only up to 120 days from creation",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "⚠️ The 120-Day Cliff",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-03",
+      "value": "2018-11-02",
+      "unit": "date",
+      "literal": "on or after 2 November 2018",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "⚠️ The 120-Day Cliff",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-04",
+      "value": 30,
+      "unit": "days",
+      "literal": "Within 30 days of payment or satisfaction",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "Satisfaction of Charge",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-05",
+      "value": 0.025,
+      "unit": "percent",
+      "literal": "0.025% of the charge amount",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "Timeline and Fee Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-06",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "max ₹1 lakh",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "Timeline and Fee Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-07",
+      "value": 0.05,
+      "unit": "percent",
+      "literal": "0.05%, max ₹5 lakh",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "Timeline and Fee Structure",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-006-08",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "max ₹5 lakh",
+      "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+      "section": "Timeline and Fee Structure",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-006-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Section 77 (as amended, effective 2 Nov 2018) allows registration only up to 120 days, but the Rules 3/4 reproductions still describe 300 days. The research prefers the statute (120 days) but the conflict is unresolved — treat 120 days as the hard limit and escalate any charge approaching it.",
+      "src": {
+        "file": "research/02_procedures/mca/Charges-Creation-Satisfaction-CHG.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": "charges_registration_extension_300_vs_120_days"
+    },
+    {
+      "caveat_id": "CAV-MCA-006-02",
+      "type": "OPEN_QUESTION",
+      "text": "Days 31–60 attract an additional fee of 3× (small companies/OPCs) or 6× (others) the normal ROC fee; the normal fee itself is not stated, so this tier is not computed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Timeline and Fee Structure"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-006-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The extended window and CHG-8 condonation for delayed satisfaction (CHG-4) filings are not confirmed as current. A stale unsatisfied charge on the public register impairs fresh secured finance.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Satisfaction of Charge"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-006-04",
+      "type": "OPEN_QUESTION",
+      "text": "If the company fails to register, the charge-holder may file CHG-1/CHG-9 and recover the fees from the company (Rule 3 reproduction; s.78 not opened).",
+      "src": {
+        "file": "research/02_procedures/mca/Charges-Creation-Satisfaction-CHG.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Charges created before 2 November 2018 (300-day regime)",
+      "reason": "Marked HISTORICAL in the source — must not be used for current guidance.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Historical Regime — Pre-2-November-2018 Charges"
+      }
+    },
+    {
+      "item": "Day 31–60 additional fee (3× / 6× normal fee)",
+      "reason": "Normal ROC fee not stated in the source.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Timeline and Fee Structure"
+      }
+    },
+    {
+      "item": "CHG-6 (receiver/manager) and CHG-8 condonation mechanics",
+      "reason": "Identified, not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/charges_creation_satisfaction_chg.md",
+        "section": "Forms"
+      }
+    },
+    {
+      "item": "RBI exemption for banking-company charges",
+      "reason": "Specified provisions not detailed.",
+      "src": {
+        "file": "research/02_procedures/mca/Charges-Creation-Satisfaction-CHG.md",
+        "section": "Expansion 2026-09-20"
+      }
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-FSSAI-002",
+  "procedure": {
+    "procedure_id": "PROC-FSSAI-002",
+    "procedure_name": "FSSAI Registration / Licence Renewal",
+    "domain": "industry_specific",
+    "compliance_category": "Industry-specific (food safety)",
+    "authority": "FSSAI (FoSCoS)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/industry_specific/FSSAI-Renewal.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "sources_file": "research/01_raw_sources/industry_specific/fssai_renewal/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "FSS (Licensing and Registration of Food Businesses) Regulations, 2011",
+        "section": "Regulation 2.1.7",
+        "rule": null,
+        "notification": "FSSAI Order File No. 15(31)/2020/FoSCoS/RCD/FSSAIpt4, 29 October 2021 (post-expiry revival)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether the FSS Amendment Regulations 2021 were formally notified.",
+      "Whether the 180-day revival applies identically to bare Registrations.",
+      "Annual Return form/deadline details."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-FSSAI-002-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-FSSAI-002-RENEW",
+      "OBL-FSSAI-002-REVIVAL-3X",
+      "OBL-FSSAI-002-REVIVAL-5X"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-22"
+  },
+  "extraction": {
+    "batch": "BATCH-04-TRADE-IP-SECTOR",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; CURRENT RULE — the full renewal timeline; HISTORICAL/TRANSITION NOTE; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (2011 Regulations and 2021 Order opened)"
+    ],
+    "confidence_mapping": "Base Regulation and 2021 Order opened as official documents (not cross-checked) -> SUPPORTED_PRIMARY. Revival for bare Registrations is unconfirmed -> caveat.",
+    "notes": [
+      "The 2021 Order is treated as operative (current rule), per the source; the 2011 \"no revival\" text is historical.",
+      "The annual fee the 3×/5× multipliers apply to depends on the tier (PROC-FSSAI-001), which MyCA does not compute; the calculations take it as a runtime input."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-FSSAI-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FSSAI-EXPIRY-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-FSSAI-TIER",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-FSSAI-002-01",
+      "procedure_id": "PROC-FSSAI-002",
+      "rule_version": "1.0.0",
+      "title": "An FSSAI holder renews at least 30 days before expiry; revival windows apply after expiry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-FSSAI-HELD",
+        "op": "boolean",
+        "value": true
+      },
+      "inputs": [
+        "FACT-FSSAI-HELD",
+        "FACT-FSSAI-EXPIRY-DATE",
+        "FACT-FSSAI-TIER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-FSSAI-002-RENEW",
+          "OBL-FSSAI-002-REVIVAL-3X",
+          "OBL-FSSAI-002-REVIVAL-5X"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-FSSAI-002-01",
+          "condition": {
+            "fact": "FACT-FSSAI-TIER",
+            "op": "equals",
+            "value": "fssai_registration"
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "The ₹100/day late fee does not apply to bare Registrations, and revival for Registrations is unconfirmed.",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+            "section": "Open questions (REQUIRES VERIFICATION)"
+          },
+          "caveat_ids": [
+            "CAV-FSSAI-002-01"
+          ]
+        }
+      ],
+      "dependencies": [
+        "PROC-FSSAI-001"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Regulation 2.1.7 and 2021 Order opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-FSSAI-002-RENEW",
+      "procedure_id": "PROC-FSSAI-002",
+      "title": "Renew the FSSAI registration/licence",
+      "action": "File the renewal (Form A/B, Schedule 2) on FoSCoS at least 30 days before expiry, choosing a validity of 1–5 years. Filing later but before expiry attracts ₹100/day (licences). A timely application keeps the licence in force for up to 30 days past expiry while a decision is pending.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FSSAI-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_BEFORE_EVENT",
+        "anchor": "FACT-FSSAI-EXPIRY-DATE",
+        "offset": {
+          "days": -30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FSSAI-002-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+          "section": "CURRENT RULE — the full renewal timeline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "FSSAI-FORM-A-B",
+          "form_name": "Form A (registration) / Form B (licence), Schedule 2"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-FSSAI-002-RENEW-1",
+          "applies_to": "business",
+          "calculation_id": "CALC-FSSAI-002-01",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-FSSAI-002-02"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-FSSAI-002-01"
+          ],
+          "type": "late_fee",
+          "description": "₹100 per day of delay when filed after the 30-day window but before expiry (licences).",
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+            "section": "CURRENT RULE — the full renewal timeline"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FSSAI-CERTIFICATE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Regulation 2.1.7 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-FSSAI-002-REVIVAL-3X",
+      "procedure_id": "PROC-FSSAI-002",
+      "title": "Expired FSSAI licence — revival at 3× the annual fee (up to day 90)",
+      "action": "If the licence expired without renewal, revive it within 90 days of expiry at 3× the annual fee, after filing all due Annual Returns. Do not operate the food business meanwhile.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FSSAI-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FSSAI-EXPIRY-DATE",
+        "offset": {
+          "days": 90
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FSSAI-002-05"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+          "section": "CURRENT RULE — the full renewal timeline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Revival fee (3× annual fee).",
+        "calculation_id": "CALC-FSSAI-002-02"
+      },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "2021 Order opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-02",
+        "CAV-FSSAI-002-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-FSSAI-002-REVIVAL-5X",
+      "procedure_id": "PROC-FSSAI-002",
+      "title": "Expired FSSAI licence — last revival window at 5× (days 91–180); fresh application after",
+      "action": "Between days 91 and 180 after expiry, revival costs 5× the annual fee (cumulative). After 180 days no renewal is possible and a fresh registration/licence is required (PROC-FSSAI-001).",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FSSAI-EXPIRY-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FSSAI-EXPIRY-DATE",
+        "offset": {
+          "days": 180
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-FSSAI-002-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+          "section": "CURRENT RULE — the full renewal timeline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": {
+        "required": true,
+        "description": "Revival fee (5× annual fee).",
+        "calculation_id": "CALC-FSSAI-002-03"
+      },
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "Beyond 180 days no renewal is permitted; the FBO must apply afresh to restart the business, and no business is permitted during the lapse.",
+          "obligation_ids": [
+            "OBL-FSSAI-002-RENEW"
+          ],
+          "prov": [
+            "NP-FSSAI-002-03"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "caveat_ids": [
+            "CAV-FSSAI-002-02"
+          ],
+          "src": {
+            "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+            "section": "CURRENT RULE — the full renewal timeline"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "2021 Order opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-02",
+        "CAV-FSSAI-002-01"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-FSSAI-002-01",
+      "procedure_id": "PROC-FSSAI-002",
+      "inputs": [
+        {
+          "name": "days_of_delay",
+          "source": "derived_runtime",
+          "description": "Days after the 30-days-before-expiry point."
+        }
+      ],
+      "units": "INR",
+      "per": "business",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SUPPORTED_PRIMARY",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-01"
+      ],
+      "title": "FSSAI late renewal fee (filed <30 days before expiry, before expiry) — licences",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "var": "days_of_delay"
+          },
+          {
+            "const": 100,
+            "prov": "NP-FSSAI-002-02"
+          }
+        ]
+      },
+      "output": "fssai_late_renewal_fee_inr",
+      "confidence_basis": "Regulation 2.1.7 opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      }
+    },
+    {
+      "calculation_id": "CALC-FSSAI-002-02",
+      "procedure_id": "PROC-FSSAI-002",
+      "inputs": [
+        {
+          "name": "annual_fee",
+          "source": "derived_runtime",
+          "description": "Annual registration/licence fee for the tier held."
+        }
+      ],
+      "units": "INR",
+      "per": "business",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SUPPORTED_PRIMARY",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-01"
+      ],
+      "title": "FSSAI revival fee, days 1–90 after expiry (3× annual fee)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "var": "annual_fee"
+          },
+          {
+            "const": 3,
+            "prov": "NP-FSSAI-002-04"
+          }
+        ]
+      },
+      "output": "fssai_revival_fee_3x_inr",
+      "confidence_basis": "2021 Order opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      }
+    },
+    {
+      "calculation_id": "CALC-FSSAI-002-03",
+      "procedure_id": "PROC-FSSAI-002",
+      "inputs": [
+        {
+          "name": "annual_fee",
+          "source": "derived_runtime",
+          "description": "Annual registration/licence fee for the tier held."
+        }
+      ],
+      "units": "INR",
+      "per": "business",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SUPPORTED_PRIMARY",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-FSSAI-002-01"
+      ],
+      "title": "FSSAI revival fee, days 91–180 after expiry (5× annual fee, cumulative)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "var": "annual_fee"
+          },
+          {
+            "const": 5,
+            "prov": "NP-FSSAI-002-06"
+          }
+        ]
+      },
+      "output": "fssai_revival_fee_5x_inr",
+      "confidence_basis": "2021 Order opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-FSSAI-002-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "due ≥30 days before expiry",
+      "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "section": "CURRENT RULE — the full renewal timeline",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-FSSAI-002-02",
+      "value": 100,
+      "unit": "per_day_INR",
+      "literal": "late fee of ₹100/day of delay",
+      "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "section": "CURRENT RULE — the full renewal timeline",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-FSSAI-002-03",
+      "value": 180,
+      "unit": "days",
+      "literal": "up to 180 days after the original expiry date",
+      "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "section": "CURRENT RULE — the full renewal timeline",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-FSSAI-002-04",
+      "value": 3,
+      "unit": "count",
+      "literal": "3× the annual fee for days 1–90",
+      "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "section": "CURRENT RULE — the full renewal timeline",
+      "compare": "numeric",
+      "note": "Multiplier 3 of the annual fee."
+    },
+    {
+      "prov_id": "NP-FSSAI-002-05",
+      "value": 90,
+      "unit": "days",
+      "literal": "3× the annual fee for days 1–90",
+      "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "section": "CURRENT RULE — the full renewal timeline",
+      "compare": "literal_only",
+      "note": "Upper bound of the 3× band."
+    },
+    {
+      "prov_id": "NP-FSSAI-002-06",
+      "value": 5,
+      "unit": "count",
+      "literal": "total 5×",
+      "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+      "section": "CURRENT RULE — the full renewal timeline",
+      "compare": "numeric",
+      "note": "Cumulative multiplier for days 91–180."
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-FSSAI-002-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The ₹100/day late fee does not apply to bare Registrations (2011 text), and whether the 180-day revival applies identically to Registrations is unconfirmed. Whether the 2021 Order was later codified as Amendment Regulations is unconfirmed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-FSSAI-002-02",
+      "type": "OPEN_QUESTION",
+      "text": "No business activity is permitted while the registration/licence is expired and not renewed; business conducted in that window attracts FSS Act s.63 penalties. All due Annual Returns must be filed before a post-expiry renewal.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Pre-renewal inspection exemption for accredited food-safety-auditor certificate holders",
+      "reason": "Designated Officer discretion; no MyCA fact.",
+      "src": {
+        "file": "research/02_extracted_knowledge/industry_specific/fssai_renewal.md",
+        "section": "CURRENT RULE — the full renewal timeline"
+      }
+    }
+  ]
+}

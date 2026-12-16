@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-LLP-002",
+  "procedure": {
+    "procedure_id": "PROC-LLP-002",
+    "procedure_name": "LLP Form 11 — Annual Return",
+    "domain": "llp",
+    "compliance_category": "MCA / LLP annual compliance",
+    "authority": "Ministry of Corporate Affairs — RoC",
+    "applicable_entity_types": ["llp"],
+    "source_files": {
+      "procedure_file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md",
+      "sources_file": "research/01_raw_sources/llp/llp_form_11_annual_return/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Limited Liability Partnership Act, 2008", "section": "35", "rule": "25(1), LLP Rules 2009", "notification": null, "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED (Tier 4); late-consequence CONFLICTING",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Certification rule.",
+      "Fee slab currency.",
+      "Penalty structure (conflict).",
+      "Revised-filing route.",
+      "Effect of filing on ITR-5 consistency."
+    ],
+    "conflict_refs": ["llp_form_11_late_filing_consequence"],
+    "requires_human_review": true,
+    "human_review_reasons": ["UNRESOLVED_CONFLICT", "CORE_FIGURE_UNVERIFIED"],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-LLP-002-01", "RULE-LLP-002-02", "RULE-LLP-002-03"],
+    "emitted_obligation_ids": ["OBL-LLP-002-FORM11", "OBL-LLP-002-CERT"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: Procedure Metadata; Applicability; Legal Basis; Frequency; Deadline; Prerequisites; Required Information; Required Documents; Step-by-Step Procedure; Payment; Records / Acknowledgement; Exceptions; Penalties / Consequences; Verification Status; RULE-EXTRACTION CANDIDATES",
+      "extracted: What it is; Who is covered; Due date / frequency; Form / portal; Contents (fields); Fees; Late filing / penalties — CONFLICTING; Interactions; RULE-EXTRACTION CANDIDATES; Open questions",
+      "conflicts: llp_form_11_late_filing_consequence.md",
+      "SOURCES.md: Tier-4-only note"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED (Tier 4); penalty CONFLICTING' -> SECONDARY_SUPPORTED for the filing rule; the penalty carries the logged conflict at REQUIRES_VERIFICATION.",
+    "notes": [
+      "Certification is modelled as two rules over the same obligation. Where the reported threshold is exceeded, BOTH readings agree certification is required, so that branch is SECONDARY_SUPPORTED; below the threshold the readings diverge, so that branch is REQUIRES_VERIFICATION. This is a logical consequence of the two positions, not a new interpretation."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ENTITY-TYPE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "CTX-FY-END", "mandatory": true, "used_for": "deadline" },
+    { "fact_id": "FACT-TURNOVER", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-LLP-CONTRIBUTION", "mandatory": true, "used_for": "calculation" },
+    { "fact_id": "FACT-HAS-BODY-CORPORATE-PARTNER", "mandatory": false, "used_for": "evidence" }
+  ],
+  "predicates": [
+    {
+      "predicate_id": "PRED-LLP-002-CERT-THRESHOLD",
+      "title": "Reported Form 11 certification threshold exceeded",
+      "condition": { "op": "OR", "children": [ { "fact": "FACT-TURNOVER", "op": "greater_than", "value": 50000000, "prov": "NP-LLP-002-03" }, { "fact": "FACT-LLP-CONTRIBUTION", "op": "greater_than", "value": 5000000, "prov": "NP-LLP-002-04" } ] },
+      "effective_from": null, "effective_from_prov": null,
+      "confidence": "REQUIRES_VERIFICATION",
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Form / portal" },
+      "caveat_ids": ["CAV-LLP-002-02"]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-LLP-002-01",
+      "procedure_id": "PROC-LLP-002",
+      "rule_version": "1.0.0",
+      "title": "Every LLP files Form 11 each financial year",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" },
+      "inputs": ["FACT-ENTITY-TYPE"],
+      "outputs": { "obligation_ids": ["OBL-LLP-002-FORM11"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Every LLP, no turnover exemption identified; Tier 4 sources only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Who is covered" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-LLP-002-02",
+      "procedure_id": "PROC-LLP-002",
+      "rule_version": "1.0.0",
+      "title": "Form 11 certification — required above the reported threshold (both readings agree)",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "op": "AND", "children": [ { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" }, { "ref": "PRED-LLP-002-CERT-THRESHOLD" } ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-TURNOVER", "FACT-LLP-CONTRIBUTION"],
+      "outputs": { "obligation_ids": ["OBL-LLP-002-CERT"] },
+      "exceptions": [],
+      "dependencies": ["RULE-LLP-002-01"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "One source requires professional certification for Form 11 generally; another limits it to turnover > ₹5 cr or contribution > ₹50 lakh. Above that threshold both positions require certification, so the outcome is not in dispute.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Form / portal" },
+      "conflict_refs": [], "caveat_ids": ["CAV-LLP-002-02"]
+    },
+    {
+      "rule_id": "RULE-LLP-002-03",
+      "procedure_id": "PROC-LLP-002",
+      "rule_version": "1.0.0",
+      "title": "Form 11 certification below the reported threshold — sources disagree",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 21,
+      "conditions": { "op": "AND", "children": [ { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "llp" }, { "op": "NOT", "children": [ { "ref": "PRED-LLP-002-CERT-THRESHOLD" } ] } ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-TURNOVER", "FACT-LLP-CONTRIBUTION"],
+      "outputs": { "obligation_ids": ["OBL-LLP-002-CERT"] },
+      "exceptions": [],
+      "dependencies": ["RULE-LLP-002-01"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Below the reported threshold the two positions diverge: one still requires certification, the other does not. Surfaced with a caveat rather than resolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Form / portal" },
+      "possible_interpretations": [
+        { "interpretation": "A practising professional (CA/CS/CWA) must certify every Form 11.", "source": "Extracted-knowledge source #2", "outcome": "Certification required." },
+        { "interpretation": "Mandatory certification applies only where turnover > ₹5 cr or contribution > ₹50 lakh.", "source": "Extracted-knowledge source #4", "outcome": "Certification not required below the threshold." }
+      ],
+      "conflict_refs": [], "caveat_ids": ["CAV-LLP-002-02"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-LLP-002-FORM11",
+      "procedure_id": "PROC-LLP-002",
+      "title": "LLP Form 11 — Annual Return",
+      "action": "File Form 11 on MCA V3 with the partner roster, contributions and changes during the year, within 60 days of the financial year end (30 May).",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "designated_partners", "company_external": false, "signatory": "Designated partner (DSC); certifying professional where required" },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END", "anchor": "CTX-FY-END", "offset": { "days": 60 },
+        "stated_result": "30 May", "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-LLP-002-01", "NP-LLP-002-02"],
+        "src": { "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Deadline" },
+        "note": "The source does not address LLPs incorporated near year-end."
+      },
+      "required_forms": [ { "form_id": "LLP Form 11", "form_name": "LLP Form 11 (Annual Return)" } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Partner records up to date and prior changes already filed (Form 3/Form 4 within 30 days — not researched here).", "src": { "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Prerequisites" } }
+      ],
+      "required_evidence": ["EVID-LLP-PARTNER-RECORDS"],
+      "payment_requirement": { "required": true, "description": "Fee by total contribution slab (unverified against the current MCA schedule).", "calculation_id": "CALC-LLP-002-01" },
+      "penalties": [
+        { "penalty_id": "PEN-LLP-002-01", "type": "late_fee", "description": "₹100 per day additional fee (reported by all sources).", "applies_to": "llp", "calculation_id": "CALC-LLP-002-02", "amount_min": null, "amount_max": null, "prov": ["NP-LLP-002-05"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": ["llp_form_11_late_filing_consequence"], "caveat_ids": ["CAV-LLP-002-01"], "src": { "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Payment" } },
+        { "penalty_id": "PEN-LLP-002-02", "type": "fine", "description": "An additional statutory consequence is reported, but its form is disputed: either a s.35(5) fine of ₹25,000–₹5 lakh on designated partners, or a capped ₹1 lakh (LLP) / ₹50,000 (DP). Not resolved and not combined with the per-day fee.", "applies_to": "designated_partner", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-LLP-002-12", "NP-LLP-002-13"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": ["llp_form_11_late_filing_consequence"], "caveat_ids": ["CAV-LLP-002-01"], "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Late filing / penalties — CONFLICTING" } }
+      ],
+      "consequences": [
+        { "type": "blocks_strike_off", "description": "Form 11 and Form 8 both gate LLP strike-off via Form 24.", "obligation_ids": ["OBL-LLP-001-FORM8"], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Interactions" } }
+      ],
+      "evidence_produced": ["EVID-MCA-SRN"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Due date and contents corroborated across Tier 4 sources; primary text not opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Due date / frequency" },
+      "conflict_refs": ["llp_form_11_late_filing_consequence"],
+      "caveat_ids": ["CAV-LLP-002-01", "CAV-LLP-002-03", "CAV-LLP-002-04"]
+    },
+    {
+      "obligation_id": "OBL-LLP-002-CERT",
+      "procedure_id": "PROC-LLP-002",
+      "title": "Professional certification of Form 11",
+      "action": "Obtain a practising professional's certificate for Form 11.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": { "party": "professional", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["llp"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END", "anchor": "CTX-FY-END", "offset": { "days": 60 },
+        "stated_result": "30 May", "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-LLP-002-01", "NP-LLP-002-02"],
+        "src": { "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Deadline" },
+        "note": "Aligned to the Form 11 deadline it supports."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-PROFESSIONAL-CERTIFICATE"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Confidence of the specific firing rule governs: RULE-LLP-002-02 (above threshold, agreed) vs RULE-LLP-002-03 (below threshold, disputed).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Form / portal" },
+      "conflict_refs": [], "caveat_ids": ["CAV-LLP-002-02"]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-LLP-002-01",
+      "procedure_id": "PROC-LLP-002",
+      "title": "Form 11 filing fee by total contribution",
+      "inputs": [ { "name": "contribution", "source": "fact", "fact_id": "FACT-LLP-CONTRIBUTION", "description": "Total contribution of the LLP." } ],
+      "expression": {
+        "op": "slab",
+        "var": "contribution",
+        "bands": [
+          { "upto": 100000, "value": 50, "prov": "NP-LLP-002-06" },
+          { "upto": 500000, "value": 100, "prov": "NP-LLP-002-07" },
+          { "upto": 1000000, "value": 150, "prov": "NP-LLP-002-08" },
+          { "upto": 2500000, "value": 200, "prov": "NP-LLP-002-09" },
+          { "upto": 10000000, "value": 400, "prov": "NP-LLP-002-10" }
+        ],
+        "above": { "value": 600, "prov": "NP-LLP-002-11" },
+        "boundary_note": "Band upper bounds are treated as inclusive ('up to ₹1 lakh'). The source does not state inclusivity at the intermediate boundaries."
+      },
+      "units": "INR",
+      "per": "llp",
+      "thresholds": ["Contribution slabs: ₹1 lakh / ₹5 lakh / ₹10 lakh / ₹25 lakh / ₹100 lakh"],
+      "rounding": null,
+      "output": "filing_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": true,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Slab reported by a single Tier 4 source and expressly flagged for verification against the current MCA fee schedule.",
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees" },
+      "conflict_refs": [], "caveat_ids": ["CAV-LLP-002-03"]
+    },
+    {
+      "calculation_id": "CALC-LLP-002-02",
+      "procedure_id": "PROC-LLP-002",
+      "title": "Form 11 additional fee for delay",
+      "inputs": [ { "name": "days_late", "source": "derived_runtime", "description": "Days from 30 May to the filing date (or the evaluation date if unfiled)." } ],
+      "expression": { "op": "mul", "args": [ { "const": 100, "prov": "NP-LLP-002-05" }, { "var": "days_late" } ] },
+      "units": "INR",
+      "per": "llp",
+      "thresholds": [],
+      "rounding": null,
+      "output": "additional_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "₹100/day is reported by all sources; only the additional statutory penalty is disputed, and it is not added in here.",
+      "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Late filing / penalties — CONFLICTING" },
+      "conflict_refs": ["llp_form_11_late_filing_consequence"], "caveat_ids": ["CAV-LLP-002-01"]
+    }
+  ],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-LLP-PARTNER-RECORDS", "obligation_ids": ["OBL-LLP-002-FORM11"], "why_required": "The return reports the partner roster, DPINs, contributions, profit-sharing and changes during the year.", "when_required": "Compiled at FY end, before filing.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Contents (fields)" } },
+    { "evidence_type_id": "EVID-PROFESSIONAL-CERTIFICATE", "obligation_ids": ["OBL-LLP-002-CERT"], "why_required": "Certification of Form 11 by a practising professional.", "when_required": "Where required — see the threshold caveat.", "src": { "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Required Documents" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-LLP-002-01", "value": 60, "unit": "days", "literal": "60 days", "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Deadline", "compare": "numeric" },
+    { "prov_id": "NP-LLP-002-02", "value": "30 May", "unit": "date", "literal": "30 May", "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Deadline", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-03", "value": 50000000, "unit": "INR", "literal": "₹5 cr", "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Applicability", "compare": "numeric" },
+    { "prov_id": "NP-LLP-002-04", "value": 5000000, "unit": "INR", "literal": "₹50 lakh", "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Applicability", "compare": "numeric" },
+    { "prov_id": "NP-LLP-002-05", "value": 100, "unit": "per_day_INR", "literal": "₹100/day", "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Payment", "compare": "numeric" },
+    { "prov_id": "NP-LLP-002-06", "value": 50, "unit": "INR", "literal": "up to ₹1 lakh ₹50", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-07", "value": 100, "unit": "INR", "literal": "₹1–5 lakh ₹100", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-08", "value": 150, "unit": "INR", "literal": "₹5–10 lakh ₹150", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-09", "value": 200, "unit": "INR", "literal": "₹10–25 lakh ₹200", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-10", "value": 400, "unit": "INR", "literal": "₹25–100 lakh ₹400", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-11", "value": 600, "unit": "INR", "literal": "above ₹100 lakh ₹600", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees", "compare": "literal_only" },
+    { "prov_id": "NP-LLP-002-12", "value": 25000, "unit": "INR", "literal": "₹25,000–₹5 lakh", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Late filing / penalties — CONFLICTING", "compare": "literal_only", "note": "One of two disputed positions; recorded, not applied." },
+    { "prov_id": "NP-LLP-002-13", "value": 100000, "unit": "INR", "literal": "capped ₹1 lakh (LLP)/₹50,000 (DP)", "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Late filing / penalties — CONFLICTING", "compare": "literal_only", "note": "The competing position; recorded, not applied." }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-LLP-002-01", "type": "CONFLICT", "text": "The consequence of late Form 11 filing is unresolved: a ₹100/day additional fee is agreed, but sources differ on whether a s.35(5) fine of ₹25,000–₹5 lakh on designated partners also applies, or a capped ₹1 lakh / ₹50,000. The LLP (Amendment) Act 2021 may have replaced fixed fines with capped adjudicated penalties. No combined figure is shown.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Late filing / penalties — CONFLICTING" }, "conflict_ref": "llp_form_11_late_filing_consequence" },
+    { "caveat_id": "CAV-LLP-002-02", "type": "REQUIRES_VERIFICATION", "text": "The Form 11 certification threshold (turnover > ₹5 cr or contribution > ₹50 lakh) is reported by one source while another requires certification for every Form 11. Above the threshold both agree; below it the position is unsettled.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Form / portal" }, "conflict_ref": null },
+    { "caveat_id": "CAV-LLP-002-03", "type": "REQUIRES_VERIFICATION", "text": "The contribution-based fee slab is single-sourced and flagged for verification against the current MCA fee schedule; boundary inclusivity is not stated.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Fees" }, "conflict_ref": null },
+    { "caveat_id": "CAV-LLP-002-04", "type": "EXTRACTION_NOTE", "text": "An LLP with a body-corporate partner must supply nominee details in Form 11; this is a form-field requirement, not an applicability condition.", "src": { "file": "research/02_procedures/llp/LLP-Form-11-Annual-Return.md", "section": "Applicability" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Form 3 / Form 4 partner-change filings (30 days)", "reason": "Referenced as a dependency but not researched here.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "RULE-EXTRACTION CANDIDATES" } },
+    { "item": "Revised-filing route", "reason": "Not researched.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Corrections / notices" } },
+    { "item": "ITR-5 partner-schedule reconciliation", "reason": "An interaction, not an obligation.", "src": { "file": "research/02_extracted_knowledge/llp/llp_form_11_annual_return.md", "section": "Interactions" } }
+  ]
+}

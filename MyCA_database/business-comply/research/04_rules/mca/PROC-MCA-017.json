@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-017",
+  "procedure": {
+    "procedure_id": "PROC-MCA-017",
+    "procedure_name": "Acceptance of Deposits / Exempt Deposits & DPT Compliance",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Deposits-DPT-Compliance.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "sources_file": "research/01_raw_sources/mca/deposits_dpt_compliance/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "73, 76, 76A",
+        "rule": "Companies (Acceptance of Deposits) Rules, 2014 — Rules 2(1)(c), 16, 21",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Exhaustive Rule 2(1)(c) list (now Tier-3 only; private-company member-loan exemption not in the opened extract).",
+      "Deposit repayment reserve (20% / 30 April unconfirmed).",
+      "Startup exemption figure (₹25 lakh in the Tier-3 extract vs ₹25 crore sometimes cited).",
+      "Any OPC/small/section 8 DPT-3 relaxation.",
+      "DPT-1/2/4 mechanics; s.76 public deposits; register of deposits."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-017-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-017-DPT3",
+      "OBL-MCA-017-DEPOSIT-CLASSIFICATION"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Rule 21 vs s.76A warning and Expansion 2026-09-20 (exempt list; boundary)",
+      "extracted: Do Not Tell a Late Filer…; Legal Basis; DPT-3 — the Annual Return; Private-Company Member-Deposit Exemption; Rule 2(1)(c) gap; Unconfirmed Items; Dependencies; Professional Escalation; Open Questions",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED for the 30 June DPT-3 deadline, the government-company carve-out, the 100% member-deposit ceiling and the Rule 21 vs s.76A split. Deposit/not-deposit classification is mandatory professional review by default.",
+    "notes": [
+      "DPT-3 is keyed on \"every company other than a government company\" (Rule 16), not on \"accepts deposits\": the source stresses that a key applicability error is excluding companies that hold only exempt receipts.",
+      "The Rule 21 late-filing fine and the s.76A substantive-contravention penalties are attached to different obligations (filing vs classification), as the source requires. The ₹1 crore figure is never attached to late filing."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IS-GOVERNMENT-COMPANY",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PAID-UP-CAPITAL",
+      "mandatory": false,
+      "used_for": "calculation"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-017-01",
+      "procedure_id": "PROC-MCA-017",
+      "rule_version": "1.0.0",
+      "title": "Every company other than a government company files DPT-3 by 30 June",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-IS-GOVERNMENT-COMPANY",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-IS-GOVERNMENT-COMPANY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-017-DPT3",
+          "OBL-MCA-017-DEPOSIT-CLASSIFICATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 16 carve-out for government companies only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "DPT-3 — the Annual Return"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-017-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-017-DPT3",
+      "procedure_id": "PROC-MCA-017",
+      "title": "File DPT-3 (return of deposits and exempt receipts)",
+      "action": "File DPT-3 reporting outstanding deposits, exempted deposits and amounts not treated as deposits (e.g. director loans, bank borrowings, share application money pending allotment, advances) as at 31 March.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "30 June each year (position as at 31 March)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [
+          {
+            "period": "2025-26",
+            "due_date": "2026-06-30",
+            "prov": "NP-MCA-017-02"
+          }
+        ],
+        "prov": [
+          "NP-MCA-017-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+          "section": "DPT-3 — the Annual Return"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "DPT-3",
+          "form_name": "Form DPT-3",
+          "note": "Return of deposits (Rule 16)."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-AUDITED-FINANCIAL-STATEMENTS",
+        "EVID-LENDER-DECLARATIONS"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-017-DPT3-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 5000,
+          "prov": [
+            "NP-MCA-017-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "Rule 21 (late or non-filing): fine up to ₹5,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+            "section": "⚠️ Do Not Tell a Late Filer"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-017-DPT3-2",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-017-04"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "Rule 21 (continuing default): up to ₹500 per day.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+            "section": "⚠️ Do Not Tell a Late Filer"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "30 June deadline and Rule 21 penalty well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "DPT-3 — the Annual Return"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-017-02",
+        "CAV-MCA-017-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-017-DEPOSIT-CLASSIFICATION",
+      "procedure_id": "PROC-MCA-017",
+      "title": "Classify receipts as deposits / exempt deposits before DPT-3",
+      "action": "With a professional, classify every non-equity receipt against Rule 2(1)(c) — lender type and relationship, written declarations from directors/relatives, 60-day allotment of share application money, security and tenure — and, for a private company relying on the member-deposit exemption, test the 100% ceiling. Anything not exempt is a deposit subject to the s.73/76 regime.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the DPT-3 filing",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/Deposits-DPT-Compliance.md",
+          "section": "Data Source Mapping"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-LENDER-DECLARATIONS"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-017-DEPOSIT-CLASSIFICATION-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 10000000,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-017-05"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.76A (substantive contravention — accepting deposits in breach of ss.73/76 or failing to repay; NOT late filing): ₹1 crore to ₹10 crore on the company.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+            "section": "⚠️ Do Not Tell a Late Filer"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-017-DEPOSIT-CLASSIFICATION-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 2500000,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-017-06"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.76A: officers in default — imprisonment up to 7 years plus ₹25 lakh to ₹2 crore.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+            "section": "⚠️ Do Not Tell a Late Filer"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "'Deposit vs. exempt-deposit classification: PROFESSIONAL JUDGMENT REQUIRED' (Data Source Mapping).",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_procedures/mca/Deposits-DPT-Compliance.md",
+        "section": "Data Source Mapping"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-017-01"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-017-01",
+      "procedure_id": "PROC-MCA-017",
+      "inputs": [
+        {
+          "name": "paid_up_capital",
+          "source": "fact",
+          "fact_id": "FACT-PAID-UP-CAPITAL"
+        },
+        {
+          "name": "free_reserves",
+          "source": "derived_runtime",
+          "description": "Free reserves per the latest financial statements."
+        },
+        {
+          "name": "securities_premium",
+          "source": "derived_runtime",
+          "description": "Securities premium account balance."
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-017-03"
+      ],
+      "title": "Private-company member-deposit ceiling (100% of paid-up capital + free reserves + securities premium)",
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 1,
+            "prov": "NP-MCA-017-07"
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "var": "paid_up_capital"
+              },
+              {
+                "var": "free_reserves"
+              },
+              {
+                "var": "securities_premium"
+              }
+            ]
+          }
+        ]
+      },
+      "output": "member_deposit_ceiling_inr",
+      "confidence_basis": "Ceiling well corroborated; headroom computation is a named professional-escalation item.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "Private-Company Member-Deposit Exemption"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-017-01",
+      "value": 30,
+      "unit": "count",
+      "literal": "on or before 30 June each year",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "DPT-3 — the Annual Return",
+      "compare": "literal_only"
+    },
+    {
+      "prov_id": "NP-MCA-017-02",
+      "value": "2026-06-30",
+      "unit": "date",
+      "literal": "30 June 2026",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "DPT-3 — the Annual Return",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-017-03",
+      "value": 5000,
+      "unit": "INR",
+      "literal": "Fine up to ₹5,000",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "⚠️ Do Not Tell a Late Filer",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-017-04",
+      "value": 500,
+      "unit": "per_day_INR",
+      "literal": "up to ₹500/day",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "⚠️ Do Not Tell a Late Filer",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-017-05",
+      "value": 10000000,
+      "unit": "INR",
+      "literal": "₹1 crore–₹10 crore",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "⚠️ Do Not Tell a Late Filer",
+      "compare": "numeric",
+      "note": "Range ₹1 crore to ₹10 crore; value is the lower bound."
+    },
+    {
+      "prov_id": "NP-MCA-017-06",
+      "value": 2500000,
+      "unit": "INR",
+      "literal": "₹25 lakh–₹2 crore",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "⚠️ Do Not Tell a Late Filer",
+      "compare": "numeric",
+      "note": "Range ₹25 lakh to ₹2 crore; value is the lower bound."
+    },
+    {
+      "prov_id": "NP-MCA-017-07",
+      "value": 100,
+      "unit": "percent",
+      "literal": "does not exceed 100% of the aggregate",
+      "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+      "section": "Private-Company Member-Deposit Exemption",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-017-01",
+      "type": "OPEN_QUESTION",
+      "text": "Whether a receipt is a \"deposit\" depends on the Rule 2(1)(c) exempt list, available only as a Tier-3 reproduction (the private-company member-loan exemption was not in the opened extract). Misclassification carries s.76A exposure, so classification defaults to professional review.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "⚠️ The Rule 2(1)(c) Exempt-Deposit List Was NOT Catalogued"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-017-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The deposit repayment reserve (commonly cited 20% by 30 April) and the startup convertible-note exemption threshold are not confirmed; no OPC/small/section 8 DPT-3 relaxation is established.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "Unconfirmed Items — Explicitly Not Asserted"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-017-03",
+      "type": "OPEN_QUESTION",
+      "text": "A private company's member-deposit exemption is conditional on filing DPT-3; non-filing can undermine the exemption and move the company from a filing default into s.76A territory.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "Private-Company Member-Deposit Exemption"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Rule 2(1)(c) exempt categories as automated classification conditions",
+      "reason": "Per-receipt data MyCA does not hold; list available only as a Tier-3 reproduction; classification is professional-review by default.",
+      "src": {
+        "file": "research/02_procedures/mca/Deposits-DPT-Compliance.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Deposit repayment reserve; startup convertible-note exemption",
+      "reason": "Not confirmed (REQUIRES VERIFICATION).",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "Unconfirmed Items — Explicitly Not Asserted"
+      }
+    },
+    {
+      "item": "s.76 public deposits; DPT-1/2/4; register of deposits",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/deposits_dpt_compliance.md",
+        "section": "Open Questions"
+      }
+    }
+  ]
+}

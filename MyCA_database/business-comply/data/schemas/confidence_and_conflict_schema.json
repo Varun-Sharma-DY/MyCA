@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/confidence_and_conflict_schema.json",
+  "title": "Confidence hierarchy and Conflict reference",
+  "description": "Unifies CLAUDE.md §8's uncertainty vocabulary and 01_applicability/APPLICABILITY_RULES.md's own legend into one ordered scale a rule's confidence field actually uses. See docs/architecture/KNOWLEDGE_ENGINE_ARCHITECTURE.md §6.",
+  "definitions": {
+    "confidenceLevel": {
+      "type": "string",
+      "enum": [
+        "VERIFIED_PRIMARY",
+        "SUPPORTED_PRIMARY",
+        "SECONDARY_SUPPORTED",
+        "REQUIRES_VERIFICATION",
+        "PROFESSIONAL_REVIEW"
+      ],
+      "description": "Ordered from highest to lowest automatability. VERIFIED_PRIMARY: bare Act/Rule/Gazette/official-portal text opened AND independently cross-checked against a second primary source. SUPPORTED_PRIMARY: primary source opened, not independently cross-checked. SECONDARY_SUPPORTED: multiple independent Tier 3-5 sources converge, no primary text opened (= CLAUDE.md 'PARTIALLY VERIFIED'). REQUIRES_VERIFICATION: a specific figure/date/list is flagged unconfirmed; rule may still fire but output MUST carry a caveat (see hard constraint below). PROFESSIONAL_REVIEW: cannot be resolved by self-report/automation at all; engine must route to a human, never compute an answer."
+    },
+    "conflictReference": {
+      "type": "object",
+      "required": ["conflict_id", "file_path", "status"],
+      "properties": {
+        "conflict_id": { "type": "string", "description": "Slug matching the filename under research/05_conflicts_and_review/conflicts/, e.g. 'gstr_3b_hard_locking_effective_date'." },
+        "file_path": { "type": "string" },
+        "status": { "type": "string", "enum": ["UNRESOLVED", "RESOLVED"] },
+        "possible_interpretations": {
+          "type": "array",
+          "description": "Machine-readable mirror of the conflict file's own Source A / Source B prose — nothing new is asserted here, only made queryable. Required (non-empty) whenever status = UNRESOLVED.",
+          "items": {
+            "type": "object",
+            "required": ["interpretation", "source"],
+            "properties": {
+              "interpretation": { "type": "string" },
+              "source": { "type": "string" },
+              "conditions_if_true": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" }
+            }
+          }
+        }
+      }
+    },
+    "hardConstraint": {
+      "description": "STRUCTURAL, not a UI convention: a rule whose confidence is REQUIRES_VERIFICATION or PROFESSIONAL_REVIEW can never appear in an engine output's applicable_compliances bucket as a bare fact. PROFESSIONAL_REVIEW rules can only land in requires_review. REQUIRES_VERIFICATION rules land in applicable_compliances ONLY with a non-null caveat field populated from source_reference.conflict_ref or the procedure's own Open Questions. See engine_output_schema.json and KNOWLEDGE_ENGINE_ARCHITECTURE.md §6.1."
+    }
+  }
+}

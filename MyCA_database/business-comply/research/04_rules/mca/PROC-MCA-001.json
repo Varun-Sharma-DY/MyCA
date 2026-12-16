@@ -1,0 +1,981 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-001",
+  "procedure": {
+    "procedure_id": "PROC-MCA-001",
+    "procedure_name": "AOC-4 Filing (Financial Statements) — incl. AOC-4 XBRL and AOC-4 CFS",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+      "sources_file": "research/01_raw_sources/mca/aoc4_financial_statements/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "137",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Companies (Filing of Documents and Forms in XBRL) Rules, 2015",
+        "section": null,
+        "rule": "3 (and 3(1) proviso)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether CCFS-2026 remains active past its cited 31 August 2026 end date — the single highest-priority, time-sensitive item in this file.",
+      "The exact standard (non-amnesty) late-fee figure — carried forward from ENTITY_TYPES.md, not independently re-verified.",
+      "Section 135 CSR-applicability thresholds underlying the new CSR-2-linked filing requirement.",
+      "The AOC-4 NBFC variant — existence, exact name, and how it reconciles with the Rule 3(1) proviso exempting NBFCs from XBRL.",
+      "The precise Section 129(3) trigger for consolidated financial statements (and thus AOC-4 CFS), and whether AOC-4 CFS carries its own due date or shares the parent form's."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-001-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-001",
+      "OBL-MCA-001-CFS"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-11"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: Procedure Metadata; WHAT / WHY; WHEN (Trigger); WHAT INFORMATION IS REQUIRED; WHAT DOCUMENTS ARE REQUIRED; HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Verification Status; Last Verified",
+      "extracted: Applicability (Current); Due Date (Current); MCA V3 Changes Effective 14 July 2025; The AOC-4 Form Family and XBRL Applicability; CCFS-2026; Standard Late-Fee Structure; Consequences of Prolonged Non-Filing; Open Questions",
+      "SOURCES.md: provenance and source-access notes"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED — NOT SOURCE VERIFIED'. SOURCES.md states: 'Direct WebFetch of official MCA bare-act/notification text was not attempted in this pass; findings rest on convergent secondary-source corroboration'. No primary text opened -> SECONDARY_SUPPORTED. Figures the source itself flags (late fee; CCFS-2026 live status) -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "Dialect B has no ## Deadline heading; the 30-day deadline was taken from HOW step 4 and the extracted file's 'Due Date (Current)'.",
+      "Tension recorded, not resolved: 'WHEN PROFESSIONAL JUDGMENT IS REQUIRED' lists 'XBRL-filing threshold determination', but the later (2026-09-11) Data Source Mapping classifies the size limbs as AUTOMATABLE and only the listed-parent limb as not automatable. Per the batch instruction, the Data Source Mapping classification is applied — see CAV-MCA-001-07."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-COMPANY-STATUS",
+      "mandatory": false,
+      "used_for": "applicability",
+      "note": "Routes dormant/strike-off companies to review."
+    },
+    {
+      "fact_id": "FACT-AGM-DATE",
+      "mandatory": true,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-IS-LISTED-IN-INDIA",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-IS-SUBSIDIARY-OF-LISTED",
+      "mandatory": true,
+      "used_for": "form_selection",
+      "note": "External data — must be asked (Data Source Mapping)."
+    },
+    {
+      "fact_id": "FACT-PAID-UP-CAPITAL",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-TURNOVER",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-ACCOUNTING-FRAMEWORK",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-REGULATED-FIN-SECTOR",
+      "mandatory": true,
+      "used_for": "form_selection"
+    },
+    {
+      "fact_id": "FACT-IS-HOLDING-COMPANY",
+      "mandatory": true,
+      "used_for": "applicability",
+      "note": "AOC-4 CFS / AOC-1."
+    },
+    {
+      "fact_id": "FACT-CSR-APPLICABLE",
+      "mandatory": false,
+      "used_for": "evidence",
+      "note": "Professional determination owned by PROC-MCA-025."
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_id": "PRED-MCA-001-XBRL-REQUIRED",
+      "title": "AOC-4 XBRL required — any Rule 3 trigger, unless in a Rule 3(1)-proviso sector",
+      "condition": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "OR",
+            "note": "Alternative, not cumulative, triggers.",
+            "children": [
+              {
+                "fact": "FACT-IS-LISTED-IN-INDIA",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-IS-SUBSIDIARY-OF-LISTED",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-PAID-UP-CAPITAL",
+                "op": "greater_than_or_equal",
+                "value": 50000000,
+                "prov": "NP-MCA-001-01"
+              },
+              {
+                "fact": "FACT-TURNOVER",
+                "op": "greater_than_or_equal",
+                "value": 1000000000,
+                "prov": "NP-MCA-001-02",
+                "note": "The source does not state which year's turnover (CAV-MCA-001-08)."
+              },
+              {
+                "fact": "FACT-ACCOUNTING-FRAMEWORK",
+                "op": "equals",
+                "value": "ind_as"
+              }
+            ]
+          },
+          {
+            "op": "NOT",
+            "note": "HOW step 3: file XBRL if any trigger applies 'unless the company is an NBFC, housing finance company, or in banking/insurance, which the Rule 3(1) proviso exempts'.",
+            "children": [
+              {
+                "fact": "FACT-REGULATED-FIN-SECTOR",
+                "op": "in",
+                "value": [
+                  "nbfc",
+                  "housing_finance_company",
+                  "banking",
+                  "insurance"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "HOW — Step-by-Step"
+      },
+      "caveat_ids": [
+        "CAV-MCA-001-07",
+        "CAV-MCA-001-08"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-001-01",
+      "procedure_id": "PROC-MCA-001",
+      "rule_version": "1.0.0",
+      "title": "Every company files its financial statements with the ROC annually",
+      "jurisdiction": {
+        "level": "central",
+        "states": null
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-COMPANY-STATUS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-001",
+          "OBL-MCA-001-CFS"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-001-01",
+          "condition": {
+            "fact": "FACT-COMPANY-STATUS",
+            "op": "in",
+            "value": [
+              "dormant",
+              "strike_off_initiated"
+            ]
+          },
+          "resulting_outcome": "requires_review",
+          "note": "The source applies AOC-4 to every company 'subject to dormant-company/strike-off exceptions not covered in this procedure'. Not researched — routed to review, not assumed either way.",
+          "src": {
+            "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+            "section": "WHEN (Trigger)"
+          }
+        }
+      ],
+      "dependencies": [
+        "PROC-MCA-018"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Convergent secondary sources; no primary text opened (SOURCES.md).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Applicability (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-001",
+      "procedure_id": "PROC-MCA-001",
+      "title": "AOC-4 — file financial statements with the ROC",
+      "action": "File the audited financial statements, board's report and auditor's report on MCA V3 in the selected AOC-4 form, within 30 days of the AGM that adopted them.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null,
+        "note": "Filed by the company; a director's digital signature (active DIN) is needed — see PROC-MCA-004."
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-AGM-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [
+          {
+            "when": {
+              "fact": "FACT-ENTITY-TYPE",
+              "op": "equals",
+              "value": "opc"
+            },
+            "reason": "The deadline is anchored to the AGM, but OPCs are exempt from holding an AGM. The OPC-specific AOC-4 deadline is not stated in the research layer.",
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+              "section": "Open Questions"
+            }
+          }
+        ],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-001-03"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+          "section": "HOW — Step-by-Step"
+        },
+        "note": "If the AGM date is not yet known, the latest lawful AGM date is governed by PROC-MCA-015 (not yet extracted).",
+        "caveat_ids": [
+          "CAV-MCA-001-06"
+        ]
+      },
+      "required_forms": [],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-MCA-001-XBRL",
+            "form_id": "AOC-4 XBRL",
+            "form_name": "AOC-4 XBRL",
+            "when": {
+              "ref": "PRED-MCA-001-XBRL-REQUIRED"
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "caveat_ids": [
+              "CAV-MCA-001-07"
+            ],
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+              "section": "XBRL triggers"
+            }
+          },
+          {
+            "option_id": "OPT-MCA-001-STD",
+            "form_id": "AOC-4",
+            "form_name": "AOC-4 (standard)",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "NOT",
+                  "children": [
+                    {
+                      "ref": "PRED-MCA-001-XBRL-REQUIRED"
+                    }
+                  ]
+                },
+                {
+                  "op": "NOT",
+                  "children": [
+                    {
+                      "fact": "FACT-REGULATED-FIN-SECTOR",
+                      "op": "equals",
+                      "value": "nbfc"
+                    }
+                  ]
+                }
+              ]
+            },
+            "confidence": "SECONDARY_SUPPORTED",
+            "caveat_ids": [],
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+              "section": "Which variant to file"
+            }
+          },
+          {
+            "option_id": "OPT-MCA-001-NBFC",
+            "form_id": null,
+            "form_name": "Unresolved: AOC-4 or the referenced 'AOC-4 NBFC' variant",
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "op": "NOT",
+                  "children": [
+                    {
+                      "ref": "PRED-MCA-001-XBRL-REQUIRED"
+                    }
+                  ]
+                },
+                {
+                  "fact": "FACT-REGULATED-FIN-SECTOR",
+                  "op": "equals",
+                  "value": "nbfc"
+                }
+              ]
+            },
+            "confidence": "REQUIRES_VERIFICATION",
+            "caveat_ids": [
+              "CAV-MCA-001-04"
+            ],
+            "src": {
+              "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+              "section": "Sector exemption"
+            }
+          }
+        ]
+      },
+      "prerequisites": [
+        {
+          "description": "Financial statements audited — statutory audit is mandatory for every company regardless of turnover (a CA-only function).",
+          "src": {
+            "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+            "section": "HOW — Step-by-Step"
+          }
+        },
+        {
+          "description": "AGM held and the financial statements adopted.",
+          "condition": {
+            "fact": "FACT-AGM-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          "src": {
+            "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+            "section": "HOW — Step-by-Step"
+          }
+        },
+        {
+          "description": "A signing director's DIN must be active (a deactivated DIN cannot sign MCA forms).",
+          "src": {
+            "file": "research/02_procedures/mca/DIR-3-KYC.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-AUDITED-FINANCIAL-STATEMENTS",
+        "EVID-BOARDS-REPORT"
+      ],
+      "payment_requirement": {
+        "required": true,
+        "description": "Filing fee (normal fee not researched); additional fee if late.",
+        "calculation_id": null
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-001-01",
+          "type": "late_fee",
+          "description": "Additional fee, commonly cited as ₹100/day with no cap.",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-001-01",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-001-04"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-001-02"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-001-02",
+          "type": "relief",
+          "description": "CCFS-2026 amnesty (if live): normal fee plus 10% of the additional fee, with conditional immunity.",
+          "applies_to": "company",
+          "calculation_id": "CALC-MCA-001-02",
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-MCA-001-07"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [],
+          "caveat_ids": [
+            "CAV-MCA-001-01"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "consequences": [
+        {
+          "type": "director_disqualification",
+          "description": "Non-filing of both AOC-4 and MGT-7 for 3 consecutive years triggers director disqualification under s.164(2) for 5 years.",
+          "obligation_ids": [
+            "OBL-MCA-001",
+            "OBL-MCA-002"
+          ],
+          "prov": [
+            "NP-MCA-001-05",
+            "NP-MCA-001-06"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [
+            "CAV-MCA-001-03"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "30-day-from-AGM deadline is 'well-corroborated' (extracted Verification Status); secondary only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Due Date (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-001-09"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-001-CFS",
+      "procedure_id": "PROC-MCA-001",
+      "title": "AOC-4 CFS — file consolidated financial statements",
+      "action": "Where the company must prepare consolidated financial statements (it has subsidiaries), additionally file AOC-4 CFS.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-IS-HOLDING-COMPANY",
+        "op": "boolean",
+        "value": true
+      },
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+          "section": "Open Questions"
+        },
+        "note": "Whether AOC-4 CFS carries its own due date or shares the parent form's is an open question (OQ7). Not assumed."
+      },
+      "required_forms": [
+        {
+          "form_id": "AOC-4 CFS",
+          "form_name": "AOC-4 CFS"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-AOC-1"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "The s.129(3) consolidation trigger was not researched; 'has subsidiaries' is the source's shorthand only.",
+      "requires_verification": true,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Which variant to file"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-001-05"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-001-01",
+      "procedure_id": "PROC-MCA-001",
+      "title": "AOC-4 additional (late) fee",
+      "inputs": [
+        {
+          "name": "days_late",
+          "source": "derived_runtime",
+          "description": "Days from the due date to the filing date (or to the evaluation date if unfiled)."
+        }
+      ],
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 100,
+            "prov": "NP-MCA-001-04"
+          },
+          {
+            "var": "days_late"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "output": "additional_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Source: 'commonly cited as ₹100/day with no cap … not independently re-verified'.",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-001-02"
+      ]
+    },
+    {
+      "calculation_id": "CALC-MCA-001-02",
+      "procedure_id": "PROC-MCA-001",
+      "title": "CCFS-2026 reduced additional fee (time-limited scheme)",
+      "inputs": [
+        {
+          "name": "standard_additional_fee",
+          "source": "calculation",
+          "calculation_id": "CALC-MCA-001-01"
+        }
+      ],
+      "expression": {
+        "op": "mul",
+        "args": [
+          {
+            "const": 0.1,
+            "prov": "NP-MCA-001-07"
+          },
+          {
+            "var": "standard_additional_fee"
+          }
+        ]
+      },
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "output": "additional_fee_payable_under_scheme_inr (the normal filing fee is payable in addition and was not researched)",
+      "effective_from": "2026-04-15",
+      "effective_to": "2026-08-31",
+      "requires_official_record_check": true,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Scheme mechanics corroborated; live/lapsed status after 31 August 2026 unverified. Covers AOC-4, MGT-7/MGT-7A and ADT-1.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Companies Compliance Facilitation Scheme"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-001-01"
+      ],
+      "effective_from_prov": "NP-MCA-001-08",
+      "effective_to_prov": "NP-MCA-001-09"
+    }
+  ],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-AUDITED-FINANCIAL-STATEMENTS",
+      "obligation_ids": [
+        "OBL-MCA-001"
+      ],
+      "why_required": "AOC-4 transmits the audited financial statements and auditor's report.",
+      "when_required": "Before filing, after the AGM adopts them.",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "WHAT DOCUMENTS ARE REQUIRED"
+      }
+    },
+    {
+      "evidence_type_id": "EVID-BOARDS-REPORT",
+      "obligation_ids": [
+        "OBL-MCA-001"
+      ],
+      "why_required": "Attachment; must include POSH and maternity-benefit disclosures (V3, 14 July 2025).",
+      "when_required": "At filing.",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "WHAT DOCUMENTS ARE REQUIRED"
+      }
+    },
+    {
+      "evidence_type_id": "EVID-AOC-1",
+      "obligation_ids": [
+        "OBL-MCA-001",
+        "OBL-MCA-001-CFS"
+      ],
+      "why_required": "Statement on subsidiaries.",
+      "when_required": "Where the company has subsidiaries.",
+      "required_when": {
+        "fact": "FACT-IS-HOLDING-COMPANY",
+        "op": "boolean",
+        "value": true
+      },
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "WHAT DOCUMENTS ARE REQUIRED"
+      }
+    },
+    {
+      "evidence_type_id": "EVID-CSR-2",
+      "obligation_ids": [
+        "OBL-MCA-001"
+      ],
+      "why_required": "Mandatory CSR-2 linkage for companies within s.135 scope (V3, 14 July 2025).",
+      "when_required": "Where s.135 applies (a professional determination).",
+      "required_when": {
+        "fact": "FACT-CSR-APPLICABLE",
+        "op": "boolean",
+        "value": true
+      },
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "MCA V3 Changes Effective 14 July 2025 (Current)"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-001-01",
+      "value": 50000000,
+      "unit": "INR",
+      "literal": "₹5 crore",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "HOW — Step-by-Step",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-02",
+      "value": 1000000000,
+      "unit": "INR",
+      "literal": "₹100 crore",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "HOW — Step-by-Step",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-03",
+      "value": 30,
+      "unit": "days",
+      "literal": "30 days of the AGM",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "HOW — Step-by-Step",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-04",
+      "value": 100,
+      "unit": "per_day_INR",
+      "literal": "₹100/day",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-05",
+      "value": 3,
+      "unit": "years",
+      "literal": "3 consecutive years",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-06",
+      "value": 5,
+      "unit": "years",
+      "literal": "for 5 years",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-07",
+      "value": 10,
+      "unit": "percent",
+      "literal": "10%",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-001-08",
+      "value": "2026-04-15",
+      "unit": "date",
+      "literal": "15 April",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "Last Verified",
+      "compare": "literal_only",
+      "note": "Year taken from the same sentence: '15 April–31 August 2026'."
+    },
+    {
+      "prov_id": "NP-MCA-001-09",
+      "value": "2026-08-31",
+      "unit": "date",
+      "literal": "31 August 2026",
+      "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+      "section": "⚠️ CCFS-2026 currency check required",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-001-01",
+      "type": "TIME_LIMITED",
+      "text": "CCFS-2026 relief was extended only through 31 August 2026. Its live status after that date is unverified — check current MCA circulars before telling a user this relief applies. Conditional immunity conditions are not encoded.",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "⚠️ CCFS-2026 currency check required"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The ₹100/day no-cap late fee is carried forward from prior project context and was not re-verified against a primary MCA fee-rules source.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Standard Late-Fee Structure"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-03",
+      "type": "EXTRACTION_NOTE",
+      "text": "The s.164(2) disqualification consequence is carried forward as prior context and cross-referenced to the Director/KMP procedure; it was not re-derived in this procedure.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Consequences of Prolonged Non-Filing"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-04",
+      "type": "OPEN_QUESTION",
+      "text": "For NBFCs outside XBRL, the form is unresolved: standard AOC-4 or a separately referenced 'AOC-4 NBFC' variant (not confirmed).",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Sector exemption"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-05",
+      "type": "OPEN_QUESTION",
+      "text": "The s.129(3) consolidation trigger was not researched, and it is unknown whether AOC-4 CFS has its own due date. Treat as needing professional confirmation.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Open Questions"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-06",
+      "type": "OPEN_QUESTION",
+      "text": "For an OPC the deadline cannot be computed: the source anchors it to the AGM, and OPCs are exempt from holding an AGM.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Open Questions"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-07",
+      "type": "EXTRACTION_NOTE",
+      "text": "XBRL selection is automatable on the size limbs only. Whether the company is an Indian subsidiary of a listed company is external data the user must supply. The procedure's Professional Escalation section also lists 'XBRL-filing threshold determination' — a borderline case should go to a professional.",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "Data Source Mapping"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-08",
+      "type": "EXTRACTION_NOTE",
+      "text": "The source does not state which financial year's turnover the XBRL ₹100 crore limb uses.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "XBRL triggers"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-001-09",
+      "type": "OPEN_QUESTION",
+      "text": "s.135 CSR thresholds were not researched here. CSR-2 is requested only when a professional has determined s.135 applies.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Open Questions"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "AOC-4 NBFC as a selectable form",
+      "reason": "Existence and scope unconfirmed (OQ6); represented only as an unresolved form option.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Sector exemption"
+      }
+    },
+    {
+      "item": "CCFS-2026 conditional immunity (filing before an adjudicating officer's notice, or within 30 days of it)",
+      "reason": "Time-limited scheme likely lapsed; its live status must come from official records at use time, not a static rule.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Companies Compliance Facilitation Scheme"
+      }
+    },
+    {
+      "item": "Normal (non-late) AOC-4 filing fee",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_procedures/mca/AOC-4-Financial-Statements.md",
+        "section": "Data Source Mapping"
+      }
+    },
+    {
+      "item": "AGM deadlines (6 months; 9 months for the first AGM; OPC exemption)",
+      "reason": "Belong to PROC-MCA-015 (Board & General Meetings). Only the first-AGM rule is encoded, in PROC-MCA-018, where its own source states it.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Open Questions"
+      }
+    },
+    {
+      "item": "ITR-6 reconciliation",
+      "reason": "An interaction, not an obligation of this procedure.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/aoc4_financial_statements.md",
+        "section": "Dependencies on Other Procedures"
+      }
+    }
+  ]
+}

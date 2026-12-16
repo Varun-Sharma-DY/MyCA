@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/date_deadline_schema.json",
+  "title": "Date / Deadline (v1.1)",
+  "description": "Declarative deadline. v1.1 changes (Batch 1): explicit anchor (a fact_id or context variable) and signed offset in days/months/years (v1.0 could not express s.56(4)'s '2 months' or LLP Form 8's '6 months + 30 days'); `determinability` distinguishes a computable date from one the source does not state or that needs professional review; `resolution_cases` encodes source-stated special cases (e.g. DIR-3 KYC FY 2024-25 filers -> 30 June 2028); `unresolved_when` blocks a formula where the source says it does not apply (e.g. AGM-anchored deadlines for OPCs, which hold no AGM).",
+  "type": "object",
+  "required": ["deadline_type", "determinability"],
+  "properties": {
+    "deadline_type": {
+      "type": "string",
+      "enum": [
+        "FIXED_CALENDAR_DATE", "DAYS_AFTER_EVENT", "DAYS_BEFORE_EVENT", "MONTH_END",
+        "QUARTER_END", "FINANCIAL_YEAR_END", "ASSESSMENT_YEAR_RULE", "ANNIVERSARY",
+        "RENEWAL_WINDOW", "GRACE_PERIOD", "SEQUENTIAL_DEPENDENCY", "CYCLE"
+      ]
+    },
+    "anchor": { "type": ["string", "null"], "description": "fact_id of the anchoring date (DAYS_AFTER_EVENT/BEFORE_EVENT) or CTX-FY-END (FINANCIAL_YEAR_END)." },
+    "offset": {
+      "type": ["object", "null"],
+      "properties": {
+        "years": { "type": "integer" }, "months": { "type": "integer" }, "days": { "type": "integer" }
+      },
+      "description": "Signed. Applied in the order years, months, days. Month arithmetic clamps to month-end (31 Mar + 6 months = 30 Sep)."
+    },
+    "stated_result": { "type": ["string", "null"], "description": "The resulting date as the source itself states it for a 31-March year-end (e.g. '30 October'), kept so the resolver can be regression-tested against the source." },
+    "determinability": {
+      "type": "string",
+      "enum": ["DETERMINISTIC", "REQUIRES_EVENT_FACT", "UNRESOLVED_IN_SOURCE", "PROFESSIONAL_REVIEW"],
+      "description": "DETERMINISTIC: computable from evaluation context alone. REQUIRES_EVENT_FACT: computable once the anchor fact is supplied. UNRESOLVED_IN_SOURCE: the research layer does not state it — engine returns null + caveat. PROFESSIONAL_REVIEW: engine returns null and routes to review unless a resolution_case matches."
+    },
+    "resolution_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["when", "due_date", "confidence", "prov", "src"],
+        "properties": {
+          "when": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+          "due_date": { "type": "string", "format": "date" },
+          "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+          "prov": { "type": "string" },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "unresolved_when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["when", "reason", "src"],
+        "properties": {
+          "when": { "$ref": "condition_tree_schema.json#/definitions/conditionNode" },
+          "reason": { "type": "string" },
+          "src": { "$ref": "provenance_schema.json#/definitions/src" }
+        }
+      }
+    },
+    "observed_date_rule": {
+      "type": ["string", "null"],
+      "enum": [null, "next_working_day", "previous_working_day", "no_adjustment"],
+      "description": "OPEN. No Batch 1 source states weekend/holiday handling; left null (not defaulted)."
+    },
+    "period_overrides": {
+      "type": "array",
+      "items": { "type": "object", "required": ["period", "due_date", "prov"], "properties": { "period": { "type": "string" }, "due_date": { "type": "string" }, "prov": { "type": "string" } } }
+    },
+    "prov": { "type": "array", "items": { "type": "string" }, "description": "numeric_provenance ids covering every figure in offset/stated_result." },
+    "src": { "$ref": "provenance_schema.json#/definitions/src" },
+    "note": { "type": "string" }
+  }
+}

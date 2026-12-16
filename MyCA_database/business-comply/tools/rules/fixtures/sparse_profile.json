@@ -1,0 +1,13 @@
+{
+  "name": "Sparse profile — entity type only (missing-information behaviour)",
+  "context": {
+    "as_of": "2026-09-23",
+    "fy_end": "2026-03-31"
+  },
+  "profile": {
+    "customer_id": "CUST-004",
+    "entity": {
+      "entity_type": "private_company"
+    }
+  }
+}

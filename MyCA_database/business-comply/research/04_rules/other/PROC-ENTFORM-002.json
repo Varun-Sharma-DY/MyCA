@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-002",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-002",
+    "procedure_name": "Partnership Firm Registration (Registrar of Firms)",
+    "domain": "other",
+    "compliance_category": "Business registration / entity formation",
+    "authority": "State Registrar of Firms (state government)",
+    "applicable_entity_types": ["partnership_firm"],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Partnership-Firm-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/partnership_firm_registration.md",
+      "sources_file": "research/01_raw_sources/other/partnership_firm_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Indian Partnership Act, 1932", "section": "58–59 (application, registration)", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "Indian Partnership Act, 1932", "section": "60–63 (recording changes)", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "Indian Partnership Act, 1932", "section": "69 (effect of non-registration), 70 (false particulars)", "rule": null, "notification": null, "successor_provision": null }
+    ],
+    "verification_status": "PARTIALLY VERIFIED (Tier 4; Act not opened)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "State-wise forms, fees and online portals.",
+      "Partner-count limit.",
+      "Time limits for change notices.",
+      "s.69 monetary carve-out (₹100)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": ["STATE_VARIANT_DATA_ABSENT"],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-ENTFORM-002-01", "RULE-ENTFORM-002-02"],
+    "emitted_obligation_ids": ["OBL-ENTFORM-002-REGISTER", "OBL-ENTFORM-002-CHANGES"],
+    "mvp_scope": false,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: Applicability; Legal Basis; Frequency; Deadline; Prerequisites; Required Documents; Payment; Exceptions; Amendments / Corrections; Penalties / Consequences; Professional Escalation; Verification Status; MyCA Extensions",
+      "extracted: What it is; Legal basis; Who is covered; Application (s.58); Timing; Consequences of non-registration (s.69); Changes after registration; Penalty; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: source-access notes"
+    ],
+    "confidence_mapping": "Research label 'PARTIALLY VERIFIED (Tier 4; Act not opened)'. SOURCES.md: the Indian Partnership Act 'Tier 1 — NOT opened'; one Tier 4 source (LawBhoomi) opened -> SECONDARY_SUPPORTED. State-specific mechanics are expressly REQUIRES VERIFICATION, so the change-notice obligation (whose fees and time limits are unsourced) is REQUIRES_VERIFICATION.",
+    "notes": [
+      "Registration is optional: the rule emits a recommended action for an unregistered firm, as the RULE-EXTRACTION CANDIDATES block directs ('recommendation flag, not obligation'); the caveat says so explicitly.",
+      "Form, fee, stamp duty and registrar office are state-specific and unverified — none is encoded."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ENTITY-TYPE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-FIRM-REGISTERED", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-FIRM-PARTICULARS-CHANGED", "mandatory": false, "used_for": "applicability" }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-002-01",
+      "procedure_id": "PROC-ENTFORM-002",
+      "rule_version": "1.0.0",
+      "title": "An unregistered partnership firm is recommended to register with the Registrar of Firms (optional)",
+      "jurisdiction": { "level": "state", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 30,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "partnership_firm" },
+        { "fact": "FACT-FIRM-REGISTERED", "op": "boolean", "value": false }
+      ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-FIRM-REGISTERED"],
+      "outputs": { "obligation_ids": ["OBL-ENTFORM-002-REGISTER"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Optional-registration position and s.69 effects from one opened Tier 4 source; Act not opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "RULE-EXTRACTION CANDIDATES" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ENTFORM-002-01", "CAV-ENTFORM-002-02"]
+    },
+    {
+      "rule_id": "RULE-ENTFORM-002-02",
+      "procedure_id": "PROC-ENTFORM-002",
+      "rule_version": "1.0.0",
+      "title": "A registered firm must notify the Registrar of changes in its particulars (ss.60–63)",
+      "jurisdiction": { "level": "state", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-ENTITY-TYPE", "op": "equals", "value": "partnership_firm" },
+        { "fact": "FACT-FIRM-REGISTERED", "op": "boolean", "value": true },
+        { "fact": "FACT-FIRM-PARTICULARS-CHANGED", "op": "boolean", "value": true }
+      ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-FIRM-REGISTERED", "FACT-FIRM-PARTICULARS-CHANGED"],
+      "outputs": { "obligation_ids": ["OBL-ENTFORM-002-CHANGES"] },
+      "exceptions": [],
+      "dependencies": ["RULE-ENTFORM-002-01"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "The notification duty is stated (ss.60–63), but fees and time limits are 'not sourced → REQUIRES VERIFICATION'.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Changes after registration" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ENTFORM-002-03"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-002-REGISTER",
+      "procedure_id": "PROC-ENTFORM-002",
+      "title": "Register the partnership firm (optional, recommended)",
+      "action": "File the s.58 statement (firm name, places of business, partners' names/addresses and joining dates, duration), signed and verified by all partners, with the Registrar of Firms of a state where any place of business is situated, with the certified partnership deed and the state fee.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": "All partners (or authorised agents) sign and verify" },
+      "applicable_entity_types": ["partnership_firm"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": "None statutory — at formation or any later time", "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Timing" }, "note": "The source states there is no statutory deadline." },
+      "required_forms": [ { "form_id": "S58-STATEMENT", "form_name": "s.58 statement (state-prescribed application)", "note": "Commonly called 'Form 1' — unverified per state." } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Partnership deed executed on stamp paper (stamp duty per state law).", "src": { "file": "research/02_procedures/other/Partnership-Firm-Registration.md", "section": "Prerequisites" } },
+        { "description": "Firm name must not suggest government patronage.", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Application (s.58)" } }
+      ],
+      "required_evidence": ["EVID-PARTNERSHIP-DEED", "EVID-ID-ADDRESS-PROOF"],
+      "payment_requirement": { "required": true, "description": "State fee and stamp duty on the deed (REQUIRES VERIFICATION per state).", "calculation_id": null },
+      "penalties": [
+        { "penalty_id": "PEN-ENTFORM-002-01", "type": "fine", "description": "s.70: false particulars in the statement — imprisonment up to 3 months and/or fine.", "applies_to": "business", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": [], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Penalty" } }
+      ],
+      "consequences": [
+        { "type": "business_restriction", "description": "If unregistered (s.69): partners cannot sue each other or the firm to enforce contract-based rights, the firm cannot sue third parties on contract claims, and contractual set-off is restricted. Third parties may still sue the firm; the firm can still be taxed, obtain PAN/GST and do business.", "obligation_ids": [], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": ["CAV-ENTFORM-002-02"], "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Consequences of non-registration (s.69)" } }
+      ],
+      "evidence_produced": ["EVID-FIRM-REGISTRATION-CERT"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Application contents from s.58 as reported by an opened Tier 4 source; state mechanics unverified.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Application (s.58)" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ENTFORM-002-01", "CAV-ENTFORM-002-04"]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-002-CHANGES",
+      "procedure_id": "PROC-ENTFORM-002",
+      "title": "Notify the Registrar of Firms of changes",
+      "action": "Notify the Registrar of a change of firm name or principal place (s.60), branches (s.61), a partner's name or address (s.62), or the firm's constitution — retirement, death or dissolution (s.63).",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["partnership_firm"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null, "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Changes after registration" }, "note": "Time limits are not sourced (REQUIRES VERIFICATION); none is assumed." },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": { "required": true, "description": "Fees not sourced (REQUIRES VERIFICATION).", "calculation_id": null },
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Duty stated; fees and time limits not sourced.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Changes after registration" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ENTFORM-002-03"]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-PARTNERSHIP-DEED", "obligation_ids": ["OBL-ENTFORM-002-REGISTER"], "why_required": "A certified copy typically accompanies the s.58 statement.", "when_required": "At registration.", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Application (s.58)" } },
+    { "evidence_type_id": "EVID-ID-ADDRESS-PROOF", "obligation_ids": ["OBL-ENTFORM-002-REGISTER"], "why_required": "Address proof and partner IDs.", "when_required": "At registration.", "src": { "file": "research/02_procedures/other/Partnership-Firm-Registration.md", "section": "Required Documents" } }
+  ],
+  "numeric_provenance": [],
+  "caveats": [
+    { "caveat_id": "CAV-ENTFORM-002-01", "type": "EXTRACTION_NOTE", "text": "Registration is optional — a partnership exists without it. It is recommended because an unregistered firm cannot enforce contract claims in court (s.69).", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "What it is" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ENTFORM-002-02", "type": "OPEN_QUESTION", "text": "A dispute over the s.69 bar is a professional (legal) matter, and the s.69 monetary carve-out (₹100) is unconfirmed.", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Open questions (REQUIRES VERIFICATION)" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ENTFORM-002-03", "type": "REQUIRES_VERIFICATION", "text": "Fees and time limits for notifying changes to the Registrar are not sourced.", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Changes after registration" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ENTFORM-002-04", "type": "REQUIRES_VERIFICATION", "text": "Form, fee, stamp duty, registrar office and online availability vary by state; no state-specific source was opened. Deed drafting and stamp duty are professional matters.", "src": { "file": "research/02_procedures/other/Partnership-Firm-Registration.md", "section": "Applicability" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "State-wise form, fee, stamp duty and registrar office", "reason": "State-specific and REQUIRES VERIFICATION; no state source opened.", "src": { "file": "research/02_procedures/other/Partnership-Firm-Registration.md", "section": "Applicability" } },
+    { "item": "Partner-count limit", "reason": "Sits in Companies Act s.464/Rules — not researched.", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "Who is covered" } },
+    { "item": "s.69 risk flag for firms planning to enforce contract claims", "reason": "Captured as a consequence and caveat of the registration obligation rather than a separate rule; no fact models litigation intent.", "src": { "file": "research/02_extracted_knowledge/other/partnership_firm_registration.md", "section": "RULE-EXTRACTION CANDIDATES" } }
+  ]
+}

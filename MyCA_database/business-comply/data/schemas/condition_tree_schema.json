@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/condition_tree_schema.json",
+  "title": "Condition Tree (v1.1)",
+  "description": "Shared by rules (conditions, exceptions), obligations (trigger, instance_scope.where, form_selection.when), predicates, deadlines (unresolved_when, resolution_cases) and evidence (required_when). A closed operator set, deliberately — see docs/architecture/KNOWLEDGE_ENGINE_ARCHITECTURE.md §2.2. v1.1 changes (Batch 1): leaves reference registry fact_ids instead of raw profile paths; added `ref` (named predicate), `count` (aggregate over a person collection), `is_set`, `date_on_or_after`, `date_on_or_before`; leaves may carry `prov` (numeric-provenance id) and `note`; a leaf value may be a reference to another fact ({\"fact\": \"CTX-FY-END\"}).",
+  "x-evaluation-semantics": {
+    "logic": "Three-valued (Kleene). Any leaf whose fact is absent from the profile evaluates to UNKNOWN, never FALSE. AND: any FALSE -> FALSE; all TRUE -> TRUE; otherwise UNKNOWN. OR: any TRUE -> TRUE; all FALSE -> FALSE; otherwise UNKNOWN. NOT: swaps TRUE/FALSE; UNKNOWN stays UNKNOWN.",
+    "why": "A missing fact must surface as missing_information, not silently resolve a rule to not-applicable. This is how an unknown parent-listing status yields 'form pending' for AOC-4 instead of a guessed form.",
+    "person_scope": "Facts with scope 'person' resolve against the current element when evaluated inside an obligation's instance_scope or a count.where; outside those contexts they are UNKNOWN."
+  },
+  "definitions": {
+    "conditionNode": {
+      "oneOf": [
+        { "$ref": "#/definitions/leaf" },
+        { "$ref": "#/definitions/branch" },
+        { "$ref": "#/definitions/predicateRef" },
+        { "$ref": "#/definitions/countLeaf" }
+      ]
+    },
+    "operator": {
+      "type": "string",
+      "enum": [
+        "equals", "not_equals",
+        "greater_than", "greater_than_or_equal",
+        "less_than", "less_than_or_equal",
+        "between", "in", "not_in", "boolean", "is_set",
+        "date_equals", "date_before", "date_after",
+        "date_on_or_before", "date_on_or_after", "date_between"
+      ]
+    },
+    "leaf": {
+      "type": "object",
+      "required": ["fact", "op", "value"],
+      "properties": {
+        "fact": { "type": "string", "description": "A fact_id from research/04_rules/_shared/fact_registry.json." },
+        "op": { "$ref": "#/definitions/operator" },
+        "value": { "description": "Scalar; [min,max] for between/date_between; array for in/not_in; true/false for boolean/is_set; or {\"fact\": \"<fact_id>\"} to compare against another fact." },
+        "prov": { "type": "string", "description": "numeric_provenance id. REQUIRED by the validator whenever value is a number or an ISO date literal." },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "object",
+      "required": ["op", "children"],
+      "properties": {
+        "op": { "type": "string", "enum": ["AND", "OR", "NOT"] },
+        "children": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/conditionNode" } },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "predicateRef": {
+      "type": "object",
+      "required": ["ref"],
+      "properties": {
+        "ref": { "type": "string", "pattern": "^PRED-", "description": "A named, reusable condition defined once (shared: _shared/predicates.json; local: a record's predicates[])." },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "countLeaf": {
+      "type": "object",
+      "required": ["count", "op", "value"],
+      "properties": {
+        "count": {
+          "type": "object",
+          "required": ["collection_fact", "where"],
+          "properties": {
+            "collection_fact": { "type": "string" },
+            "where": { "$ref": "#/definitions/conditionNode" }
+          }
+        },
+        "op": { "type": "string", "enum": ["equals", "greater_than", "greater_than_or_equal", "less_than", "less_than_or_equal"] },
+        "value": { "type": "integer" },
+        "prov": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/definitions/conditionNode"
+}

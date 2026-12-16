@@ -1,0 +1,55 @@
+{
+  "name": "Newly incorporated OPC (AGM-anchored deadlines cannot resolve)",
+  "context": {
+    "as_of": "2026-09-23",
+    "fy_end": "2026-03-31"
+  },
+  "profile": {
+    "customer_id": "CUST-003",
+    "entity": {
+      "entity_type": "opc",
+      "registered_name": "Solo Ventures (OPC) Private Limited",
+      "incorporation_or_commencement_date": "2026-08-01",
+      "first_financial_year_end": "2027-03-31",
+      "has_share_capital": true,
+      "is_listed_in_india": false,
+      "is_special_act_company": false,
+      "group_structure": {
+        "is_holding_company": false,
+        "is_subsidiary": false,
+        "is_subsidiary_of_listed_company": false
+      },
+      "ownership_structure": [
+        {
+          "role": "director",
+          "name": "E. Nair",
+          "din_or_dpin": "05551234",
+          "din_allotment_date": "2026-07-10",
+          "din_status": "active",
+          "kyc_ever_filed": false,
+          "dsc_valid": true
+        }
+      ]
+    },
+    "jurisdiction": {
+      "registered_office_state": "Kerala"
+    },
+    "business": {
+      "turnover": {
+        "amount_inr": 0,
+        "financial_year": "2026-27",
+        "source_type": "USER_INPUT"
+      },
+      "regulated_financial_sector": "none"
+    },
+    "financial": {
+      "paid_up_capital_inr": 100000,
+      "accounting_framework": "accounting_standards"
+    },
+    "compliance_state": {
+      "company_status": "active",
+      "events": {},
+      "filings": {}
+    }
+  }
+}

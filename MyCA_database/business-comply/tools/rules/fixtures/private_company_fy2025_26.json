@@ -1,0 +1,86 @@
+{
+  "name": "Maharashtra private limited company, FY 2025-26",
+  "context": {
+    "as_of": "2026-09-23",
+    "fy_end": "2026-03-31"
+  },
+  "profile": {
+    "customer_id": "CUST-001",
+    "entity": {
+      "entity_type": "private_company",
+      "registered_name": "Example Traders Private Limited",
+      "incorporation_or_commencement_date": "2024-06-10",
+      "first_financial_year_end": "2025-03-31",
+      "has_share_capital": true,
+      "is_listed_in_india": false,
+      "is_special_act_company": false,
+      "has_foreign_subscriber_or_director": false,
+      "group_structure": {
+        "is_holding_company": false,
+        "is_subsidiary": false,
+        "is_subsidiary_of_listed_company": false
+      },
+      "current_auditor": {
+        "appointment_date": "2024-07-05",
+        "appointment_type": "first_auditor_board",
+        "auditor_type": "firm",
+        "consecutive_years": 2
+      },
+      "ownership_structure": [
+        {
+          "role": "director",
+          "name": "A. Sharma",
+          "din_or_dpin": "01234567",
+          "din_allotment_date": "2024-05-20",
+          "din_status": "active",
+          "kyc_ever_filed": true,
+          "last_kyc_financial_year": "2024-25",
+          "dsc_valid": true
+        },
+        {
+          "role": "director",
+          "name": "B. Rao",
+          "din_or_dpin": "07654321",
+          "din_allotment_date": "2025-12-01",
+          "din_status": "active",
+          "kyc_ever_filed": false,
+          "dsc_valid": true
+        }
+      ]
+    },
+    "jurisdiction": {
+      "registered_office_state": "Maharashtra",
+      "states_of_operation": [
+        "Maharashtra"
+      ]
+    },
+    "business": {
+      "turnover": {
+        "amount_inr": 30000000,
+        "financial_year": "2025-26",
+        "source_type": "USER_INPUT"
+      },
+      "regulated_financial_sector": "none"
+    },
+    "financial": {
+      "paid_up_capital_inr": 5000000,
+      "accounting_framework": "accounting_standards",
+      "public_borrowings_inr": 0
+    },
+    "compliance_state": {
+      "company_status": "active",
+      "events": {
+        "agm_date": "2026-09-15",
+        "business_commenced_date": "2024-08-01"
+      },
+      "determinations": {
+        "csr_section_135_applicable": false
+      },
+      "filings": {
+        "OBL-MCA-019-INC20A": {
+          "filed_on": "2024-09-01"
+        }
+      }
+    }
+  }
+}

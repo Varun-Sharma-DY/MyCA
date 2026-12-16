@@ -1,0 +1,814 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-003",
+  "procedure": {
+    "procedure_id": "PROC-GST-003",
+    "procedure_name": "GST Registration Cancellation and Revocation",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / State GST departments; GST portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GST-Registration-Cancellation.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+      "sources_file": "research/01_raw_sources/gst/gst_registration_cancellation/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "29, 30",
+        "rule": "Rules 20, 21, 21A, 22, 23, 44, CGST Rules, 2017",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Cancellation on death of a sole proprietor.",
+      "Operations during suspension.",
+      "DSC/EVC for cancellation filings."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-003-01",
+      "RULE-GST-003-02",
+      "RULE-GST-003-03",
+      "RULE-GST-003-04",
+      "RULE-GST-003-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-003-REG-16",
+      "OBL-GST-003-REG-18",
+      "OBL-GST-003-REG-21",
+      "OBL-GST-003-SUSPENSION",
+      "OBL-GST-003-NONFILING-EXPOSURE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-08-28"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T2-GST",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: gst_registration_cancellation.md (all sections incl. Rule 21 grounds, Suspension, show-cause steps, Voluntary steps, Effective Date, ITC Reversal, Revocation, Consequences, Open Questions)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED. Working-day deadlines (7 working days) are not computed (no working-day calendar) — stated only. ITC reversal is paid through GSTR-10 (PROC-GST-017).",
+    "notes": [
+      "Final return GSTR-10 is PROC-GST-017."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-CATEGORY",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-VOLUNTARY-CANCELLATION-INTENDED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-CANCELLATION-SCN-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-GST-CANCELLATION-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-CANCELLATION-ORDER-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-GST-REVOCATION-INTENDED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-NONFILING-MONTHS",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-003-01",
+      "procedure_id": "PROC-GST-003",
+      "rule_version": "1.0.0",
+      "title": "An active GST registrant cancelling voluntarily files REG-16",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-GST-REG-HELD",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-GST-REG-STATUS",
+                "op": "equals",
+                "value": "active"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-GST-VOLUNTARY-CANCELLATION-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-VOLUNTARY-CANCELLATION-INTENDED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-003-REG-16"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-GST-017"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.29(1); Rule 20.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Voluntary Cancellation — Step-by-Step"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-GST-003-02",
+      "procedure_id": "PROC-GST-003",
+      "rule_version": "1.0.0",
+      "title": "A registrant served a cancellation show-cause notice replies in REG-18",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-CANCELLATION-SCN-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-CANCELLATION-SCN-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-003-REG-18"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.29(2); Rule 22.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Officer-Initiated Cancellation — Step-by-Step (Show Cause Process)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-GST-003-03",
+      "procedure_id": "PROC-GST-003",
+      "rule_version": "1.0.0",
+      "title": "A suo motu cancelled registrant may seek revocation within 90 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REG-STATUS",
+            "op": "equals",
+            "value": "cancelled"
+          },
+          {
+            "fact": "FACT-GST-CANCELLATION-TYPE",
+            "op": "equals",
+            "value": "suo_motu"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-CANCELLATION-TYPE",
+        "FACT-GST-CANCELLATION-ORDER-DATE",
+        "FACT-GST-REVOCATION-INTENDED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-003-REG-21"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-GST-017"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.30; Rule 23 (not available for voluntary cancellation).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Process"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-GST-003-04",
+      "procedure_id": "PROC-GST-003",
+      "rule_version": "1.0.0",
+      "title": "A suspended registration: file pending returns",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-REG-HELD",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REG-STATUS",
+            "op": "equals",
+            "value": "suspended"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-003-SUSPENSION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 21A.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Suspension — the Intermediate State (Rule 21A)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-GST-003-05",
+      "procedure_id": "PROC-GST-003",
+      "rule_version": "1.0.0",
+      "title": "A regular taxpayer with 6 continuous months of non-filing faces suo motu cancellation",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-GST-REG-HELD",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-GST-REG-STATUS",
+                "op": "equals",
+                "value": "active"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-GST-REG-CATEGORY",
+            "op": "equals",
+            "value": "regular"
+          },
+          {
+            "fact": "FACT-GST-NONFILING-MONTHS",
+            "op": "greater_than_or_equal",
+            "value": 6,
+            "prov": "NP-GST-003-03"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-REG-CATEGORY",
+        "FACT-GST-NONFILING-MONTHS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-003-NONFILING-EXPOSURE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 21.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Grounds for Officer-Initiated Cancellation (Rule 21)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-003-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-003-REG-16",
+      "procedure_id": "PROC-GST-003",
+      "title": "Apply for voluntary cancellation of GST registration (REG-16)",
+      "action": "File Form GST REG-16 with reasons and details (e.g. closure, below threshold, constitution change). The officer issues the REG-19 order within 30 days; the registration may be suspended meanwhile. Then file GSTR-10 (PROC-GST-017).",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "On the taxpayer's decision — no time limit stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+          "section": "Voluntary Cancellation — Step-by-Step"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-REG-16",
+          "form_name": "Application for cancellation of registration"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-CANCELLATION-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Form sequence well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Voluntary Cancellation — Step-by-Step"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-003-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-003-REG-18",
+      "procedure_id": "PROC-GST-003",
+      "title": "Reply to the cancellation show-cause notice (REG-18) within 7 working days",
+      "action": "Reply in Form GST REG-18 within 7 working days of service of REG-17; the officer either drops proceedings (REG-20) or cancels (REG-19) within 30 days of the reply. Professional help is advised.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-GST-CANCELLATION-SCN-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-GST-CANCELLATION-SCN-DATE",
+        "offset": null,
+        "stated_result": "Within 7 working days of service of the notice",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+          "section": "Officer-Initiated Cancellation — Step-by-Step (Show Cause Process)"
+        },
+        "note": "Working-day computation is not modelled."
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-REG-18",
+          "form_name": "Reply to show-cause notice"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-CANCELLATION-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 22 as corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Officer-Initiated Cancellation — Step-by-Step (Show Cause Process)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-GST-003-REG-21",
+      "procedure_id": "PROC-GST-003",
+      "title": "Apply for revocation of a suo motu cancellation (REG-21) within 90 days of the order",
+      "action": "File all pending returns and pay interest/penalty/late fees first (portal precondition), then file Form GST REG-21 within 90 days of service of the cancellation order (extendable by up to 180 days more with recorded reasons). Revocation order REG-22 (deemed approved if none within 30 days); if not satisfied, REG-23 notice to be answered in REG-24 within 7 working days.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-GST-CANCELLATION-TYPE",
+            "op": "equals",
+            "value": "suo_motu"
+          },
+          {
+            "fact": "FACT-GST-CANCELLATION-ORDER-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-GST-REVOCATION-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-GST-CANCELLATION-ORDER-DATE",
+        "offset": {
+          "days": 90
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-003-01",
+          "NP-GST-003-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+          "section": "Process"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GST-REG-21",
+          "form_name": "Application for revocation of cancellation"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-CANCELLATION-FILE"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 23 as corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Process"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-003-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-GST-003-SUSPENSION",
+      "procedure_id": "PROC-GST-003",
+      "title": "Registration suspended — file all pending returns; no refunds or ITC-passing invoices meanwhile",
+      "action": "During suspension no s.54 refund is granted and invoices passing ITC generally cannot be issued. Where suspension arose from non-filing, it is deemed revoked once all pending returns are filed.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Until the suspension is revoked or proceedings conclude",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+          "section": "Suspension — the Intermediate State (Rule 21A)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "business_restriction",
+          "description": "No s.54 refund and no ITC pass-through invoicing while suspended.",
+          "obligation_ids": [
+            "OBL-GST-023-RFD01"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+            "section": "Suspension — the Intermediate State (Rule 21A)"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 21A as corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Suspension — the Intermediate State (Rule 21A)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-GST-003-NONFILING-EXPOSURE",
+      "procedure_id": "PROC-GST-003",
+      "title": "Six continuous months of return non-filing — suo motu cancellation exposure",
+      "action": "File all pending returns: non-filing for a continuous period of 6 months (regular taxpayers) is a Rule 21 ground for officer-initiated cancellation.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-003-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+          "section": "Grounds for Officer-Initiated Cancellation (Rule 21)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 21 grounds.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Grounds for Officer-Initiated Cancellation (Rule 21)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-003-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-003-01",
+      "value": 90,
+      "unit": "days",
+      "literal": "90 days",
+      "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+      "section": "Process",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-003-02",
+      "value": 180,
+      "unit": "days",
+      "literal": "180 days",
+      "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+      "section": "Process",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-003-03",
+      "value": 6,
+      "unit": "months",
+      "literal": "continuous period of 6 months",
+      "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+      "section": "Grounds for Officer-Initiated Cancellation (Rule 21)",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-003-01",
+      "type": "OPEN_QUESTION",
+      "text": "Other Rule 21 grounds: no business at the declared place; invoices without supply; anti-profiteering violations; composition non-filing for 3 consecutive periods; fraud/misstatement; not commencing business within 6 months of voluntary registration; non-deposit of collected tax.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Grounds for Officer-Initiated Cancellation (Rule 21)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-GST-003-02",
+      "type": "OPEN_QUESTION",
+      "text": "Revocation does not erase pre-cancellation liabilities (s.29(3)) or the GSTR-10 obligation. On cancellation, ITC on stock and capital goods is reversed (s.29(5)/Rule 44) and paid via GSTR-10.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "ITC Reversal on Cancellation (Section 29(5) / Rule 44)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Cancellation on death of a sole proprietor",
+      "reason": "Referenced but not detailed.",
+      "src": {
+        "file": "research/02_extracted_knowledge/gst/gst_registration_cancellation.md",
+        "section": "Special Cases"
+      }
+    }
+  ]
+}

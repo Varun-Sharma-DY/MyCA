@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-GST-008",
+  "procedure": {
+    "procedure_id": "PROC-GST-008",
+    "procedure_name": "GSTR-9C — Reconciliation Statement",
+    "domain": "gst",
+    "compliance_category": "GST",
+    "authority": "CBIC / State GST departments; GSTN portal",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/gst/GSTR-9C.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/gst/gstr_9c.md",
+      "sources_file": "research/01_raw_sources/gst/gstr_9c/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "CGST Act, 2017",
+        "section": "44, 47(2)",
+        "rule": "Rule 80(3), CGST Rules, 2017",
+        "notification": "Notification 29/2021–Central Tax (self-certification from 1 Aug 2021); Notification 30/2021–Central Tax",
+        "successor_provision": "Section 35(5) CA/CMA certification omitted by the Finance Act, 2021"
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Single-sourced post-filing document-correction mechanism.",
+      "Current table numbering.",
+      "Pre-2021 history of the ₹5 crore threshold.",
+      "GSTR-9 >₹20 crore late-fee cap (conflict logged)."
+    ],
+    "conflict_refs": [
+      "gstr_9_late_fee_cap_above_20cr"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-GST-008-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-GST-008-GSTR9C"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Current-law framing, Certification, Reconciliation Flow, Data Source Mapping, MyCA Applicability Connection, Expansion 2026-09-20",
+      "extracted: gstr_9c.md (legal basis, certification history, late fee)",
+      "conflict: gstr_9_late_fee_cap_above_20cr.md (UNRESOLVED)",
+      "SOURCES.md: access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' (no primary-text fetch) -> SECONDARY_SUPPORTED. The joint late fee rests on the GSTR-9 tiers, whose >₹20 crore cap is in UNRESOLVED conflict -> penalty REQUIRES_VERIFICATION.",
+    "notes": [
+      "Current law only: self-certification (CA/CMA certification is HISTORICAL up to FY 2019-20 and is not encoded as a requirement).",
+      "GSTR-9 itself (PROC-GST-006) is not yet converted; GSTR-9C lists it as a prerequisite.",
+      "Turnover is read from FACT-TURNOVER; per-GSTIN vs PAN-level aggregation is a profile gap (caveat)."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-GST-REG-HELD",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-STATUS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GST-REG-CATEGORY",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TURNOVER",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": true,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-GST-008-01",
+      "procedure_id": "PROC-GST-008",
+      "rule_version": "1.0.0",
+      "title": "An active GST registrant (not ISD/TDS/TCS/casual/non-resident) with aggregate turnover above ₹5 crore files GSTR-9C",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "AND",
+            "children": [
+              {
+                "fact": "FACT-GST-REG-HELD",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-GST-REG-STATUS",
+                "op": "equals",
+                "value": "active"
+              }
+            ]
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "fact": "FACT-GST-REG-CATEGORY",
+                "op": "in",
+                "value": [
+                  "input_service_distributor",
+                  "tds_deductor",
+                  "tcs_collector",
+                  "casual_taxable_person",
+                  "non_resident_taxable_person"
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-TURNOVER",
+            "op": "greater_than",
+            "value": 50000000,
+            "prov": "NP-GST-008-01"
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-GST-REG-HELD",
+        "FACT-GST-REG-STATUS",
+        "FACT-GST-REG-CATEGORY",
+        "FACT-TURNOVER"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-GST-008-GSTR9C"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-GST-006"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 80(3); exclusions as listed.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-008-02"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-GST-008-GSTR9C",
+      "procedure_id": "PROC-GST-008",
+      "title": "File GSTR-9C (reconciliation statement, self-certified)",
+      "action": "After filing GSTR-9, reconcile audited turnover, tax liability (rate-wise) and ITC against GSTR-9, give mandatory reasons for every material difference, pay any additional liability via DRC-03 with interest, upload the audited financial statements and self-certify. Submit with DSC (companies/LLPs) or EVC.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FINANCIAL_YEAR_END",
+        "anchor": "CTX-FY-END",
+        "offset": {
+          "months": 9
+        },
+        "stated_result": "31 December following the financial year end",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-GST-008-02"
+        ],
+        "src": {
+          "file": "research/02_procedures/gst/GSTR-9C.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "GSTR-9C",
+          "form_name": "Reconciliation statement"
+        },
+        {
+          "form_id": "DRC-03",
+          "form_name": "Voluntary payment (additional liability)",
+          "note": "Only where the reconciliation finds additional liability."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "GSTR-9 filed for the same FY (PROC-GST-006); audited financial statements available.",
+          "src": {
+            "file": "research/02_procedures/gst/GSTR-9C.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-AUDITED-FINANCIAL-STATEMENTS"
+      ],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-GST-008-GSTR9C-1",
+          "applies_to": "business",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [
+            "NP-GST-008-03"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "gstr_9_late_fee_cap_above_20cr"
+          ],
+          "caveat_ids": [
+            "CAV-GST-008-01"
+          ],
+          "type": "late_fee",
+          "description": "Joint s.47(2) late fee with GSTR-9 (₹50/₹100/₹200 per day by turnover tier).",
+          "src": {
+            "file": "research/02_procedures/gst/GSTR-9C.md",
+            "section": "Penalties / Consequences"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-GST-ANNUAL-RETURN-ARN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Threshold, exclusions, self-certification and 31 December due date well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Applicability"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-GST-008-02",
+        "CAV-GST-008-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-GST-008-01",
+      "value": 50000000,
+      "unit": "INR",
+      "literal": "aggregate turnover exceeding ₹5 crore",
+      "file": "research/02_procedures/gst/GSTR-9C.md",
+      "section": "Applicability",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-GST-008-02",
+      "value": 9,
+      "unit": "months",
+      "literal": "31 December following the financial year end",
+      "file": "research/02_procedures/gst/GSTR-9C.md",
+      "section": "Deadline",
+      "compare": "literal_only",
+      "note": "31 March FY end + 9 months = 31 December."
+    },
+    {
+      "prov_id": "NP-GST-008-03",
+      "value": 50,
+      "unit": "per_day_INR",
+      "literal": "₹50/₹100/₹200 per day by turnover tier",
+      "file": "research/02_procedures/gst/GSTR-9C.md",
+      "section": "Penalties / Consequences",
+      "compare": "literal_only",
+      "note": "Tiered per-day fee shared with GSTR-9; tier boundaries are in PROC-GST-006."
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-GST-008-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "The s.47(2) late fee (₹50/₹100/₹200 per day by turnover tier) runs jointly from the later of the GSTR-9 filing date or the due date until BOTH GSTR-9 and GSTR-9C are filed. The >₹20 crore tier cap is in unresolved conflict (0.5% vs 0.25%).",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Penalties / Consequences"
+      },
+      "conflict_ref": "gstr_9_late_fee_cap_above_20cr"
+    },
+    {
+      "caveat_id": "CAV-GST-008-02",
+      "type": "OPEN_QUESTION",
+      "text": "The threshold is aggregate turnover for the FY; per-GSTIN vs PAN-level aggregation for multiple GSTINs is a profile gap. The due date is commonly extended — check for a CBIC notification for the year.",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Expansion 2026-09-20"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-GST-008-03",
+      "type": "OPEN_QUESTION",
+      "text": "GSTR-9C cannot be revised online once filed. Post-filing document errors are handled by written intimation to the proper officer (single-sourced, REQUIRES VERIFICATION); liability errors via DRC-03.",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Amendments / Corrections"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "CA/CMA certification (s.35(5))",
+      "reason": "HISTORICAL — omitted by the Finance Act 2021; self-certification applies from FY 2020-21. Voluntary CA/CMA engagement is optional.",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Verification / Certification"
+      }
+    },
+    {
+      "item": "Late-fee tier boundaries and >₹20 crore cap",
+      "reason": "Owned by GSTR-9 (PROC-GST-006, not yet converted) and in unresolved conflict.",
+      "src": {
+        "file": "research/02_procedures/gst/GSTR-9C.md",
+        "section": "Penalties / Consequences"
+      }
+    }
+  ]
+}

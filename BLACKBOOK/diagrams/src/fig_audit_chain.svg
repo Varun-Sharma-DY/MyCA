@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#374151"/></marker></defs><rect width="900" height="400" fill="#FFFFFF"/><rect x="8.0" y="120.0" width="100.0" height="60.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="58.0" y="146.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">genesis</text>
+<text x="58.0" y="162.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">64 × '0'</text>
+<rect x="140.0" y="40.0" width="230.0" height="190.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.6"/>
+<rect x="140" y="40" width="230" height="26" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.6"/>
+<text x="255.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#2E6B3A">Audit entry  (sequence 1)</text>
+<text x="255.0" y="93.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">id, timestamp, actor, action,</text>
+<text x="255.0" y="108.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">entity, summary,</text>
+<text x="255.0" y="123.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">previous and new value,</text>
+<text x="255.0" y="138.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">source, context</text>
+<rect x="148.0" y="150.0" width="214.0" height="30.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="255.0" y="169.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">prevHash = genesis</text>
+<rect x="148.0" y="188.0" width="214.0" height="34.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="255.0" y="201.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">hash = SHA-256(all fields</text>
+<text x="255.0" y="216.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">above, including prevHash)</text>
+<rect x="400.0" y="40.0" width="230.0" height="190.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.6"/>
+<rect x="400" y="40" width="230" height="26" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.6"/>
+<text x="515.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#2E6B3A">Audit entry  (sequence 2)</text>
+<text x="515.0" y="93.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">id, timestamp, actor, action,</text>
+<text x="515.0" y="108.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">entity, summary,</text>
+<text x="515.0" y="123.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">previous and new value,</text>
+<text x="515.0" y="138.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">source, context</text>
+<rect x="408.0" y="150.0" width="214.0" height="30.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="515.0" y="169.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">prevHash = hash of entry 1</text>
+<rect x="408.0" y="188.0" width="214.0" height="34.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="515.0" y="201.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">hash = SHA-256(all fields</text>
+<text x="515.0" y="216.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">above, including prevHash)</text>
+<rect x="660.0" y="40.0" width="230.0" height="190.0" rx="6" fill="#FFFFFF" stroke="#374151" stroke-width="1.6"/>
+<rect x="660" y="40" width="230" height="26" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.6"/>
+<text x="775.0" y="58.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#2E6B3A">Audit entry  (sequence 3)</text>
+<text x="775.0" y="93.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">id, timestamp, actor, action,</text>
+<text x="775.0" y="108.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">entity, summary,</text>
+<text x="775.0" y="123.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">previous and new value,</text>
+<text x="775.0" y="138.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">source, context</text>
+<rect x="668.0" y="150.0" width="214.0" height="30.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="775.0" y="169.2" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">prevHash = hash of entry 2</text>
+<rect x="668.0" y="188.0" width="214.0" height="34.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="775.0" y="201.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">hash = SHA-256(all fields</text>
+<text x="775.0" y="216.7" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827">above, including prevHash)</text>
+<path d="M108.0,150.0 L132.0,150.0 L132.0,165.0 L148.0,165.0" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M362.0,205.0 L384.0,205.0 L384.0,165.0 L408.0,165.0" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M622.0,205.0 L644.0,205.0 L644.0,165.0 L668.0,165.0" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="140.0" y="262.0" width="750.0" height="112.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="515.0" y="284.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">verifyChain(businessId) walks the entries in order and checks three things:</text>
+<text x="515.0" y="303.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">1. the sequence number is the next expected one (no entry removed or reordered);</text>
+<text x="515.0" y="322.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">2. prevHash equals the hash of the previous entry (the link is intact);</text>
+<text x="515.0" y="341.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">3. recomputing SHA-256 over the stored fields reproduces the stored hash.</text>
+<text x="515.0" y="360.6" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">The first failure is reported with its sequence number and a reason.</text></svg>

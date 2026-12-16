@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-004",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-004",
+    "procedure_name": "One Person Company (OPC) Incorporation",
+    "domain": "mca",
+    "compliance_category": "Entity formation",
+    "authority": "MCA — Registrar of Companies (SPICe+)",
+    "applicable_entity_types": [
+      "opc"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/OPC-Incorporation.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+      "sources_file": "research/01_raw_sources/mca/opc_incorporation/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "2(62), 3(1)(c)",
+        "rule": "Companies (Incorporation) Rules 2014 as amended by G.S.R. 91(E) (effective 1 Apr 2021) and 2023 amendments",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Statute/Rules text.",
+      "Restrictions on activities and number of OPCs per person.",
+      "Nominee replacement timeline.",
+      "INC-6 conversion procedure."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-004-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-004-OPC-SPICE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Who can incorporate; Nominee; Conversion; Compliance differences; Documents; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (two commentaries opened; PIB 403)"
+    ],
+    "confidence_mapping": "Two commentaries opened; statute and PIB not opened -> SECONDARY_SUPPORTED for the citizenship and nominee gates. Historical 182-day residency and conversion thresholds are not encoded.",
+    "notes": [
+      "SPICe+ mechanics, INC-20A, AOC-4/MGT-7A, audit, DIR-3 KYC and meetings are owned by PROC-MCA-018/019/001/002, AUDIT-001, MCA-004 and MCA-015 — not duplicated."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FOUNDER-INDIAN-CITIZEN",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-004-01",
+      "procedure_id": "PROC-ENTFORM-004",
+      "rule_version": "1.0.0",
+      "title": "Forming an OPC: sole founder must be an Indian-citizen natural person; nominee required",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "fact": "FACT-PLANNED-ENTITY-TYPE",
+        "op": "equals",
+        "value": "opc"
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-FOUNDER-INDIAN-CITIZEN"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-004-OPC-SPICE"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-ENTFORM-004-01",
+          "condition": {
+            "fact": "FACT-FOUNDER-INDIAN-CITIZEN",
+            "op": "boolean",
+            "value": false
+          },
+          "resulting_outcome": "requires_review",
+          "note": "A non-citizen or an entity cannot form an OPC; incorporation would be rejected — consider another entity type.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+            "section": "Who can incorporate (current)"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [
+        "PROC-MCA-018"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Eligibility per G.S.R. 91(E) as reported.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+        "section": "Who can incorporate (current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-004-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-004-OPC-SPICE",
+      "procedure_id": "PROC-ENTFORM-004",
+      "title": "Incorporate the OPC through SPICe+ with a nominee",
+      "action": "File SPICe+ (PROC-MCA-018) with an MOA that names a nominee (with the nominee's consent and KYC), director KYC and DSC, and registered-office proof. The nominee succeeds on the member's death or incapacity.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "opc"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — one-time",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/OPC-Incorporation.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS",
+        "EVID-SUBSCRIBER-KYC"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "blocks_obligations",
+          "description": "Without a nominee, incorporation cannot complete.",
+          "obligation_ids": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-COI"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Commentary (2021/2023 amendments).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+        "section": "Nominee"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-004-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-004-01",
+      "type": "OPEN_QUESTION",
+      "text": "Conversion to another company type is now allowed at any time (the old ₹50 lakh / ₹2 crore triggers and two-year wait were removed; INC-6 revised). Choosing OPC vs LLP vs proprietorship and conversion planning need advice.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+        "section": "Conversion"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "120-day residency test",
+      "reason": "Classification detail with no filing consequence; historical 182 days not encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/opc_incorporation.md",
+        "section": "Who can incorporate (current)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-CLOSURE-004",
+  "procedure": {
+    "procedure_id": "PROC-CLOSURE-004",
+    "procedure_name": "Society Dissolution (Societies Registration Act 1860)",
+    "domain": "other",
+    "compliance_category": "Closure (society)",
+    "authority": "Registrar of Societies (State); district civil court for disputes",
+    "applicable_entity_types": [
+      "society"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Society-Dissolution.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/society_dissolution.md",
+      "sources_file": "research/01_raw_sources/other/society_dissolution/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Societies Registration Act, 1860",
+        "section": "13, 14",
+        "rule": null,
+        "notification": null,
+        "successor_provision": "State amendment Acts may alter thresholds"
+      }
+    ],
+    "verification_status": "SUPPORTED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "State Registrar deregistration formalities.",
+      "Income-tax treatment on dissolving a s.12AB society.",
+      "State amendments to the 3/5ths threshold."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "STATE_VARIANT_DATA_ABSENT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-CLOSURE-004-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-CLOSURE-004-DISSOLUTION"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Dissolution mechanics (s.13); Disposal of residual property (s.14); Process; Consequences; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (central bare-Act text opened)"
+    ],
+    "confidence_mapping": "Central bare-Act text opened -> SUPPORTED_PRIMARY; State Registrar formalities unverified -> caveat.",
+    "notes": [
+      "Registration is PROC-ENTFORM-011."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-CLOSURE-INTENDED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-GOVT-INTEREST-IN-SOCIETY",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-CLOSURE-004-01",
+      "procedure_id": "PROC-CLOSURE-004",
+      "rule_version": "1.0.0",
+      "title": "A society resolving to dissolve follows ss.13–14",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "society"
+          },
+          {
+            "fact": "FACT-CLOSURE-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-CLOSURE-INTENDED",
+        "FACT-GOVT-INTEREST-IN-SOCIETY"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-CLOSURE-004-DISSOLUTION"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-CLOSURE-004-01",
+          "condition": {
+            "fact": "FACT-GOVT-INTEREST-IN-SOCIETY",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "The interested Government's consent is also required.",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+            "section": "Dissolution mechanics (s.13) [2]"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [
+        "PROC-ENTFORM-011"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.13.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+        "section": "Dissolution mechanics (s.13) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-004-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-CLOSURE-004-DISSOLUTION",
+      "procedure_id": "PROC-CLOSURE-004",
+      "title": "Dissolve the society: 3/5ths vote, settle affairs, pass residual property to another society",
+      "action": "Convene a general meeting for the purpose and obtain the assent of at least 3/5ths of members (in person or proxy); settle property, claims and liabilities per the rules; transfer any residual property to another society chosen by a 3/5ths vote (never distribute it to members, except for joint-stock-type societies).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Dissolution takes effect forthwith or at the agreed time",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+          "section": "Dissolution mechanics (s.13) [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "A dissolution without the 3/5ths general-meeting assent (or required Government consent) is not valid; distributing residual property to members breaches s.14.",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+            "section": "Consequences"
+          }
+        }
+      ],
+      "evidence_produced": [
+        "EVID-CLOSURE-FILE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.13–14 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+        "section": "Dissolution mechanics (s.13) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-CLOSURE-004-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [],
+  "caveats": [
+    {
+      "caveat_id": "CAV-CLOSURE-004-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "State Registrar intimation/deregistration after dissolution is State-specific and unverified; State amendments may alter the 3/5ths threshold. Disputes over settlement go to the principal civil court of the district.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Income-tax consequences of dissolving a s.12AB society",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/society_dissolution.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    }
+  ]
+}

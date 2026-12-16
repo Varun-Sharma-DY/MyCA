@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ESIC-002",
+  "procedure": {
+    "procedure_id": "PROC-ESIC-002",
+    "procedure_name": "ESIC Monthly Contribution Filing, Payment & Employee Data Compliance",
+    "domain": "payroll",
+    "compliance_category": "ESIC",
+    "authority": "Employees' State Insurance Corporation (ESIC)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/payroll/ESIC-Monthly-Contribution-Filing.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md",
+      "sources_file": "research/01_raw_sources/payroll/esic_monthly_contribution_filing/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Employees' State Insurance Act, 1948 (transitionally current until 20 November 2026) and ESI (General) Regulations, 1950", "section": "85-B (damages)", "rule": null, "notification": null, "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether a formal ESI contribution correction/revision mechanism exists.",
+      "The ESI-specific contract-labour/principal-employer liability procedure.",
+      "Whether NIL declarations use the same portal screen as a normal filing.",
+      "Whether non-filing (as distinct from non-payment) carries separately documented consequences."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-ESIC-002-01"],
+    "emitted_obligation_ids": ["OBL-ESIC-002-MONTHLY"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: Legal Basis; Applicability; Trigger; Frequency; Deadline; Prerequisites; Required Information; Required Documents; Calculations; Step-by-Step Procedure; Exceptions; Corrections; Consequences; Professional Escalation; Open Questions",
+      "SOURCES.md: source-access notes"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED' -> SECONDARY_SUPPORTED. The damages grade-to-delay mapping is not in this source -> damages are carried as a description only.",
+    "notes": [
+      "New-joiner IP registration is owned by PROC-ESIC-001 (OBL-ESIC-001-EMPLOYEE-DATA) and is not duplicated.",
+      "The NIL declaration is part of the same monthly obligation: the rule fires for every registered establishment every month, whether or not any contribution is due.",
+      "No grace period: the deadline carries no observed-date adjustment (observed_date_rule null), matching the source's instruction not to build in a buffer."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ESIC-REG-HELD", "mandatory": true, "used_for": "applicability" }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ESIC-002-01",
+      "procedure_id": "PROC-ESIC-002",
+      "rule_version": "1.0.0",
+      "title": "ESIC-registered establishment files monthly contributions (or a NIL declaration) and pays by the 15th",
+      "jurisdiction": { "level": "central", "states": [] },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "fact": "FACT-ESIC-REG-HELD", "op": "boolean", "value": true },
+      "inputs": ["FACT-ESIC-REG-HELD"],
+      "outputs": { "obligation_ids": ["OBL-ESIC-002-MONTHLY"] },
+      "exceptions": [],
+      "dependencies": ["PROC-ESIC-001"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "15th deadline, no grace period and mandatory NIL filing confirmed explicitly (secondary).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Frequency" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ESIC-002-01"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ESIC-002-MONTHLY",
+      "procedure_id": "PROC-ESIC-002",
+      "title": "ESIC monthly contribution filing and payment",
+      "action": "On the ESIC employer portal (Monthly Contribution > File Monthly Contributions), review and update the month's wage data for joiners and exits, submit, generate the challan and pay online. In a month with no covered employees or no contribution due, file a NIL declaration instead of skipping.",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "MONTHLY",
+      "deadline": { "deadline_type": "FIXED_CALENDAR_DATE", "anchor": null, "offset": { "months": 1 }, "stated_result": "15th of the following month — no grace period", "determinability": "DETERMINISTIC", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": ["NP-ESIC-002-01"], "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Deadline" } },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [ { "description": "Active 17-digit Employer Code (PROC-ESIC-001) and an IP number for each covered employee.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Prerequisites" } } ],
+      "required_evidence": ["EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": { "required": true, "description": "4% of ESI wages per covered employee (3.25% employer + 0.75% employee; rates in PROC-ESIC-001), aggregated. Nil in a NIL month.", "calculation_id": null },
+      "penalties": [
+        { "penalty_id": "PEN-ESIC-002-01", "type": "interest", "description": "Late payment: interest at 12% p.a. from the due date — from the 16th if unpaid by the 15th.", "applies_to": "business", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-ESIC-002-02"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Consequences" } },
+        { "penalty_id": "PEN-ESIC-002-02", "type": "penalty", "description": "Late payment: Section 85-B damages graded by length of delay (5% / 10% / 15% / 25%).", "applies_to": "business", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-ESIC-002-03"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": ["CAV-ESIC-002-02"], "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Consequences" } }
+      ],
+      "consequences": [],
+      "evidence_produced": ["EVID-ESIC-CHALLAN"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Deadline and NIL requirement confirmed explicitly.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Step-by-Step Procedure" },
+      "conflict_refs": [], "caveat_ids": ["CAV-ESIC-002-01", "CAV-ESIC-002-02"]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-EMPLOYEE-WAGE-MASTER", "obligation_ids": ["OBL-ESIC-002-MONTHLY"], "why_required": "Per-employee IP number, wages, days worked and joining/exit data make up the monthly filing.", "when_required": "Each month.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Required Information" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-ESIC-002-01", "value": 15, "unit": "count", "literal": "15th of the following month", "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Deadline", "compare": "literal_only" },
+    { "prov_id": "NP-ESIC-002-02", "value": 12, "unit": "percent", "literal": "interest at 12% p.a. from the due date", "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Consequences", "compare": "numeric" },
+    { "prov_id": "NP-ESIC-002-03", "value": 5, "unit": "percent", "literal": "(5%/10%/15%/25%)", "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Consequences", "compare": "literal_only", "note": "Four damage grades; the delay-length band for each grade is not stated in this source." }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-ESIC-002-01", "type": "OPEN_QUESTION", "text": "No ESI contribution correction/revision mechanism is confirmed — treat corrections as a manual/professional path. The ESI contract-labour liability procedure is also unconfirmed.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Open Questions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-ESIC-002-02", "type": "OPEN_QUESTION", "text": "Damages are graded by delay length, but this source does not state which delay band maps to which grade; consequences of non-filing (as distinct from non-payment) are not separately documented.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Consequences" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "New-joiner IP registration and e-Pehchan card", "reason": "Owned by PROC-ESIC-001 (OBL-ESIC-001-EMPLOYEE-DATA).", "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Step-by-Step Procedure" } },
+    { "item": "Section 85-B damages computation", "reason": "Grade-to-delay bands not stated in this source.", "src": { "file": "research/02_extracted_knowledge/payroll/esic_monthly_contribution_filing.md", "section": "Consequences" } }
+  ]
+}

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="800" viewBox="0 0 900 800"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#374151"/></marker></defs><rect width="900" height="800" fill="#FFFFFF"/><rect x="10.0" y="10.0" width="640.0" height="692.0" rx="8" fill="none" stroke="#2F4A7A" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="20.0" y="28.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#2F4A7A">Browser: static single-page application (React 19, TypeScript, HashRouter)</text>
+<rect x="22.0" y="44.0" width="616.0" height="106.0" rx="8" fill="none" stroke="#2F4A7A" stroke-width="1.6"/>
+<text x="32.0" y="62.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#2F4A7A">Presentation layer</text>
+<rect x="32.0" y="82.0" width="190.0" height="58.0" rx="6" fill="#E6EEF9" stroke="#2F4A7A" stroke-width="1.5"/>
+<text x="127.0" y="107.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Route guards</text>
+<text x="127.0" y="123.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">login · terms · onboarding · shell</text>
+<rect x="232.0" y="82.0" width="190.0" height="58.0" rx="6" fill="#E6EEF9" stroke="#2F4A7A" stroke-width="1.5"/>
+<text x="327.0" y="107.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">9 tab pages</text>
+<text x="327.0" y="123.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Home · Compliance · Notices ...</text>
+<rect x="432.0" y="82.0" width="196.0" height="58.0" rx="6" fill="#E6EEF9" stroke="#2F4A7A" stroke-width="1.5"/>
+<text x="530.0" y="107.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">~120 components</text>
+<text x="530.0" y="123.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">modals · workflow · settings</text>
+<rect x="22.0" y="160.0" width="616.0" height="92.0" rx="8" fill="none" stroke="#4A5E8F" stroke-width="1.6"/>
+<text x="32.0" y="178.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#4A5E8F">State and hooks</text>
+<rect x="32.0" y="192.0" width="120.0" height="48.0" rx="6" fill="#EEF2FB" stroke="#4A5E8F" stroke-width="1.5"/>
+<text x="92.0" y="220.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">AuthContext</text>
+<rect x="180.0" y="192.0" width="170.0" height="48.0" rx="6" fill="#EEF2FB" stroke="#4A5E8F" stroke-width="1.5"/>
+<text x="265.0" y="212.2" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">BusinessContext</text>
+<text x="265.0" y="229.7" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">core + compliance</text>
+<rect x="378.0" y="192.0" width="170.0" height="48.0" rx="6" fill="#EEF2FB" stroke="#4A5E8F" stroke-width="1.5"/>
+<text x="463.0" y="212.2" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">PermissionContext</text>
+<text x="463.0" y="229.7" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">role → permissions</text>
+<rect x="566.0" y="192.0" width="62.0" height="48.0" rx="6" fill="#EEF2FB" stroke="#4A5E8F" stroke-width="1.5"/>
+<text x="597.0" y="212.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">10</text>
+<text x="597.0" y="228.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">hooks</text>
+<path d="M152.0,216.0 L180.0,216.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M350.0,216.0 L378.0,216.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="22.0" y="262.0" width="616.0" height="208.0" rx="8" fill="none" stroke="#2E6B3A" stroke-width="1.6"/>
+<text x="32.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#2E6B3A">Service layer: domain logic (39 modules)</text>
+<rect x="32.0" y="296.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="129.0" y="315.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">authService</text>
+<text x="129.0" y="331.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">auditService (hash chain)</text>
+<rect x="234.0" y="296.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="331.0" y="315.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">complianceService</text>
+<text x="331.0" y="331.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">complianceEngine (data gaps)</text>
+<rect x="436.0" y="296.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="533.0" y="315.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">workflowExecutionService</text>
+<text x="533.0" y="331.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">escalationService</text>
+<rect x="32.0" y="350.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="129.0" y="369.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">recordsService</text>
+<text x="129.0" y="385.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">documentIntelligenceService</text>
+<rect x="234.0" y="350.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="331.0" y="369.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">reconciliationService</text>
+<text x="331.0" y="385.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">trustHierarchy</text>
+<rect x="436.0" y="350.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="533.0" y="369.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">noticeService</text>
+<text x="533.0" y="385.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">noticeLogic · explanation</text>
+<rect x="32.0" y="404.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="129.0" y="423.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">memberService</text>
+<text x="129.0" y="439.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">accessControl · authorization</text>
+<rect x="234.0" y="404.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="331.0" y="423.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">integrationsService</text>
+<text x="331.0" y="439.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">(demo-mode sync)</text>
+<rect x="436.0" y="404.0" width="194.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="533.0" y="423.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">searchService · dataExport</text>
+<text x="533.0" y="439.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">aiService (keyword-based)</text>
+<rect x="22.0" y="480.0" width="616.0" height="70.0" rx="8" fill="none" stroke="#6B3FA0" stroke-width="1.6"/>
+<text x="32.0" y="498.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#6B3FA0">Repository layer</text>
+<rect x="32.0" y="506.0" width="596.0" height="34.0" rx="6" fill="#F3EDF8" stroke="#6B3FA0" stroke-width="1.5"/>
+<text x="330.0" y="527.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">19 repository modules · contracts.ts (swap-in interfaces)</text>
+<rect x="22.0" y="560.0" width="616.0" height="132.0" rx="8" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<text x="32.0" y="578.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#8A6A12">Data layer (demo mode)</text>
+<rect x="32.0" y="596.0" width="196.0" height="80.0" rx="6" fill="#FBF3DC" stroke="#8A6A12" stroke-width="1.5"/>
+<text x="130.0" y="624.3" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">apiClient</text>
+<text x="130.0" y="640.5" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">simulated REST: latency,</text>
+<text x="130.0" y="656.8" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">status codes, ApiError</text>
+<path d="M256,601 a95.0,9 0 0 1 190,0 v70 a95.0,9 0 0 1 -190,0 z" fill="#FBF3DC" stroke="#8A6A12" stroke-width="1.5"/><path d="M256,601 a95.0,9 0 0 0 190,0" fill="none" stroke="#8A6A12" stroke-width="1.5"/>
+<text x="351.0" y="628.8" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">localStorage /</text>
+<text x="351.0" y="645.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">sessionStorage</text>
+<text x="351.0" y="661.3" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">myca_* keys · audit ledger</text>
+<rect x="474.0" y="596.0" width="154.0" height="80.0" rx="6" fill="#FBF3DC" stroke="#8A6A12" stroke-width="1.5"/>
+<text x="551.0" y="616.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Mock datasets</text>
+<text x="551.0" y="632.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">demo business,</text>
+<text x="551.0" y="648.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">10 obligations,</text>
+<text x="551.0" y="664.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">records, notices</text>
+<path d="M228.0,636.0 L256.0,636.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M474.0,636.0 L446.0,636.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M330.0,140.0 L330.0,160.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M330.0,252.0 L330.0,262.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M330.0,470.0 L330.0,480.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M330.0,550.0 L330.0,560.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="664.0" y="44.0" width="226.0" height="648.0" rx="8" fill="none" stroke="#1F6F68" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="674.0" y="62.0" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#1F6F68">Rule and knowledge engine</text>
+<path d="M676,85 a101.0,9 0 0 1 202,0 v44 a101.0,9 0 0 1 -202,0 z" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/><path d="M676,85 a101.0,9 0 0 0 202,0" fill="none" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="777.0" y="107.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">04_rules JSON</text>
+<text x="777.0" y="124.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">93 records · 225 rules</text>
+<rect x="676.0" y="166.0" width="202.0" height="52.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="777.0" y="188.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">ruleRepository</text>
+<text x="777.0" y="204.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">import.meta.glob</text>
+<path d="M777.0,138.0 L777.0,166.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="676.0" y="240.0" width="202.0" height="52.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="777.0" y="262.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">ruleValidation</text>
+<text x="777.0" y="278.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">schema + safety checks</text>
+<path d="M777.0,218.0 L777.0,240.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="676.0" y="314.0" width="202.0" height="52.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="777.0" y="336.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">knowledgeEngineService</text>
+<text x="777.0" y="352.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">load · query · provenance</text>
+<path d="M777.0,292.0 L777.0,314.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="676.0" y="388.0" width="202.0" height="52.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="777.0" y="410.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">conditionEvaluator</text>
+<text x="777.0" y="426.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Kleene TRUE/FALSE/UNKNOWN</text>
+<path d="M777.0,366.0 L777.0,388.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="676.0" y="462.0" width="202.0" height="52.0" rx="6" fill="#E3F4F2" stroke="#1F6F68" stroke-width="1.5"/>
+<text x="777.0" y="484.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">ruleComplianceEngine</text>
+<text x="777.0" y="500.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">evaluateCompliance()</text>
+<path d="M777.0,440.0 L777.0,462.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="676.0" y="540.0" width="202.0" height="138.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="777.0" y="572.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Reached through the</text>
+<text x="777.0" y="589.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">rules-engine port;</text>
+<text x="777.0" y="605.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">verified by its own</text>
+<text x="777.0" y="621.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">unit tests; screen</text>
+<text x="777.0" y="637.9" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">integration is the</text>
+<text x="777.0" y="654.2" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">next stage</text>
+<rect x="10.0" y="722.0" width="290.0" height="62.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="155.0" y="749.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Proposed server tier</text>
+<text x="155.0" y="765.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Node.js API · PostgreSQL · Python</text>
+<rect x="310.0" y="722.0" width="290.0" height="62.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="455.0" y="749.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Government portals</text>
+<text x="455.0" y="765.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">user acts there; MyCA never submits</text>
+<rect x="610.0" y="722.0" width="280.0" height="62.0" rx="6" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="750.0" y="749.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827">Accounting software</text>
+<text x="750.0" y="765.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">TallyPrime / Zoho Books (demo mode)</text>
+<path d="M130.0,692.0 L130.0,722.0" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<path d="M450.0,692.0 L450.0,722.0" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6,4"/>
+<path d="M750.0,692.0 L750.0,722.0" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6,4"/></svg>

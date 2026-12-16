@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-EPFO-001",
+  "procedure": {
+    "procedure_id": "PROC-EPFO-001",
+    "procedure_name": "EPF Registration, Applicability & Employer/Employee Contribution Compliance",
+    "domain": "payroll",
+    "compliance_category": "EPFO",
+    "authority": "Employees' Provident Fund Organisation (EPFO), Ministry of Labour and Employment",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/payroll/EPF-Registration-Applicability-Contribution.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md",
+      "sources_file": "research/01_raw_sources/payroll/epf_registration_applicability_contribution/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Code on Social Security, 2020", "section": "Chapter III, First Schedule; s.127 (interest); s.128 (damages)", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "Employees' Provident Funds Scheme, 2026", "section": null, "rule": null, "notification": "G.S.R. 525(E) dated 29 June 2026, effective 1 July 2026", "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "The exact Code on Social Security section number for the 20-employee Chapter III threshold.",
+      "Whether the EDLI administrative-charge waiver (0%) continues under the 2026 Scheme.",
+      "The exact damages slab breakpoints within the reported 0.25%–1.00%/month range.",
+      "The precise 2026-Scheme paragraph number for the voluntary-coverage mechanism.",
+      "The exact clause excluding apprentices from EPF coverage under the 2026 Scheme.",
+      "Whether the VISHWAS/AMNESTY 2026 windows remain open."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": ["PROFESSIONAL_JUDGMENT_REQUIRED", "EXTERNAL_REFERENCE_LIST_ABSENT", "CORE_FIGURE_UNVERIFIED"],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-EPFO-001-01", "RULE-EPFO-001-02", "RULE-EPFO-001-03"],
+    "emitted_obligation_ids": ["OBL-EPFO-001-REGISTER", "OBL-EPFO-001-VOLUNTARY", "OBL-EPFO-001-EMPLOYEE-DATA"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: Framework Transition — EPF Scheme 2026; WHAT / WHY; WHEN (Trigger); WHAT INFORMATION IS REQUIRED; WHAT DOCUMENTS ARE REQUIRED; HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Expansion 2026-09-20 (RULE-EXTRACTION CANDIDATES; Business-profile gaps)",
+      "extracted: Governing-Law Transition; Legal Basis; Applicability; Wage Definition and the 50% Rule; Excluded Employees; Employer and Employee Contribution; Deadline; Required Documents; Step-by-Step Procedure; Exceptions; Consequences; Professional Escalation; Verification Status; Open Questions",
+      "SOURCES.md: source-access notes"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED — NOT SOURCE VERIFIED'. SOURCES.md: the SS Code bare text and the EPF Scheme 2026 gazette text 'were not independently fetched'; findings rest on convergent professional-services reporting (BDO, WTW, EY, KPMG, TaxGuru) -> SECONDARY_SUPPORTED. The voluntary-coverage mechanism and the damages slabs are expressly REQUIRES VERIFICATION.",
+    "notes": [
+      "Follows the source's own split: this record owns establishment registration (20-employee trigger or voluntary opt-in) and the contribution RATES; the monthly ECR filing/payment obligation belongs to PROC-EPFO-002 ('deliberately not duplicated here'). The contribution calculations are defined here so PROC-EPFO-002 can reference them rather than redefine them.",
+      "Schedule-I industry status is an open question in the source and the Schedule-I list is not in the knowledge base. The rule therefore follows the researcher's candidate (headcount ≥ 20) and routes an establishment that says it is NOT in a Schedule-I industry to professional review — it is never silently treated as exempt.",
+      "PRED-EPF-COVERED encodes 'sticky' coverage (once covered, stays covered below 20) for reuse by PROC-EPFO-002.",
+      "The 50% wage-definition rule needs per-employee salary components MyCA does not model; the contribution calculations take the resulting EPF wage as an input rather than re-deriving it."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-EMPLOYEE-COUNT", "mandatory": true, "used_for": "applicability", "note": "Persons employed by the establishment." },
+    { "fact_id": "FACT-EPFO-REG-HELD", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-EPF-SCHEDULE-I-ESTABLISHMENT", "mandatory": false, "used_for": "applicability", "note": "Only a 'no' answer changes the outcome (routed to review)." },
+    { "fact_id": "FACT-EPF-VOLUNTARY-OPT-IN", "mandatory": false, "used_for": "applicability" },
+    { "fact_id": "FACT-EPF-THRESHOLD-CROSSED-DATE", "mandatory": false, "used_for": "deadline" }
+  ],
+  "predicates": [
+    {
+      "predicate_id": "PRED-EPF-COVERED",
+      "title": "Establishment is EPF-covered (20 or more persons, or already registered — coverage is sticky)",
+      "condition": { "op": "OR", "children": [
+        { "fact": "FACT-EMPLOYEE-COUNT", "op": "greater_than_or_equal", "value": 20, "prov": "NP-EPFO-001-01" },
+        { "fact": "FACT-EPFO-REG-HELD", "op": "boolean", "value": true }
+      ] },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability" },
+      "caveat_ids": []
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-EPFO-001-01",
+      "procedure_id": "PROC-EPFO-001",
+      "rule_version": "1.0.0",
+      "title": "An establishment employing 20 or more persons must register with EPFO within one month",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 10,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-EMPLOYEE-COUNT", "op": "greater_than_or_equal", "value": 20, "prov": "NP-EPFO-001-01" },
+        { "fact": "FACT-EPFO-REG-HELD", "op": "boolean", "value": false }
+      ] },
+      "inputs": ["FACT-EMPLOYEE-COUNT", "FACT-EPFO-REG-HELD", "FACT-EPF-SCHEDULE-I-ESTABLISHMENT"],
+      "outputs": { "obligation_ids": ["OBL-EPFO-001-REGISTER"] },
+      "exceptions": [
+        { "exception_id": "EXC-EPFO-001-01", "condition": { "fact": "FACT-EPF-SCHEDULE-I-ESTABLISHMENT", "op": "boolean", "value": false }, "resulting_outcome": "requires_review", "note": "Coverage extends to Schedule-I industries plus notified establishments; 'borderline coverage determinations (non-Schedule-I industries …)' are a named professional-judgment item.", "src": { "file": "research/02_procedures/payroll/EPF-Registration-Applicability-Contribution.md", "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED" }, "caveat_ids": ["CAV-EPFO-001-01"] }
+      ],
+      "dependencies": ["PROC-PAN-001"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "20-employee threshold confirmed as a continuation under the SS Code by convergent professional-services sources; bare Code and Scheme text not fetched.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability" },
+      "conflict_refs": [], "caveat_ids": ["CAV-EPFO-001-01"]
+    },
+    {
+      "rule_id": "RULE-EPFO-001-02",
+      "procedure_id": "PROC-EPFO-001",
+      "rule_version": "1.0.0",
+      "title": "A below-threshold establishment may register voluntarily with majority-employee consent",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 30,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-EMPLOYEE-COUNT", "op": "less_than", "value": 20, "prov": "NP-EPFO-001-01" },
+        { "fact": "FACT-EPFO-REG-HELD", "op": "boolean", "value": false },
+        { "fact": "FACT-EPF-VOLUNTARY-OPT-IN", "op": "boolean", "value": true }
+      ] },
+      "inputs": ["FACT-EMPLOYEE-COUNT", "FACT-EPFO-REG-HELD", "FACT-EPF-VOLUNTARY-OPT-IN"],
+      "outputs": { "obligation_ids": ["OBL-EPFO-001-VOLUNTARY"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Voluntary coverage is confirmed to exist, but 'its exact current paragraph-level mechanism … is REQUIRES VERIFICATION'.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability" },
+      "conflict_refs": [], "caveat_ids": ["CAV-EPFO-001-02"]
+    },
+    {
+      "rule_id": "RULE-EPFO-001-03",
+      "procedure_id": "PROC-EPFO-001",
+      "rule_version": "1.0.0",
+      "title": "A registered establishment must keep per-employee EPF coverage data (UAN status, excluded-employee classification)",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "fact": "FACT-EPFO-REG-HELD", "op": "boolean", "value": true },
+      "inputs": ["FACT-EPFO-REG-HELD"],
+      "outputs": { "obligation_ids": ["OBL-EPFO-001-EMPLOYEE-DATA"] },
+      "exceptions": [],
+      "dependencies": ["RULE-EPFO-001-01"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Excluded-employee test and the 2026 UAN self-generation change are both reported by convergent secondary sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Step-by-Step Procedure" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-EPFO-001-REGISTER",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "EPFO establishment registration (mandatory)",
+      "action": "Register the establishment with EPFO on the Shram Suvidha portal (establishment form, documents, DSC or Aadhaar e-Sign) within one month of reaching 20 employees.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": "Authorised signatory (DSC or Aadhaar e-Sign)", "note": "The obligation attaches to the establishment, whatever its legal form." },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": "FACT-EPF-THRESHOLD-CROSSED-DATE", "offset": { "months": 1 }, "stated_result": null, "determinability": "REQUIRES_EVENT_FACT", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": ["NP-EPFO-001-02"], "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Deadline" } },
+      "required_forms": [ { "form_id": "EPFO-SHRAM-SUVIDHA", "form_name": "EPFO establishment registration (Shram Suvidha portal)" } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Business PAN, incorporation/registration proof, address proof, bank details, employee list with wages, and a DSC or Aadhaar e-Sign for the authorised signatory.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Prerequisites" } }
+      ],
+      "required_evidence": ["EVID-PAN-ALLOTMENT", "EVID-ID-ADDRESS-PROOF", "EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": null,
+      "penalties": [
+        { "penalty_id": "PEN-EPFO-001-01", "type": "interest", "description": "Interest at 12% p.a. (SS Code s.127; erstwhile s.7Q) on unpaid/underpaid dues from the point coverage should have begun.", "applies_to": "business", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-EPFO-001-03"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Consequences (of non-registration/non-coverage)" } },
+        { "penalty_id": "PEN-EPFO-001-02", "type": "penalty", "description": "Damages under SS Code s.128 (erstwhile s.14B), reported as rationalised to 0.25%–1.00% per month.", "applies_to": "business", "calculation_id": null, "amount_min": null, "amount_max": null, "prov": ["NP-EPFO-001-04"], "confidence": "REQUIRES_VERIFICATION", "conflict_refs": [], "caveat_ids": ["CAV-EPFO-001-03"], "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Consequences (of non-registration/non-coverage)" } }
+      ],
+      "consequences": [],
+      "evidence_produced": ["EVID-EPFO-ESTABLISHMENT-CODE"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "One-month deadline and portal process reported consistently; secondary only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Deadline" },
+      "conflict_refs": [], "caveat_ids": ["CAV-EPFO-001-04"]
+    },
+    {
+      "obligation_id": "OBL-EPFO-001-VOLUNTARY",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "EPFO registration (voluntary coverage)",
+      "action": "Register the establishment with EPFO under the voluntary-coverage route, with majority-employee consent.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null, "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability" }, "note": "Elective; no deadline stated." },
+      "required_forms": [ { "form_id": "EPFO-SHRAM-SUVIDHA", "form_name": "EPFO establishment registration (Shram Suvidha portal)" } ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": ["EVID-EPFO-ESTABLISHMENT-CODE"],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Mechanism confirmed to exist; its 2026-Scheme paragraph is unverified.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability" },
+      "conflict_refs": [], "caveat_ids": ["CAV-EPFO-001-02"]
+    },
+    {
+      "obligation_id": "OBL-EPFO-001-EMPLOYEE-DATA",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "Maintain per-employee EPF coverage data",
+      "action": "For each employee: classify as covered or excluded using wages at joining (above ₹15,000/month at joining = excluded unless opting in), and track UAN status — employees now self-generate UANs via the UMANG app with Aadhaar face authentication; employers cannot create them.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": null },
+      "applicable_entity_types": [],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": { "deadline_type": "CYCLE", "anchor": null, "offset": null, "stated_result": "On each employee's joining and throughout employment", "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Step-by-Step Procedure" }, "note": "No date of its own; feeds the monthly ECR in PROC-EPFO-002." },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": ["EVID-EMPLOYEE-WAGE-MASTER"],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        { "type": "other", "description": "Misclassifying an employee as 'excluded' risks under-contribution and later damages if the employee is found compulsorily covered.", "obligation_ids": [], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_procedures/payroll/EPF-Registration-Applicability-Contribution.md", "section": "WHAT IF SOMETHING GOES WRONG" } }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Excluded-employee test and UAN change reported consistently; secondary only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Excluded Employees" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-EPFO-001-01",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "Employee EPF contribution (employee share), per employee per month",
+      "inputs": [ { "name": "epf_wages", "source": "derived_runtime", "description": "Wages as defined under the Code: basic + DA + retaining allowance, adjusted upward by the 50% rule where applicable." } ],
+      "expression": { "op": "mul", "args": [ { "const": 0.12, "prov": "NP-EPFO-001-05" }, { "op": "min", "args": [ { "var": "epf_wages" }, { "const": 15000, "prov": "NP-EPFO-001-06" } ] } ] },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": ["₹15,000/month wage ceiling unless both parties agree to contribute on actual wages"],
+      "rounding": null,
+      "output": "employee_epf_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rate and ceiling 'explicitly confirmed UNCHANGED' by the 2026 transition per convergent sources. Where both parties elect to contribute on actual wages the ceiling does not apply — not modelled.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-EPFO-001-02",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "Employer EPS contribution, per employee per month",
+      "inputs": [ { "name": "epf_wages", "source": "derived_runtime", "description": "EPF wages as for CALC-EPFO-001-01." } ],
+      "expression": { "op": "mul", "args": [ { "const": 0.0833, "prov": "NP-EPFO-001-07" }, { "op": "min", "args": [ { "var": "epf_wages" }, { "const": 15000, "prov": "NP-EPFO-001-06" } ] } ] },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": ["Capped at the ₹15,000 ceiling"],
+      "rounding": null,
+      "output": "employer_eps_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "8.33% of the employer's 12% goes to EPS, capped at the ceiling.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-EPFO-001-03",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "Employer PF contribution (balance of employer share), per employee per month",
+      "inputs": [ { "name": "epf_wages", "source": "derived_runtime", "description": "EPF wages as for CALC-EPFO-001-01." } ],
+      "expression": { "op": "mul", "args": [ { "const": 0.0367, "prov": "NP-EPFO-001-08" }, { "op": "min", "args": [ { "var": "epf_wages" }, { "const": 15000, "prov": "NP-EPFO-001-06" } ] } ] },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": [],
+      "rounding": null,
+      "output": "employer_pf_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "3.67% of the employer's 12% goes to PF.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-EPFO-001-04",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "EDLI contribution (employer only), per employee per month",
+      "inputs": [ { "name": "epf_wages", "source": "derived_runtime", "description": "EPF wages." } ],
+      "expression": { "op": "min", "args": [ { "op": "mul", "args": [ { "const": 0.005, "prov": "NP-EPFO-001-09" }, { "var": "epf_wages" } ] }, { "const": 75, "prov": "NP-EPFO-001-10" } ] },
+      "units": "INR",
+      "per": "employee",
+      "thresholds": ["Capped at ₹75/employee/month"],
+      "rounding": null,
+      "output": "employer_edli_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "0.5% of wages, capped at ₹75; no employee contribution.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-EPFO-001-05",
+      "procedure_id": "PROC-EPFO-001",
+      "title": "PF administrative charges, per establishment per month",
+      "inputs": [ { "name": "total_epf_wages", "source": "derived_runtime", "description": "Total EPF wages of covered employees for the month." } ],
+      "expression": { "op": "max", "args": [ { "op": "mul", "args": [ { "const": 0.005, "prov": "NP-EPFO-001-11" }, { "var": "total_epf_wages" } ] }, { "const": 500, "prov": "NP-EPFO-001-12" } ] },
+      "units": "INR",
+      "per": "establishment",
+      "thresholds": ["Minimum ₹500/month per establishment"],
+      "rounding": null,
+      "output": "pf_admin_charges_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "0.5% of wages with a ₹500 monthly minimum. The separate EDLI admin-charge waiver's continuation is REQUIRES VERIFICATION and is not encoded.",
+      "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-EMPLOYEE-WAGE-MASTER", "obligation_ids": ["OBL-EPFO-001-REGISTER", "OBL-EPFO-001-VOLUNTARY", "OBL-EPFO-001-EMPLOYEE-DATA"], "why_required": "Headcount and wage data establish coverage and the excluded-employee test.", "when_required": "At registration and on every joining.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Required Documents" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-EPFO-001-01", "value": 20, "unit": "count", "literal": "20 or more persons", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-02", "value": 1, "unit": "months", "literal": "within one month of crossing the threshold", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Deadline", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-03", "value": 12, "unit": "percent", "literal": "Interest at 12% p.a.", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Consequences (of non-registration/non-coverage)", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-04", "value": 0.25, "unit": "percent", "literal": "0.25%–1.00% per month", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Consequences (of non-registration/non-coverage)", "compare": "literal_only", "note": "Reported range (0.25% to 1.00% per month); slab breakpoints unconfirmed." },
+    { "prov_id": "NP-EPFO-001-05", "value": 12, "unit": "percent", "literal": "Employee Provident Fund (employee share) | 12%", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-06", "value": 15000, "unit": "INR", "literal": "₹15,000/month wage ceiling", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-07", "value": 8.33, "unit": "percent", "literal": "8.33% of the 12%", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-08", "value": 3.67, "unit": "percent", "literal": "3.67% of the 12%", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-09", "value": 0.5, "unit": "percent", "literal": "(EDLI) | 0.5%", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-10", "value": 75, "unit": "INR", "literal": "Capped at ₹75/employee/month", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-11", "value": 0.5, "unit": "percent", "literal": "0.5% of wages", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" },
+    { "prov_id": "NP-EPFO-001-12", "value": 500, "unit": "INR", "literal": "Minimum ₹500/month per establishment", "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution", "compare": "numeric" }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-EPFO-001-01", "type": "OPEN_QUESTION", "text": "EPF covers Schedule-I industries plus notified establishments; the Schedule-I list is not in MyCA's knowledge base. An establishment outside a Schedule-I industry, or with headcount fluctuating around 20, needs a professional coverage determination.", "src": { "file": "research/02_procedures/payroll/EPF-Registration-Applicability-Contribution.md", "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED" }, "conflict_ref": null },
+    { "caveat_id": "CAV-EPFO-001-02", "type": "REQUIRES_VERIFICATION", "text": "Voluntary coverage is confirmed to exist under the 2026 framework, but its exact mechanism (successor to the 1952 Scheme's route) is unverified.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Applicability" }, "conflict_ref": null },
+    { "caveat_id": "CAV-EPFO-001-03", "type": "REQUIRES_VERIFICATION", "text": "Damages are reported as rationalised to 0.25%–1.00% per month; the exact slab breakpoints were not confirmed.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Consequences (of non-registration/non-coverage)" }, "conflict_ref": null },
+    { "caveat_id": "CAV-EPFO-001-04", "type": "TIME_LIMITED", "text": "VISHWAS 2026 and AMNESTY 2026 (opened 29 June 2026, reported as ~6-month windows) allow settlement of historical defaults at reduced rates once accrued interest is paid; whether they remain open must be re-checked, and settlement strategy is a professional matter.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Consequences (of non-registration/non-coverage)" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "50% wage-definition rule (excess of excluded components over 50% of remuneration added back)", "reason": "Needs per-employee salary-component data MyCA does not model (gap #1); structuring near the boundary is a professional-judgment item. The contribution calculations take the resulting EPF wage as an input.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Wage Definition and the" } },
+    { "item": "Apprentice exclusion", "reason": "REQUIRES VERIFICATION against the 2026 Scheme clause.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Excluded Employees" } },
+    { "item": "EDLI administrative-charge waiver (0%) under the 2026 Scheme", "reason": "Continuation not independently re-confirmed (REQUIRES VERIFICATION).", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Employer and Employee Contribution" } },
+    { "item": "Exempted establishments with their own PF trust (inspection charges 0.18%)", "reason": "Narrow edge case and a professional (exemption) matter.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Exceptions" } },
+    { "item": "Monthly ECR filing and payment", "reason": "Owned by PROC-EPFO-002 per the source; not duplicated here.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Frequency" } },
+    { "item": "Establishment Code allotment time (3–15 working days)", "reason": "Operational expectation, not a legal deadline.", "src": { "file": "research/02_extracted_knowledge/payroll/epf_registration_applicability_contribution.md", "section": "Step-by-Step Procedure" } }
+  ]
+}

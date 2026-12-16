@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/calculation_schema.json",
+  "title": "Calculation (v1.1, new in Batch 1)",
+  "description": "Only formulas the source explicitly states. The expression is a closed tree (const, var, add, sub, mul, min, max, slab) — never free code — so it stays auditable and every constant can carry provenance. Rounding is recorded only if the source states it; otherwise null.",
+  "type": "object",
+  "required": ["calculation_id", "procedure_id", "title", "inputs", "expression", "units", "output", "confidence", "src"],
+  "properties": {
+    "calculation_id": { "type": "string", "pattern": "^CALC-[A-Z0-9]+-[0-9]+-[0-9]+$" },
+    "procedure_id": { "type": "string" },
+    "title": { "type": "string" },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source"],
+        "properties": {
+          "name": { "type": "string" },
+          "source": { "type": "string", "enum": ["fact", "derived_runtime", "calculation"] },
+          "fact_id": { "type": "string" },
+          "calculation_id": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "expression": { "$ref": "#/definitions/expr" },
+    "units": { "type": "string" },
+    "per": { "type": "string", "description": "Who the amount applies to, e.g. company, officer_in_default, designated_partner, auditor." },
+    "thresholds": { "type": "array", "items": { "type": "string" } },
+    "rounding": { "type": ["string", "null"], "description": "null = not stated in source (do not assume)." },
+    "output": { "type": "string" },
+    "effective_from": { "type": ["string", "null"] },
+    "effective_to": { "type": ["string", "null"] },
+    "requires_official_record_check": { "type": "boolean", "description": "True for time-limited schemes whose live status must be checked against current official records at use time (e.g. CCFS-2026)." },
+    "confidence": { "$ref": "confidence_and_conflict_schema.json#/definitions/confidenceLevel" },
+    "confidence_basis": { "type": "string" },
+    "src": { "$ref": "provenance_schema.json#/definitions/src" },
+    "conflict_refs": { "type": "array", "items": { "type": "string" } },
+    "caveat_ids": { "type": "array", "items": { "type": "string" } }
+  },
+  "definitions": {
+    "expr": {
+      "oneOf": [
+        { "type": "object", "required": ["const"], "properties": { "const": { "type": "number" }, "prov": { "type": "string" } }, "additionalProperties": false },
+        { "type": "object", "required": ["var"], "properties": { "var": { "type": "string" } }, "additionalProperties": false },
+        {
+          "type": "object", "required": ["op", "args"],
+          "properties": { "op": { "type": "string", "enum": ["add", "sub", "mul", "min", "max"] }, "args": { "type": "array", "minItems": 2, "items": { "$ref": "#/definitions/expr" } } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["op", "var", "bands"],
+          "description": "Slab lookup: first band whose upto >= var wins; 'above' applies past the last band.",
+          "properties": {
+            "op": { "const": "slab" },
+            "var": { "type": "string" },
+            "bands": { "type": "array", "items": { "type": "object", "required": ["upto", "value", "prov"], "properties": { "upto": { "type": "number" }, "value": { "type": "number" }, "prov": { "type": "string" } } } },
+            "above": { "type": "object", "required": ["value", "prov"], "properties": { "value": { "type": "number" }, "prov": { "type": "string" } } },
+            "boundary_note": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

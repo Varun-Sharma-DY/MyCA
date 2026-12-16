@@ -1,0 +1,1084 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-023",
+  "procedure": {
+    "procedure_id": "PROC-MCA-023",
+    "procedure_name": "Loans, Guarantees, Securities & Investments by Company — Section 185/186 (with s.180 borrowing powers)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Loans-Investments-Section-185-186.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+      "sources_file": "research/01_raw_sources/mca/loans_investments_section185_186/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "185, 186, 180, 179(3)",
+        "rule": "Rule 8, Companies (Meetings of Board and its Powers) Rules, 2014",
+        "notification": "GSR 464(E) (2015) private-company exemptions (conditions unverified); GSR 466(E) (section 8 companies)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Exhaustive s.185 connected-persons list.",
+      "s.186 exceptions (financial companies, group inter-corporate loans).",
+      "s.186 penalty figures.",
+      "Whether the s.186 limit is tested cumulatively.",
+      "Private-company exemption from s.180 (GSR 464(E)) — sub-clauses and conditions.",
+      "Temporary-loan capital-expenditure carve-out.",
+      "s.180 penalty."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-023-01",
+      "RULE-MCA-023-02",
+      "RULE-MCA-023-03",
+      "RULE-MCA-023-04",
+      "RULE-MCA-023-05"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-023-S185-PROHIBITION",
+      "OBL-MCA-023-S186-BOARD",
+      "OBL-MCA-023-S186-SPECIAL-RESOLUTION",
+      "OBL-MCA-023-MBP2",
+      "OBL-MCA-023-S180-BORROWING",
+      "OBL-MCA-023-S180-UNDERTAKING"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20",
+      "extracted: Legal Basis; Section 185 vs. Section 186; Section 185 — the Prohibition and Its Exceptions; Section 186 — Monetary Limit; Approval Tiers; ⚠️ The Unanimous-Board-Resolution Requirement; Section 186's Own Exceptions; Dependencies; Professional Escalation; Verification Status; Open Questions; Expansion 2026-09-20 (Findings, RULE-EXTRACTION CANDIDATES, Business-profile gaps)",
+      "SOURCES.md: access notes (secondary + two ICSI Tier-3 papers; CAIRR reproductions of ss.180, 179, 117)"
+    ],
+    "confidence_mapping": "Convergent secondary sources incl. two ICSI Tier-3 papers and CAIRR reproductions -> SECONDARY_SUPPORTED. Connected-person identification, exception qualification and limit tests are professional determinations. Private-company s.180 exemption unverified -> exception routed to review.",
+    "notes": [
+      "MGT-14 for special resolutions is owned by PROC-MCA-015 and CHG-1 for secured borrowing by PROC-MCA-006; not duplicated.",
+      "The s.186 and s.180 limit calculations are provided for the professional determination; the rules fire on the determination facts because cumulative testing is an open question."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-LOAN-TO-DIRECTOR-PROPOSED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-S185-EXCEPTION-APPLIES",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-S186-TRANSACTION-PROPOSED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-S186-LIMIT-EXCEEDED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-S180-BORROWING-LIMIT-EXCEEDED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-UNDERTAKING-DISPOSAL-PROPOSED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PAID-UP-CAPITAL",
+      "mandatory": false,
+      "used_for": "calculation"
+    },
+    {
+      "fact_id": "FACT-FREE-RESERVES",
+      "mandatory": false,
+      "used_for": "calculation"
+    },
+    {
+      "fact_id": "FACT-SECURITIES-PREMIUM",
+      "mandatory": false,
+      "used_for": "calculation"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-023-01",
+      "procedure_id": "PROC-MCA-023",
+      "rule_version": "1.0.0",
+      "title": "A loan/guarantee/security to a director or interested person is screened under s.185",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-LOAN-TO-DIRECTOR-PROPOSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-LOAN-TO-DIRECTOR-PROPOSED",
+        "FACT-S185-EXCEPTION-APPLIES"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-023-S185-PROHIBITION"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-023-01",
+          "condition": {
+            "fact": "FACT-S185-EXCEPTION-APPLIES",
+            "op": "boolean",
+            "value": true
+          },
+          "resulting_outcome": "not_applicable",
+          "note": "Exception confirmed — the transaction is then regulated by s.186 (and possibly s.188) instead.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+            "section": "Section 185 — the Prohibition and Its Exceptions (Current)"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.185.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Section 185 — the Prohibition and Its Exceptions (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-MCA-023-02",
+      "procedure_id": "PROC-MCA-023",
+      "rule_version": "1.0.0",
+      "title": "Every s.186 loan/investment/guarantee/security needs a unanimous Board resolution and an MBP-2 entry",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-S186-TRANSACTION-PROPOSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-S186-TRANSACTION-PROPOSED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-023-S186-BOARD",
+          "OBL-MCA-023-MBP2"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.186 approval tiers.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Approval Tiers"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-023-03",
+      "procedure_id": "PROC-MCA-023",
+      "rule_version": "1.0.0",
+      "title": "A s.186 transaction above the limit needs a special resolution",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-S186-TRANSACTION-PROPOSED",
+            "op": "boolean",
+            "value": true
+          },
+          {
+            "fact": "FACT-S186-LIMIT-EXCEEDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-S186-TRANSACTION-PROPOSED",
+        "FACT-S186-LIMIT-EXCEEDED",
+        "FACT-PAID-UP-CAPITAL",
+        "FACT-FREE-RESERVES",
+        "FACT-SECURITIES-PREMIUM"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-023-S186-SPECIAL-RESOLUTION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-015"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.186 limit.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Monetary Limit"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-023-04",
+      "procedure_id": "PROC-MCA-023",
+      "rule_version": "1.0.0",
+      "title": "Borrowing beyond paid-up capital + free reserves needs a s.180(1)(c) special resolution",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-S180-BORROWING-LIMIT-EXCEEDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-S180-BORROWING-LIMIT-EXCEEDED",
+        "FACT-PAID-UP-CAPITAL",
+        "FACT-FREE-RESERVES"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-023-S180-BORROWING"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-023-02",
+          "condition": {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "private_company"
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Possible GSR 464(E) private-company exemption — conditions unverified.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+            "section": "Findings"
+          },
+          "caveat_ids": [
+            "CAV-MCA-023-02"
+          ]
+        }
+      ],
+      "dependencies": [
+        "PROC-MCA-015",
+        "PROC-MCA-006"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.180(1)(c), (2).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-03"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-023-05",
+      "procedure_id": "PROC-MCA-023",
+      "rule_version": "1.0.0",
+      "title": "Disposal of an undertaking needs a s.180(1)(a) special resolution",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-UNDERTAKING-DISPOSAL-PROPOSED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-UNDERTAKING-DISPOSAL-PROPOSED"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-023-S180-UNDERTAKING"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-MCA-023-03",
+          "condition": {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "private_company"
+          },
+          "resulting_outcome": "requires_review",
+          "note": "Possible GSR 464(E) private-company exemption — conditions unverified.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+            "section": "Findings"
+          },
+          "caveat_ids": [
+            "CAV-MCA-023-02"
+          ]
+        }
+      ],
+      "dependencies": [
+        "PROC-MCA-015"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.180(1)(a).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-023-S185-PROHIBITION",
+      "procedure_id": "PROC-MCA-023",
+      "title": "Loan/guarantee/security to a director or interested person is prohibited — confirm an exception before proceeding",
+      "action": "Do not advance the loan (including a book-debt loan) or give the guarantee/security unless a s.185 exception applies: loan to an MD/WTD under conditions of service extended to all employees or a scheme approved by special resolution; ordinary-course lending business at not below the specified government-securities yield; holding company guarantee/security for its wholly owned subsidiary's loan in the ordinary course. Confirm connected-person status and the exception with a professional.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the loan, guarantee or security is given",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+          "section": "Section 185 — the Prohibition and Its Exceptions (Current)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-023-S185-PROHIBITION-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": 2500000,
+          "prov": [
+            "NP-MCA-023-01",
+            "NP-MCA-023-02"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.185 contravention: imprisonment up to 6 months and/or fine up to ₹25 lakh (persons liable not itemised in the source).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+            "section": "Section 185 — the Prohibition and Its Exceptions (Current)"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Prohibition, exceptions and penalty well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Section 185 — the Prohibition and Its Exceptions (Current)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-023-S186-BOARD",
+      "procedure_id": "PROC-MCA-023",
+      "title": "Approve the loan/investment/guarantee/security by a unanimous Board resolution at a meeting (s.186)",
+      "action": "Pass a Board resolution with the consent of all directors present at a duly convened meeting — not by circulation and not by a committee — regardless of amount.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "board_of_directors",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the transaction",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+          "section": "⚠️ The Unanimous-Board-Resolution Requirement — a Genuinely Stricter Mechanic"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Unanimity requirement corroborated by two ICSI papers.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "⚠️ The Unanimous-Board-Resolution Requirement — a Genuinely Stricter Mechanic"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-023-S186-SPECIAL-RESOLUTION",
+      "procedure_id": "PROC-MCA-023",
+      "title": "Obtain a special resolution where the s.186 limit is exceeded",
+      "action": "Where the transaction takes the company above the s.186 limit (see calculation), obtain prior shareholder approval by special resolution (then MGT-14 — PROC-MCA-015).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "shareholders",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the transaction",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-023-03",
+          "NP-MCA-023-04"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+          "section": "Monetary Limit"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Approval tiers well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Approval Tiers"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-023-MBP2",
+      "procedure_id": "PROC-MCA-023",
+      "title": "Record the loan/investment/guarantee/security in register MBP-2",
+      "action": "Enter the transaction in the register of loans, guarantees, securities and acquisitions (Form MBP-2) kept at the registered office.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "After the transaction — time limit not stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/Loans-Investments-Section-185-186.md",
+          "section": "HOW — Step-by-Step"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MCA-MBP-2",
+          "form_name": "Register of loans, guarantees, security and acquisitions"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Named in the procedure; register maintenance detail is PROC-MCA-016 (not converted).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_procedures/mca/Loans-Investments-Section-185-186.md",
+        "section": "HOW — Step-by-Step"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-023-S180-BORROWING",
+      "procedure_id": "PROC-MCA-023",
+      "title": "Special resolution to borrow beyond paid-up capital + free reserves (s.180(1)(c))",
+      "action": "Where the money to be borrowed, with money already borrowed (excluding temporary loans from the company's bankers in the ordinary course), will exceed paid-up share capital + free reserves, the Board may borrow only with a special resolution that specifies the total amount up to which it may borrow; file MGT-14 within 30 days (PROC-MCA-015). A good-faith lender without notice of the excess is protected (s.180(5)).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "shareholders",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the borrowing",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+          "section": "Findings"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "CAIRR s.180 reproduction opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-03",
+        "CAV-MCA-023-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-023-S180-UNDERTAKING",
+      "procedure_id": "PROC-MCA-023",
+      "title": "Special resolution to sell, lease or dispose of an undertaking (s.180(1)(a))",
+      "action": "Sale/lease/disposal of the whole or substantially the whole of an undertaking (investment > 20% of net worth or generating > 20% of total income) needs a special resolution (then MGT-14 — PROC-MCA-015).",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "shareholders",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the disposal",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+          "section": "Findings"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-BOARD-SHAREHOLDER-APPROVALS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "CAIRR s.180 reproduction opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-023-01",
+      "procedure_id": "PROC-MCA-023",
+      "inputs": [
+        {
+          "name": "paid_up_capital",
+          "source": "fact",
+          "fact_id": "FACT-PAID-UP-CAPITAL"
+        },
+        {
+          "name": "free_reserves",
+          "source": "fact",
+          "fact_id": "FACT-FREE-RESERVES"
+        },
+        {
+          "name": "securities_premium",
+          "source": "fact",
+          "fact_id": "FACT-SECURITIES-PREMIUM"
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-01"
+      ],
+      "title": "s.186 limit — higher of 60% of (paid-up capital + free reserves + securities premium) or 100% of (free reserves + securities premium) (percentages applied as fractions)",
+      "expression": {
+        "op": "max",
+        "args": [
+          {
+            "op": "mul",
+            "args": [
+              {
+                "const": 0.6,
+                "prov": "NP-MCA-023-03"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "var": "paid_up_capital"
+                  },
+                  {
+                    "var": "free_reserves"
+                  },
+                  {
+                    "var": "securities_premium"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "mul",
+            "args": [
+              {
+                "const": 1,
+                "prov": "NP-MCA-023-04"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "var": "free_reserves"
+                  },
+                  {
+                    "var": "securities_premium"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "output": "s186_limit_inr",
+      "confidence_basis": "Limit formula well corroborated incl. ICSI papers.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Monetary Limit"
+      }
+    },
+    {
+      "calculation_id": "CALC-MCA-023-02",
+      "procedure_id": "PROC-MCA-023",
+      "inputs": [
+        {
+          "name": "paid_up_capital",
+          "source": "fact",
+          "fact_id": "FACT-PAID-UP-CAPITAL"
+        },
+        {
+          "name": "free_reserves",
+          "source": "fact",
+          "fact_id": "FACT-FREE-RESERVES"
+        }
+      ],
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-023-03"
+      ],
+      "title": "s.180(1)(c) borrowing limit — paid-up share capital + free reserves",
+      "expression": {
+        "op": "add",
+        "args": [
+          {
+            "var": "paid_up_capital"
+          },
+          {
+            "var": "free_reserves"
+          }
+        ]
+      },
+      "output": "s180_borrowing_limit_inr",
+      "confidence_basis": "CAIRR s.180 reproduction opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      }
+    }
+  ],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-023-01",
+      "value": 2500000,
+      "unit": "INR",
+      "literal": "₹25 lakh",
+      "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+      "section": "Section 185 — the Prohibition and Its Exceptions (Current)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-023-02",
+      "value": 6,
+      "unit": "months",
+      "literal": "6 months",
+      "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+      "section": "Section 185 — the Prohibition and Its Exceptions (Current)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-023-03",
+      "value": 60,
+      "unit": "percent",
+      "literal": "60%",
+      "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+      "section": "Monetary Limit",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-023-04",
+      "value": 100,
+      "unit": "percent",
+      "literal": "100%",
+      "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+      "section": "Monetary Limit",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-023-01",
+      "type": "OPEN_QUESTION",
+      "text": "Whether the s.186 limit is tested cumulatively across all outstanding loans/investments/guarantees/securities or per transaction is not confirmed; s.186's own exceptions (banking/insurance/housing-finance companies, investment companies, certain group loans) are not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Section 186's Own Exceptions — Not Exhaustively Researched"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-023-02",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "A private-company exemption from s.180 under GSR 464(E) (2015), conditional on filing compliance, is reported; which sub-clauses and conditions apply is unverified — do not assume s.180 never applies to private companies.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-023-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Temporary loans from the company's bankers in the ordinary course (repayable on demand or within six months) are excluded; the capital-expenditure carve-out from \"temporary loans\" is omitted in the extract and unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-023-04",
+      "type": "OPEN_QUESTION",
+      "text": "Borrowing, lending and investment decisions are taken by Board resolution at a meeting (s.179(3)); section 8 companies with no filing default may use circulation (GSR 466(E)). Delegation to committees/officers not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "s.186 penalty and s.180 penalty",
+      "reason": "Not established in the research.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Open Questions"
+      }
+    },
+    {
+      "item": "s.180(1)(b) and (d) (investment of amalgamation compensation; remission of director debts)",
+      "reason": "Named only; no facts in the profile.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/loans_investments_section185_186.md",
+        "section": "Findings"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://myca.internal/schemas/provenance_schema.json",
+  "title": "Source reference and numeric provenance (v1.1, new in Batch 1)",
+  "description": "Every legal figure a rule record uses — thresholds, amounts, percentages, day/month counts, dates, member/director counts — carries a numeric_provenance entry whose `literal` must appear verbatim in the cited research file, inside the cited section. tools/rules/validate.js enforces this mechanically and, for compare='numeric', also parses the literal (₹, Rs., commas, lakh/crore/cr, %, day/month words, dates) and checks it equals `value`. A figure that cannot be traced this way fails validation rather than being accepted.",
+  "definitions": {
+    "src": {
+      "type": "object",
+      "required": ["file", "section"],
+      "description": "Points at a research-layer file and the heading under which the supporting text sits.",
+      "properties": {
+        "file": { "type": "string", "description": "Path relative to business-comply/, e.g. research/02_procedures/mca/AOC-4-Financial-Statements.md" },
+        "section": { "type": "string", "description": "Heading text without leading #'s. Matched by prefix, so long headings may be abbreviated." }
+      },
+      "additionalProperties": false
+    },
+    "numericProvenance": {
+      "type": "object",
+      "required": ["prov_id", "value", "unit", "literal", "file", "section", "compare"],
+      "properties": {
+        "prov_id": { "type": "string", "pattern": "^NP-[A-Z0-9]+-[0-9]+-[0-9]+$" },
+        "value": { "description": "The machine value as used in the rule/deadline/calculation (number, or ISO date string for unit=date)." },
+        "unit": { "type": "string", "enum": ["INR", "days", "months", "years", "percent", "count", "date", "per_day_INR"] },
+        "literal": { "type": "string", "description": "Exact substring of the source text (markdown emphasis is stripped before matching)." },
+        "file": { "type": "string" },
+        "section": { "type": "string" },
+        "compare": {
+          "type": "string",
+          "enum": ["numeric", "literal_only"],
+          "description": "numeric: validator parses the literal and asserts it equals value. literal_only: presence check only (used for composite literals such as a fee-slab row)."
+        },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

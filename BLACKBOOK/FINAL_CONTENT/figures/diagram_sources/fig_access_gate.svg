@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="800" viewBox="0 0 900 800"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#374151"/></marker></defs><rect width="900" height="800" fill="#FFFFFF"/><rect x="170.0" y="11.0" width="200" height="34" rx="17.0" fill="#111827" stroke="#111827"/>
+<text x="270.0" y="33.2" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#FFFFFF">Route requested</text>
+<path d="M270.0,45.0 L270.0,70.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<polygon points="270,72.0 385.0,105 270,138.0 155.0,105" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="270.0" y="101.2" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">Auth state</text>
+<text x="270.0" y="118.7" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">still loading?</text>
+<path d="M385.0,105.0 L520.0,105.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520.0" y="77.0" width="340.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="690.0" y="101.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Show 'Initializing'</text>
+<text x="690.0" y="117.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">screen, then re-evaluate</text>
+<rect x="407.2" y="84.0" width="25.5" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="97.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#374151">yes</text>
+<path d="M270.0,138.0 L270.0,167.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="287.0" y="144.0" width="19.0" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="290.0" y="157.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151">no</text>
+<polygon points="270,167.0 385.0,200 270,233.0 155.0,200" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="270.0" y="196.2" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">User</text>
+<text x="270.0" y="213.7" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">authenticated?</text>
+<path d="M385.0,200.0 L520.0,200.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520.0" y="172.0" width="340.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="690.0" y="196.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Login / Sign-up page</text>
+<text x="690.0" y="212.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">then re-evaluate</text>
+<rect x="410.5" y="179.0" width="19.0" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="192.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#374151">no</text>
+<path d="M270.0,233.0 L270.0,262.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="287.0" y="239.0" width="25.5" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="290.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151">yes</text>
+<polygon points="270,262.0 385.0,295 270,328.0 155.0,295" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="270.0" y="291.1" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">Terms and privacy</text>
+<text x="270.0" y="308.6" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">accepted?</text>
+<path d="M385.0,295.0 L520.0,295.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520.0" y="267.0" width="340.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="690.0" y="291.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Mandatory consent page:</text>
+<text x="690.0" y="307.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">version + timestamp stored</text>
+<rect x="410.5" y="274.0" width="19.0" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="287.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#374151">no</text>
+<path d="M270.0,328.0 L270.0,357.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="287.0" y="334.0" width="25.5" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="290.0" y="347.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151">yes</text>
+<polygon points="270,357.0 385.0,390 270,423.0 155.0,390" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="270.0" y="386.1" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">Onboarding done and</text>
+<text x="270.0" y="403.6" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">at least one business?</text>
+<path d="M385.0,390.0 L520.0,390.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520.0" y="362.0" width="340.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="690.0" y="386.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Onboarding wizard</text>
+<text x="690.0" y="402.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">(draft autosave, resume)</text>
+<rect x="410.5" y="369.0" width="19.0" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#374151">no</text>
+<path d="M270.0,423.0 L270.0,450.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="287.0" y="429.0" width="25.5" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="290.0" y="442.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151">yes</text>
+<rect x="130.0" y="450.0" width="280.0" height="46.0" rx="6" fill="#E7F3EC" stroke="#2E6B3A" stroke-width="1.5"/>
+<text x="270.0" y="469.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Resolve membership and role</text>
+<text x="270.0" y="485.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">(PermissionContext)</text>
+<path d="M270.0,496.0 L270.0,520.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<polygon points="270,520.0 385.0,553 270,586.0 155.0,553" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="270.0" y="549.1" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">Active role</text>
+<text x="270.0" y="566.6" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">in this business?</text>
+<path d="M385.0,553.0 L520.0,553.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520.0" y="525.0" width="340.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="690.0" y="549.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Access-denied screen:</text>
+<text x="690.0" y="565.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">suspended / removed / expired</text>
+<rect x="410.5" y="532.0" width="19.0" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="545.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#374151">no</text>
+<path d="M270.0,586.0 L270.0,622.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="287.0" y="593.0" width="25.5" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="290.0" y="606.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151">yes</text>
+<polygon points="270,622.0 385.0,655 270,688.0 155.0,655" fill="#FFF4E5" stroke="#B45309" stroke-width="1.5"/>
+<text x="270.0" y="651.1" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">Tab permission</text>
+<text x="270.0" y="668.6" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">granted?</text>
+<path d="M385.0,655.0 L520.0,655.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520.0" y="627.0" width="340.0" height="56.0" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+<text x="690.0" y="651.4" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">Permission-denied state</text>
+<text x="690.0" y="667.7" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827">(owner can grant access)</text>
+<rect x="410.5" y="634.0" width="19.0" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="420.0" y="647.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#374151">no</text>
+<path d="M270.0,688.0 L270.0,722.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="287.0" y="695.0" width="25.5" height="18" fill="#FFFFFF" opacity="0.9"/>
+<text x="290.0" y="708.0" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151">yes</text>
+<rect x="150.0" y="722.0" width="240.0" height="40.0" rx="6" fill="#E6EEF9" stroke="#2F4A7A" stroke-width="1.5"/>
+<text x="270.0" y="746.9" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#111827">Render tab page</text>
+<rect x="210.0" y="770.0" width="120" height="28" rx="14.0" fill="#111827" stroke="#111827"/>
+<text x="270.0" y="789.2" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#FFFFFF">READY</text>
+<path d="M270.0,762.0 L270.0,770.0" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/></svg>

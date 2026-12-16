@@ -1,0 +1,42 @@
+# Sources — Country-by-Country Reporting (CbCR) & Master File
+
+Research date: 2026-09-16. Procedure ID: `PROC-ITAX-027` (**new** — deepens the gap `International-Tax-DTAA-Transfer-Pricing.md` (`PROC-ITAX-016`) explicitly flagged: "Country-by-Country Reporting (Section 286) and its new-Act successor were not researched"). ⚠️ Read `International-Tax-DTAA-Transfer-Pricing.md` first — that procedure covers Form 3CEB/general TP documentation (Sections 92D/92E, new 171/172); this procedure covers the GROUP-LEVEL reporting layer (Master File and CbCR) that sits above individual-transaction TP documentation.
+
+## Tier 4–5 (Secondary — no official Tier 1–2 source independently fetched in this pass)
+
+| # | Source | URL | Notes |
+|---|---|---|---|
+| 1 | TaxTMI — Legal Framework for International Group Reporting: Clause 511 of the Income Tax Bill 2025 vs. Section 286 | https://www.taxtmi.com/tmi_notes?id=2065 | **States old Section 286 corresponds to Clause 511 of the Income Tax BILL, 2025** — ⚠️ a Bill-stage citation, not confirmed against the final enacted Act; `REQUIRES VERIFICATION`, consistent with this project's established Bill-vs-Act caution (see also `PROC-ITAX-023`'s identical caution for Sections 50C/43CA). |
+| 2 | KPMG — Flash News: Final rules on Master File and CbCR | https://www.in.kpmg.com/taxflashnews/KPMG-Flash-News-Final-rules-on-Master-File-and-CbCR-3.pdf | A recognized Big-4 advisory firm's flash update — treated as a stronger-than-ordinary-blog secondary source given KPMG's direct advisory role in this exact compliance area; **not independently WebFetched for full content** in this pass. |
+| 3 | TaxGuru — Transfer Pricing Documentation and Reporting | https://taxguru.in/income-tax/transfer-pricing-documentation-reporting.html | General cross-check on the overall documentation hierarchy (transaction-level TP docs → Master File → CbCR). |
+| 4 | Thomson Reuters Tax — India Issues Final Rules on Master File and Country-by-Country Report Requirements | https://tax.thomsonreuters.com/blog/india-issues-final-rules-on-master-file-and-country-by-country-report-requirements/ | A recognized international tax-information provider — treated as a stronger secondary source. Cross-check on the final-rules confirmation. |
+| 5 | Marg ERP — Section 286 of Income Tax Act: Country-by-Country Reporting and its Importance | https://margcompusoft.com/m/section-286-of-income-tax-act/ | Confirms **Section 286 requires the Indian-resident parent entity (or an Indian-resident alternate reporting entity) to submit a CbC report** for every reporting accounting year, containing aggregate information on **revenue, profit/loss before income tax, income tax paid, income tax accrued, stated capital, accumulated earnings, number of employees, and tangible assets** for each jurisdiction the multinational group operates in. **Threshold: consolidated group revenue equal to or exceeding ₹5,500 crore** in the previous year. |
+| 6 | SBS and Company — Master File and Country by Country Report | https://sbsandco.com/master-file-and-country-by-country-report/ | Confirms **Section 92D was amended to require Master File maintenance** by each constituent entity of an international group — the Master File requirement sits within the TP-documentation section (92D), not Section 286 itself, despite both being "group-level" reporting concepts. |
+| 7 | HYDICAI newsletter — CA Rajendra Prasad Talluri, "Other Income Tax forms and Reports" | https://hydicai.org/assets/uploads/newsletters/0214a9f9-5666-4d0c-ab60-493d6ff381e5.pdf | A professional-institute (ICAI local chapter) newsletter — treated as Tier 3-adjacent given its ICAI-chapter provenance, though not independently WebFetched in this pass. Confirms the form set: **Forms 3CEAA and 3CEAB** (Master File and Local File, under **Rule 10DA**, Section 92D) and **Forms 3CEAC, 3CEAD, and 3CEAE** (under **Rule 10DB**, Section 286, for CbCR). **Form 3CEAD is the actual CbC report itself**, filed within **12 months from the end of the reporting accounting year**. |
+
+## ⚠️ Expansion — Master File's Own Threshold Resolved (Distinct From CbCR's ₹5,500 Crore)
+
+| # | Source | URL | Notes |
+|---|---|---|---|
+| 8 | PIB — CBDT notifies rules in respect of Country-by-Country reporting and furnishing of Master File | https://www.pib.gov.in/PressReleasePage.aspx?PRID=1507884 | **Official government press release** (Press Information Bureau) — the strongest-tier source found in this specific research pass, cited but not independently WebFetched for full content. |
+| 9 | Income Tax Department — Form 3CEAA | https://www.incometaxindia.gov.in/w/form-3ceaa | Official portal page for Form 3CEAA; cited, not independently WebFetched. |
+| 10 | ClearTax — Form 3CEAA - Due Date, Applicability, Requirement | https://cleartax.in/s/form-3ceaa | **Resolves the Master File threshold, distinct from CbCR's ₹5,500 crore figure**: consolidated group revenue exceeding **₹500 crore**, AND EITHER aggregate international transactions exceeding **₹50 crore** OR intangible-property international transactions exceeding **₹10 crore**. **Form 3CEAA has two parts**: **Part A** — filed by EVERY constituent entity of an international group, regardless of whether the Master File threshold itself is met; **Part B** — filed only if the ₹500 crore/₹50 crore/₹10 crore threshold combination is met. An international group with multiple Indian constituent entities may designate one entity to file. |
+| 11 | Bajaj Finserv — Form 3CEAA Guide: Transfer Pricing Master File 2026 | https://www.bajajfinserv.in/form-3ceaa | Cross-check, corroborating the Part A/Part B threshold split. |
+| 12 | FinTrac Advisors — Form 3CEAA Master File Documentation | https://fintracadvisors.com/form-3ceaa-master-file-documentation/ | Cross-check. |
+
+## Search queries run
+
+1. "Income-tax Act 2025 Country by Country Reporting Section 286 Master File Section 92D new section number Form 3CEAA 3CEAB 3CEAC 3CEAD threshold"
+2. "Master File India Section 92D threshold consolidated group revenue Rs 500 crore Form 3CEAA applicability"
+
+## Known limitations
+
+- **No official Tier 1-2 source was independently, fully fetched in this pass** — the Section 286 successor mapping rests on a single, unconfirmed Bill-stage citation (Clause 511), the same class of caution already applied elsewhere in this batch (`PROC-ITAX-023`).
+- **Section 92D's own new-Act successor is already confirmed elsewhere in this project** (new Section 171, per `PROC-ITAX-016`'s research) — this file does not re-derive that mapping, only notes that the Master File obligation lives within that already-mapped section, not within Section 286.
+- **The exact distinction between Form 3CEAA (Master File) and 3CEAB** (also named for Master File/Local File in one source) was **not fully disambiguated** — one source (#7) groups both under "Master File and Local File," but their precise individual roles (e.g., whether 3CEAB is a group-designation notification rather than the Master File content itself) were not independently confirmed.
+- **Form 3CEAC's specific role** (distinct from 3CEAD, the CbC report itself) was **not independently detailed** — named only in the form-list, not individually explained; likely a notification-of-reporting-entity form by analogy to similar multi-form compliance patterns elsewhere in this project, but not confirmed.
+- ~~Master File's own applicability threshold~~ **RESOLVED in this pass** — ₹500 crore consolidated group revenue + (₹50 crore aggregate international transactions OR ₹10 crore intangible-property transactions), confirmed via multiple sources including a Form 3CEAA-specific ClearTax guide and cross-checks.
+- ~~Form 3CEAA's exact filing deadline~~ **RESOLVED 2026-09-16**: **30 November of the Assessment Year.**
+- ~~Form 3CEAC's role~~ **PARTIALLY RESOLVED 2026-09-16**: it is the constituent entity's INTIMATION notifying tax authorities of the parent/alternate-reporting-entity details who will file the CbCR and their tax residency — due **2 months before the CbCR filing deadline** (cited as approximately **30 September**). **Form 3CEAE's own distinct role remains unresolved.**
+- **Penalties for CbCR/Master File non-compliance** were not independently researched — cross-reference the general Penalties/Interest procedure (`PROC-ITAX-020`), not re-derived here.
+- No official bare-Act text of Section 286 (either Act) or Rules 10DA/10DB was independently WebFetched.

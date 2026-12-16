@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-UDYAM-001",
+  "procedure": {
+    "procedure_id": "PROC-UDYAM-001",
+    "procedure_name": "Udyam Registration",
+    "domain": "other",
+    "compliance_category": "MSME / promotional registration",
+    "authority": "Ministry of MSME",
+    "applicable_entity_types": ["proprietorship", "partnership_firm", "huf", "llp", "opc", "private_company", "public_company", "section_8_company", "cooperative_society", "trust"],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Udyam-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/udyam_registration.md",
+      "sources_file": "research/01_raw_sources/other/udyam_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "MSMED Act, 2006", "section": "7 (classification)", "rule": null, "notification": "S.O. 1364(E) of 21 Mar 2025, effective 1 Apr 2025 (supersedes S.O. 2119(E) of 26 Jun 2020)", "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED (concordant secondary; gazette/portal not opened)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Gazette text of S.O. 1364(E).",
+      "Mandatory-registration cases.",
+      "Update timelines.",
+      "Cancellation.",
+      "Composite-classification / grace rules.",
+      "Exact handling of exports."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-UDYAM-001-01"],
+    "emitted_obligation_ids": ["OBL-UDYAM-001-REGISTER"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-02-IDENTITY-PAYROLL",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: Applicability; Legal Basis; Frequency; Deadline; Prerequisites; Required Documents; Payment; Records / Acknowledgement; Exceptions; Penalties / Consequences; Professional Escalation; Verification Status; MyCA Extensions",
+      "extracted: Legal basis; Classification (current — FY 2025-26 onward); Who is covered; Prerequisites / identifiers; Process; Benefits/linkages; Penalties; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: source-access notes"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED (concordant secondary; gazette/portal not opened)'. SOURCES.md: 'Gazette notification and portal text not opened; classification numbers rest on ≥4 concordant secondary sources + PIB headline' -> SECONDARY_SUPPORTED.",
+    "notes": [
+      "Udyam is voluntary ('Not universally mandatory; benefits require registration'), so the rule fires only when the business states it wants MSME status — the procedure's own applicability condition. It is never presented as a mandatory filing.",
+      "The three classification tiers are encoded as local predicates (both conditions must hold for a tier). They are valid only from 1 Apr 2025; the pre-1-Apr-2025 figures are recorded as historical, not evaluated.",
+      "The tiers nest (Micro limits < Small limits < Medium limits), so 'within Medium limits' is the MSME-eligibility test."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ENTITY-TYPE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-SEEKS-MSME-STATUS", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-UDYAM-HELD", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-PM-INVESTMENT", "mandatory": true, "used_for": "applicability", "note": "Previous-year figure." },
+    { "fact_id": "FACT-TURNOVER-EXCL-EXPORTS", "mandatory": true, "used_for": "applicability", "note": "Previous-year turnover, exports excluded." },
+    { "fact_id": "FACT-GST-REG-HELD", "mandatory": false, "used_for": "prerequisite", "note": "GSTIN mandatory in Udyam if GST-registered." },
+    { "fact_id": "CTX-AS-OF", "mandatory": false, "used_for": "applicability", "note": "Current thresholds are valid from 1 Apr 2025." }
+  ],
+  "predicates": [
+    {
+      "predicate_id": "PRED-MSME-MICRO",
+      "title": "Micro enterprise — P&M investment ≤ ₹2.5 crore AND turnover (excl. exports) ≤ ₹10 crore",
+      "condition": { "op": "AND", "children": [
+        { "fact": "FACT-PM-INVESTMENT", "op": "less_than_or_equal", "value": 25000000, "prov": "NP-UDYAM-001-01" },
+        { "fact": "FACT-TURNOVER-EXCL-EXPORTS", "op": "less_than_or_equal", "value": 100000000, "prov": "NP-UDYAM-001-02" }
+      ] },
+      "valid_when": { "fact": "CTX-AS-OF", "op": "date_on_or_after", "value": "2025-04-01", "prov": "NP-UDYAM-001-07" },
+      "effective_from": "2025-04-01",
+      "effective_from_prov": "NP-UDYAM-001-07",
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)" },
+      "caveat_ids": ["CAV-UDYAM-001-02"]
+    },
+    {
+      "predicate_id": "PRED-MSME-SMALL",
+      "title": "Small enterprise limits — P&M investment ≤ ₹25 crore AND turnover (excl. exports) ≤ ₹100 crore",
+      "condition": { "op": "AND", "children": [
+        { "fact": "FACT-PM-INVESTMENT", "op": "less_than_or_equal", "value": 250000000, "prov": "NP-UDYAM-001-03" },
+        { "fact": "FACT-TURNOVER-EXCL-EXPORTS", "op": "less_than_or_equal", "value": 1000000000, "prov": "NP-UDYAM-001-04" }
+      ] },
+      "valid_when": { "fact": "CTX-AS-OF", "op": "date_on_or_after", "value": "2025-04-01", "prov": "NP-UDYAM-001-07" },
+      "effective_from": "2025-04-01",
+      "effective_from_prov": "NP-UDYAM-001-07",
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)" },
+      "caveat_ids": ["CAV-UDYAM-001-02"]
+    },
+    {
+      "predicate_id": "PRED-MSME-WITHIN-LIMITS",
+      "title": "Within MSME (Medium) limits — P&M investment ≤ ₹125 crore AND turnover (excl. exports) ≤ ₹500 crore",
+      "condition": { "op": "AND", "children": [
+        { "fact": "FACT-PM-INVESTMENT", "op": "less_than_or_equal", "value": 1250000000, "prov": "NP-UDYAM-001-05" },
+        { "fact": "FACT-TURNOVER-EXCL-EXPORTS", "op": "less_than_or_equal", "value": 5000000000, "prov": "NP-UDYAM-001-06" }
+      ] },
+      "valid_when": { "fact": "CTX-AS-OF", "op": "date_on_or_after", "value": "2025-04-01", "prov": "NP-UDYAM-001-07" },
+      "effective_from": "2025-04-01",
+      "effective_from_prov": "NP-UDYAM-001-07",
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)" },
+      "caveat_ids": ["CAV-UDYAM-001-02"]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-UDYAM-001-01",
+      "procedure_id": "PROC-UDYAM-001",
+      "rule_version": "1.0.0",
+      "title": "An eligible enterprise that wants MSME status and is not yet registered should obtain Udyam registration",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "op": "AND", "children": [
+        { "fact": "FACT-ENTITY-TYPE", "op": "in", "value": ["proprietorship", "partnership_firm", "huf", "llp", "opc", "private_company", "public_company", "section_8_company", "cooperative_society", "trust"] },
+        { "fact": "FACT-SEEKS-MSME-STATUS", "op": "boolean", "value": true },
+        { "fact": "FACT-UDYAM-HELD", "op": "boolean", "value": false },
+        { "ref": "PRED-MSME-WITHIN-LIMITS" }
+      ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-SEEKS-MSME-STATUS", "FACT-UDYAM-HELD", "FACT-PM-INVESTMENT", "FACT-TURNOVER-EXCL-EXPORTS", "CTX-AS-OF"],
+      "outputs": { "obligation_ids": ["OBL-UDYAM-001-REGISTER"] },
+      "exceptions": [],
+      "dependencies": ["PROC-PAN-001"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Coverage and limits rest on ≥4 concordant secondary sources plus a PIB headline; gazette and portal not opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_procedures/other/Udyam-Registration.md", "section": "Applicability" },
+      "conflict_refs": [], "caveat_ids": ["CAV-UDYAM-001-01", "CAV-UDYAM-001-03"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-UDYAM-001-REGISTER",
+      "procedure_id": "PROC-UDYAM-001",
+      "title": "Udyam registration (voluntary — for MSME status)",
+      "action": "Register on the Udyam portal: Aadhaar OTP, PAN verification, enterprise particulars, then investment and turnover (exports excluded). The URN is issued instantly.",
+      "obligation_kind": "ACTION",
+      "responsible_party": { "party": "business", "company_external": false, "signatory": "Proprietor / partner / director / authorised signatory (Aadhaar-authenticated)" },
+      "applicable_entity_types": ["proprietorship", "partnership_firm", "huf", "llp", "opc", "private_company", "public_company", "section_8_company", "cooperative_society", "trust"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": "None — registration is voluntary", "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_procedures/other/Udyam-Registration.md", "section": "Deadline" }, "note": "The source states there is no deadline. Classification is re-verified each FY from ITR/GST data automatically." },
+      "required_forms": [ { "form_id": "UDYAM", "form_name": "Udyam registration form (online)" } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "Aadhaar of the proprietor/partner/authorised signatory and a PAN (PAN is mandatory).", "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Prerequisites / identifiers" } },
+        { "description": "GSTIN must be entered if the enterprise is GST-registered.", "condition": { "fact": "FACT-GST-REG-HELD", "op": "boolean", "value": true }, "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Prerequisites / identifiers" } }
+      ],
+      "required_evidence": [],
+      "payment_requirement": { "required": false, "description": "Free.", "calculation_id": null },
+      "penalties": [],
+      "consequences": [
+        { "type": "other", "description": "Without registration the enterprise forgoes MSME benefits (priority-sector lending, procurement preference, schemes) and s.43B(h) supplier protection. No penalty for not registering was identified.", "obligation_ids": [], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Benefits/linkages (why it matters)" } }
+      ],
+      "evidence_produced": ["EVID-UDYAM-CERTIFICATE"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Process and prerequisites from concordant secondary sources; portal not opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Process" },
+      "conflict_refs": [], "caveat_ids": ["CAV-UDYAM-001-01"]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    { "prov_id": "NP-UDYAM-001-01", "value": 25000000, "unit": "INR", "literal": "₹2.5 crore", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)", "compare": "numeric" },
+    { "prov_id": "NP-UDYAM-001-02", "value": 100000000, "unit": "INR", "literal": "₹10 crore", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)", "compare": "numeric" },
+    { "prov_id": "NP-UDYAM-001-03", "value": 250000000, "unit": "INR", "literal": "₹25 crore", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)", "compare": "numeric" },
+    { "prov_id": "NP-UDYAM-001-04", "value": 1000000000, "unit": "INR", "literal": "₹100 crore", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)", "compare": "numeric" },
+    { "prov_id": "NP-UDYAM-001-05", "value": 1250000000, "unit": "INR", "literal": "₹125 crore", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)", "compare": "numeric" },
+    { "prov_id": "NP-UDYAM-001-06", "value": 5000000000, "unit": "INR", "literal": "₹500 crore", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)", "compare": "numeric" },
+    { "prov_id": "NP-UDYAM-001-07", "value": "2025-04-01", "unit": "date", "literal": "effective 1 Apr 2025", "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Legal basis", "compare": "numeric" }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-UDYAM-001-01", "type": "EXTRACTION_NOTE", "text": "Udyam registration is voluntary. It is shown only because the business indicated it wants MSME status or benefits; no penalty applies for not registering.", "src": { "file": "research/02_procedures/other/Udyam-Registration.md", "section": "Exceptions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-UDYAM-001-02", "type": "HISTORICAL", "text": "These limits apply from 1 Apr 2025 (S.O. 1364(E)). Before that: Micro ₹1 cr/₹5 cr; Small ₹10 cr/₹50 cr; Medium ₹50 cr/₹250 cr — not evaluated by these predicates.", "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Classification (current — FY 2025-26 onward)" }, "conflict_ref": null },
+    { "caveat_id": "CAV-UDYAM-001-03", "type": "OPEN_QUESTION", "text": "Classification close to a tier boundary may need CA input; the gazette text, composite-classification/grace rules and exact treatment of exports were not confirmed.", "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Open questions (REQUIRES VERIFICATION)" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "Updating Udyam particulars (address, activity, P&M) on change", "reason": "Update timelines are not sourced and the amendment process is 'not detailed'.", "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Process" } },
+    { "item": "Buyer-side s.43B(h) (45 days where agreement; otherwise 15 days) and MSME dues disclosure", "reason": "Belongs to the income-tax expense-deduction and MCA/LLP disclosure procedures, not to Udyam registration itself.", "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Benefits/linkages (why it matters)" } },
+    { "item": "Misdeclaration / cancellation consequences", "reason": "Not sourced (REQUIRES VERIFICATION).", "src": { "file": "research/02_extracted_knowledge/other/udyam_registration.md", "section": "Penalties" } },
+    { "item": "'Engaged in economic activity' limb of coverage", "reason": "No fact models it; the entity-type list is encoded and the limb is left to the user's own statement of intent.", "src": { "file": "research/02_procedures/other/Udyam-Registration.md", "section": "Applicability" } }
+  ]
+}

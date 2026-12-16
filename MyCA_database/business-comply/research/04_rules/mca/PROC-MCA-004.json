@@ -1,0 +1,758 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-004",
+  "procedure": {
+    "procedure_id": "PROC-MCA-004",
+    "procedure_name": "DIR-3 KYC & Related Director-KYC Compliance",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+      "sources_file": "research/01_raw_sources/mca/dir3_kyc/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "153/154 (DIN framework, general context)",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Companies (Appointment and Qualification of Directors) Rules, 2014",
+        "section": null,
+        "rule": "12A (as substituted)",
+        "notification": "G.S.R. 943(E), 31 December 2025, effective 31 March 2026",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "The precise transitional cycle-counting mechanics for directors who last filed under the old annual regime — the single highest-priority, practically important open item.",
+      "Whether the ₹5,000 penalty figure itself was changed by the December 2025 amendment or carries forward unchanged.",
+      "The August 2024 interim Rule 12A amendment's specific content, and how it relates to the current triennial rule.",
+      "The exhaustive DIR-3-KYC-WEB filing mechanics under the new cadence."
+    ],
+    "conflict_refs": [
+      "dir3_kyc_transition_and_reactivation_fee",
+      "dir3_kyc_change_of_particulars_form"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "UNRESOLVED_CONFLICT",
+      "CORE_FIGURE_UNVERIFIED"
+    ],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-004-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-004-TRIENNIAL",
+      "OBL-MCA-004-CHANGE",
+      "OBL-MCA-004-REACTIVATE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-11"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: ⚠️ No longer annual — now triennial; WHAT / WHY; WHEN (Trigger); WHAT INFORMATION IS REQUIRED; WHAT DOCUMENTS ARE REQUIRED; HOW — Step-by-Step; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection; Last Verified; Expansion 2026-09-20 (Findings; RULE-EXTRACTION CANDIDATES; Business-profile gaps)",
+      "extracted: ⚠️ Annual Filing Abolished; The New Triennial Cadence; The Two Forms; Mid-Cycle Changes; Consequences of Non-Compliance; The Unresolved Transitional Question; Open Questions; Expansion 2026-09-20",
+      "conflicts: dir3_kyc_transition_and_reactivation_fee.md",
+      "SOURCES.md: provenance (PIB release surfaced in search, not fetched; G.S.R. 943(E) NOT OPENED)"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED — NOT SOURCE VERIFIED'. SOURCES.md: 'Direct WebFetch of the official G.S.R. 943(E) notification text or the PIB press release itself was not attempted … the finding rests on the PIB release's URL/title as surfaced in search results, corroborated by 8+ independent secondary sources' -> SECONDARY_SUPPORTED (not SUPPORTED_PRIMARY: no primary text was opened). Transition-cycle computation is PROFESSIONAL_REVIEW per the Data Source Mapping. The reactivation fee and the change-of-particulars form each carry an UNRESOLVED conflict -> REQUIRES_VERIFICATION.",
+    "notes": [
+      "First person-scoped obligation set in the dataset: DIR-3 KYC is filed once per DIN holder, not once per company.",
+      "A second conflict (which form reports a mid-cycle change) was detected during extraction and logged as dir3_kyc_change_of_particulars_form.md — the two research passes of this same procedure disagree.",
+      "Only company directors are scoped. Whether LLP designated partners holding a DPIN are covered was not researched — see CAV-MCA-004-05."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PERSONS",
+      "mandatory": true,
+      "used_for": "instance_scope"
+    },
+    {
+      "fact_id": "FACT-PERSON-ROLE",
+      "mandatory": true,
+      "used_for": "instance_scope"
+    },
+    {
+      "fact_id": "FACT-PERSON-DIN",
+      "mandatory": true,
+      "used_for": "instance_scope"
+    },
+    {
+      "fact_id": "FACT-PERSON-DIN-ALLOTMENT-DATE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PERSON-DIN-STATUS",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-PERSON-LAST-KYC-FY",
+      "mandatory": true,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-PERSON-KYC-EVER-FILED",
+      "mandatory": true,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-PERSON-KYC-CHANGED-ON",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "CTX-FY-END",
+      "mandatory": true,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_id": "PRED-MCA-004-DIN-HOLDER",
+      "title": "Person is a director holding a DIN",
+      "condition": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PERSON-ROLE",
+            "op": "equals",
+            "value": "director"
+          },
+          {
+            "fact": "FACT-PERSON-DIN",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "confidence": "SECONDARY_SUPPORTED",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "WHEN (Trigger)"
+      },
+      "caveat_ids": [
+        "CAV-MCA-004-05"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-004-01",
+      "procedure_id": "PROC-MCA-004",
+      "rule_version": "1.0.0",
+      "title": "Every DIN holder must keep KYC current (triennial cadence from 31 March 2026)",
+      "jurisdiction": {
+        "level": "central",
+        "states": null
+      },
+      "effective_from": "2026-03-31",
+      "effective_from_prov": "NP-MCA-004-01",
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "count": {
+          "collection_fact": "FACT-PERSONS",
+          "where": {
+            "ref": "PRED-MCA-004-DIN-HOLDER"
+          }
+        },
+        "op": "greater_than_or_equal",
+        "value": 1,
+        "structural": true,
+        "note": "Presence test (does this company have any DIN-holding director?), not a statutory threshold — hence no provenance."
+      },
+      "inputs": [
+        "FACT-PERSONS",
+        "FACT-PERSON-ROLE",
+        "FACT-PERSON-DIN"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-004-TRIENNIAL",
+          "OBL-MCA-004-CHANGE",
+          "OBL-MCA-004-REACTIVATE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Triennial shift corroborated by an official PIB release (title/URL surfaced in search, not fetched) plus 8+ secondary sources citing the same notification and date. No primary text opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "The New Triennial Cadence (Current, from 31 March 2026)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-004-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-004-TRIENNIAL",
+      "procedure_id": "PROC-MCA-004",
+      "title": "DIR-3 KYC — triennial reconfirmation",
+      "action": "Each DIN holder files DIR-3 KYC-WEB once every third consecutive financial year, by 30 June.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "director",
+        "company_external": false,
+        "signatory": null,
+        "note": "Filed once per DIN holder, not once per company."
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "person",
+        "collection_fact": "FACT-PERSONS",
+        "where": {
+          "ref": "PRED-MCA-004-DIN-HOLDER"
+        }
+      },
+      "trigger": {
+        "fact": "FACT-PERSON-DIN-ALLOTMENT-DATE",
+        "op": "date_on_or_before",
+        "value": {
+          "fact": "CTX-FY-END"
+        },
+        "note": "Applies to directors holding a DIN as of 31 March of the relevant FY; a DIN allotted after that date begins its cycle the next year."
+      },
+      "frequency": "TRIENNIAL",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "30 June of the year following the third consecutive financial year",
+        "determinability": "PROFESSIONAL_REVIEW",
+        "resolution_cases": [
+          {
+            "when": {
+              "fact": "FACT-PERSON-LAST-KYC-FY",
+              "op": "equals",
+              "value": "2024-25"
+            },
+            "due_date": "2028-06-30",
+            "confidence": "SECONDARY_SUPPORTED",
+            "prov": "NP-MCA-004-03",
+            "src": {
+              "file": "research/02_procedures/mca/DIR-3-KYC.md",
+              "section": "Findings (partly answers open question 1)"
+            },
+            "note": "Both sources in the logged conflict agree on the 2028 slot for FY 2024-25 filers."
+          },
+          {
+            "when": {
+              "op": "AND",
+              "children": [
+                {
+                  "fact": "FACT-PERSON-KYC-EVER-FILED",
+                  "op": "boolean",
+                  "value": false
+                },
+                {
+                  "fact": "FACT-PERSON-DIN-ALLOTMENT-DATE",
+                  "op": "date_on_or_before",
+                  "value": "2026-03-31",
+                  "prov": "NP-MCA-004-05"
+                }
+              ]
+            },
+            "due_date": "2026-06-30",
+            "confidence": "REQUIRES_VERIFICATION",
+            "prov": "NP-MCA-004-04",
+            "src": {
+              "file": "research/02_procedures/mca/DIR-3-KYC.md",
+              "section": "Findings (partly answers open question 1)"
+            },
+            "note": "First-time filers were reported as due 30 June 2026 by a single source (TaxUpdate)."
+          }
+        ],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/DIR-3-KYC.md",
+          "section": "Data Source Mapping"
+        },
+        "note": "Data Source Mapping: 'Triennial-cycle due-date computation | PROFESSIONAL JUDGMENT REQUIRED / MUST COME FROM OFFICIAL RECORDS during the transition'. Outside the two named cases the engine returns no date and routes to review."
+      },
+      "required_forms": [
+        {
+          "form_id": "DIR-3 KYC-WEB",
+          "form_name": "DIR-3 KYC-WEB (simplified web reconfirmation)",
+          "note": "Used for the routine reconfirmation where no particulars have changed."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-DIRECTOR-KYC-PARTICULARS"
+      ],
+      "payment_requirement": {
+        "required": false,
+        "description": "No fee for on-time filing; a fee arises only on reactivation after default.",
+        "calculation_id": null
+      },
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "din_deactivation",
+          "description": "Missing the deadline deactivates the DIN automatically.",
+          "obligation_ids": [],
+          "prov": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [],
+          "src": {
+            "file": "research/02_procedures/mca/DIR-3-KYC.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        },
+        {
+          "type": "blocks_obligations",
+          "description": "A director with a deactivated DIN cannot sign any MCA form requiring their digital signature, blocking the company's other filings.",
+          "obligation_ids": [
+            "OBL-MCA-001",
+            "OBL-MCA-002",
+            "OBL-MCA-003-ADT1",
+            "OBL-MCA-019-INC20A"
+          ],
+          "prov": [],
+          "confidence": "SECONDARY_SUPPORTED",
+          "caveat_ids": [],
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+            "section": "Consequences of Non-Compliance"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Obligation and cadence corroborated; the per-director due date is not computable outside the two named cases.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "The New Triennial Cadence (Current, from 31 March 2026)"
+      },
+      "conflict_refs": [
+        "dir3_kyc_transition_and_reactivation_fee"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-004-01",
+        "CAV-MCA-004-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-004-CHANGE",
+      "procedure_id": "PROC-MCA-004",
+      "title": "Report a change in KYC particulars within 30 days",
+      "action": "When a DIN holder's mobile number, email or residential address changes, report it within 30 days — independent of the triennial cycle.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "director",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "person",
+        "collection_fact": "FACT-PERSONS",
+        "where": {
+          "ref": "PRED-MCA-004-DIN-HOLDER"
+        }
+      },
+      "trigger": {
+        "fact": "FACT-PERSON-KYC-CHANGED-ON",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-PERSON-KYC-CHANGED-ON",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-004-02"
+        ],
+        "src": {
+          "file": "research/02_procedures/mca/DIR-3-KYC.md",
+          "section": "WHEN (Trigger)"
+        }
+      },
+      "required_forms": [],
+      "form_selection": {
+        "mode": "exactly_one",
+        "options": [
+          {
+            "option_id": "OPT-MCA-004-CHANGE-FORM",
+            "form_id": null,
+            "form_name": "Unresolved: full DIR-3 KYC e-form or DIR-3 KYC-WEB",
+            "when": {
+              "fact": "CTX-AS-OF",
+              "op": "is_set",
+              "value": true
+            },
+            "confidence": "REQUIRES_VERIFICATION",
+            "caveat_ids": [
+              "CAV-MCA-004-03"
+            ],
+            "src": {
+              "file": "research/02_procedures/mca/DIR-3-KYC.md",
+              "section": "HOW — Step-by-Step"
+            }
+          }
+        ]
+      },
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-DIRECTOR-KYC-PARTICULARS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "The 30-day obligation is agreed across both research passes; only the form differs (logged conflict).",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "Mid-Cycle Changes Still Require Prompt Reporting (Current)"
+      },
+      "conflict_refs": [
+        "dir3_kyc_change_of_particulars_form"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-004-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-004-REACTIVATE",
+      "procedure_id": "PROC-MCA-004",
+      "title": "Reactivate a deactivated DIN",
+      "action": "File the KYC to reactivate the DIN and pay the reactivation fee.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "director",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "person",
+        "collection_fact": "FACT-PERSONS",
+        "where": {
+          "ref": "PRED-MCA-004-DIN-HOLDER"
+        }
+      },
+      "trigger": {
+        "fact": "FACT-PERSON-DIN-STATUS",
+        "op": "equals",
+        "value": "deactivated"
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": null,
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_procedures/mca/DIR-3-KYC.md",
+          "section": "WHAT IF SOMETHING GOES WRONG"
+        },
+        "note": "No deadline stated; the DIN stays deactivated until reactivated."
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-DIRECTOR-KYC-PARTICULARS"
+      ],
+      "payment_requirement": {
+        "required": true,
+        "description": "₹5,000 reactivation fee (status under the revised framework unresolved).",
+        "calculation_id": "CALC-MCA-004-01"
+      },
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-004-01",
+          "type": "penalty",
+          "description": "₹5,000 to reactivate a deactivated DIN.",
+          "applies_to": "director",
+          "calculation_id": "CALC-MCA-004-01",
+          "amount_min": 5000,
+          "amount_max": 5000,
+          "prov": [
+            "NP-MCA-004-06"
+          ],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "dir3_kyc_transition_and_reactivation_fee"
+          ],
+          "caveat_ids": [
+            "CAV-MCA-004-04"
+          ],
+          "src": {
+            "file": "research/02_procedures/mca/DIR-3-KYC.md",
+            "section": "WHAT IF SOMETHING GOES WRONG"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Whether the ₹5,000 figure carries over under the triennial Rule 12A is expressly unresolved (logged conflict; TaxGuru notes MCA guidance was 'pending').",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "Consequences of Non-Compliance"
+      },
+      "conflict_refs": [
+        "dir3_kyc_transition_and_reactivation_fee"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-004-04"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-004-01",
+      "procedure_id": "PROC-MCA-004",
+      "title": "DIN reactivation fee",
+      "inputs": [],
+      "expression": {
+        "const": 5000,
+        "prov": "NP-MCA-004-06"
+      },
+      "units": "INR",
+      "per": "director",
+      "thresholds": [],
+      "rounding": null,
+      "output": "reactivation_fee_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": true,
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Flat figure carried forward from the prior regime; its status under the revised framework is an open conflict.",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_refs": [
+        "dir3_kyc_transition_and_reactivation_fee"
+      ],
+      "caveat_ids": [
+        "CAV-MCA-004-04"
+      ]
+    }
+  ],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-DIRECTOR-KYC-PARTICULARS",
+      "obligation_ids": [
+        "OBL-MCA-004-TRIENNIAL",
+        "OBL-MCA-004-CHANGE",
+        "OBL-MCA-004-REACTIVATE"
+      ],
+      "why_required": "The filing confirms or updates the DIN holder's particulars.",
+      "when_required": "At each filing.",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "WHAT INFORMATION IS REQUIRED"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-004-01",
+      "value": "2026-03-31",
+      "unit": "date",
+      "literal": "effective 31 March 2026",
+      "file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "section": "Last Verified",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-004-02",
+      "value": 30,
+      "unit": "days",
+      "literal": "30 days of any change",
+      "file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "section": "WHEN (Trigger)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-004-03",
+      "value": "2028-06-30",
+      "unit": "date",
+      "literal": "30 June 2028",
+      "file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "section": "Findings (partly answers open question 1)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-004-04",
+      "value": "2026-06-30",
+      "unit": "date",
+      "literal": "30 June 2026",
+      "file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "section": "Findings (partly answers open question 1)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-004-05",
+      "value": "2026-03-31",
+      "unit": "date",
+      "literal": "31 Mar 2026",
+      "file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "section": "Findings (partly answers open question 1)",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-004-06",
+      "value": 5000,
+      "unit": "INR",
+      "literal": "₹5,000",
+      "file": "research/02_procedures/mca/DIR-3-KYC.md",
+      "section": "WHAT IF SOMETHING GOES WRONG",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-004-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Each director's position in the triennial cycle cannot be computed during the transition. Outside the two named cases (last filed FY 2024-25; never filed with a DIN allotted by 31 March 2026) the due date must come from official records or a professional.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "The Unresolved Transitional Question"
+      },
+      "conflict_ref": "dir3_kyc_transition_and_reactivation_fee"
+    },
+    {
+      "caveat_id": "CAV-MCA-004-02",
+      "type": "EXTRACTION_NOTE",
+      "text": "The 30 June 2026 first-time-filer date is single-sourced and has already passed as of this evaluation date — treat as an alert to verify, not a settled deadline.",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "Findings (partly answers open question 1)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-004-03",
+      "type": "CONFLICT",
+      "text": "Which form reports a mid-cycle change is unresolved: the original pass says the full DIR-3 KYC e-form; the 2026-09-20 expansion says DIR-3 KYC-Web only (offline forms discontinued). The 30-day deadline itself is agreed.",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "HOW — Step-by-Step"
+      },
+      "conflict_ref": "dir3_kyc_change_of_particulars_form"
+    },
+    {
+      "caveat_id": "CAV-MCA-004-04",
+      "type": "CONFLICT",
+      "text": "The ₹5,000 reactivation fee is carried forward from the prior regime; guidance under the revised framework was reported as pending. Do not present it as settled.",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "Findings (partly answers open question 1)"
+      },
+      "conflict_ref": "dir3_kyc_transition_and_reactivation_fee"
+    },
+    {
+      "caveat_id": "CAV-MCA-004-05",
+      "type": "EXTRACTION_NOTE",
+      "text": "Scoped to company directors holding a DIN. Whether LLP designated partners holding a DPIN are covered was not researched; a foreign-director route difference is also flagged as unresearched.",
+      "src": {
+        "file": "research/02_procedures/mca/DIR-3-KYC.md",
+        "section": "Business-profile gaps"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "General triennial cycle arithmetic (every third consecutive FY -> 30 June of the following year)",
+      "reason": "The per-director starting point is not established, so the formula cannot be applied deterministically. Only the two source-stated cases are encoded.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "The Unresolved Transitional Question"
+      }
+    },
+    {
+      "item": "August 2024 interim Rule 12A amendment",
+      "reason": "Content not researched (OQ3).",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "Open Questions"
+      }
+    },
+    {
+      "item": "Historical annual regime (30 September deadline)",
+      "reason": "Superseded from 31 March 2026; the source directs that it must not be applied to current planning.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/dir3_kyc.md",
+        "section": "⚠️ Annual Filing Abolished — Now Triennial, Effective 31 March 2026"
+      }
+    }
+  ]
+}

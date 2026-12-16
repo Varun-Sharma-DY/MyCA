@@ -1,0 +1,624 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-028",
+  "procedure": {
+    "procedure_id": "PROC-MCA-028",
+    "procedure_name": "MCA Penalty Adjudication & Show-Cause Notice Response (Section 454)",
+    "domain": "mca",
+    "compliance_category": "Corporate governance / regulatory enforcement",
+    "authority": "Registrar of Companies (adjudicating officer); Regional Director (appeal)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/MCA-Penalty-Adjudication-Section-454.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "sources_file": "research/01_raw_sources/mca/penalty_adjudication_section454/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "454(1)–(8)",
+        "rule": "Companies (Adjudication of Penalties) Rules, 2014 (not opened)",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (s.454 mechanism); PARTIALLY VERIFIED (Adjudication Rules, Form ADJ)",
+    "confidence": "SUPPORTED_PRIMARY",
+    "open_questions": [
+      "Adjudication Rules 2014 procedural detail (SCN format, response window).",
+      "Form ADJ fields and fee.",
+      "Any amendment to s.454 figures or timeline."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-028-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-028-SCN-RESPONSE",
+      "OBL-MCA-028-APPEAL-ADJ",
+      "OBL-MCA-028-PAY-ORDER",
+      "OBL-MCA-028-PAY-RD-ORDER"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-22"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Adjudicating officer appointment; Penalty imposition — the show-cause mechanism; Appeal to the Regional Director; Consequence of non-payment; Process; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (s.454 full text opened)"
+    ],
+    "confidence_mapping": "s.454 full text opened -> SUPPORTED_PRIMARY for the 60-day appeal, 90-day payment and s.454(8) consequences. Response to the notice -> PROFESSIONAL_REVIEW. Underlying default penalties stay in their own procedures.",
+    "notes": [
+      "Generic mechanism; the underlying default's penalty figure is in each MCA procedure and not repeated."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MCA-SCN-RECEIVED",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MCA-ADJ-ORDER-RECEIVED-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-MCA-ADJ-APPEAL-INTENDED",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-MCA-RD-ORDER-RECEIVED-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-MCA-PENALTY-PAID",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-028-01",
+      "procedure_id": "PROC-MCA-028",
+      "rule_version": "1.0.0",
+      "title": "A company that receives an MCA show-cause notice follows the s.454 adjudication pathway",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-MCA-SCN-RECEIVED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-MCA-SCN-RECEIVED",
+        "FACT-MCA-ADJ-ORDER-RECEIVED-DATE",
+        "FACT-MCA-ADJ-APPEAL-INTENDED",
+        "FACT-MCA-RD-ORDER-RECEIVED-DATE",
+        "FACT-MCA-PENALTY-PAID"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-028-SCN-RESPONSE",
+          "OBL-MCA-028-APPEAL-ADJ",
+          "OBL-MCA-028-PAY-ORDER",
+          "OBL-MCA-028-PAY-RD-ORDER"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.454(3)–(8).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+        "section": "Process (as reconstructed from the statutory chain)"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-028-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-028-SCN-RESPONSE",
+      "procedure_id": "PROC-MCA-028",
+      "title": "Respond to the MCA show-cause notice",
+      "action": "Identify the underlying default and the officer(s) in default, and submit a response/representation to the adjudicating officer within the notice's stated time (company secretary or advocate).",
+      "obligation_kind": "REVIEW",
+      "responsible_party": {
+        "party": "professional",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Within the time stated in the notice",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+          "section": "Penalty imposition — the show-cause mechanism (s.454(3)–(4)) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-ADJUDICATION-FILE"
+      ],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Hearing opportunity is statutory; response drafting is professional.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+        "section": "Penalty imposition — the show-cause mechanism (s.454(3)–(4)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-028-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-028-APPEAL-ADJ",
+      "procedure_id": "PROC-MCA-028",
+      "title": "Appeal to the Regional Director (Form ADJ) within 60 days of receiving the order",
+      "action": "File the Memorandum of Appeal in Form ADJ on MCA V3 with the prescribed fee, within 60 days of receiving the adjudicating officer's order copy.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-MCA-ADJ-ORDER-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-MCA-ADJ-APPEAL-INTENDED",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-MCA-ADJ-ORDER-RECEIVED-DATE",
+        "offset": {
+          "days": 60
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-028-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+          "section": "Appeal to the Regional Director (s.454(5)–(7)) [1]"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "MCA-ADJ",
+          "form_name": "Memorandum of Appeal to the Regional Director"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-ADJUDICATION-FILE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.454(5) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+        "section": "Appeal to the Regional Director (s.454(5)–(7)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-028-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-028-PAY-ORDER",
+      "procedure_id": "PROC-MCA-028",
+      "title": "Pay the adjudicated penalty within 90 days of receiving the order",
+      "action": "Pay the penalty imposed by the adjudicating officer within 90 days of receiving the order copy; non-payment is a separate offence for the company and the officer in default.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-MCA-ADJ-ORDER-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-MCA-ADJ-APPEAL-INTENDED",
+            "op": "boolean",
+            "value": false
+          },
+          {
+            "fact": "FACT-MCA-PENALTY-PAID",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-MCA-ADJ-ORDER-RECEIVED-DATE",
+        "offset": {
+          "days": 90
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-028-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+          "section": "Consequence of non-payment (s.454(8)) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-028-PAY-ORDER-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-028-03",
+            "NP-MCA-028-04"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.454(8): company — fine ₹25,000 to ₹5,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+            "section": "Consequence of non-payment (s.454(8)) [1]"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-028-PAY-ORDER-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-028-03",
+            "NP-MCA-028-05",
+            "NP-MCA-028-06"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.454(8): officer in default — imprisonment up to 6 months and/or fine ₹25,000 to ₹1,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+            "section": "Consequence of non-payment (s.454(8)) [1]"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-ADJUDICATION-FILE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.454(8) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+        "section": "Consequence of non-payment (s.454(8)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "obligation_id": "OBL-MCA-028-PAY-RD-ORDER",
+      "procedure_id": "PROC-MCA-028",
+      "title": "Pay the penalty as finalised by the Regional Director within 90 days of receiving that order",
+      "action": "Where the order was appealed, pay the penalty as confirmed or modified by the Regional Director within 90 days of receiving the Regional Director's order copy.",
+      "obligation_kind": "PAYMENT",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-MCA-RD-ORDER-RECEIVED-DATE",
+            "op": "is_set",
+            "value": true
+          },
+          {
+            "fact": "FACT-MCA-PENALTY-PAID",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-MCA-RD-ORDER-RECEIVED-DATE",
+        "offset": {
+          "days": 90
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-028-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+          "section": "Consequence of non-payment (s.454(8)) [1]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-028-PAY-RD-ORDER-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-028-03",
+            "NP-MCA-028-04"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.454(8): company — fine ₹25,000 to ₹5,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+            "section": "Consequence of non-payment (s.454(8)) [1]"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-028-PAY-RD-ORDER-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 25000,
+          "amount_max": 100000,
+          "prov": [
+            "NP-MCA-028-03",
+            "NP-MCA-028-05",
+            "NP-MCA-028-06"
+          ],
+          "confidence": "SUPPORTED_PRIMARY",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "s.454(8): officer in default — imprisonment up to 6 months and/or fine ₹25,000 to ₹1,00,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+            "section": "Consequence of non-payment (s.454(8)) [1]"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-ADJUDICATION-FILE"
+      ],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.454(8) opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+        "section": "Consequence of non-payment (s.454(8)) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-028-01",
+      "value": 60,
+      "unit": "days",
+      "literal": "60 days",
+      "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "section": "Appeal to the Regional Director (s.454(5)–(7)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-028-02",
+      "value": 90,
+      "unit": "days",
+      "literal": "90 days",
+      "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "section": "Consequence of non-payment (s.454(8)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-028-03",
+      "value": 25000,
+      "unit": "INR",
+      "literal": "₹25,000",
+      "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "section": "Consequence of non-payment (s.454(8)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-028-04",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "₹5,00,000",
+      "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "section": "Consequence of non-payment (s.454(8)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-028-05",
+      "value": 100000,
+      "unit": "INR",
+      "literal": "₹1,00,000",
+      "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "section": "Consequence of non-payment (s.454(8)) [1]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-028-06",
+      "value": 6,
+      "unit": "months",
+      "literal": "6 months",
+      "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+      "section": "Consequence of non-payment (s.454(8)) [1]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-028-01",
+      "type": "OPEN_QUESTION",
+      "text": "The response window for the show-cause notice is the one stated in the notice; the Companies (Adjudication of Penalties) Rules 2014 and Form ADJ fee were not opened.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/penalty_adjudication_section454.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": []
+}

@@ -1,0 +1,665 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ACCT-002",
+  "procedure": {
+    "procedure_id": "PROC-ACCT-002",
+    "procedure_name": "Financial Statement Preparation (Schedule III / AS / Ind AS)",
+    "domain": "accounting",
+    "compliance_category": "Accounting/reporting",
+    "authority": "MCA (Companies Act s.129, Schedule III); ICAI standards",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/accounting/Financial-Statement-Preparation.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+      "sources_file": "research/01_raw_sources/accounting/financial_statement_preparation/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "129; Schedule III (as amended 24 Mar 2021)",
+        "rule": "Companies (Indian Accounting Standards) Rules 2015; Companies (Accounting Standards) Rules 2021",
+        "notification": "Companies (Accounts) Amendment Rules 2021 (not opened, HTTP 403)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "MCA rule texts (not opened).",
+      "Voluntary Ind AS adoption rules.",
+      "Cash-flow statement for OPC/small/dormant companies.",
+      "Consolidation exemptions.",
+      "Post-2022 changes to SMC/net-worth limits and Schedule III.",
+      "s.129 penalties."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ACCT-002-01",
+      "RULE-ACCT-002-02",
+      "RULE-ACCT-002-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ACCT-002-PREPARE",
+      "OBL-ACCT-002-IND-AS",
+      "OBL-ACCT-002-SMC-DISCLOSURE"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Decision 1 (framework); Decision 2 (Schedule III division); Decision 3 (SMC); Statement components; Preparation workflow; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "SOURCES.md: access notes (ICAI guidance opened; MCA rules HTTP 403)"
+    ],
+    "confidence_mapping": "ICAI professional guidance opened (dated 2022); MCA rule texts not opened -> SECONDARY_SUPPORTED, with a currency caveat. Framework decisions for group entities and SME-exchange listings need a CA.",
+    "notes": [
+      "Financial statements feed audit (PROC-AUDIT-001), the AGM (PROC-MCA-015) and AOC-4 (PROC-MCA-001); none of those obligations is duplicated here.",
+      "Turnover for the SMC test should exclude other income; FACT-TURNOVER is used with a caveat."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-NET-WORTH",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IS-LISTED-IN-INDIA",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TURNOVER",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-BORROWINGS",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-REGULATED-FIN-SECTOR",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-ACCOUNTING-FRAMEWORK",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ACCT-002-01",
+      "procedure_id": "PROC-ACCT-002",
+      "rule_version": "1.0.0",
+      "title": "Every company prepares annual financial statements in the Schedule III format",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ACCT-002-PREPARE"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-ACCT-001"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "s.129 / Schedule III (ICAI guidance).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "What it is"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-002-01"
+      ]
+    },
+    {
+      "rule_id": "RULE-ACCT-002-02",
+      "procedure_id": "PROC-ACCT-002",
+      "rule_version": "1.0.0",
+      "title": "A company with net worth of ₹250 crore or more, or a listed company, prepares Ind AS statements",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-NET-WORTH",
+                "op": "greater_than_or_equal",
+                "value": 2500000000,
+                "prov": "NP-ACCT-002-02"
+              },
+              {
+                "fact": "FACT-NET-WORTH",
+                "op": "greater_than_or_equal",
+                "value": 5000000000,
+                "prov": "NP-ACCT-002-01"
+              },
+              {
+                "fact": "FACT-IS-LISTED-IN-INDIA",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-NET-WORTH",
+        "FACT-IS-LISTED-IN-INDIA",
+        "FACT-REGULATED-FIN-SECTOR"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ACCT-002-IND-AS"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-ACCT-002-01",
+          "condition": {
+            "fact": "FACT-REGULATED-FIN-SECTOR",
+            "op": "equals",
+            "value": "nbfc"
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "NBFCs use Division III with their own roadmap dates (≥₹500 crore from 1 Apr 2018; ₹250–500 crore from 1 Apr 2019).",
+          "src": {
+            "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+            "section": "Decision 1 — Which accounting framework?"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Ind AS roadmap per ICAI.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 1 — Which accounting framework?"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-002-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-ACCT-002-03",
+      "procedure_id": "PROC-ACCT-002",
+      "rule_version": "1.0.0",
+      "title": "An unlisted non-Ind AS company within the SMC limits discloses SMC status",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "op": "OR",
+                "children": [
+                  {
+                    "fact": "FACT-NET-WORTH",
+                    "op": "greater_than_or_equal",
+                    "value": 2500000000,
+                    "prov": "NP-ACCT-002-02"
+                  },
+                  {
+                    "fact": "FACT-NET-WORTH",
+                    "op": "greater_than_or_equal",
+                    "value": 5000000000,
+                    "prov": "NP-ACCT-002-01"
+                  },
+                  {
+                    "fact": "FACT-IS-LISTED-IN-INDIA",
+                    "op": "boolean",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "fact": "FACT-TURNOVER",
+            "op": "less_than_or_equal",
+            "value": 2500000000,
+            "prov": "NP-ACCT-002-03"
+          },
+          {
+            "fact": "FACT-BORROWINGS",
+            "op": "less_than_or_equal",
+            "value": 500000000,
+            "prov": "NP-ACCT-002-04"
+          },
+          {
+            "op": "NOT",
+            "children": [
+              {
+                "fact": "FACT-REGULATED-FIN-SECTOR",
+                "op": "in",
+                "value": [
+                  "banking",
+                  "insurance"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-NET-WORTH",
+        "FACT-IS-LISTED-IN-INDIA",
+        "FACT-TURNOVER",
+        "FACT-BORROWINGS",
+        "FACT-REGULATED-FIN-SECTOR"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ACCT-002-SMC-DISCLOSURE"
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "EXC-ACCT-002-02",
+          "condition": {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-IS-SUBSIDIARY",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-IS-HOLDING-COMPANY",
+                "op": "boolean",
+                "value": true
+              }
+            ]
+          },
+          "resulting_outcome": "applies_with_review",
+          "note": "Not an SMC if a holding or subsidiary of a non-SMC.",
+          "src": {
+            "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+            "section": "Decision 3 — SMC status (non-Ind AS companies) [2]"
+          },
+          "caveat_ids": []
+        }
+      ],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "ICAI Compendium Appendix I.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 3 — SMC status (non-Ind AS companies) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-002-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ACCT-002-PREPARE",
+      "procedure_id": "PROC-ACCT-002",
+      "title": "Prepare the annual financial statements in the Schedule III format",
+      "action": "From the books, prepare the Balance Sheet, Statement of Profit and Loss, notes (and cash flow statement where applicable) in the applicable Schedule III division (Division I non-Ind AS; II Ind AS; III NBFCs on Ind AS). For years beginning on or after 1 April 2021, include the additional disclosures (title deeds, ageing schedules, 11 analytical ratios with explanations for variances over 25%, CSR, promoter shareholding, etc.). Then audit, Board approval, AGM and AOC-4.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Before the statutory audit, Board approval and the AGM (within 6 months of FY end)",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ACCT-002-05"
+        ],
+        "src": {
+          "file": "research/02_procedures/accounting/Financial-Statement-Preparation.md",
+          "section": "Deadline"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-BOOKS-OF-ACCOUNT"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-AUDITED-FINANCIAL-STATEMENTS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "ICAI Schedule III guidance (opened).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Statement components and key format rules (Division I) [1]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-002-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ACCT-002-IND-AS",
+      "procedure_id": "PROC-ACCT-002",
+      "title": "Prepare financial statements under Ind AS (Division II; Division III for NBFCs)",
+      "action": "Prepare standalone and consolidated statements under Ind AS. Once covered, continue on Ind AS in later years.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Each financial year once covered",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+          "section": "Decision 1 — Which accounting framework?"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "ICAI roadmap summary.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 1 — Which accounting framework?"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-002-02",
+        "CAV-ACCT-002-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ACCT-002-SMC-DISCLOSURE",
+      "procedure_id": "PROC-ACCT-002",
+      "title": "SMC relaxations: disclose SMC status by note",
+      "action": "A Small and Medium-Sized Company may use the Accounting Standards relaxations (e.g. AS 17 not applicable; specific relaxations in AS 15, 19, 20) and must disclose by note that it is an SMC and has complied with the standards insofar as applicable.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "opc",
+        "section_8_company",
+        "public_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "In the annual financial statements",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+          "section": "Decision 3 — SMC status (non-Ind AS companies) [2]"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "ICAI Compendium Appendix I (2022).",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 3 — SMC status (non-Ind AS companies) [2]"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ACCT-002-03",
+        "CAV-ACCT-002-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ACCT-002-01",
+      "value": 5000000000,
+      "unit": "INR",
+      "literal": "net worth ≥₹500 crore",
+      "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+      "section": "Decision 1 — Which accounting framework?",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-002-02",
+      "value": 2500000000,
+      "unit": "INR",
+      "literal": "net worth ≥₹250 crore",
+      "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+      "section": "Decision 1 — Which accounting framework?",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-002-03",
+      "value": 2500000000,
+      "unit": "INR",
+      "literal": "≤₹250 crore",
+      "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+      "section": "Decision 3 — SMC status (non-Ind AS companies) [2]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-002-04",
+      "value": 500000000,
+      "unit": "INR",
+      "literal": "≤₹50 crore",
+      "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+      "section": "Decision 3 — SMC status (non-Ind AS companies) [2]",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-ACCT-002-05",
+      "value": "2021-04-01",
+      "unit": "date",
+      "literal": "1 Apr 2021",
+      "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+      "section": "Statement components and key format rules (Division I) [1]",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ACCT-002-01",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Based on ICAI guidance current to 2022; MCA rule texts were not opened (HTTP 403) and later changes to Ind AS, SMC limits or Schedule III were not checked.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ACCT-002-02",
+      "type": "OPEN_QUESTION",
+      "text": "Holding, subsidiary, associate and JV entities of an Ind AS company are also covered; SME-exchange listings are excluded from the listed limb; once covered, a company stays on Ind AS; voluntary adoption is not allowed for NBFCs. These need a CA.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 1 — Which accounting framework?"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-ACCT-002-03",
+      "type": "OPEN_QUESTION",
+      "text": "SMC status also needs: unlisted (not in process of listing), not a bank/FI/insurer, not a holding/subsidiary of a non-SMC; turnover excludes other income and is tested for the immediately preceding year; borrowings are tested at any time in that year.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 3 — SMC status (non-Ind AS companies) [2]"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Sector formats for insurance, banking and electricity companies (s.129(1) proviso)",
+      "reason": "Outside Schedule III; sector formats not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Decision 2 — Which Schedule III division?"
+      }
+    },
+    {
+      "item": "Consolidated statements (AS 21/23/27)",
+      "reason": "Not detailed in the source.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Preparation workflow (MyCA view)"
+      }
+    },
+    {
+      "item": "s.129/s.134 penalties",
+      "reason": "Not verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/accounting/financial_statement_preparation.md",
+        "section": "Consequences"
+      }
+    }
+  ]
+}

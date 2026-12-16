@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-019",
+  "procedure": {
+    "procedure_id": "PROC-MCA-019",
+    "procedure_name": "Commencement of Business (INC-20A)",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": ["private_company", "public_company", "opc", "section_8_company"],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md",
+      "sources_file": "research/01_raw_sources/mca/commencement_of_business_inc20a/SOURCES.md"
+    },
+    "legal_basis": [
+      { "act": "Companies Act, 2013", "section": "10A", "rule": null, "notification": null, "successor_provision": null },
+      { "act": "Companies Act, 2013", "section": "10A(2)", "rule": null, "notification": null, "successor_provision": null }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether INC-20A applies to companies without share capital.",
+      "Whether any 180-day extension mechanism exists.",
+      "Additional documentation for sectoral/regulated companies.",
+      "The exact current INC-20A government fee (as distinct from the late-filing penalty).",
+      "The precise reconciliation between INC-20A non-filing and strike-off eligibility conditions."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": true,
+    "human_review_reasons": ["PROFESSIONAL_JUDGMENT_REQUIRED"],
+    "dialect": "B_userfacing",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": ["RULE-MCA-019-01", "RULE-MCA-019-02"],
+    "emitted_obligation_ids": ["OBL-MCA-019-INC20A", "OBL-MCA-019-NO-CAPITAL-REVIEW"],
+    "mvp_scope": true,
+    "last_verified": "2026-09-13"
+  },
+  "extraction": {
+    "batch": "BATCH-01-MCA-LLP-BACKBONE",
+    "extracted_on": "2026-09-22",
+    "dialect_mapping": "B_userfacing",
+    "sections_read": [
+      "procedure: WHAT / WHY; WHEN (Trigger); WHAT INFORMATION IS REQUIRED; WHAT DOCUMENTS ARE REQUIRED; HOW — Step-by-Step; WHAT HAPPENS AFTER; WHAT IF SOMETHING GOES WRONG; WHEN PROFESSIONAL JUDGMENT IS REQUIRED; Data Source Mapping; MyCA Applicability Connection",
+      "extracted: Legal Basis; The Core Rule; Penalty Structure — Section 10A(2); The Escalation Beyond the Fine; MCA V3 Bank-Account Cross-Validation; STP Processing; Open Questions",
+      "SOURCES.md: provenance and source-access notes"
+    ],
+    "confidence_mapping": "Research label 'SUPPORTED — NOT SOURCE VERIFIED'. SOURCES.md: 'Direct WebFetch of official MCA bare-act/rules text was not attempted; findings rest on convergent secondary-source corroboration, including one source reporting an actual adjudication precedent' -> SECONDARY_SUPPORTED. The penalty figures are described as 'well-corroborated' and confirmed by a real adjudication, so they are encoded as computable (still SECONDARY_SUPPORTED, never higher).",
+    "notes": [
+      "The clearest chained deadline in the batch: it fires automatically from FACT-INCORPORATION-DATE with no extra user input.",
+      "Applicability to companies WITHOUT share capital is an open question, so such companies are routed to review rather than excluded."
+    ]
+  },
+  "facts_used": [
+    { "fact_id": "FACT-ENTITY-TYPE", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-HAS-SHARE-CAPITAL", "mandatory": true, "used_for": "applicability" },
+    { "fact_id": "FACT-INCORPORATION-DATE", "mandatory": true, "used_for": "deadline" }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-019-01",
+      "procedure_id": "PROC-MCA-019",
+      "rule_version": "1.0.0",
+      "title": "Companies with share capital incorporated on/after 2 November 2018 must file INC-20A",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": "2018-11-02",
+      "effective_from_prov": "NP-MCA-019-01",
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          { "ref": "PRED-COMPANY" },
+          { "fact": "FACT-HAS-SHARE-CAPITAL", "op": "boolean", "value": true },
+          { "fact": "FACT-INCORPORATION-DATE", "op": "date_on_or_after", "value": "2018-11-02", "prov": "NP-MCA-019-01" }
+        ]
+      },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-HAS-SHARE-CAPITAL", "FACT-INCORPORATION-DATE"],
+      "outputs": { "obligation_ids": ["OBL-MCA-019-INC20A"] },
+      "exceptions": [],
+      "dependencies": ["PROC-MCA-018"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "180-day deadline and s.10A scope 'well-corroborated' per the extracted Verification Status; no primary text opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "The Core Rule (Current)" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-MCA-019-02",
+      "procedure_id": "PROC-MCA-019",
+      "rule_version": "1.0.0",
+      "title": "Applicability to companies without share capital is unresolved",
+      "jurisdiction": { "level": "central", "states": null },
+      "effective_from": null, "effective_from_prov": null, "effective_to": null, "effective_to_prov": null,
+      "priority": 20,
+      "conditions": { "op": "AND", "children": [ { "ref": "PRED-COMPANY" }, { "fact": "FACT-HAS-SHARE-CAPITAL", "op": "boolean", "value": false } ] },
+      "inputs": ["FACT-ENTITY-TYPE", "FACT-HAS-SHARE-CAPITAL"],
+      "outputs": { "obligation_ids": ["OBL-MCA-019-NO-CAPITAL-REVIEW"] },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "OQ1 and the Professional Escalation list both name 'applicability for companies without share capital' as unresolved. Routed to a professional rather than answered.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Open Questions" },
+      "conflict_refs": [], "caveat_ids": ["CAV-MCA-019-01"]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-019-INC20A",
+      "procedure_id": "PROC-MCA-019",
+      "title": "INC-20A — declaration of commencement of business",
+      "action": "File the INC-20A declaration (confirming subscribers have paid for their shares) on MCA V3 within 180 days of incorporation.",
+      "obligation_kind": "FILING",
+      "responsible_party": { "party": "company", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["private_company", "public_company", "opc", "section_8_company"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT", "anchor": "FACT-INCORPORATION-DATE", "offset": { "days": 180 },
+        "stated_result": null, "determinability": "REQUIRES_EVENT_FACT", "resolution_cases": [], "unresolved_when": [],
+        "observed_date_rule": null, "period_overrides": [], "prov": ["NP-MCA-019-02"],
+        "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "The Core Rule (Current)" },
+        "note": "Whether any extension mechanism exists is an open question (OQ2) — none is assumed."
+      },
+      "required_forms": [ { "form_id": "INC-20A", "form_name": "Form INC-20A", "note": "STP mode; typically reflected on the dashboard within 2–5 working days." } ],
+      "form_selection": null,
+      "prerequisites": [
+        { "description": "All subscribers have paid the value of the shares they agreed to take, into the company's OWN bank account (not a personal account).", "src": { "file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md", "section": "HOW — Step-by-Step" } },
+        { "description": "The bank account-holder name matches the MOA subscriber names, to survive MCA V3 cross-validation.", "src": { "file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md", "section": "HOW — Step-by-Step" } }
+      ],
+      "required_evidence": ["EVID-INC20A-BANK-STATEMENT", "EVID-MOA"],
+      "payment_requirement": { "required": true, "description": "Government fee not researched (OQ4).", "calculation_id": null },
+      "penalties": [
+        { "penalty_id": "PEN-MCA-019-01", "type": "penalty", "description": "₹50,000 on the company.", "applies_to": "company", "calculation_id": "CALC-MCA-019-01", "amount_min": 50000, "amount_max": 50000, "prov": ["NP-MCA-019-03"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)" } },
+        { "penalty_id": "PEN-MCA-019-02", "type": "penalty", "description": "₹1,000 per day of default for each officer in default, capped at ₹1,00,000 per officer.", "applies_to": "officer_in_default", "calculation_id": "CALC-MCA-019-02", "amount_min": null, "amount_max": 100000, "prov": ["NP-MCA-019-04", "NP-MCA-019-05"], "confidence": "SECONDARY_SUPPORTED", "conflict_refs": [], "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)" } }
+      ],
+      "consequences": [
+        { "type": "business_restriction", "description": "Until INC-20A is filed the company may not legally commence business or exercise borrowing powers.", "obligation_ids": [], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": [], "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "The Core Rule (Current)" } },
+        { "type": "strike_off_exposure", "description": "Prolonged non-filing lets the Registrar initiate removal of the company's name — a Registrar-initiated (compulsory) removal, distinct from voluntary strike-off.", "obligation_ids": ["OBL-MCA-018-COMMENCE-RISK"], "prov": [], "confidence": "SECONDARY_SUPPORTED", "caveat_ids": ["CAV-MCA-019-02"], "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "The Escalation Beyond the Fine — Linked to Strike-Off (Current)" } }
+      ],
+      "evidence_produced": ["EVID-MCA-SRN"],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Deadline, penalties, bank cross-validation and strike-off linkage all 'well-corroborated, including by one real enforcement precedent'; secondary only.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "The Core Rule (Current)" },
+      "conflict_refs": [], "caveat_ids": ["CAV-MCA-019-03"]
+    },
+    {
+      "obligation_id": "OBL-MCA-019-NO-CAPITAL-REVIEW",
+      "procedure_id": "PROC-MCA-019",
+      "title": "Confirm whether INC-20A applies to a company without share capital",
+      "action": "Have a professional confirm whether the s.10A declaration applies where the company has no share capital.",
+      "obligation_kind": "REVIEW",
+      "responsible_party": { "party": "professional", "company_external": false, "signatory": null },
+      "applicable_entity_types": ["private_company", "public_company", "opc", "section_8_company"],
+      "instance_scope": { "level": "entity" },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": { "deadline_type": "DAYS_AFTER_EVENT", "anchor": null, "offset": null, "stated_result": null, "determinability": "UNRESOLVED_IN_SOURCE", "resolution_cases": [], "unresolved_when": [], "observed_date_rule": null, "period_overrides": [], "prov": [], "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Open Questions" } },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "PROFESSIONAL_REVIEW",
+      "confidence_basis": "Unresolved in the research layer and named as a professional-judgment item.",
+      "requires_verification": false,
+      "professional_review_required": true,
+      "src": { "file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md", "section": "WHEN PROFESSIONAL JUDGMENT IS REQUIRED" },
+      "conflict_refs": [], "caveat_ids": ["CAV-MCA-019-01"]
+    }
+  ],
+  "calculations": [
+    {
+      "calculation_id": "CALC-MCA-019-01",
+      "procedure_id": "PROC-MCA-019",
+      "title": "INC-20A penalty on the company",
+      "inputs": [],
+      "expression": { "const": 50000, "prov": "NP-MCA-019-03" },
+      "units": "INR",
+      "per": "company",
+      "thresholds": [],
+      "rounding": null,
+      "output": "penalty_inr",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Flat figure stated in s.10A(2) as reported; corroborated by a real adjudication.",
+      "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)" },
+      "conflict_refs": [], "caveat_ids": []
+    },
+    {
+      "calculation_id": "CALC-MCA-019-02",
+      "procedure_id": "PROC-MCA-019",
+      "title": "INC-20A penalty per officer in default",
+      "inputs": [ { "name": "days_of_default", "source": "derived_runtime", "description": "Days from the 180-day due date to the filing date (or the evaluation date if unfiled)." } ],
+      "expression": { "op": "min", "args": [ { "op": "mul", "args": [ { "const": 1000, "prov": "NP-MCA-019-04" }, { "var": "days_of_default" } ] }, { "const": 100000, "prov": "NP-MCA-019-05" } ] },
+      "units": "INR",
+      "per": "officer_in_default",
+      "thresholds": ["Capped at ₹1,00,000 per officer"],
+      "rounding": null,
+      "output": "penalty_inr_per_officer",
+      "effective_from": null,
+      "effective_to": null,
+      "requires_official_record_check": false,
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Formula stated explicitly; a documented adjudication reached ₹2.5 lakh in total, confirming these are applied in practice.",
+      "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)" },
+      "conflict_refs": [], "caveat_ids": []
+    }
+  ],
+  "evidence_used": [
+    { "evidence_type_id": "EVID-INC20A-BANK-STATEMENT", "obligation_ids": ["OBL-MCA-019-INC20A"], "why_required": "Evidences receipt of subscriber share money into the company's own account; cross-validated against MOA subscriber names.", "when_required": "Attached to INC-20A.", "src": { "file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md", "section": "WHAT DOCUMENTS ARE REQUIRED" } },
+    { "evidence_type_id": "EVID-MOA", "obligation_ids": ["OBL-MCA-019-INC20A"], "why_required": "Supplies the subscriber names the bank statement is matched against.", "when_required": "At filing.", "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "MCA V3 Bank-Account Cross-Validation" } }
+  ],
+  "numeric_provenance": [
+    { "prov_id": "NP-MCA-019-01", "value": "2018-11-02", "unit": "date", "literal": "2 November 2018", "file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md", "section": "WHAT / WHY", "compare": "numeric" },
+    { "prov_id": "NP-MCA-019-02", "value": 180, "unit": "days", "literal": "180 days of incorporation", "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "The Core Rule (Current)", "compare": "numeric" },
+    { "prov_id": "NP-MCA-019-03", "value": 50000, "unit": "INR", "literal": "₹50,000 on the company", "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)", "compare": "numeric" },
+    { "prov_id": "NP-MCA-019-04", "value": 1000, "unit": "per_day_INR", "literal": "₹1,000 per day", "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)", "compare": "numeric" },
+    { "prov_id": "NP-MCA-019-05", "value": 100000, "unit": "INR", "literal": "₹1,00,000 per officer", "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Penalty Structure — Section 10A(2) (Current)", "compare": "numeric" }
+  ],
+  "caveats": [
+    { "caveat_id": "CAV-MCA-019-01", "type": "OPEN_QUESTION", "text": "Whether INC-20A applies to a company without share capital is unresolved; such companies are routed to professional review instead of being told the obligation does or does not apply.", "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Open Questions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-MCA-019-02", "type": "OPEN_QUESTION", "text": "The precise reconciliation between INC-20A non-filing and strike-off eligibility is unresolved (OQ5).", "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Open Questions" }, "conflict_ref": null },
+    { "caveat_id": "CAV-MCA-019-03", "type": "OPEN_QUESTION", "text": "No 180-day extension mechanism is assumed — whether one exists was not established (OQ2). Assessing exposure once the deadline has passed is a named professional-judgment item.", "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Open Questions" }, "conflict_ref": null }
+  ],
+  "not_converted": [
+    { "item": "INC-20A government fee", "reason": "Not researched (OQ4).", "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "Open Questions" } },
+    { "item": "Bank-statement/MOA name-match validation logic", "reason": "Data Source Mapping notes the portal's own validation is a black box MyCA cannot fully replicate; captured as a prerequisite and as evidence metadata rather than an automated check.", "src": { "file": "research/02_procedures/mca/Commencement-of-Business-INC-20A.md", "section": "Data Source Mapping" } },
+    { "item": "STP auto-approval within 2–5 working days", "reason": "Operational expectation, not a legal deadline.", "src": { "file": "research/02_extracted_knowledge/mca/commencement_of_business_inc20a.md", "section": "STP Processing (Current)" } }
+  ]
+}

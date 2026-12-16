@@ -1,0 +1,18 @@
+# Sources — Partnership Firm Dissolution
+
+Research date: 2026-09-20. Procedure ID: `PROC-CLOSURE-002` (existing NOT STARTED row converted). Boundary: LLP strike-off is `PROC-LLP-003`; partnership registration is `PROC-ENTFORM-002`; GST cancellation/GSTR-10 in `PROC-GST-003/017`.
+
+| # | Title | Authority | URL | Date | Provision | What it establishes | Current vs historical | Opened? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Indian Partnership Act 1932 — Delhi Government Industries Dept. page | Government of NCT of Delhi (Tier 2) | https://industries.delhi.gov.in/industries/partnership-act | Undated | ss.39–44, 63, 72 | Dissolution of a firm = dissolution of partnership between all partners; modes: agreement of all partners, compulsory dissolution (insolvency of all/all but one partners; illegality), contingencies (expiry of fixed term, completion of undertaking, death, insolvency), notice by any partner in partnership at will, court order (unsound mind, incapacity, misconduct, continuing losses); s.63: for a registered firm, a person who was a partner immediately before dissolution or an authorised agent may give notice of the dissolution to the Registrar, who records it in the firm's entry; s.72: public notice of dissolution in the Official Gazette and at least one vernacular newspaper of the district; form numbers/fees not listed on the page (registration form fees only reference Schedule I) | CURRENT | **Opened** |
+| 2 | Dissolution of a Partnership Firm in India: 2026 Guide (RegisterKaro) and related guides (IncorpX, IPandLegalFilings, Manupatra chapter) | Secondary (Tier 5) | https://www.registerkaro.in/post/dissolution-of-a-partnership-firm | 2026 | ss.39–48 | Search extracts: s.40 mutual consent, s.42 contingencies, s.43 notice (at will), s.45 partners remain liable to third parties for acts of any partner until public notice of dissolution, s.46 continuing authority for winding-up, s.48 settlement of accounts; "Form C" cited for Registrar notice; GST cancellation by REG-16 within 30 days of closure; final ITR and pending GST returns must be filed | CURRENT (snippets; HTTP 403 on the page) | Snippet only |
+| 3 | Indian Partnership Act 1932 (India Code PDF; MP Registrar of Firms PDF) | Parliament (Tier 1) | https://www.indiacode.nic.in/bitstream/123456789/12849/1/the_indian_partnership_act_1932.pdf | 1932 | Act | Statute text | CURRENT | **NOT opened (HTTP 403 / network failure)** |
+| 4 | Repository: `PROC-ENTFORM-002` (Partnership registration, ss.58–63, 69, 70), `PROC-GST-003`, `PROC-GST-017`, `PROC-ITAX-002` (ITR-5), `PROC-ITAX-039` (conversion/succession/exit tax) | Project | `../../02_extracted_knowledge/` | — | — | Registration/consequence context; GST exit; ITR-5 filing | CURRENT | Internal |
+
+## Search queries run
+"Indian Partnership Act 1932 dissolution of firm sections 39 40 41 42 43 44 45 46 dissolution notice Registrar of Firms section 63 GST cancellation final return partnership deed dissolution registered firm".
+
+## Known limitations
+- Statute text not opened (India Code/MP PDF inaccessible). The Delhi Government page is a summary. Section numbers 45–48 come from search extracts.
+- Not confirmed: the prescribed form and fee for notice to the Registrar under s.63 (State-specific), time limit for that notice, requirements for the dissolution deed and stamp duty (State-specific), income-tax treatment on dissolution (assessment on discontinuance, capital gains on distribution of assets to partners; 2025-Act counterparts), TDS/TAN closure, and effect on unregistered firms.
+- The claim "Form C" and "REG-16 within 30 days of closure" are single-secondary statements → REQUIRES VERIFICATION.

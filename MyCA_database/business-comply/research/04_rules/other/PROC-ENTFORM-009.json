@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-009",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-009",
+    "procedure_name": "Private Trust Registration",
+    "domain": "other",
+    "compliance_category": "Entity formation",
+    "authority": "Sub-Registrar (State Registration Department)",
+    "applicable_entity_types": [],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Private-Trust-Registration.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+      "sources_file": "research/01_raw_sources/other/private_trust_registration/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Indian Trusts Act, 1882",
+        "section": "5, 6, 8, 10",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      },
+      {
+        "act": "Registration Act, 1908",
+        "section": "17(1)(b), 23",
+        "rule": null,
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED (formation mechanics)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "State stamp duty on trust deeds.",
+      "Condonation of late presentation (ss.24–26).",
+      "PAN/income-tax obligations of a private trust.",
+      "Any state trust-registration statute."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-009-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-009-REGISTER-DEED"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Who may create a trust, and how; Registration requirement; Process; Interactions; Consequences of non-registration; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (bare-Act text opened)"
+    ],
+    "confidence_mapping": "Trusts Act and Registration Act bare-Act text opened -> SUPPORTED_PRIMARY. Stamp duty and tax treatment are not researched.",
+    "notes": [
+      "Private trusts only; public charitable trusts are PROC-ENTFORM-010 (not converted here)."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TRUST-KIND",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TRUST-PROPERTY-IMMOVABLE",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-TRUST-DEED-EXECUTION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-009-01",
+      "procedure_id": "PROC-ENTFORM-009",
+      "rule_version": "1.0.0",
+      "title": "A private trust holding immovable property is created by a registered deed (presented within 4 months)",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-PLANNED-ENTITY-TYPE",
+                "op": "equals",
+                "value": "trust"
+              },
+              {
+                "fact": "FACT-ENTITY-TYPE",
+                "op": "equals",
+                "value": "trust"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-TRUST-KIND",
+            "op": "equals",
+            "value": "private"
+          },
+          {
+            "fact": "FACT-TRUST-PROPERTY-IMMOVABLE",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-ENTITY-TYPE",
+        "FACT-TRUST-KIND",
+        "FACT-TRUST-PROPERTY-IMMOVABLE",
+        "FACT-TRUST-DEED-EXECUTION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-009-REGISTER-DEED"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "Bare-Act text opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+        "section": "Registration requirement — the operative compliance step"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-009-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-009-REGISTER-DEED",
+      "procedure_id": "PROC-ENTFORM-009",
+      "title": "Register the trust deed at the Sub-Registrar",
+      "action": "Execute a trust deed stating the intention, purpose, beneficiary and trust property with reasonable certainty (s.6), transfer the property to the trustee, pay stamp duty, and present the deed at the jurisdictional Sub-Registrar.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-TRUST-DEED-EXECUTION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-TRUST-DEED-EXECUTION-DATE",
+        "offset": {
+          "months": 4
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-009-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+          "section": "Registration requirement — the operative compliance step"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [
+        {
+          "type": "other",
+          "description": "A trust of immovable property not created by a registered instrument (or will) is not valid as a trust (s.5).",
+          "obligation_ids": [],
+          "confidence": "SUPPORTED_PRIMARY",
+          "src": {
+            "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+            "section": "Consequences of non-registration"
+          }
+        }
+      ],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.5 Trusts Act; s.17(1)(b), s.23 Registration Act opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+        "section": "Registration requirement — the operative compliance step"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-009-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ENTFORM-009-01",
+      "value": 4,
+      "unit": "months",
+      "literal": "presented for registration within 4 months of execution",
+      "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+      "section": "Registration requirement — the operative compliance step",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-009-01",
+      "type": "OPEN_QUESTION",
+      "text": "Movable property may alternatively be settled by actually transferring ownership to the trustee; a minor author needs Civil Court permission; stamp duty is state-specific (unverified); condonation of late presentation is possible (ss.24–26, not detailed).",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+        "section": "Registration requirement — the operative compliance step"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Movable-property trusts",
+      "reason": "Valid either by a registered instrument or by transfer of ownership — a choice, not a single obligation; carried as a caveat.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+        "section": "Registration requirement — the operative compliance step"
+      }
+    },
+    {
+      "item": "PAN/tax filing of the trust",
+      "reason": "Not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/private_trust_registration.md",
+        "section": "Open questions (REQUIRES VERIFICATION)"
+      }
+    }
+  ]
+}

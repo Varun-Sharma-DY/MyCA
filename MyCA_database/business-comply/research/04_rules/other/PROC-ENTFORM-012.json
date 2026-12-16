@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-ENTFORM-012",
+  "procedure": {
+    "procedure_id": "PROC-ENTFORM-012",
+    "procedure_name": "Cooperative Society Registration (Multi-State)",
+    "domain": "other",
+    "compliance_category": "Entity formation",
+    "authority": "Central Registrar of Cooperative Societies (Ministry of Cooperation)",
+    "applicable_entity_types": [
+      "cooperative_society"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/other/Cooperative-Society-Registration-Multi-State.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+      "sources_file": "research/01_raw_sources/other/cooperative_society_registration_msc/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Multi-State Cooperative Societies Act, 2002",
+        "section": "6, 7, 8, 9",
+        "rule": "MSCS Rules 2002 (Form I)",
+        "notification": null,
+        "successor_provision": "Effect of the 2023 Amendment Act not checked"
+      }
+    ],
+    "verification_status": "SUPPORTED (ss.6–7)",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "ss.8–9 full text.",
+      "Registration fee.",
+      "Form I field detail.",
+      "Effect of the 2023 amendment.",
+      "Single-state cooperative route (unresearched)."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-ENTFORM-012-01"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-ENTFORM-012-CRCS-APPLICATION",
+      "OBL-ENTFORM-012-DEEMED-REGISTRATION"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Who may apply (s.6); Registration decision (s.7); Body corporate status (s.9); Process; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Open questions",
+      "SOURCES.md: access notes (ss.6–7 full text opened)"
+    ],
+    "confidence_mapping": "ss.6–7 full text opened -> SUPPORTED_PRIMARY. Single-state cooperatives are unresearched -> not encoded.",
+    "notes": [
+      "Winding-up is PROC-CLOSURE-005."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-PLANNED-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-COOP-MULTI-STATE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-COOP-APPLICATION-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-ENTFORM-012-01",
+      "procedure_id": "PROC-ENTFORM-012",
+      "rule_version": "1.0.0",
+      "title": "Forming a cooperative whose objects span more than one State: CRCS registration",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-PLANNED-ENTITY-TYPE",
+            "op": "equals",
+            "value": "cooperative_society"
+          },
+          {
+            "fact": "FACT-COOP-MULTI-STATE",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-PLANNED-ENTITY-TYPE",
+        "FACT-COOP-MULTI-STATE",
+        "FACT-COOP-APPLICATION-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-ENTFORM-012-CRCS-APPLICATION",
+          "OBL-ENTFORM-012-DEEMED-REGISTRATION"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "ss.6–7.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+        "section": "Registration decision"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-012-01"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-ENTFORM-012-CRCS-APPLICATION",
+      "procedure_id": "PROC-ENTFORM-012",
+      "title": "Apply to the Central Registrar for multi-state cooperative registration",
+      "action": "File the application (Form I) with 4 copies of the proposed bye-laws, signed by the membership required for the society's composition.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "cooperative_society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ONE_TIME",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "None — one-time",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+          "section": "Process"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-CONSTITUTIONAL-DOCS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.6 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+        "section": "Who may apply"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-ENTFORM-012-01"
+      ]
+    },
+    {
+      "obligation_id": "OBL-ENTFORM-012-DEEMED-REGISTRATION",
+      "procedure_id": "PROC-ENTFORM-012",
+      "title": "Registration decision due within 4 months (else deemed accepted)",
+      "action": "The Central Registrar must register or refuse (with reasons, after a hearing) within 4 months of receipt; if it does neither, the application is deemed accepted and a certificate must issue.",
+      "obligation_kind": "RISK_WINDOW",
+      "responsible_party": {
+        "party": "business",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "cooperative_society"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-COOP-APPLICATION-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-COOP-APPLICATION-DATE",
+        "offset": {
+          "months": 4
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-ENTFORM-012-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+          "section": "Registration decision"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "SUPPORTED_PRIMARY",
+      "confidence_basis": "s.7 opened.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+        "section": "Registration decision"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-ENTFORM-012-01",
+      "value": 4,
+      "unit": "months",
+      "literal": "disposed of within 4 months",
+      "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+      "section": "Registration decision",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-ENTFORM-012-01",
+      "type": "OPEN_QUESTION",
+      "text": "Minimum signatories depend on composition: 50 individuals from each State concerned; or representatives of 5 cooperative societies not all in one State; mixed compositions have combined tests. Bye-laws must provide for betterment through self-help and mutual aid. Drafting and structuring need a cooperative-law consultant.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+        "section": "Who may apply"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Single-state cooperative registration",
+      "reason": "State cooperative Acts not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/other/cooperative_society_registration_msc.md",
+        "section": "What it is"
+      }
+    }
+  ]
+}

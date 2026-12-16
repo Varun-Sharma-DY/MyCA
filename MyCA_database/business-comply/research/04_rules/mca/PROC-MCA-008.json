@@ -1,0 +1,655 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-MCA-008",
+  "procedure": {
+    "procedure_id": "PROC-MCA-008",
+    "procedure_name": "Appointment, Resignation & Changes in Directors / KMP",
+    "domain": "mca",
+    "compliance_category": "MCA (Companies)",
+    "authority": "Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/mca/Director-KMP-Appointment-Resignation-Changes.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+      "sources_file": "research/01_raw_sources/mca/director_kmp_changes/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "Companies Act, 2013",
+        "section": "152, 161, 168, 169, 203",
+        "rule": "Rule 15, Companies (Appointment and Qualification of Directors) Rules, 2014; Rule 8A, Companies (Appointment and Remuneration of Managerial Personnel) Rules, 2014",
+        "notification": null,
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "SUPPORTED — NOT SOURCE VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Whether DIR-8/MBP-1 are ROC e-filings or internal board records.",
+      "DIR-12's current fee structure.",
+      "Statutory boundary of KMP for borderline roles.",
+      "MCA V3-specific DIR-12 changes.",
+      "s.169 special-notice requirement and exclusions."
+    ],
+    "conflict_refs": [],
+    "requires_human_review": false,
+    "human_review_reasons": [],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-MCA-008-01",
+      "RULE-MCA-008-02",
+      "RULE-MCA-008-03"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-MCA-008-DIR12",
+      "OBL-MCA-008-WHOLE-TIME-CS",
+      "OBL-MCA-008-ANNUAL-DECLARATIONS"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-03-MCA-LLP-EVENTS",
+    "extracted_on": "2026-09-23",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections incl. Expansion 2026-09-20 (RULE-EXTRACTION CANDIDATES; Business-profile gaps)",
+      "extracted: Legal Basis; Core Filing Obligation — Form DIR-12; DIR-12 vs DIR-11; Pre-Appointment Declarations; KMP Appointment — Section 203; Dependencies; Professional Escalation; Open Questions; Expansion 2026-09-20",
+      "SOURCES.md: access notes (CAIRR reproductions of s.152/161/168, Rule 12/15 opened; MCA bare text not fetched)"
+    ],
+    "confidence_mapping": "'SUPPORTED — NOT SOURCE VERIFIED'; Tier-3 reproductions only -> SECONDARY_SUPPORTED. The filing status of DIR-8/MBP-1 is unresolved -> REQUIRES_VERIFICATION. The late DIR-12 fee is unconfirmed and not encoded.",
+    "notes": [
+      "Director/KMP events are modelled as one entity-level dated event (FACT-DIRECTOR-KMP-CHANGE-DATE); per-director registers are a profile gap.",
+      "DIN issuance/KYC (PROC-MCA-004), qualification/disqualification (PROC-MCA-020) and DSC (PROC-MCA-027) are out of this record's boundary, as the procedure states.",
+      "DIR-6 (change in a director's particulars, Rule 12) is the director's own filing and sits with the DIR-3 KYC change obligations in PROC-MCA-004; it is not duplicated here."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-DIRECTOR-KMP-CHANGE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-PAID-UP-CAPITAL",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-IS-LISTED-IN-INDIA",
+      "mandatory": false,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-HAS-WHOLE-TIME-CS",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-MCA-008-01",
+      "procedure_id": "PROC-MCA-008",
+      "rule_version": "1.0.0",
+      "title": "A company must report director/KMP changes on DIR-12 within 30 days",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-DIRECTOR-KMP-CHANGE-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-DIRECTOR-KMP-CHANGE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-008-DIR12"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-004"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "DIR-12 30-day timeline and DIR-11/DIR-12 distinction well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Core Filing Obligation"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-008-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-008-02",
+      "procedure_id": "PROC-MCA-008",
+      "rule_version": "1.0.0",
+      "title": "A listed company, or one with paid-up capital of ₹10 crore or more, must have a whole-time Company Secretary",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "op": "OR",
+            "children": [
+              {
+                "fact": "FACT-IS-LISTED-IN-INDIA",
+                "op": "boolean",
+                "value": true
+              },
+              {
+                "fact": "FACT-PAID-UP-CAPITAL",
+                "op": "greater_than_or_equal",
+                "value": 100000000,
+                "prov": "NP-MCA-008-02"
+              }
+            ]
+          },
+          {
+            "fact": "FACT-HAS-WHOLE-TIME-CS",
+            "op": "boolean",
+            "value": false
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-IS-LISTED-IN-INDIA",
+        "FACT-PAID-UP-CAPITAL",
+        "FACT-HAS-WHOLE-TIME-CS"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-008-WHOLE-TIME-CS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Section 203 / Rule 8A; ₹10 crore threshold re-confirmed across sources.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "KMP Appointment"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-008-04"
+      ]
+    },
+    {
+      "rule_id": "RULE-MCA-008-03",
+      "procedure_id": "PROC-MCA-008",
+      "rule_version": "1.0.0",
+      "title": "Every company takes note of DIR-8 / MBP-1 disclosures annually",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "ref": "PRED-COMPANY"
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-MCA-008-ANNUAL-DECLARATIONS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Annual timing corroborated; filing vs internal-record status unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Pre-Appointment Declarations"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-008-03"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-MCA-008-DIR12",
+      "procedure_id": "PROC-MCA-008",
+      "title": "File DIR-12 for a director/KMP appointment, resignation, removal or designation change",
+      "action": "File DIR-12 on the MCA V3 portal within 30 days of the event: appointment, receipt of a resignation notice, removal, designation change, or KMP appointment/cessation. For appointments, obtain DIR-2 consent (filed with the Registrar within 30 days) and DIR-8, and confirm the appointee holds an active DIN. For a Company Secretary, also file MR-1. After a resignation, post it on the company website.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-DIRECTOR-KMP-CHANGE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-DIRECTOR-KMP-CHANGE-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-MCA-008-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+          "section": "Core Filing Obligation"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "DIR-12",
+          "form_name": "Form DIR-12",
+          "note": "Filed by the company; updates ROC master data."
+        },
+        {
+          "form_id": "DIR-2",
+          "form_name": "Form DIR-2",
+          "note": "Consent to act, at appointment."
+        },
+        {
+          "form_id": "MR-1",
+          "form_name": "Form MR-1",
+          "note": "Company Secretary appointments only."
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Appointee/resignee holds an active DIN (PROC-MCA-004).",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+            "section": "Dependencies on Other Procedures"
+          }
+        }
+      ],
+      "required_evidence": [
+        "EVID-DIRECTOR-DECLARATIONS",
+        "EVID-RESOLUTION"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "DIR-12 30-day timeline well corroborated.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Core Filing Obligation"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-008-01",
+        "CAV-MCA-008-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-008-WHOLE-TIME-CS",
+      "procedure_id": "PROC-MCA-008",
+      "title": "Appoint a whole-time Company Secretary (Section 203 / Rule 8A)",
+      "action": "Appoint a whole-time Company Secretary as KMP, and notify the appointment via DIR-12 and MR-1.",
+      "obligation_kind": "ACTION",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "CONTINUOUS",
+      "deadline": {
+        "deadline_type": "CYCLE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "Continuous — no appointment window stated in the source",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+          "section": "KMP Appointment"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-MCA-008-WHOLE-TIME-CS-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": 500000,
+          "amount_max": 500000,
+          "prov": [
+            "NP-MCA-008-03"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "Company: ₹5 lakh.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+            "section": "KMP Appointment"
+          }
+        },
+        {
+          "penalty_id": "PEN-MCA-008-WHOLE-TIME-CS-2",
+          "applies_to": "officer_in_default",
+          "calculation_id": null,
+          "amount_min": 50000,
+          "amount_max": 50000,
+          "prov": [
+            "NP-MCA-008-04"
+          ],
+          "confidence": "SECONDARY_SUPPORTED",
+          "conflict_refs": [],
+          "caveat_ids": [],
+          "type": "fine",
+          "description": "Every defaulting director/KMP: ₹50,000.",
+          "src": {
+            "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+            "section": "KMP Appointment"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-MCA-SRN"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Rule 8A ₹10 crore threshold independently re-confirmed.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "KMP Appointment"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-008-04"
+      ]
+    },
+    {
+      "obligation_id": "OBL-MCA-008-ANNUAL-DECLARATIONS",
+      "procedure_id": "PROC-MCA-008",
+      "title": "Take note of DIR-8 and MBP-1 disclosures at the first board meeting of the financial year",
+      "action": "At the first board meeting of every financial year, obtain and take note of each director's DIR-8 (non-disqualification) and MBP-1 (interest) disclosures.",
+      "obligation_kind": "RECORD_KEEPING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "SEQUENTIAL_DEPENDENCY",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "At the first board meeting of every financial year",
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+          "section": "Pre-Appointment Declarations"
+        }
+      },
+      "required_forms": [],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [
+        "EVID-DIRECTOR-DECLARATIONS"
+      ],
+      "payment_requirement": null,
+      "penalties": [],
+      "consequences": [],
+      "evidence_produced": [],
+      "confidence": "REQUIRES_VERIFICATION",
+      "confidence_basis": "Whether these are ROC filings or internal records is unresolved.",
+      "requires_verification": true,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Pre-Appointment Declarations"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-MCA-008-03"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [
+    {
+      "evidence_type_id": "EVID-DIRECTOR-DECLARATIONS",
+      "obligation_ids": [
+        "OBL-MCA-008-DIR12",
+        "OBL-MCA-008-ANNUAL-DECLARATIONS"
+      ],
+      "why_required": "DIR-2 consent and DIR-8/MBP-1 declarations are required at appointment and annually.",
+      "when_required": "At appointment; first board meeting of each financial year.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Pre-Appointment Declarations"
+      }
+    }
+  ],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-MCA-008-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "within 30 days of the event",
+      "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+      "section": "Core Filing Obligation",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-008-02",
+      "value": 100000000,
+      "unit": "INR",
+      "literal": "paid-up share capital ≥₹10 crore",
+      "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+      "section": "KMP Appointment",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-008-03",
+      "value": 500000,
+      "unit": "INR",
+      "literal": "₹5 lakh for the company",
+      "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+      "section": "KMP Appointment",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-MCA-008-04",
+      "value": 50000,
+      "unit": "INR",
+      "literal": "₹50,000 for every defaulting director/KMP",
+      "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+      "section": "KMP Appointment",
+      "compare": "numeric"
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-MCA-008-01",
+      "type": "OPEN_QUESTION",
+      "text": "Late DIR-12 filing attracts an additional fee, but the current fee structure is not confirmed.",
+      "src": {
+        "file": "research/02_procedures/mca/Director-KMP-Appointment-Resignation-Changes.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-008-02",
+      "type": "OPEN_QUESTION",
+      "text": "A deactivated DIN on the appointee or resignee blocks the filing until it is reactivated (PROC-MCA-004). If the company does not file DIR-12 after a resignation, the director may file DIR-11 — this protects the director but does not update the ROC master data.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "DIR-12 vs. DIR-11"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-008-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "Sources disagree on whether DIR-8 and MBP-1 are ROC e-filings or internal board records; treat them at minimum as mandatory board records.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Pre-Appointment Declarations"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-MCA-008-04",
+      "type": "OPEN_QUESTION",
+      "text": "Section 164(2) disqualification screening, KMP boundary questions and s.169 removal procedure (special notice, hearing) need professional judgment.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Professional Escalation"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Additional/alternate/nominee/casual-vacancy appointment rules (s.161) and retirement by rotation (s.152)",
+      "reason": "These need a per-director register (category, absence from India, rotation status), which is a profile gap.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Director removal (s.169)",
+      "reason": "Special-notice requirement and exclusions REQUIRES VERIFICATION; removal disputes are a professional-escalation item.",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "DIR-6 change in director particulars (Rule 12)",
+      "reason": "A director's own filing, handled with DIR-3 KYC change obligations (PROC-MCA-004).",
+      "src": {
+        "file": "research/02_extracted_knowledge/mca/director_kmp_changes.md",
+        "section": "Expansion 2026-09-20"
+      }
+    },
+    {
+      "item": "Late DIR-12 additional fee",
+      "reason": "Fee structure not confirmed.",
+      "src": {
+        "file": "research/02_procedures/mca/Director-KMP-Appointment-Resignation-Changes.md",
+        "section": "WHAT IF SOMETHING GOES WRONG"
+      }
+    }
+  ]
+}

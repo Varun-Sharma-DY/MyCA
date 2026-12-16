@@ -1,0 +1,783 @@
+{
+  "schema_version": "1.1.0",
+  "record_id": "PROC-RBIFEMA-002",
+  "procedure": {
+    "procedure_id": "PROC-RBIFEMA-002",
+    "procedure_name": "Foreign Direct Investment (FDI) Reporting (FC-GPR / FC-TRS / FLA)",
+    "domain": "rbi_fema",
+    "compliance_category": "RBI / FEMA reporting",
+    "authority": "Reserve Bank of India (via AD banks; FIRMS portal)",
+    "applicable_entity_types": [
+      "private_company",
+      "public_company",
+      "opc",
+      "section_8_company",
+      "llp"
+    ],
+    "source_files": {
+      "procedure_file": "research/02_procedures/rbi_fema/FDI-Reporting-FC-GPR-FC-TRS.md",
+      "extracted_knowledge_file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+      "sources_file": "research/01_raw_sources/rbi_fema/fdi_reporting_fc_gpr_fc_trs/SOURCES.md"
+    },
+    "legal_basis": [
+      {
+        "act": "FEMA 1999",
+        "section": null,
+        "rule": "FEM (Non-debt Instruments) Rules 2019; FEM (Mode of Payment and Reporting of Non-Debt Instruments) Regulations 2019 (Reg. 4–5) — not opened",
+        "notification": "RBI A.P. (DIR Series) Circular No. 16, 30 Sep 2022 (LSF; reproduced)",
+        "successor_provision": null
+      }
+    ],
+    "verification_status": "PARTIALLY VERIFIED",
+    "confidence": "SECONDARY_SUPPORTED",
+    "open_questions": [
+      "Rules / Master Direction text.",
+      "Whether the 2022 LSF circular is current.",
+      "FC-GPR \"not later than one year from incorporation\" statement.",
+      "FLA details.",
+      "Compounding fees.",
+      "LLP and CN/ESOP reporting mechanics."
+    ],
+    "conflict_refs": [
+      "fdi_late_submission_fee_formula"
+    ],
+    "requires_human_review": true,
+    "human_review_reasons": [
+      "PROFESSIONAL_JUDGMENT_REQUIRED",
+      "UNRESOLVED_CONFLICT"
+    ],
+    "dialect": "A_template",
+    "extraction_status": "EXTRACTED",
+    "emitted_rule_ids": [
+      "RULE-RBIFEMA-002-01",
+      "RULE-RBIFEMA-002-02",
+      "RULE-RBIFEMA-002-03",
+      "RULE-RBIFEMA-002-04"
+    ],
+    "emitted_obligation_ids": [
+      "OBL-RBIFEMA-002-FC-GPR",
+      "OBL-RBIFEMA-002-LLP-I",
+      "OBL-RBIFEMA-002-FC-TRS",
+      "OBL-RBIFEMA-002-FLA"
+    ],
+    "mvp_scope": true,
+    "last_verified": "2026-09-20"
+  },
+  "extraction": {
+    "batch": "BATCH-05-T1-COMPLETION",
+    "extracted_on": "2026-09-27",
+    "dialect_mapping": "A_template",
+    "sections_read": [
+      "procedure: all sections",
+      "extracted: What it is; Which form applies — do not assume FC-GPR; Prerequisites; Documents (FC-GPR); Late submission; Interactions; Consequences; Professional boundary; RULE-EXTRACTION CANDIDATES; Business-profile gaps; Open questions",
+      "conflict: fdi_late_submission_fee_formula.md",
+      "SOURCES.md: access notes (two secondary sources opened; RBI/FEMA texts not opened)"
+    ],
+    "confidence_mapping": "Two secondary sources opened (Tier 5 + Tier 4 reproduction of the RBI circular); RBI/FEMA texts not opened -> SECONDARY_SUPPORTED for the forms and 30/60-day and 15 July deadlines. LSF formula is in conflict and, per the conflict file's handling note, not encoded. FDI classification and route/pricing are professional determinations.",
+    "notes": [
+      "PAS-3 (PROC-MCA-013) and share-transfer records (PROC-MCA-026) are cross-referenced, not duplicated."
+    ]
+  },
+  "facts_used": [
+    {
+      "fact_id": "FACT-ENTITY-TYPE",
+      "mandatory": true,
+      "used_for": "applicability"
+    },
+    {
+      "fact_id": "FACT-FDI-ISSUE-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-FDI-TRANSFER-DATE",
+      "mandatory": false,
+      "used_for": "deadline"
+    },
+    {
+      "fact_id": "FACT-HOLDS-FOREIGN-INVESTMENT-OR-LIABILITIES",
+      "mandatory": false,
+      "used_for": "applicability"
+    }
+  ],
+  "predicates": [],
+  "rules": [
+    {
+      "rule_id": "RULE-RBIFEMA-002-01",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "rule_version": "1.0.0",
+      "title": "A company issuing capital instruments to a non-resident as FDI reports in FC-GPR",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-FDI-ISSUE-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-FDI-ISSUE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-002-FC-GPR"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-013"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "FC-GPR 30 days.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-002-02"
+      ]
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-002-02",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "rule_version": "1.0.0",
+      "title": "An LLP receiving FDI reports in LLP-I",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "equals",
+            "value": "llp"
+          },
+          {
+            "fact": "FACT-FDI-ISSUE-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-FDI-ISSUE-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-002-LLP-I"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "LLP-I per SMF.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-002-03",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "rule_version": "1.0.0",
+      "title": "A resident↔non-resident transfer of the company's capital instruments is reported in FC-TRS",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "ref": "PRED-COMPANY"
+          },
+          {
+            "fact": "FACT-FDI-TRANSFER-DATE",
+            "op": "is_set",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-FDI-TRANSFER-DATE"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-002-FC-TRS"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [
+        "PROC-MCA-026"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "FC-TRS 60 days.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    },
+    {
+      "rule_id": "RULE-RBIFEMA-002-04",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "rule_version": "1.0.0",
+      "title": "An entity holding foreign investment or liabilities files the FLA return",
+      "jurisdiction": {
+        "level": "central",
+        "states": []
+      },
+      "effective_from": null,
+      "effective_from_prov": null,
+      "effective_to": null,
+      "effective_to_prov": null,
+      "priority": 10,
+      "conditions": {
+        "op": "AND",
+        "children": [
+          {
+            "fact": "FACT-ENTITY-TYPE",
+            "op": "in",
+            "value": [
+              "private_company",
+              "public_company",
+              "opc",
+              "section_8_company",
+              "llp"
+            ]
+          },
+          {
+            "fact": "FACT-HOLDS-FOREIGN-INVESTMENT-OR-LIABILITIES",
+            "op": "boolean",
+            "value": true
+          }
+        ]
+      },
+      "inputs": [
+        "FACT-ENTITY-TYPE",
+        "FACT-HOLDS-FOREIGN-INVESTMENT-OR-LIABILITIES"
+      ],
+      "outputs": {
+        "obligation_ids": [
+          "OBL-RBIFEMA-002-FLA"
+        ]
+      },
+      "exceptions": [],
+      "dependencies": [],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "FLA 15 July.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": []
+    }
+  ],
+  "obligations": [
+    {
+      "obligation_id": "OBL-RBIFEMA-002-FC-GPR",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "title": "Report the FDI share issue in FC-GPR on the FIRMS portal within 30 days of issue",
+      "action": "File FC-GPR (Single Master Form, FIRMS) with FIRC, investor bank KYC, CS certificate, valuation certificate, board resolution and declaration; the AD bank verifies.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FDI-ISSUE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FDI-ISSUE-DATE",
+        "offset": {
+          "days": 30
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-002-01"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+          "section": "Which form applies — do not assume FC-GPR"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FC-GPR",
+          "form_name": "FC-GPR (SMF, FIRMS portal)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [
+        {
+          "description": "Entity registered on FIRMS (Entity Master Form) with authorised business users; remittance received through banking channels (FIRC).",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+            "section": "Prerequisites"
+          }
+        }
+      ],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-RBIFEMA-002-FC-GPR-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "fdi_late_submission_fee_formula"
+          ],
+          "caveat_ids": [
+            "CAV-RBIFEMA-002-01"
+          ],
+          "type": "penalty",
+          "description": "Late Submission Fee (formula in conflict — not encoded); beyond the LSF window, compounding / FEMA s.13 penalty up to three times the amount involved.",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+            "section": "Late submission"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Two secondary sources agree.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-002-02",
+        "CAV-RBIFEMA-002-03"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-002-LLP-I",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "title": "Report FDI in the LLP (LLP-I / LLP-II) on the FIRMS portal",
+      "action": "Report foreign investment in the LLP through the SMF on FIRMS (LLP-I; LLP-II for disinvestment). Timeline \"per SMF\" — not stated in the research.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "llp",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FDI-ISSUE-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FDI-ISSUE-DATE",
+        "offset": null,
+        "stated_result": "Per SMF — not stated",
+        "determinability": "UNRESOLVED_IN_SOURCE",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+          "section": "Which form applies — do not assume FC-GPR"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-LLP-I",
+          "form_name": "LLP-I (SMF, FIRMS portal)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-RBIFEMA-002-LLP-I-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "fdi_late_submission_fee_formula"
+          ],
+          "caveat_ids": [
+            "CAV-RBIFEMA-002-01"
+          ],
+          "type": "penalty",
+          "description": "Late Submission Fee (formula in conflict — not encoded); beyond the LSF window, compounding / FEMA s.13 penalty up to three times the amount involved.",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+            "section": "Late submission"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Form named; deadline not researched.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-002-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-002-FC-TRS",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "title": "Report the resident↔non-resident transfer of capital instruments in FC-TRS within 60 days",
+      "action": "File FC-TRS through the AD bank (SMF, FIRMS) within 60 days of the transfer or of receipt/remittance of funds, whichever is earlier.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": {
+        "fact": "FACT-FDI-TRANSFER-DATE",
+        "op": "is_set",
+        "value": true
+      },
+      "frequency": "EVENT_BASED",
+      "deadline": {
+        "deadline_type": "DAYS_AFTER_EVENT",
+        "anchor": "FACT-FDI-TRANSFER-DATE",
+        "offset": {
+          "days": 60
+        },
+        "stated_result": null,
+        "determinability": "REQUIRES_EVENT_FACT",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-002-02"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+          "section": "Which form applies — do not assume FC-GPR"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FC-TRS",
+          "form_name": "FC-TRS (SMF, FIRMS portal)"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-RBIFEMA-002-FC-TRS-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "fdi_late_submission_fee_formula"
+          ],
+          "caveat_ids": [
+            "CAV-RBIFEMA-002-01"
+          ],
+          "type": "penalty",
+          "description": "Late Submission Fee (formula in conflict — not encoded); beyond the LSF window, compounding / FEMA s.13 penalty up to three times the amount involved.",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+            "section": "Late submission"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Secondary source.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-002-02"
+      ]
+    },
+    {
+      "obligation_id": "OBL-RBIFEMA-002-FLA",
+      "procedure_id": "PROC-RBIFEMA-002",
+      "title": "File the annual return on Foreign Liabilities and Assets (FLA) by 15 July",
+      "action": "File the FLA return reporting the position at 31 March, by 15 July.",
+      "obligation_kind": "FILING",
+      "responsible_party": {
+        "party": "company",
+        "company_external": false,
+        "signatory": null
+      },
+      "applicable_entity_types": [
+        "private_company",
+        "public_company",
+        "opc",
+        "section_8_company",
+        "llp"
+      ],
+      "instance_scope": {
+        "level": "entity"
+      },
+      "trigger": null,
+      "frequency": "ANNUAL",
+      "deadline": {
+        "deadline_type": "FIXED_CALENDAR_DATE",
+        "anchor": null,
+        "offset": null,
+        "stated_result": "15 July each year (position at 31 March)",
+        "determinability": "DETERMINISTIC",
+        "resolution_cases": [],
+        "unresolved_when": [],
+        "observed_date_rule": null,
+        "period_overrides": [],
+        "prov": [
+          "NP-RBIFEMA-002-03"
+        ],
+        "src": {
+          "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+          "section": "Which form applies — do not assume FC-GPR"
+        }
+      },
+      "required_forms": [
+        {
+          "form_id": "RBI-FLA",
+          "form_name": "Annual Return on Foreign Liabilities and Assets"
+        }
+      ],
+      "form_selection": null,
+      "prerequisites": [],
+      "required_evidence": [],
+      "payment_requirement": null,
+      "penalties": [
+        {
+          "penalty_id": "PEN-RBIFEMA-002-FLA-1",
+          "applies_to": "company",
+          "calculation_id": null,
+          "amount_min": null,
+          "amount_max": null,
+          "prov": [],
+          "confidence": "REQUIRES_VERIFICATION",
+          "conflict_refs": [
+            "fdi_late_submission_fee_formula"
+          ],
+          "caveat_ids": [
+            "CAV-RBIFEMA-002-01"
+          ],
+          "type": "penalty",
+          "description": "Late Submission Fee (formula in conflict — not encoded); beyond the LSF window, compounding / FEMA s.13 penalty up to three times the amount involved.",
+          "src": {
+            "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+            "section": "Late submission"
+          }
+        }
+      ],
+      "consequences": [],
+      "evidence_produced": [
+        "EVID-FEMA-INVESTMENT-FILINGS"
+      ],
+      "confidence": "SECONDARY_SUPPORTED",
+      "confidence_basis": "Secondary source.",
+      "requires_verification": false,
+      "professional_review_required": false,
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_refs": [],
+      "caveat_ids": [
+        "CAV-RBIFEMA-002-01"
+      ]
+    }
+  ],
+  "calculations": [],
+  "evidence_used": [],
+  "numeric_provenance": [
+    {
+      "prov_id": "NP-RBIFEMA-002-01",
+      "value": 30,
+      "unit": "days",
+      "literal": "30 days",
+      "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+      "section": "Which form applies — do not assume FC-GPR",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-002-02",
+      "value": 60,
+      "unit": "days",
+      "literal": "60 days",
+      "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+      "section": "Which form applies — do not assume FC-GPR",
+      "compare": "numeric"
+    },
+    {
+      "prov_id": "NP-RBIFEMA-002-03",
+      "value": 15,
+      "unit": "count",
+      "literal": "15 July",
+      "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+      "section": "Which form applies — do not assume FC-GPR",
+      "compare": "literal_only",
+      "note": "Annual FLA due date (position at 31 March)."
+    }
+  ],
+  "caveats": [
+    {
+      "caveat_id": "CAV-RBIFEMA-002-01",
+      "type": "CONFLICT",
+      "text": "Late reporting attracts a Late Submission Fee (available up to three years from the due date), beyond which penal action or compounding under FEMA s.13 applies. The LSF formula is in conflict between sources and is not encoded until the RBI circular is verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Late submission"
+      },
+      "conflict_ref": "fdi_late_submission_fee_formula"
+    },
+    {
+      "caveat_id": "CAV-RBIFEMA-002-02",
+      "type": "OPEN_QUESTION",
+      "text": "Only FDI-reckoned issues use FC-GPR; FPI, ECB, loans and non-FDI capital follow other regimes (not researched). Route, sectoral cap and FEMA pricing are professional determinations.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_ref": null
+    },
+    {
+      "caveat_id": "CAV-RBIFEMA-002-03",
+      "type": "REQUIRES_VERIFICATION",
+      "text": "One extract adds that FC-GPR must be filed \"not later than one year from incorporation\" — unverified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      },
+      "conflict_ref": null
+    }
+  ],
+  "not_converted": [
+    {
+      "item": "Late Submission Fee computation",
+      "reason": "Conflict fdi_late_submission_fee_formula — handling note: do not encode until verified.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Late submission"
+      }
+    },
+    {
+      "item": "CN, ESOP, DRR, DI, InVi reporting; FC-GPR/FC-TRS for LLP-II",
+      "reason": "Timelines \"per SMF\" — not researched.",
+      "src": {
+        "file": "research/02_extracted_knowledge/rbi_fema/fdi_reporting_fc_gpr_fc_trs.md",
+        "section": "Which form applies — do not assume FC-GPR"
+      }
+    }
+  ]
+}
