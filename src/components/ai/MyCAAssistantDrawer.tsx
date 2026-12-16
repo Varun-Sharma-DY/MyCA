@@ -1,5 +1,6 @@
 import { TierBadge } from '../common/TierBadge';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Drawer } from '../common/Drawer';
 import { 
   Sparkles, 
@@ -39,6 +40,13 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
 
   const [inputQuery, setInputQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const streamEndRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+
+  // Keep the newest message in view as the conversation grows.
+  useEffect(() => {
+    streamEndRef.current?.scrollIntoView({ block: 'end', behavior: reduce ? 'auto' : 'smooth' });
+  }, [messages.length, isLoading, reduce]);
 
   const suggestedPrompts: AISuggestionPrompt[] = [
     {
@@ -105,7 +113,7 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
       const errorMessage: AIChatMessage = {
         id: 'err-' + Date.now(),
         sender: 'assistant',
-        text: 'I encountered an issue verifying the statutory database. Please try asking again or refer directly to the Compliance procedures.',
+        text: 'I could not answer that just now. Please ask again in a moment, or open the obligation in Compliance to follow its step-by-step procedure.',
         timestamp: new Date().toISOString()
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -118,37 +126,48 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
     <Drawer
       isOpen={isOpen}
       onClose={onClose}
-      title="Ask MyCA — Grounded Compliance Advisor"
-      subtitle={`Context: ${activeBusiness?.legalName || 'Active Entity'} (${activeBusiness?.entityType?.replace('_', ' ') || 'Corporate'})`}
+      title="Ask MyCA"
+      subtitle={`Answers for ${activeBusiness?.legalName || 'your business'} · ${activeBusiness?.entityType?.replace(/_/g, ' ').toLowerCase() || 'business'}`}
       width="lg"
       id="myca-assistant-drawer"
+      icon={
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-200">
+          <Sparkles size={18} aria-hidden="true" />
+        </span>
+      }
     >
-      <div className="flex flex-col h-full bg-slate-50/50">
-        {/* Compliance Guardrails Header */}
-        <div className="p-3 bg-indigo-50/70 border-b border-indigo-100 text-[11px] text-indigo-900 flex items-start gap-2">
-          <ShieldCheck size={15} className="text-indigo-600 shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold">Verified Domain Guardrails: </span>
-            Answers are restricted to statutory Indian corporate, tax, and labor legislation. Not an open chatbot.
-          </div>
+      <div className="flex h-full flex-col">
+        {/* Scope */}
+        <div className="flex items-start gap-2 border-b border-slate-900/[0.06] bg-indigo-50/60 px-4 py-3 text-xs text-indigo-950">
+          <ShieldCheck size={15} className="mt-0.5 shrink-0 text-indigo-600" aria-hidden="true" />
+          <p>
+            <span className="font-bold">Scope: </span>
+            answers stay within Indian corporate, tax and labour law, with the sections they rely on. It is not an open chatbot and not professional advice.
+          </p>
         </div>
 
-        {/* Chat Stream */}
-        <div className="flex-1 p-4 overflow-y-auto space-y-4">
+        {/* Conversation */}
+        <div className="flex-1 space-y-4 overflow-y-auto p-4" role="log" aria-live="polite" aria-label="Conversation with MyCA">
+          <AnimatePresence initial={false}>
           {messages.map(msg => (
-            <div
+            <motion.div
               key={msg.id}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 420, damping: 34 } }}
+              style={{ transformOrigin: msg.sender === 'user' ? 'bottom right' : 'bottom left' }}
               className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
             >
               <div
-                className={`max-w-[88%] rounded-xl p-3.5 text-xs shadow-2xs leading-relaxed ${
+                className={`max-w-[88%] rounded-2xl p-3.5 text-[13px] leading-relaxed ${
                   msg.sender === 'user'
-                    ? 'bg-indigo-600 text-white rounded-br-2xs'
-                    : 'bg-white border border-slate-200 text-slate-800 rounded-bl-2xs'
+                    ? 'rounded-br-md bg-indigo-600 text-white shadow-[0_6px_16px_-8px_oklch(0.49_0.16_262/0.7)]'
+                    : 'glass rounded-bl-md text-slate-800'
                 }`}
               >
-                {/* Formatted Text */}
-                <div className="whitespace-pre-line">{msg.text}</div>
+                {/* Formatted text: **bold** spans from answers are rendered, never raw asterisks */}
+                <div className="whitespace-pre-line">
+                  {msg.text.split('**').map((part, i) => (i % 2 === 1 ? <strong key={i} className="font-bold">{part}</strong> : <React.Fragment key={i}>{part}</React.Fragment>))}
+                </div>
 
                 {msg.sender !== 'user' && (
                   <div className="mt-2 flex items-center gap-1.5 flex-wrap">
@@ -201,25 +220,31 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
                 )}
               </div>
 
-              <span className="text-[9px] text-slate-400 mt-1 px-1">
+              <time dateTime={msg.timestamp} className="mt-1 px-1 text-[10.5px] text-slate-400">
                 {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </span>
-            </div>
+              </time>
+            </motion.div>
           ))}
+          </AnimatePresence>
 
           {isLoading && (
-            <div className="flex items-center gap-2 text-xs text-slate-500 bg-white p-3 rounded-xl border border-slate-200 w-fit">
-              <Sparkles size={14} className="text-indigo-600 animate-spin" />
-              <span>Analyzing statutory rules and active business profile...</span>
+            <div className="glass flex w-fit items-center gap-2.5 rounded-2xl rounded-bl-md px-4 py-3 text-xs text-slate-600" role="status">
+              <span className="flex gap-1" aria-hidden="true">
+                {[0, 1, 2].map(i => (
+                  <span key={i} className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-bounce" style={{ animationDelay: `${i * 120}ms` }} />
+                ))}
+              </span>
+              <span>Checking the rules against your business profile…</span>
             </div>
           )}
+          <div ref={streamEndRef} />
         </div>
 
         {/* Suggested Quick Prompts */}
         {messages.length <= 3 && (
-          <div className="px-4 py-2 border-t border-slate-200 bg-white">
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 font-mono">
-              Suggested Statutory Inquiries:
+          <div className="border-t border-slate-900/[0.06] px-4 py-3">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
+              Try asking
             </p>
             <div className="flex flex-wrap gap-1.5">
               {suggestedPrompts.map(p => (
@@ -227,7 +252,8 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
                   key={p.id}
                   type="button"
                   onClick={() => handleSend(p.prompt)}
-                  className="text-left text-[11px] bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 hover:border-indigo-200 px-2.5 py-1 rounded-lg transition-colors"
+                  disabled={isLoading}
+                  className="rounded-xl bg-white/80 px-3 py-1.5 text-left text-xs text-slate-700 ring-1 ring-slate-900/[0.08] transition-colors hover:bg-indigo-50 hover:text-indigo-800 hover:ring-indigo-200 disabled:opacity-50"
                 >
                   {p.title}
                 </button>
@@ -237,7 +263,7 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
         )}
 
         {/* Input Bar */}
-        <div className="p-3 bg-white border-t border-slate-200">
+        <div className="border-t border-slate-900/[0.06] bg-white/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <form
             onSubmit={e => {
               e.preventDefault();
@@ -245,25 +271,29 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
             }}
             className="flex items-center gap-2"
           >
+            <label htmlFor="myca-question" className="sr-only">Your question</label>
             <input
+              id="myca-question"
+              data-autofocus=""
               type="text"
-              placeholder="Ask about compliance rules, tax due dates, penalties..."
+              placeholder="e.g. When is GSTR-3B due this month?"
               value={inputQuery}
               onChange={e => setInputQuery(e.target.value)}
               disabled={isLoading}
-              className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white disabled:bg-slate-50"
+              autoComplete="off"
+              className="h-11 flex-1 rounded-xl border border-slate-300 bg-white px-3.5 text-[13px] placeholder:text-slate-400 disabled:bg-slate-50"
             />
             <button
               type="submit"
               disabled={isLoading || !inputQuery.trim()}
-              className="p-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              aria-label="Send query"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white transition-[background-color,transform] hover:bg-indigo-700 active:scale-95 disabled:bg-slate-300"
+              aria-label="Send question"
             >
-              <Send size={15} />
+              <Send size={16} aria-hidden="true" />
             </button>
           </form>
-          <p className="text-[10px] text-slate-400 text-center mt-1.5">
-            Grounded in Indian Corporate & Tax Law • Not legal advice without CA sign-off
+          <p className="mt-2 text-center text-[11px] text-slate-500">
+            General explanations grounded in Indian corporate and tax law — confirm with a professional before you file.
           </p>
         </div>
       </div>

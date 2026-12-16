@@ -52,7 +52,7 @@ export const ProfessionalAssistancePanel: React.FC<{
         <button
           type="button"
           onClick={onOpen}
-          className={`shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg font-bold text-white shadow-xs ${required ? 'bg-purple-600 hover:bg-purple-700' : 'bg-amber-600 hover:bg-amber-700'}`}
+          className={`shrink-0 inline-flex h-9 items-center justify-center gap-1.5 px-3.5 rounded-xl font-bold ring-1 ring-inset transition-colors ${required ? 'bg-violet-100 text-violet-900 ring-violet-300 hover:bg-violet-200' : 'bg-white/90 text-amber-900 ring-amber-300 hover:bg-amber-100'}`}
         >
           <LifeBuoy size={13} />
           <span>Get Professional Assistance</span>

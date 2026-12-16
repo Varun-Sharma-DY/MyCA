@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { searchService, SearchScope } from './searchService';
+import { searchService, SearchScope, editDistance, matchRanges, normalize } from './searchService';
 import { ComplianceItem } from '../types/compliance';
 import { DocumentRecord } from '../types/document';
 import { BusinessRecordItem } from '../types/records';
@@ -85,5 +85,63 @@ describe('searchService.search', () => {
 
   it('returns no results when nothing matches', () => {
     expect(searchService.search('zzz-no-match-zzz', { ...emptyScope, compliances: [compliance({})], business })).toEqual([]);
+  });
+
+  it('tolerates small typos in longer words', () => {
+    const scope = { ...emptyScope, compliances: [compliance({ name: 'GSTR-3B Monthly Summary Return', code: 'GSTR-3B' })] };
+    expect(searchService.search('summry return', scope)).toHaveLength(1);
+    expect(searchService.search('montly', scope)).toHaveLength(1);
+  });
+
+  it('does not apply typo tolerance to short words, so unrelated codes do not match', () => {
+    const scope = { ...emptyScope, compliances: [compliance({ name: 'TDS Deposit', code: 'TDS-281' })] };
+    expect(searchService.search('tcs', scope)).toEqual([]);
+  });
+
+  it('understands common compliance abbreviations', () => {
+    const scope = { ...emptyScope, compliances: [compliance({ name: 'Provident Fund Monthly Contribution', code: 'EPF-ECR', category: 'PAYROLL' })] };
+    expect(searchService.search('pf', scope)).toHaveLength(1);
+  });
+
+  it('requires every word of the query to match', () => {
+    const scope = { ...emptyScope, compliances: [compliance({})] };
+    expect(searchService.search('gstr-1 payroll', scope)).toEqual([]);
+  });
+
+  it('ranks a direct name match above an incidental mention', () => {
+    const results = searchService.search('outward supplies', {
+      ...emptyScope,
+      compliances: [
+        compliance({ id: 'c2', name: 'Annual Return', code: 'GSTR-9', reasonApplicable: 'Summarises outward supplies for the year' }),
+        compliance({ id: 'c1' })
+      ]
+    });
+    expect(results.map(r => r.complianceId)).toEqual(['c1', 'c2']);
+  });
+
+  it('hides registration identifiers when the scope does not allow them', () => {
+    const results = searchService.search('27AAACS8921K1Z4', { ...emptyScope, business, includeIdentifiers: false });
+    expect(results).toEqual([]);
+  });
+
+  it('returns highlight ranges for the matched part of the title', () => {
+    const [result] = searchService.search('outward', { ...emptyScope, compliances: [compliance({})] });
+    const [start, end] = result.titleRanges![0];
+    expect(result.title.slice(start, end)).toBe('Outward');
+  });
+});
+
+describe('search text helpers', () => {
+  it('normalizes case and punctuation', () => {
+    expect(normalize('GSTR-3B / Annual')).toBe('gstr 3b annual');
+  });
+
+  it('counts adjacent transpositions as a single edit', () => {
+    expect(editDistance('recieve', 'receive')).toBe(1);
+    expect(editDistance('abc', 'xyz', 1)).toBeGreaterThan(1);
+  });
+
+  it('merges overlapping highlight ranges', () => {
+    expect(matchRanges('Bank statement', 'bank ban')).toEqual([[0, 4]]);
   });
 });

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Modal } from '../common/Modal';
 import { StatusBadge } from '../common/StatusBadge';
 import { ComplianceItem, FilingSubmissionPayload } from '../../types';
@@ -44,6 +45,16 @@ export const ComplianceWorkflowModal: React.FC<ComplianceWorkflowModalProps> = (
   const data = useWorkflowData(item, isOpen);
   const workflow = useComplianceWorkflow(item, onSubmitFiling, onClose, data);
   const [assistanceOpen, setAssistanceOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const prevStage = useRef(workflow.currentStage);
+  const direction = workflow.currentStage >= prevStage.current ? 1 : -1;
+  useEffect(() => { prevStage.current = workflow.currentStage; }, [workflow.currentStage]);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  // Each stage starts at its top, so the new content is never half-scrolled.
+  useEffect(() => {
+    const scroller = bodyRef.current?.closest('.overflow-y-auto');
+    if (scroller) scroller.scrollTop = 0;
+  }, [workflow.currentStage]);
 
   if (!item) return null;
 
@@ -58,39 +69,53 @@ export const ComplianceWorkflowModal: React.FC<ComplianceWorkflowModalProps> = (
       onClose={onClose}
       maxWidth="3xl"
       id={`workflow-modal-${item.id}`}
+      footer={
+        <WorkflowStepperFooter
+          currentStage={stage}
+          onPrev={workflow.handlePrev}
+          onNext={workflow.handleNext}
+          hideNext={stage === 8}
+        />
+      }
     >
-      <div className="flex flex-col space-y-5">
-        {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+      <div ref={bodyRef} className="flex flex-col space-y-5">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-3 border-b border-slate-900/[0.07] pb-4 sm:flex-row sm:items-start">
+          <div className="min-w-0">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-slate-900/[0.06] px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800">
                 {item.code}
               </span>
-              <span className="text-xs uppercase font-semibold text-slate-500">
-                {item.category} • {item.frequency}
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                {item.category.replace('_', ' ')} · {item.frequency}
               </span>
               <StatusBadge status={item.status} size="sm" />
             </div>
-            <h2 className="text-lg font-bold text-slate-900">{item.name}</h2>
+            <h2 className="font-display text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{item.name}</h2>
           </div>
 
-          <div className="text-right sm:self-center">
-            <span className="text-xs text-slate-500 block">Statutory Authority</span>
-            <span className="text-xs font-semibold text-slate-800">{item.statutoryAuthority}</span>
+          <div className="shrink-0 sm:text-right">
+            <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">Statutory authority</span>
+            <span className="text-[13px] font-semibold text-slate-800">{item.statutoryAuthority}</span>
           </div>
         </div>
 
-        {/* Guided Workflow Progress Tracker */}
-        <WorkflowProgressTracker currentStage={stage} />
+        {/* Progress */}
+        <WorkflowProgressTracker currentStage={stage} onGoToStage={workflow.goToStage} />
 
         {showTopAssistance && (
           <ProfessionalAssistancePanel assessment={assessment} request={data.escalationRequest} onOpen={() => setAssistanceOpen(true)} />
         )}
 
-        {/* Dynamic Workflow Stage View Container */}
-        <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-5 min-h-[300px] flex flex-col justify-between">
-          <div>
+        {/* Stage content: slides in the direction of travel */}
+        <div className="min-h-[300px] rounded-2xl bg-slate-900/[0.025] p-4 ring-1 ring-slate-900/[0.06] sm:p-5">
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={stage}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, x: 18 * direction }}
+            animate={{ opacity: 1, x: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, x: -12 * direction, transition: { duration: 0.12 } }}
+          >
             {stage === 0 && <Step01WhatIsThis item={item} />}
             {stage === 1 && <Step02WhyApplies item={item} data={data} />}
             {stage === 2 && <Step03InformationRequired item={item} data={data} />}
@@ -108,14 +133,8 @@ export const ComplianceWorkflowModal: React.FC<ComplianceWorkflowModalProps> = (
             )}
             {stage === 8 && <Step09RecordAction item={item} data={data} workflow={workflow} />}
             {stage === 9 && <Step10StoreEvidence item={item} data={data} workflow={workflow} />}
-          </div>
-
-          <WorkflowStepperFooter
-            currentStage={stage}
-            onPrev={workflow.handlePrev}
-            onNext={workflow.handleNext}
-            hideNext={stage === 8}
-          />
+          </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 

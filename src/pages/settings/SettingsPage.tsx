@@ -18,6 +18,8 @@ import { DataExportSection } from '../../components/settings/DataExportSection';
 import { SessionsSection } from '../../components/settings/SessionsSection';
 import { ActivityHistoryPanel } from '../../components/settings/ActivityHistoryPanel';
 import { LegalSection } from '../../components/settings/LegalSection';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { Settings as SettingsIcon } from 'lucide-react';
 
 const renderSection = (id: SettingsSectionId): React.ReactNode => {
   switch (id) {
@@ -54,12 +56,13 @@ export const SettingsPage: React.FC = () => {
   const locked = !!section.permission && !can(section.permission);
 
   return (
-    <div className="space-y-5 min-w-0">
-      <div>
-        <span className="inline-block px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase tracking-wider mb-2">Settings</span>
-        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Settings</h1>
-        <p className="text-xs text-slate-600 mt-1">Your account, this business, and how MyCA handles your data.</p>
-      </div>
+    <div className="space-y-6 min-w-0">
+      <PageHeader
+        eyebrow="Settings"
+        eyebrowIcon={<SettingsIcon size={13} />}
+        title="Settings"
+        description="Your account, this business, who has access, and how MyCA handles your data."
+      />
       <SettingsLayout activeId={section.id} can={can} onSelect={id => navigate(ROUTES.settingsSection(id))}>
         {locked && section.permission
           ? <PermissionDeniedState title={`${section.label} is not available`} message={deniedMessage(section.permission, roleLabel)} />

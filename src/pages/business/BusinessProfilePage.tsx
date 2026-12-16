@@ -1,4 +1,11 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { PageHeader, MetaChip } from '../../components/ui/PageHeader';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
+import { Button } from '../../components/ui/Button';
+import { useViewState } from '../../hooks/useViewState';
+import { useToast } from '../../components/ui/Toast';
+import { isValidGstin, GSTIN_LENGTH } from '../../utils/validation';
 import { useBusiness } from '../../context/BusinessContext';
 import { usePermissions } from '../../context/PermissionContext';
 import { maskIdentifier } from '../../services/accessControl';
@@ -20,18 +27,24 @@ import {
   Edit2,
   Save,
   Check,
-  Building
+  Building,
+  X
 } from 'lucide-react';
+
+type ProfileTab = 'IDENTITY' | 'OPERATIONS' | 'TAX' | 'FINANCIAL' | 'MEMBERS' | 'INTEGRATIONS';
 
 export const BusinessProfilePage: React.FC = () => {
   const { activeBusiness, updateBusinessProfile } = useBusiness();
   const { can, roleLabel } = usePermissions();
   const canEdit = can('business.edit_profile');
   const show = (v?: string) => (can('business.view_identifiers') ? v : maskIdentifier(v));
-  const [activeTab, setActiveTab] = useState<'IDENTITY' | 'OPERATIONS' | 'TAX' | 'FINANCIAL' | 'MEMBERS' | 'INTEGRATIONS'>('IDENTITY');
+  const [activeTab, setActiveTab] = useViewState<ProfileTab>(`profile.tab:${activeBusiness?.id ?? 'none'}`, 'IDENTITY');
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const reduce = useReducedMotion();
+  const { notify } = useToast();
   const [evidence, setEvidence] = useState<EvidenceBasis | null>(null);
 
   // Editable local state
@@ -53,8 +66,31 @@ export const BusinessProfilePage: React.FC = () => {
   const blockingGaps = dataGaps.filter(g => g.impact !== 'IMPROVES_ACCURACY');
   const gapByField = (fieldKey: string): DataGap | undefined => dataGaps.find(g => g.fieldKey === fieldKey);
 
+  // Same rules the onboarding wizard applies, checked as you type.
+  const gstinError = gstin.trim() && !isValidGstin(gstin) ? `A GSTIN has exactly ${GSTIN_LENGTH} characters — this one has ${gstin.trim().length}.` : undefined;
+  const employeeError = employeeCount.trim() !== '' && !/^[0-9]+$/.test(employeeCount.trim()) ? 'Enter a whole number of employees, for example 35.' : undefined;
+  const blockingReason = gstinError ? 'Fix the GSTIN on the Tax & Registrations tab to save.' : employeeError ? 'Fix the employee count on the Financial Snapshot tab to save.' : undefined;
+
+  const resetEdits = () => {
+    setTradeName(activeBusiness.tradeName || '');
+    setEmployeeCount(String(activeBusiness.financialProfile.employeeCount ?? ''));
+    setRegisteredAddress(activeBusiness.operations.registeredAddress || '');
+    setGstin(activeBusiness.registrations.gstin || '');
+    setTan(activeBusiness.registrations.tan || '');
+    setCin(activeBusiness.registrations.cin || '');
+    setLlpin(activeBusiness.registrations.llpin || '');
+    setEpfoCode(activeBusiness.registrations.epfoCode || '');
+    setEsicCode(activeBusiness.registrations.esicCode || '');
+    setProfessionalTaxNo(activeBusiness.registrations.professionalTaxNo || '');
+    setMsmeUdyam(activeBusiness.registrations.msmeUdyam || '');
+    setSaveError(null);
+    setIsEditing(false);
+  };
+
   const handleSave = async () => {
+    if (blockingReason) return;
     setIsSaving(true);
+    setSaveError(null);
     try {
       await updateBusinessProfile({
         tradeName,
@@ -81,6 +117,9 @@ export const BusinessProfilePage: React.FC = () => {
       setIsEditing(false);
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
+      notify({ title: 'Business profile saved', description: 'Your obligations and deadlines have been recalculated from the updated details.' });
+    } catch (e) {
+      setSaveError((e as Error)?.message || 'The profile could not be saved.');
     } finally {
       setIsSaving(false);
     }
@@ -97,59 +136,60 @@ export const BusinessProfilePage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
-              Enterprise Configuration
-            </span>
-            <span className="text-xs text-slate-400 font-mono">
-              ID: {activeBusiness.id}
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            {activeBusiness.legalName}
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Registered corporate parameters governing your statutory rule engine and filing calendars
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {saveSuccess && (
-            <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-              <Check size={13} />
-              <span>Saved & Recalculated</span>
-            </span>
-          )}
-
-          {isEditing ? (
-            <button
-              type="button"
-              disabled={isSaving}
-              onClick={handleSave}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-colors"
-            >
-              <Save size={14} />
-              <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
-            </button>
+      <PageHeader
+        eyebrow="Business profile"
+        eyebrowIcon={<Building2 size={13} />}
+        meta={<MetaChip mono title="Internal business identifier">ID {activeBusiness.id}</MetaChip>}
+        title={activeBusiness.legalName}
+        description="The registered details that decide which obligations apply to you and when they are due. Changes recalculate your compliance calendar."
+        actions={
+          isEditing ? (
+            <>
+              <Button variant="ghost" leadingIcon={<X size={15} aria-hidden="true" />} onClick={resetEdits} disabled={isSaving}>Cancel</Button>
+              <Button
+                variant="primary"
+                leadingIcon={<Save size={15} aria-hidden="true" />}
+                onClick={handleSave}
+                status={isSaving ? 'pending' : 'idle'}
+                pendingLabel="Saving & recalculating…"
+                disabled={!!blockingReason}
+                disabledReason={blockingReason}
+              >
+                Save business details
+              </Button>
+            </>
           ) : !canEdit ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200" title={`Editing the business profile is not available for your role (${roleLabel}).`}>
-              View only
+            <span className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/70 px-3 text-xs font-semibold text-slate-600 ring-1 ring-slate-900/[0.08]" title={`Editing the business profile is not available for your role (${roleLabel}).`}>
+              View only · {roleLabel}
             </span>
           ) : (
-            <button
-              type="button"
-              onClick={() => setIsEditing(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 shadow-2xs transition-colors"
-            >
-              <Edit2 size={13} />
-              <span>Edit Attributes</span>
-            </button>
-          )}
-        </div>
-      </div>
+            <>
+              <AnimatePresence>
+                {saveSuccess && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.9, filter: 'blur(4px)' }}
+                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0 }}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-teal-50 px-3 py-2 text-xs font-semibold text-teal-800 ring-1 ring-teal-200"
+                    role="status"
+                  >
+                    <Check size={13} aria-hidden="true" /> Saved &amp; recalculated
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <Button variant="secondary" leadingIcon={<Edit2 size={14} aria-hidden="true" />} onClick={() => setIsEditing(true)}>
+                Edit Attributes
+              </Button>
+            </>
+          )
+        }
+      />
+
+      {saveError && (
+        <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-800 ring-1 ring-rose-200">
+          {saveError} Your edits are still here — try saving again.
+        </p>
+      )}
 
       {/* Profile Completion Recommendation */}
       <ProfileCompletionCard
@@ -166,35 +206,36 @@ export const BusinessProfilePage: React.FC = () => {
         />
       )}
 
-      {/* Tabs navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-1 scrollbar-none">
-        {tabs.map(tab => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-semibold border-b-2 whitespace-nowrap transition-colors ${
-                isActive
-                  ? 'border-indigo-600 text-indigo-600'
-                  : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'
-              }`}
-            >
-              <Icon size={15} />
-              <span>{tab.label}</span>
-            </button>
-          );
+      {/* Tabs */}
+      <SegmentedControl<ProfileTab>
+        variant="underline"
+        ariaLabel="Business profile sections"
+        idPrefix="profile"
+        value={activeTab}
+        onChange={setActiveTab}
+        options={tabs.map(t => {
+          const Icon = t.icon;
+          const hasError = (t.id === 'TAX' && !!gstinError) || (t.id === 'FINANCIAL' && !!employeeError);
+          return { value: t.id as ProfileTab, label: t.label, icon: <Icon size={15} aria-hidden="true" />, count: hasError ? 1 : undefined, countTone: 'danger' as const };
         })}
-      </div>
+      />
 
-      {/* Tab Panels */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-2xs">
+      {/* Tab panels */}
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={activeTab}
+        id="profile-panel"
+        role="tabpanel"
+        aria-labelledby={`profile-tab-${activeTab}`}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
+        exit={{ opacity: 0, transition: { duration: 0.1 } }}
+        className={activeTab === 'INTEGRATIONS' ? '' : 'glass rounded-2xl p-5 sm:p-6'}
+      >
         {/* IDENTITY */}
         {activeTab === 'IDENTITY' && (
           <div className="space-y-4 text-xs">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="border-b border-slate-900/[0.06] pb-3 text-base font-semibold text-slate-900">
               Corporate Legal Identity
             </h3>
 
@@ -205,13 +246,14 @@ export const BusinessProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Trade / Brand Name:</span>
+                {isEditing ? <label htmlFor="bp-trade-name" className="text-slate-600 font-semibold block mb-1">Trade / Brand Name</label> : <span className="text-slate-500 block mb-1">Trade / Brand Name:</span>}
                 {isEditing ? (
                   <input
+                    id="bp-trade-name"
                     type="text"
                     value={tradeName}
                     onChange={e => setTradeName(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
+                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-[13px]"
                   />
                 ) : (
                   <p className="font-semibold text-slate-800">{activeBusiness.tradeName || activeBusiness.legalName}</p>
@@ -252,7 +294,7 @@ export const BusinessProfilePage: React.FC = () => {
         {/* OPERATIONS */}
         {activeTab === 'OPERATIONS' && (
           <div className="space-y-4 text-xs">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="border-b border-slate-900/[0.06] pb-3 text-base font-semibold text-slate-900">
               Operational Footprint & Industry Classification
             </h3>
 
@@ -268,13 +310,14 @@ export const BusinessProfilePage: React.FC = () => {
               </div>
 
               <div className="sm:col-span-2">
-                <span className="text-slate-500 block mb-1">Registered Office Address:</span>
+                {isEditing ? <label htmlFor="bp-address" className="text-slate-600 font-semibold block mb-1">Registered Office Address</label> : <span className="text-slate-500 block mb-1">Registered Office Address:</span>}
                 {isEditing ? (
                   <textarea
+                    id="bp-address"
                     rows={2}
                     value={registeredAddress}
                     onChange={e => setRegisteredAddress(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[13px]"
                   />
                 ) : (
                   <p className="font-semibold text-slate-800">{activeBusiness.operations.registeredAddress}</p>
@@ -301,7 +344,7 @@ export const BusinessProfilePage: React.FC = () => {
         {/* TAX */}
         {activeTab === 'TAX' && (
           <div className="space-y-4 text-xs">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="border-b border-slate-900/[0.06] pb-3 text-base font-semibold text-slate-900">
               Statutory Tax Registrations & Schemes
             </h3>
 
@@ -320,9 +363,9 @@ export const BusinessProfilePage: React.FC = () => {
               ] as const).map(field => {
                 const gap = gapByField(field.key);
                 return (
-                  <div key={field.key} className={`p-3 rounded-lg border ${gap ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50'}`}>
+                  <div key={field.key} className={`rounded-xl p-3.5 ring-1 ${gap ? 'bg-amber-50/60 ring-amber-200' : 'bg-white/60 ring-slate-900/[0.07]'}`}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-500 block text-[11px]">{field.label}</span>
+                      {isEditing ? <label htmlFor={`bp-${field.key}`} className="text-slate-700 block text-[11.5px] font-semibold">{field.label}</label> : <span className="text-slate-500 block text-[11px]">{field.label}</span>}
                       {gap && (
                         <button
                           type="button"
@@ -334,14 +377,22 @@ export const BusinessProfilePage: React.FC = () => {
                       )}
                     </div>
                     {isEditing ? (
-                      <input
-                        type="text"
-                        value={field.value}
-                        onChange={e => field.setValue(e.target.value.toUpperCase())}
-                        maxLength={field.maxLength}
-                        placeholder="Not provided"
-                        className="w-full mt-1 px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                      />
+                      <>
+                        <input
+                          id={`bp-${field.key}`}
+                          type="text"
+                          aria-invalid={field.key === 'registrations.gstin' && !!gstinError}
+                          aria-describedby={field.key === 'registrations.gstin' && gstinError ? 'bp-gstin-error' : undefined}
+                          value={field.value}
+                          onChange={e => field.setValue(e.target.value.toUpperCase())}
+                          maxLength={field.maxLength}
+                          placeholder="Not provided"
+                          className="mt-1.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-[13px] uppercase"
+                        />
+                        {field.key === 'registrations.gstin' && gstinError && (
+                          <p id="bp-gstin-error" role="alert" className="mt-1.5 text-xs font-medium text-rose-700">{gstinError}</p>
+                        )}
+                      </>
                     ) : (
                       <p className={`font-mono font-bold text-sm mt-0.5 ${field.value ? 'text-slate-900' : 'text-slate-400 italic font-normal'}`}>
                         {field.value ? show(field.value) : 'Not provided yet'}
@@ -357,7 +408,7 @@ export const BusinessProfilePage: React.FC = () => {
         {/* FINANCIAL */}
         {activeTab === 'FINANCIAL' && (
           <div className="space-y-4 text-xs">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="border-b border-slate-900/[0.06] pb-3 text-base font-semibold text-slate-900">
               Financial Scale & Withholding Profile
             </h3>
 
@@ -377,14 +428,23 @@ export const BusinessProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Employee Count:</span>
+                {isEditing ? <label htmlFor="bp-employees" className="text-slate-600 font-semibold block mb-1">Employee Count</label> : <span className="text-slate-500 block mb-1">Employee Count:</span>}
                 {isEditing ? (
-                  <input
-                    type="number"
-                    value={employeeCount}
-                    onChange={e => setEmployeeCount(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
-                  />
+                  <>
+                    <input
+                      id="bp-employees"
+                      type="number"
+                      min={0}
+                      step={1}
+                      inputMode="numeric"
+                      aria-invalid={!!employeeError}
+                      aria-describedby={employeeError ? 'bp-employees-error' : undefined}
+                      value={employeeCount}
+                      onChange={e => setEmployeeCount(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-[13px] tabular-nums"
+                    />
+                    {employeeError && <p id="bp-employees-error" role="alert" className="mt-1.5 text-xs font-medium text-rose-700">{employeeError}</p>}
+                  </>
                 ) : (
                   <p className="font-semibold text-slate-800">
                     {activeBusiness.financialProfile.employeeCount} active personnel
@@ -432,11 +492,44 @@ export const BusinessProfilePage: React.FC = () => {
 
         {/* INTEGRATIONS */}
         {activeTab === 'INTEGRATIONS' && (
-          <div className="pt-2">
-            <AccountingSoftwareView />
+          <div>
+            <AccountingSoftwareView variant="embedded" />
           </div>
         )}
-      </div>
+      </motion.div>
+      </AnimatePresence>
+
+      {/* While editing, the decision stays within reach at the bottom of the screen */}
+      <AnimatePresence>
+        {isEditing && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+            className="sticky bottom-3 z-20"
+          >
+            <div className="glass-float flex flex-col gap-3 rounded-2xl p-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="px-1 text-xs text-slate-600">
+                {blockingReason ? <span className="font-semibold text-rose-700">{blockingReason}</span> : 'You are editing this business. Saving recalculates your obligations and deadlines.'}
+              </p>
+              <div className="flex items-center justify-end gap-2">
+                <Button variant="ghost" onClick={resetEdits} disabled={isSaving}>Cancel</Button>
+                <Button
+                  variant="secondary"
+                  onClick={handleSave}
+                  status={isSaving ? 'pending' : 'idle'}
+                  pendingLabel="Saving…"
+                  disabled={!!blockingReason}
+                  disabledReason={blockingReason}
+                >
+                  Save changes
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <EvidenceModal evidence={evidence} onClose={() => setEvidence(null)} />
     </div>

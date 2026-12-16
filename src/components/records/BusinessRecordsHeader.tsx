@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { usePermissions } from '../../context/PermissionContext';
+import { PageHeader } from '../ui/PageHeader';
+import { Button } from '../ui/Button';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ShieldAlert,
   UploadCloud,
@@ -29,61 +32,37 @@ export const BusinessRecordsHeader: React.FC<BusinessRecordsHeaderProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Top Title & Primary Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="text-[11px] font-bold tracking-wide uppercase font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
-              Authoritative Records Repository
-            </span>
-            <span className="text-[11px] font-mono text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
-              Audit-Ready Evidence
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            Business Records
-          </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
-            Keep your financial and compliance records organized so MyCA can use them to identify obligations, reconcile information and prepare compliance workflows.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-          {onOpenAccountingSoftware && (
-            <button
-              type="button"
-              onClick={onOpenAccountingSoftware}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-2xs transition-colors"
+      <PageHeader
+        eyebrow="Business records"
+        eyebrowIcon={<FileCheck size={13} />}
+        title="Business Records"
+        description="Keep your financial and compliance records organised by period, so MyCA can use them to work out obligations, reconcile figures and prepare each filing."
+        actions={
+          <>
+            {onOpenAccountingSoftware && (
+              <Button variant="ghost" leadingIcon={<Cable size={15} className="text-indigo-600" aria-hidden="true" />} onClick={onOpenAccountingSoftware}>
+                Accounting Software
+              </Button>
+            )}
+            <Button variant="secondary" leadingIcon={<CalendarClock size={15} className="text-indigo-600" aria-hidden="true" />} onClick={onOpenSchedule}>
+              Upload Schedule
+            </Button>
+            <Button
+              variant="primary"
+              magnetic
+              leadingIcon={<UploadCloud size={15} aria-hidden="true" />}
+              onClick={onOpenUpload}
+              disabled={!canUpload}
+              disabledReason={canUpload ? undefined : `Uploading is not available for your role (${roleLabel}). Ask an owner or accountant.`}
             >
-              <Cable size={14} className="text-indigo-600" />
-              <span>Accounting Software</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={onOpenSchedule}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-2xs transition-colors"
-          >
-            <CalendarClock size={14} className="text-indigo-600" />
-            <span>Upload Schedule</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenUpload}
-            disabled={!canUpload}
-            title={canUpload ? undefined : `Not available for your role (${roleLabel}).`}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <UploadCloud size={14} />
-            <span>Upload Record</span>
-          </button>
-        </div>
-      </div>
+              Upload Record
+            </Button>
+          </>
+        }
+      />
 
       {/* Statutory Guidance & Customer Responsibility Boundary Banner */}
-      <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 shadow-2xs">
+      <div className="rounded-2xl bg-amber-50/80 p-4 text-[12.5px] text-amber-900 ring-1 ring-amber-200/80">
         <div className="flex items-start gap-3">
           <ShieldAlert size={18} className="text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-1.5 flex-1">
@@ -94,6 +73,7 @@ export const BusinessRecordsHeader: React.FC<BusinessRecordsHeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowTrustExplainer(!showTrustExplainer)}
+                aria-expanded={showTrustExplainer}
                 className="text-[11px] font-semibold text-amber-800 hover:text-amber-950 underline inline-flex items-center gap-1"
               >
                 <HelpCircle size={12} />
@@ -104,8 +84,16 @@ export const BusinessRecordsHeader: React.FC<BusinessRecordsHeaderProps> = ({
               MyCA relies on information and records provided or connected by your business. You are responsible for ensuring that information submitted to MyCA is accurate, complete and up to date. Uploading a document does not mean MyCA has independently verified its authenticity or completeness.
             </p>
 
+            <AnimatePresence initial={false}>
             {showTrustExplainer && (
-              <div className="mt-3 pt-3 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-[11px] animate-in fade-in">
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+              <div className="mt-3 pt-3 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-[11px]">
                 <div className="bg-white/80 p-2.5 rounded-lg border border-amber-200/80">
                   <div className="font-bold text-slate-900 flex items-center gap-1.5 mb-1">
                     <span className="w-2 h-2 rounded-full bg-blue-500" />
@@ -166,7 +154,9 @@ export const BusinessRecordsHeader: React.FC<BusinessRecordsHeaderProps> = ({
                   </p>
                 </div>
               </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

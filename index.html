@@ -1,22 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyCA - Business Compliance OS</title>
-    <link rel="icon" type="image/jpeg" href="/MyCA%20logo.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MyCA — Compliance workspace for Indian businesses</title>
     <meta name="description" content="Compliance workspace for Indian businesses: obligations, records, reconciliation and a verifiable activity history across GST, income tax, company law and payroll." />
-    <meta property="og:title" content="MyCA - Business Compliance OS" />
-    <meta property="og:description" content="Compliance workspace for Indian businesses: obligations, records, reconciliation and a verifiable activity history across GST, income tax, company law and payroll." />
+    <meta name="application-name" content="MyCA" />
+    <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1633" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Canonical address (only emitted when APP_URL is set at build time; see vite.config.ts) -->
+    <link rel="canonical" href="__APP_URL__/" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyCA" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="MyCA — Compliance workspace for Indian businesses" />
+    <meta property="og:description" content="Obligations, business records, reconciliation and a verifiable activity history across GST, income tax, company law and payroll." />
+    <meta property="og:url" content="__APP_URL__/" />
+    <meta property="og:image" content="__APP_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="MyCA — Every filing, record and decision in one accountable place. Covers GST, income tax and TDS, company law and payroll." />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MyCA — Compliance workspace for Indian businesses" />
+    <meta name="twitter:description" content="Obligations, business records, reconciliation and a verifiable activity history across GST, income tax, company law and payroll." />
+    <meta name="twitter:image" content="__APP_URL__/og-image.png" />
+    <meta name="twitter:image:alt" content="MyCA — Every filing, record and decision in one accountable place." />
+
+    <!-- Type -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   </head>
   <body>
+    <noscript>
+      <p style="font-family: system-ui, sans-serif; padding: 2rem; max-width: 40rem;">MyCA needs JavaScript to run. Please enable it in your browser settings and reload the page.</p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

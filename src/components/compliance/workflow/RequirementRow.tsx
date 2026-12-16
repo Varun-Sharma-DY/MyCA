@@ -97,7 +97,7 @@ export const RequirementRow: React.FC<RequirementRowProps> = ({ check, data, mod
                   else data.setUserValue(d.id, text.trim());
                   setCorrecting(false); setText('');
                 })}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px]"
+                className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 px-3 py-1.5 rounded-lg font-bold text-[11px]"
               >
                 Save
               </button>
@@ -107,7 +107,7 @@ export const RequirementRow: React.FC<RequirementRowProps> = ({ check, data, mod
 
           {status === 'MISSING' && d.kind === 'DOCUMENT' && (
             <div className="flex flex-wrap gap-1.5">
-              {onOpenUpload && <button type="button" onClick={onOpenUpload} className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px]">Upload this record</button>}
+              {onOpenUpload && <button type="button" onClick={onOpenUpload} className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 px-2.5 py-1 rounded-lg font-bold text-[11px]">Upload this record</button>}
               {onNavigate && <button type="button" onClick={() => onNavigate('documents')} className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-[11px] text-slate-700">Open Business Records</button>}
             </div>
           )}

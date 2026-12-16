@@ -30,9 +30,15 @@ import {
   Layers,
   CalendarClock,
   History,
-  AlertTriangle,
   Cable
 } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
+import { Reveal, SkeletonCard, SkeletonList } from '../../components/ui/Skeleton';
+import { useViewState } from '../../hooks/useViewState';
+import { useToast } from '../../components/ui/Toast';
+
+type RecordsTab = 'REPOSITORY' | 'LEDGER' | 'RECONCILIATION' | 'SCHEDULE' | 'AUDIT' | 'INTEGRATIONS';
 
 interface DocumentsPageProps {
   onOpenUpload?: () => void;
@@ -56,12 +62,17 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
   const canIntegrations = can('integrations.view');
   const { user } = useAuth();
 
-  // Active view tab
-  const [activeTab, setActiveTab] = useState<'REPOSITORY' | 'LEDGER' | 'RECONCILIATION' | 'SCHEDULE' | 'AUDIT' | 'INTEGRATIONS'>(initialTab);
+  const reduce = useReducedMotion();
+  const { notify } = useToast();
+  const vk = activeBusiness?.id ?? 'none';
+
+  // Active view tab — remembered when you leave and come back
+  const [activeTab, setActiveTab] = useViewState<RecordsTab>(`records.tab:${vk}`, initialTab);
 
   // Periods
   const periods = useMemo(() => recordsService.getPeriods(), []);
-  const [selectedPeriod, setSelectedPeriod] = useState<RecordPeriod>(periods[0]);
+  const [selectedPeriod, setSelectedPeriod] = useViewState<RecordPeriod>(`records.period:${vk}`, periods[0]);
+  const [loaded, setLoaded] = useState(false);
 
   // Data states
   const [records, setRecords] = useState<BusinessRecordItem[]>([]);
@@ -99,7 +110,9 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
       setScheduleConfig(sched);
       setAuditEvents(audits);
     } catch {
-      // fallback
+      // Keep whatever was already shown; the tabs show their own empty states.
+    } finally {
+      setLoaded(true);
     }
   };
 
@@ -119,7 +132,12 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
   };
 
   const handleUploadSuccess = (newRecord: BusinessRecordItem) => {
+    setIsUploadModalOpen(false);
     loadData();
+    notify({
+      title: 'Record stored',
+      description: `${newRecord.name} was saved for ${newRecord.period.label}. It now appears in the repository below.`
+    });
   };
 
   const handleViewAuditTrailForRecord = (recordId?: string) => {
@@ -157,125 +175,40 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
         onFilterMissing={() => setActiveTab('SCHEDULE')}
       />
 
-      {/* 3. Section Navigation Tabs */}
-      <div className="border-b border-slate-200">
-        <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none pb-0 text-xs">
-          {/* Tab 1: Records Repository */}
-          <button
-            type="button"
-            onClick={() => {
-              setAuditFilterRecordId(undefined);
-              setActiveTab('REPOSITORY');
-            }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'REPOSITORY'
-                ? 'border-indigo-600 text-indigo-700'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            <FileText size={15} />
-            <span>Records Repository</span>
-            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 text-slate-700">
-              {records.filter(r => r.isCurrentVersion).length}
-            </span>
-          </button>
+      {/* 3. Section tabs */}
+      <SegmentedControl<RecordsTab>
+        variant="underline"
+        ariaLabel="Business records views"
+        idPrefix="records"
+        value={activeTab}
+        onChange={tab => {
+          if (tab === 'REPOSITORY') setAuditFilterRecordId(undefined);
+          setActiveTab(tab);
+        }}
+        options={[
+          { value: 'REPOSITORY', label: 'Records Repository', icon: <FileText size={15} aria-hidden="true" />, count: records.filter(r => r.isCurrentVersion).length },
+          ...(canFinancials ? [
+            { value: 'LEDGER' as RecordsTab, label: 'Transaction Ledger', icon: <Receipt size={15} aria-hidden="true" />, count: transactions.length },
+            { value: 'RECONCILIATION' as RecordsTab, label: 'Reconciliation & Cross-Checks', icon: <Layers size={15} aria-hidden="true" />, count: discrepanciesCount > 0 ? discrepanciesCount : undefined, countTone: 'warn' as const }
+          ] : []),
+          { value: 'SCHEDULE', label: 'Collection Schedule', icon: <CalendarClock size={15} aria-hidden="true" /> },
+          ...(canAudit ? [{ value: 'AUDIT' as RecordsTab, label: 'Statutory Audit Trail', icon: <History size={15} aria-hidden="true" />, count: auditEvents.length }] : []),
+          ...(canIntegrations ? [{ value: 'INTEGRATIONS' as RecordsTab, label: 'Accounting Software', icon: <Cable size={15} aria-hidden="true" /> }] : [])
+        ]}
+      />
 
-          {/* Tab 2: Transaction Ledger */}
-          {canFinancials && (
-          <button
-            type="button"
-            onClick={() => setActiveTab('LEDGER')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'LEDGER'
-                ? 'border-indigo-600 text-indigo-700'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            <Receipt size={15} />
-            <span>Transaction Ledger</span>
-            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 text-slate-700">
-              {transactions.length}
-            </span>
-          </button>
-          )}
-
-          {/* Tab 3: Reconciliation Streams */}
-          {canFinancials && (
-          <button
-            type="button"
-            onClick={() => setActiveTab('RECONCILIATION')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'RECONCILIATION'
-                ? 'border-indigo-600 text-indigo-700'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            <Layers size={15} />
-            <span>Reconciliation & Cross-Checks</span>
-            {discrepanciesCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-amber-100 text-amber-800 font-bold">
-                {discrepanciesCount} Action
-              </span>
-            )}
-          </button>
-          )}
-
-          {/* Tab 4: Upload Schedule */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('SCHEDULE')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'SCHEDULE'
-                ? 'border-indigo-600 text-indigo-700'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            <CalendarClock size={15} />
-            <span>Collection Schedule</span>
-          </button>
-
-          {/* Tab 5: Immutable Audit Trail */}
-          {canAudit && (
-          <button
-            type="button"
-            onClick={() => setActiveTab('AUDIT')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'AUDIT'
-                ? 'border-indigo-600 text-indigo-700'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            <History size={15} />
-            <span>Statutory Audit Trail</span>
-            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 text-slate-700">
-              {auditEvents.length}
-            </span>
-          </button>
-          )}
-
-          {/* Tab 6: Accounting Software */}
-          {canIntegrations && (
-          <button
-            type="button"
-            onClick={() => setActiveTab('INTEGRATIONS')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold border-b-2 transition-colors whitespace-nowrap ${
-              activeTab === 'INTEGRATIONS'
-                ? 'border-indigo-600 text-indigo-700'
-                : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'
-            }`}
-          >
-            <Cable size={15} />
-            <span>Accounting Software</span>
-            <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">
-              CONNECTORS
-            </span>
-          </button>
-          )}
-        </div>
-      </div>
-
-      {/* 4. Tab Content Panels */}
-      <div>
+      {/* 4. Tab panels: a quick cross-fade keeps the switch readable without slowing it down */}
+      <Reveal loading={!loaded} label="Loading business records" skeleton={<div className="space-y-4"><SkeletonCard lines={2} /><SkeletonList rows={4} /></div>}>
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={activeTab}
+        id="records-panel"
+        role="tabpanel"
+        aria-labelledby={`records-tab-${activeTab}`}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
+        exit={{ opacity: 0, transition: { duration: 0.1 } }}
+      >
         {activeTab === 'REPOSITORY' && (
           <RecordsRepositoryTab
             records={records}
@@ -301,6 +234,7 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
             onOpenUpload={() => handleOpenUpload()}
             onNavigateToBusinessProfile={onNavigateToBusinessProfile}
             exec={exec}
+            onRefresh={loadData}
           />
         )}
 
@@ -322,11 +256,14 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
 
         {activeTab === 'INTEGRATIONS' && canIntegrations && (
           <AccountingSoftwareView
+            variant="embedded"
             onNavigateToBusinessProfile={onNavigateToBusinessProfile}
             onNavigateToRecordsRepository={() => setActiveTab('REPOSITORY')}
           />
         )}
-      </div>
+      </motion.div>
+      </AnimatePresence>
+      </Reveal>
 
       <RecordIntelligenceModal
         record={intelligenceRecord}

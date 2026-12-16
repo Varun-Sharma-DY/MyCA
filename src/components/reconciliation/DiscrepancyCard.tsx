@@ -69,12 +69,12 @@ export const DiscrepancyCard: React.FC<DiscrepancyCardProps> = ({ discrepancy: d
 
       <div className={`grid gap-2 ${d.values.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {ranked.map((v, i) => (
-          <div key={i} className="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1">
-            <div className="flex items-center justify-between gap-2">
+          <div key={i} className="min-w-0 rounded-xl bg-white/85 p-3 ring-1 ring-slate-900/[0.08] space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <span className="text-[10px] font-semibold uppercase font-mono text-slate-500">{SOURCE_LABEL[v.sourceType] ?? v.sourceType}</span>
               <TierBadge tier={v.tier} withRank />
             </div>
-            <p className="font-bold text-slate-900 leading-snug">{v.sourceLabel}</p>
+            <p className="font-bold text-slate-900 leading-snug [overflow-wrap:anywhere]">{v.sourceLabel}</p>
             <p className="font-mono text-sm font-bold text-slate-900">{v.displayValue}</p>
             <SourceRefLine reference={v.reference} />
           </div>
@@ -113,7 +113,7 @@ export const DiscrepancyCard: React.FC<DiscrepancyCardProps> = ({ discrepancy: d
             disabled={!canResolve}
             title={canResolve ? undefined : `Not available for your role (${roleLabel}).`}
             onClick={() => onResolve(d)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <span>Record my decision</span>
             <ArrowRight size={12} />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { WORKFLOW_LAST_STAGE_INDEX } from '../../../constants/complianceWorkflow';
+import { WORKFLOW_LAST_STAGE_INDEX, WORKFLOW_STAGE_TITLES } from '../../../constants/complianceWorkflow';
+import { Button } from '../../ui/Button';
 
 interface WorkflowStepperFooterProps {
   currentStage: number;
@@ -10,32 +11,39 @@ interface WorkflowStepperFooterProps {
   hideNext?: boolean;
 }
 
+const stripNumber = (title: string) => title.replace(/^\d+\.\s*/, '');
+
+/**
+ * Previous on the left, Continue on the right, in the same place on every
+ * stage. Continue names the stage it leads to.
+ */
 export const WorkflowStepperFooter: React.FC<WorkflowStepperFooterProps> = ({ currentStage, onPrev, onNext, hideNext }) => {
+  const showNext = currentStage < WORKFLOW_LAST_STAGE_INDEX && !hideNext;
   return (
-    <div className="flex items-center justify-between pt-4 mt-4 border-t border-slate-200">
-      <button
-        type="button"
+    <div className="flex items-center justify-between gap-3">
+      <Button
+        variant="ghost"
         onClick={onPrev}
         disabled={currentStage === 0}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-          currentStage === 0
-            ? 'opacity-40 cursor-not-allowed text-slate-400'
-            : 'text-slate-700 hover:bg-slate-100'
-        }`}
+        leadingIcon={<ArrowLeft size={15} aria-hidden="true" />}
       >
-        <ArrowLeft size={13} />
-        <span>Previous</span>
-      </button>
+        Previous
+      </Button>
 
-      {currentStage < WORKFLOW_LAST_STAGE_INDEX && !hideNext && (
-        <button
-          type="button"
+      {showNext ? (
+        <Button
+          variant="primary"
           onClick={onNext}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition-colors"
+          trailingIcon={<ArrowRight size={15} aria-hidden="true" />}
+          aria-label={`Continue to ${stripNumber(WORKFLOW_STAGE_TITLES[currentStage + 1])}`}
         >
           <span>Continue</span>
-          <ArrowRight size={13} />
-        </button>
+          <span className="hidden font-medium text-indigo-100 sm:inline">{` · ${stripNumber(WORKFLOW_STAGE_TITLES[currentStage + 1])}`}</span>
+        </Button>
+      ) : (
+        <span className="text-xs text-slate-500">
+          {currentStage === WORKFLOW_LAST_STAGE_INDEX ? 'Store the completion below to finish.' : 'Complete the form above to continue.'}
+        </span>
       )}
     </div>
   );

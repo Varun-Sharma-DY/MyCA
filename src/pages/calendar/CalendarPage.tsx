@@ -6,161 +6,170 @@ import { CalendarDeadline, EvidenceBasis } from '../../types';
 import { DeadlineCard } from '../../components/calendar/DeadlineCard';
 import { EmptyState } from '../../components/common/EmptyState';
 import { EvidenceModal } from '../../components/compliance/EvidenceModal';
-import {
-  Calendar as CalendarIcon,
-  Clock,
-  AlertCircle
-} from 'lucide-react';
+import { Calendar as CalendarIcon, Clock, AlertCircle, CircleCheck } from 'lucide-react';
+import { PageHeader, MetaChip } from '../../components/ui/PageHeader';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
+import { Reveal, SkeletonList } from '../../components/ui/Skeleton';
+import { useViewState } from '../../hooks/useViewState';
+import { getReferenceDate } from '../../services/clock';
 
 interface CalendarPageProps {
   onOpenWorkflowById: (complianceId: string) => void;
 }
 
+type Range = 'ALL' | 'THIS_WEEK' | 'THIS_MONTH';
+
 export const CalendarPage: React.FC<CalendarPageProps> = ({ onOpenWorkflowById }) => {
   const { activeBusiness } = useBusiness();
-  const [deadlines, setDeadlines] = useState<CalendarDeadline[]>([]);
+  const [deadlines, setDeadlines] = useState<CalendarDeadline[] | null>(null);
   const preferredRange = readPreferencesSync(activeBusiness?.id).compliance.defaultCalendarRange;
-  const [selectedRange, setSelectedRange] = useState<'ALL' | 'THIS_WEEK' | 'THIS_MONTH'>(preferredRange === 'ALL_UPCOMING' ? 'ALL' : preferredRange);
-  const [currentYearMonth, setCurrentYearMonth] = useState('2025-05');
+  const [selectedRange, setSelectedRange] = useViewState<Range>(
+    `calendar.range:${activeBusiness?.id ?? 'none'}`,
+    preferredRange === 'ALL_UPCOMING' ? 'ALL' : preferredRange
+  );
+  // "This month" follows the same reference date the deadline maths uses.
+  const currentYearMonth = getReferenceDate().toISOString().slice(0, 7);
   const [evidence, setEvidence] = useState<EvidenceBasis | null>(null);
 
   useEffect(() => {
     let isMounted = true;
-    async function loadDeadlines() {
-      try {
-        const list = await calendarService.getDeadlines(activeBusiness?.id || 'demo-b1');
-        if (isMounted) setDeadlines(list);
-      } catch {
-        // silent
-      }
-    }
-    loadDeadlines();
+    calendarService.getDeadlines(activeBusiness?.id || 'demo-b1')
+      .then(list => { if (isMounted) setDeadlines(list); })
+      .catch(() => { if (isMounted) setDeadlines([]); });
     return () => { isMounted = false; };
   }, [activeBusiness?.id]);
 
-  const filteredDeadlines = useMemo(() => {
-    return deadlines.filter(d => {
-      if (selectedRange === 'THIS_MONTH') {
-        return d.dueDate.startsWith(currentYearMonth);
-      }
-      if (selectedRange === 'THIS_WEEK') {
-        return d.daysRemaining >= 0 && d.daysRemaining <= 7;
-      }
-      return true;
-    });
-  }, [deadlines, selectedRange, currentYearMonth]);
+  const all = deadlines ?? [];
+
+  const filteredDeadlines = useMemo(() => all.filter(d => {
+    if (selectedRange === 'THIS_MONTH') return d.dueDate.startsWith(currentYearMonth);
+    if (selectedRange === 'THIS_WEEK') return d.daysRemaining >= 0 && d.daysRemaining <= 7;
+    return true;
+  }), [all, selectedRange, currentYearMonth]);
+
+  // Group into months so the list reads like a calendar.
+  const groups = useMemo(() => {
+    const map = new Map<string, CalendarDeadline[]>();
+    for (const d of filteredDeadlines) {
+      const key = d.dueDate.slice(0, 7);
+      map.set(key, [...(map.get(key) ?? []), d]);
+    }
+    return Array.from(map.entries());
+  }, [filteredDeadlines]);
 
   // Statutory deadlines are actionable obligations; NOT_APPLICABLE ones are shown but don't count as "due".
-  const actionable = deadlines.filter(d => d.status !== 'NOT_APPLICABLE');
+  const actionable = all.filter(d => d.status !== 'NOT_APPLICABLE');
   const overdueCount = actionable.filter(d => d.status === 'OVERDUE').length;
   const dueSoonCount = actionable.filter(d => d.status === 'DUE_SOON').length;
-  const notApplicableCount = deadlines.length - actionable.length;
+  const completedCount = actionable.filter(d => d.status === 'COMPLETED').length;
+  const notApplicableCount = all.length - actionable.length;
 
-  const currentMonthLabel = new Date(currentYearMonth + '-01').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+  const monthName = (ym: string, opts: Intl.DateTimeFormatOptions = { month: 'long', year: 'numeric' }) =>
+    new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-IN', { ...opts, timeZone: 'UTC' });
+
+  const evidenceFor = (d: CalendarDeadline): EvidenceBasis => ({
+    id: `evidence_cal_${d.id}`,
+    subjectType: 'COMPLIANCE_APPLICABILITY',
+    subjectId: d.complianceId,
+    title: d.title,
+    reason: d.status === 'NOT_APPLICABLE'
+      ? 'This obligation does not currently apply to your business — see the linked obligation for the full basis.'
+      : `Statutory deadline mapped from ${d.statutoryAuthority} for ${d.category.replace('_', ' ')} obligations under your registered profile.`,
+    businessFacts: activeBusiness ? [
+      { label: 'Entity Type', value: activeBusiness.entityType.replace(/_/g, ' ') },
+      { label: 'State', value: activeBusiness.operations.state }
+    ] : [],
+    procedureRef: { code: d.code, name: d.title },
+    source: { type: 'RULE_ENGINE', note: `Statutory authority: ${d.statutoryAuthority}` },
+    verificationStatus: 'VERIFIED'
+  });
+
+  const stats = [
+    { label: 'Overdue', value: overdueCount, icon: AlertCircle, tone: overdueCount ? 'bg-rose-50 text-rose-800 ring-rose-200' : 'bg-white/70 text-slate-700 ring-slate-900/[0.08]' },
+    { label: 'Due within 7 days', value: dueSoonCount, icon: Clock, tone: dueSoonCount ? 'bg-amber-50 text-amber-900 ring-amber-200' : 'bg-white/70 text-slate-700 ring-slate-900/[0.08]' },
+    { label: 'Completed', value: completedCount, icon: CircleCheck, tone: 'bg-white/70 text-slate-700 ring-slate-900/[0.08]' }
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
-              Statutory Tax & Regulatory Calendar
-            </span>
-            <span className="text-xs text-slate-400 font-mono">
-              FY 2024-25 / AY 2025-26
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Compliance Calendar & Deadlines
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Personalized to {activeBusiness?.legalName || 'your business'}'s registrations, entity type, employee count and turnover. Statutory due dates are fixed by law; your record collection cadence (shown on each obligation) is yours to set.
-          </p>
-        </div>
+      <PageHeader
+        eyebrow="Calendar"
+        eyebrowIcon={<CalendarIcon size={13} />}
+        meta={<MetaChip>{monthName(currentYearMonth)}</MetaChip>}
+        title="Deadlines"
+        description={`Statutory due dates for ${activeBusiness?.legalName || 'your business'}, worked out from its registrations, entity type, headcount and turnover. Due dates are fixed by law; your record collection cadence (shown on each obligation) is yours to set.`}
+        actions={
+          <SegmentedControl<Range>
+            ariaLabel="Date range"
+            value={selectedRange}
+            onChange={setSelectedRange}
+            showCheck
+            options={[
+              { value: 'THIS_WEEK', label: 'This Week' },
+              { value: 'THIS_MONTH', label: `This Month (${monthName(currentYearMonth, { month: 'short' })})` },
+              { value: 'ALL', label: 'All Upcoming' }
+            ]}
+          />
+        }
+      />
 
-        {/* Range Tabs */}
-        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start sm:self-center shadow-2xs">
-          {(['THIS_WEEK', 'THIS_MONTH', 'ALL'] as const).map(range => (
-            <button
-              key={range}
-              type="button"
-              onClick={() => setSelectedRange(range)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                selectedRange === range
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-              }`}
-            >
-              {range === 'THIS_WEEK' ? 'This Week' : range === 'THIS_MONTH' ? `This Month (${currentMonthLabel.split(' ')[0]})` : 'All Upcoming'}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Month Navigator Banner */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section aria-label="Deadline summary" className="glass flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-            <CalendarIcon size={20} />
-          </div>
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80">
+            <CalendarIcon size={20} aria-hidden="true" />
+          </span>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">{currentMonthLabel} Regulatory Cycle</h3>
+            <p className="text-sm font-bold text-slate-900">
+              <span className="tabular-nums">{actionable.length}</span> obligation{actionable.length === 1 ? '' : 's'} tracked
+            </p>
             <p className="text-xs text-slate-500">
-              {actionable.length} obligation{actionable.length === 1 ? '' : 's'} tracked
-              {notApplicableCount > 0 && ` • ${notApplicableCount} not applicable to your business`}
+              {notApplicableCount > 0 ? `${notApplicableCount} more listed as not applicable to your business` : 'All listed obligations apply to your business'}
             </p>
           </div>
         </div>
+        <ul className="flex flex-wrap gap-2">
+          {stats.map(s => (
+            <li key={s.label} className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ring-1 ${s.tone}`}>
+              <s.icon size={13} aria-hidden="true" />
+              <span className="font-bold tabular-nums">{s.value}</span> {s.label}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <div className="flex items-center gap-4 text-xs font-semibold">
-          <div className="flex items-center gap-1.5 text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
-            <AlertCircle size={13} />
-            <span>{overdueCount} Overdue</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
-            <Clock size={13} />
-            <span>{dueSoonCount} Due Soon</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Deadline List */}
-      <div className="space-y-3">
+      <Reveal loading={deadlines === null} label="Loading deadlines" skeleton={<SkeletonList rows={5} />}>
         {filteredDeadlines.length === 0 ? (
           <EmptyState
             icon={CalendarIcon}
-            title="No deadlines scheduled for this filter"
-            description="You have no statutory filings due in this time window."
-            actionLabel="Show All Upcoming"
+            title={selectedRange === 'THIS_WEEK' ? 'Nothing is due in the next 7 days' : 'No deadlines in this range'}
+            description="There are no statutory due dates in this window. Switch to All Upcoming to see the full schedule for your business."
+            actionLabel="Show all upcoming"
             onAction={() => setSelectedRange('ALL')}
           />
         ) : (
-          filteredDeadlines.map(deadline => (
-            <DeadlineCard
-              key={deadline.id}
-              deadline={deadline}
-              onSelect={d => onOpenWorkflowById(d.complianceId)}
-              onViewEvidence={d => setEvidence({
-                id: `evidence_cal_${d.id}`,
-                subjectType: 'COMPLIANCE_APPLICABILITY',
-                subjectId: d.complianceId,
-                title: d.title,
-                reason: d.status === 'NOT_APPLICABLE'
-                  ? 'This obligation does not currently apply to your business — see the linked obligation for the full basis.'
-                  : `Statutory deadline mapped from ${d.statutoryAuthority} for ${d.category.replace('_', ' ')} obligations under your registered profile.`,
-                businessFacts: activeBusiness ? [
-                  { label: 'Entity Type', value: activeBusiness.entityType.replace(/_/g, ' ') },
-                  { label: 'State', value: activeBusiness.operations.state }
-                ] : [],
-                procedureRef: { code: d.code, name: d.title },
-                source: { type: 'RULE_ENGINE', note: `Statutory authority: ${d.statutoryAuthority}` },
-                verificationStatus: 'VERIFIED'
-              })}
-            />
-          ))
+          <div className="space-y-8">
+            {groups.map(([ym, items]) => (
+              <section key={ym} aria-labelledby={`month-${ym}`}>
+                <div className="sticky top-0 z-10 -mx-1 mb-3 flex items-baseline gap-3 bg-gradient-to-b from-[var(--surface-canvas)] via-[var(--surface-canvas)]/90 to-transparent px-1 pb-2 pt-1">
+                  <h2 id={`month-${ym}`} className="text-lg font-semibold text-slate-900">{monthName(ym)}</h2>
+                  <span className="text-xs font-semibold tabular-nums text-slate-500">{items.length} due</span>
+                </div>
+                <ul className="space-y-3">
+                  {items.map(deadline => (
+                    <li key={deadline.id}>
+                      <DeadlineCard
+                        deadline={deadline}
+                        onSelect={d => onOpenWorkflowById(d.complianceId)}
+                        onViewEvidence={d => setEvidence(evidenceFor(d))}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         )}
-      </div>
+      </Reveal>
 
       <EvidenceModal evidence={evidence} onClose={() => setEvidence(null)} />
     </div>

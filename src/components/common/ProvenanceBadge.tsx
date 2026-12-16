@@ -45,9 +45,9 @@ export const SourceRefLine: React.FC<{ reference?: SourceReference; className?: 
   const text = formatSourceReference(reference);
   if (!text) return null;
   return (
-    <span className={`inline-flex items-start gap-1 text-[10px] text-slate-500 font-mono leading-snug ${className}`}>
+    <span className={`inline-flex max-w-full min-w-0 items-start gap-1 text-[10px] text-slate-500 font-mono leading-snug ${className}`}>
       <MapPin size={10} className="shrink-0 mt-0.5 text-slate-400" aria-hidden="true" />
-      <span>{text}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{text}</span>
     </span>
   );
 };

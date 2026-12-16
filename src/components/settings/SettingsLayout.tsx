@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import type { Permission, SettingsSectionId } from '../../types';
 import { PERMISSION_LABEL } from '../../services/accessControl';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useLiquidIndicator } from '../ui/useLiquidIndicator';
 
 export interface SettingsSectionMeta {
   id: SettingsSectionId;
@@ -43,6 +45,8 @@ function lockReason(s: SettingsSectionMeta): string {
 
 export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, children }) => {
   const active = SETTINGS_SECTIONS.find(s => s.id === activeId) ?? SETTINGS_SECTIONS[0];
+  const liquid = useLiquidIndicator(active.id, 'y');
+  const reduce = useReducedMotion();
 
   return (
     <div className="flex flex-col md:flex-row gap-4 md:gap-6 min-w-0">
@@ -52,7 +56,7 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
           id="settings-section-select"
           value={active.id}
           onChange={e => onSelect(e.target.value as SettingsSectionId)}
-          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="h-11 w-full rounded-xl border border-slate-300/90 bg-white/90 px-3 text-[13px] font-semibold text-slate-900"
         >
           {SETTINGS_SECTIONS.map(s => (
             <option key={s.id} value={s.id} disabled={!!s.permission && !can(s.permission)}>
@@ -63,7 +67,14 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
       </div>
 
       <nav aria-label="Settings sections" className="hidden md:block w-64 shrink-0">
-        <ul className="bg-white rounded-xl border border-slate-200 p-2 shadow-2xs space-y-0.5 sticky top-4">
+        <ul ref={liquid.containerRef as React.RefObject<HTMLUListElement>} className="glass relative isolate rounded-2xl p-2 space-y-0.5 sticky top-0">
+          <motion.li
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-2 -z-10 rounded-xl bg-white shadow-[0_0_0_1px_rgb(30_48_110/0.08),0_4px_12px_-4px_rgb(20_34_78/0.16)]"
+            style={{ top: liquid.start, height: liquid.size, opacity: liquid.ready }}
+          >
+            <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-indigo-600" />
+          </motion.li>
           {SETTINGS_SECTIONS.map(s => {
             const locked = !!s.permission && !can(s.permission);
             const Icon = s.icon;
@@ -71,17 +82,18 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
             return (
               <li key={s.id}>
                 <button
+                  ref={liquid.register(s.id)}
                   type="button"
                   disabled={locked}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => onSelect(s.id)}
-                  className={`w-full flex items-start gap-2.5 px-3 py-2 rounded-lg text-left transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    isActive ? 'bg-indigo-50 text-indigo-700' : locked ? 'text-slate-400 cursor-not-allowed' : 'text-slate-700 hover:bg-slate-50'
+                  className={`w-full flex items-start gap-2.5 px-3 py-2 rounded-xl text-left transition-colors ${
+                    isActive ? 'text-indigo-800' : locked ? 'text-slate-400 cursor-not-allowed' : 'text-slate-700 hover:bg-white/60'
                   }`}
                 >
                   <Icon size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-semibold">{s.label}</span>
+                    <span className={`block text-[13px] ${isActive ? 'font-bold' : 'font-semibold'}`}>{s.label}</span>
                     {locked && <span className="block text-[10px] leading-snug text-slate-400 mt-0.5">{lockReason(s)}</span>}
                   </span>
                   {locked && <Lock size={12} className="mt-0.5 shrink-0" aria-label="Locked for your role" />}
@@ -92,15 +104,23 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
         </ul>
       </nav>
 
-      <div className="flex-1 min-w-0 space-y-4">
-        <div>
-          <h2 className="text-sm font-bold text-slate-900">{active.label}</h2>
-          <p className={BODY_MUTED}>{active.description}</p>
-        </div>
-        {children}
-      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active.id}
+          className="flex-1 min-w-0 space-y-4"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+          animate={{ opacity: 1, x: 0, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
+        >
+          <div>
+            <h2 className="text-xl font-semibold text-slate-900">{active.label}</h2>
+            <p className={BODY_MUTED}>{active.description}</p>
+          </div>
+          {children}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 };
 
-const BODY_MUTED = 'text-xs text-slate-500 mt-0.5';
+const BODY_MUTED = 'text-sm text-slate-500 mt-0.5';

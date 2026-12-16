@@ -171,9 +171,9 @@ export const AuditTrailTab: React.FC<AuditTrailTabProps> = ({
                     </div>
 
                     {ev.metadataHash && (
-                      <div className="flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                        <Hash size={11} className="text-indigo-500" />
-                        <span>SHA: {ev.metadataHash}</span>
+                      <div className="flex min-w-0 items-center gap-1 font-mono text-[10.5px] text-slate-500" title={ev.metadataHash}>
+                        <Hash size={11} className="shrink-0 text-indigo-500" aria-hidden="true" />
+                        <span className="truncate">SHA: {ev.metadataHash}</span>
                       </div>
                     )}
                   </div>

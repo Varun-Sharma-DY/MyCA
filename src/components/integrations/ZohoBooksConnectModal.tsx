@@ -125,10 +125,10 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                  <label htmlFor="zohobooksc-which-business-do-you-want-to-co" className="block text-[11px] font-semibold text-slate-700 mb-1">
                     Which business do you want to connect?
                   </label>
-                  <select
+                  <select id="zohobooksc-which-business-do-you-want-to-co"
                     value={selectedBusinessId}
                     onChange={e => {
                       setSelectedBusinessId(e.target.value);
@@ -146,10 +146,10 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                  <label htmlFor="zohobooksc-zoho-books-organization-name" className="block text-[11px] font-semibold text-slate-700 mb-1">
                     Zoho Books Organization Name
                   </label>
-                  <input
+                  <input id="zohobooksc-zoho-books-organization-name"
                     type="text"
                     value={targetOrgName}
                     onChange={e => setTargetOrgName(e.target.value)}

@@ -1,41 +1,47 @@
 import React from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { Button } from '../ui/Button';
 
 interface ErrorStateProps {
   title?: string;
   message: string;
   onRetry?: () => void;
   id?: string;
+  /** Reassurance about the user's data, shown under the message. */
+  dataNote?: string;
 }
 
+/**
+ * What failed, what the user can do, and whether their work is safe. Never
+ * shows stack traces; the technical detail stays in the console.
+ */
 export const ErrorState: React.FC<ErrorStateProps> = ({
   title = "We couldn't load your compliance data",
   message,
   onRetry,
-  id = 'error-state-card'
+  id = 'error-state-card',
+  dataNote = 'Nothing you have saved has been lost. You can try again, or move to another section and come back.'
 }) => {
   return (
     <div
       id={id}
-      className="p-6 md:p-8 rounded-xl border border-rose-200 bg-rose-50/50 text-center max-w-lg mx-auto my-6"
+      className="glass mx-auto my-4 max-w-lg rounded-3xl p-6 text-center md:p-8 animate-in fade-in slide-in-from-bottom-2"
       role="alert"
     >
-      <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 ring-1 ring-rose-200">
         <AlertTriangle size={22} aria-hidden="true" />
       </div>
 
-      <h3 className="text-base font-bold text-slate-900 mb-1">{title}</h3>
-      <p className="text-sm text-slate-600 mb-5 leading-relaxed">{message}</p>
+      <h3 className="text-base font-bold text-slate-900">{title}</h3>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{message}</p>
+      {dataNote && <p className="mt-2 text-xs text-slate-500">{dataNote}</p>}
 
       {onRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-rose-700 bg-white hover:bg-rose-50 border border-rose-200 rounded-lg shadow-2xs transition-colors focus:outline-none focus:ring-2 focus:ring-rose-500"
-        >
-          <RefreshCw size={15} />
-          <span>Try again</span>
-        </button>
+        <div className="mt-5 flex justify-center">
+          <Button variant="secondary" onClick={onRetry} leadingIcon={<RefreshCw size={15} aria-hidden="true" />}>
+            Try again
+          </Button>
+        </div>
       )}
     </div>
   );

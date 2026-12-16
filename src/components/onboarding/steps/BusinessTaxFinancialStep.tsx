@@ -1,3 +1,4 @@
+import { ONB_INPUT } from '../fieldStyles';
 import React from 'react';
 import { TaxProfileData, FinancialScaleData } from '../../../types/onboarding';
 import { TURNOVER_RANGE_OPTIONS, EMPLOYEE_RANGE_OPTIONS } from '../../../constants/onboarding';
@@ -81,10 +82,10 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
           Tax Schedule & Financial Scale
         </h3>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">
           Configures statutory filing recurrence, audit applicability, and threshold alerts.
         </p>
       </div>
@@ -92,13 +93,14 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
       {/* Turnover and Employees */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
+          <label htmlFor="onb-approximate-annual-turnover" className="mb-1.5 block text-xs font-semibold text-slate-200">
             Approximate Annual Turnover <span className="text-rose-400">*</span>
           </label>
           <select
+            id="onb-approximate-annual-turnover"
             value={financialScale.turnoverRange}
             onChange={e => onChangeFinancialScale({ ...financialScale, turnoverRange: e.target.value })}
-            className="w-full px-3 py-2 text-xs rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className={`${ONB_INPUT}`}
           >
             {TURNOVER_RANGE_OPTIONS.map(opt => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -107,13 +109,14 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">
+          <label htmlFor="onb-number-of-employees" className="mb-1.5 block text-xs font-semibold text-slate-200">
             Number of Employees <span className="text-rose-400">*</span>
           </label>
           <select
+            id="onb-number-of-employees"
             value={financialScale.employeeRange}
             onChange={e => onChangeFinancialScale({ ...financialScale, employeeRange: e.target.value })}
-            className="w-full px-3 py-2 text-xs rounded-lg bg-slate-900 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className={`${ONB_INPUT}`}
           >
             {EMPLOYEE_RANGE_OPTIONS.map(opt => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -125,7 +128,7 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
       {/* Statutory Flags */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
         {toggleGroups.map((item, idx) => (
-          <div key={idx} className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700">
+          <div key={idx} className="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
             <label className="block text-xs font-semibold text-slate-200 mb-2">
               {item.label}
             </label>
@@ -138,7 +141,7 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                     item.val === opt.value
                       ? 'bg-indigo-600 text-white border-indigo-500 shadow-xs'
-                      : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200'
+                      : 'bg-slate-800 text-slate-400 border-white/10 hover:text-slate-200'
                   }`}
                 >
                   {opt.label}

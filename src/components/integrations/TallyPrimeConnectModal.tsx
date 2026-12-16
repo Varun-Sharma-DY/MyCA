@@ -162,10 +162,10 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                        <label htmlFor="tallyprime-host-ip-address" className="block text-[10px] font-semibold text-slate-600 mb-0.5">
                           Host / IP Address
                         </label>
-                        <input
+                        <input id="tallyprime-host-ip-address"
                           type="text"
                           value={host}
                           onChange={e => setHost(e.target.value)}
@@ -174,10 +174,10 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                        <label htmlFor="tallyprime-xml-port" className="block text-[10px] font-semibold text-slate-600 mb-0.5">
                           XML Port
                         </label>
-                        <input
+                        <input id="tallyprime-xml-port"
                           type="number"
                           value={port}
                           onChange={e => setPort(Number(e.target.value))}
@@ -186,10 +186,10 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                        <label htmlFor="tallyprime-company-name-in-tally" className="block text-[10px] font-semibold text-slate-600 mb-0.5">
                           Company Name in Tally
                         </label>
-                        <input
+                        <input id="tallyprime-company-name-in-tally"
                           type="text"
                           value={companyName}
                           onChange={e => setCompanyName(e.target.value)}

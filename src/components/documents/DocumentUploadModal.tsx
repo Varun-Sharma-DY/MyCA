@@ -173,8 +173,8 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
         {/* Metadata Inputs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Document Type</label>
-            <select
+            <label htmlFor="documentup-document-type" className="block font-semibold text-slate-700 mb-1">Document Type</label>
+            <select id="documentup-document-type"
               value={docType}
               onChange={e => setDocType(e.target.value as DocumentType)}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
@@ -190,8 +190,8 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Compliance Domain</label>
-            <select
+            <label htmlFor="documentup-compliance-domain" className="block font-semibold text-slate-700 mb-1">Compliance Domain</label>
+            <select id="documentup-compliance-domain"
               value={category}
               onChange={e => setCategory(e.target.value as any)}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
@@ -206,10 +206,10 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
         </div>
 
         <div className="text-xs">
-          <label className="block font-semibold text-slate-700 mb-1">
+          <label htmlFor="documentup-map-to-compliance-obligation-opt" className="block font-semibold text-slate-700 mb-1">
             Map to Compliance Obligation (Optional)
           </label>
-          <select
+          <select id="documentup-map-to-compliance-obligation-opt"
             value={complianceId}
             onChange={e => setComplianceId(e.target.value)}
             className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
@@ -224,8 +224,8 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
         </div>
 
         <div className="text-xs">
-          <label className="block font-semibold text-slate-700 mb-1">Tags (Comma-separated)</label>
-          <input
+          <label htmlFor="documentup-tags-comma-separated" className="block font-semibold text-slate-700 mb-1">Tags (Comma-separated)</label>
+          <input id="documentup-tags-comma-separated"
             type="text"
             value={tagInput}
             onChange={e => setTagInput(e.target.value)}

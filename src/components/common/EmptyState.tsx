@@ -1,5 +1,7 @@
 import React from 'react';
 import { LucideIcon, Inbox } from 'lucide-react';
+import { EmptyGlassTile } from '../ui/Glass3D';
+import { Button } from '../ui/Button';
 
 interface EmptyStateProps {
   icon?: LucideIcon;
@@ -10,8 +12,14 @@ interface EmptyStateProps {
   secondaryActionLabel?: string;
   onSecondaryAction?: () => void;
   id?: string;
+  /** Smaller variant for use inside cards and dialogs. */
+  compact?: boolean;
 }
 
+/**
+ * Explains an empty area: what is missing, why the area exists, and the one
+ * action that moves the user forward (when their role allows it).
+ */
 export const EmptyState: React.FC<EmptyStateProps> = ({
   icon: Icon = Inbox,
   title,
@@ -20,42 +28,30 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   onAction,
   secondaryActionLabel,
   onSecondaryAction,
-  id = 'empty-state'
+  id = 'empty-state',
+  compact = false
 }) => {
   return (
     <div
       id={id}
-      className="p-8 md:p-12 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50/60 flex flex-col items-center justify-center max-w-lg mx-auto my-6"
+      className={`mx-auto flex max-w-lg flex-col items-center justify-center text-center animate-in fade-in slide-in-from-bottom-2 ${
+        compact ? 'px-4 py-6' : 'my-4 rounded-3xl px-6 py-10 md:px-10 md:py-12 glass'
+      }`}
     >
-      <div className="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 mb-4 shadow-xs">
-        <Icon size={24} aria-hidden="true" />
+      <div className={compact ? 'mb-3 scale-[0.8]' : 'mb-5'}>
+        <EmptyGlassTile icon={Icon} />
       </div>
 
-      <h3 className="text-base font-bold text-slate-900 mb-1.5">{title}</h3>
-      <p className="text-sm text-slate-500 max-w-md mb-6 leading-relaxed">
-        {description}
-      </p>
+      <h3 className={`${compact ? 'text-sm' : 'text-base'} font-bold text-slate-900`}>{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-600">{description}</p>
 
-      {(actionLabel || secondaryActionLabel) && (
-        <div className="flex flex-wrap items-center justify-center gap-3">
+      {((actionLabel && onAction) || (secondaryActionLabel && onSecondaryAction)) && (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           {actionLabel && onAction && (
-            <button
-              type="button"
-              onClick={onAction}
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-            >
-              {actionLabel}
-            </button>
+            <Button variant="primary" onClick={onAction}>{actionLabel}</Button>
           )}
-
           {secondaryActionLabel && onSecondaryAction && (
-            <button
-              type="button"
-              onClick={onSecondaryAction}
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400"
-            >
-              {secondaryActionLabel}
-            </button>
+            <Button variant="secondary" onClick={onSecondaryAction}>{secondaryActionLabel}</Button>
           )}
         </div>
       )}

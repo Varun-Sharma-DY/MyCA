@@ -9,71 +9,72 @@ interface DeadlineCardProps {
   onViewEvidence?: (deadline: CalendarDeadline) => void;
 }
 
+const RAIL: Record<string, string> = {
+  OVERDUE: 'before:bg-rose-500',
+  DUE_SOON: 'before:bg-amber-400',
+  NEEDS_INFO: 'before:bg-violet-500',
+  COMPLETED: 'before:bg-teal-500',
+  NOT_APPLICABLE: 'before:bg-slate-300',
+  UPCOMING: 'before:bg-indigo-300'
+};
+
 export const DeadlineCard: React.FC<DeadlineCardProps> = ({ deadline, onSelect, onViewEvidence }) => {
   const isOverdue = deadline.status === 'OVERDUE';
-  const isDueSoon = deadline.status === 'DUE_SOON';
   const isNotApplicable = deadline.status === 'NOT_APPLICABLE';
+  const due = new Date(deadline.dueDate);
 
   return (
-    <div
-      className={`p-4 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-        isOverdue
-          ? 'bg-rose-50/40 border-rose-200 hover:border-rose-300'
-          : isDueSoon
-          ? 'bg-amber-50/40 border-amber-200 hover:border-amber-300'
-          : isNotApplicable
-          ? 'bg-slate-50/60 border-slate-200 opacity-90'
-          : 'bg-white border-slate-200 hover:border-slate-300'
-      }`}
+    <article
+      className={`glass group relative flex flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 pl-5 transition-shadow duration-200 hover:shadow-[var(--glass-shadow-raised)] sm:flex-row sm:items-center before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full ${RAIL[deadline.status] ?? RAIL.UPCOMING} ${isNotApplicable ? 'opacity-85' : ''}`}
+      aria-labelledby={`deadline-${deadline.id}`}
     >
       <div
         onClick={() => !isNotApplicable && onSelect(deadline)}
-        className={`flex items-start gap-3 min-w-0 ${isNotApplicable ? '' : 'cursor-pointer'}`}
+        className={`flex min-w-0 items-start gap-4 ${isNotApplicable ? '' : 'cursor-pointer'}`}
       >
-        <div className="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex flex-col items-center justify-center shrink-0">
-          <span className="text-[10px] font-bold text-slate-500 uppercase leading-none">
-            {new Date(deadline.dueDate).toLocaleDateString('en-IN', { month: 'short' })}
+        <time
+          dateTime={deadline.dueDate}
+          className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-xl ring-1 ${
+            isOverdue ? 'bg-rose-50 ring-rose-200' : deadline.status === 'DUE_SOON' ? 'bg-amber-50 ring-amber-200' : 'bg-white/80 ring-slate-900/[0.08]'
+          }`}
+        >
+          <span className="text-[10.5px] font-bold uppercase leading-none tracking-wide text-slate-500">
+            {due.toLocaleDateString('en-IN', { month: 'short' })}
           </span>
-          <span className="text-base font-bold text-slate-900 leading-none mt-1">
-            {new Date(deadline.dueDate).getDate()}
-          </span>
-        </div>
+          <span className="mt-1 font-display text-xl font-semibold leading-none text-slate-900 tabular-nums">{due.getDate()}</span>
+        </time>
 
         <div className="min-w-0">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
-              {deadline.code}
-            </span>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase">
-              {deadline.category} • {deadline.frequency}
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-slate-900/[0.06] px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800">{deadline.code}</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              {deadline.category.replace('_', ' ')} · {deadline.frequency}
             </span>
             {deadline.isRecurring && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-400" title="Recurring obligation">
-                <Repeat size={10} />
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500" title="Recurring obligation">
+                <Repeat size={11} aria-hidden="true" />
                 <span>Recurring</span>
               </span>
             )}
             {deadline.hasGovernmentExtension && (
-              <span className="text-[10px] font-semibold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full border border-blue-200">
-                Extension Granted
+              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
+                Extension granted
               </span>
             )}
           </div>
 
-          <h4 className="text-xs sm:text-sm font-bold text-slate-900 hover:text-indigo-600 transition-colors">
+          <h3 id={`deadline-${deadline.id}`} className="text-[14px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-800">
             {deadline.title}
-          </h4>
+          </h3>
 
-          <p className="text-[11px] text-slate-500 mt-0.5">
-            Statutory due date fixed by: {deadline.statutoryAuthority}
-          </p>
+          <p className="mt-0.5 text-xs text-slate-500">Due date fixed by: {deadline.statutoryAuthority}</p>
 
           {!isNotApplicable && (
-            <p className="text-[11px] mt-0.5">
+            <p className="mt-0.5 text-xs">
               {isOverdue ? (
-                <span className="text-rose-700 font-bold">{Math.abs(deadline.daysRemaining)} days overdue</span>
+                <span className="font-bold text-rose-700">{Math.abs(deadline.daysRemaining)} days overdue</span>
               ) : (
-                <span className={deadline.daysRemaining <= 5 ? 'text-amber-800 font-bold' : 'text-slate-500'}>
+                <span className={`tabular-nums ${deadline.daysRemaining <= 5 ? 'font-bold text-amber-800' : 'text-slate-600'}`}>
                   Due in {deadline.daysRemaining} days
                 </span>
               )}
@@ -81,44 +82,46 @@ export const DeadlineCard: React.FC<DeadlineCardProps> = ({ deadline, onSelect, 
           )}
 
           {deadline.recordCollectionCadence && (
-            <p className="text-[10px] text-slate-400 mt-1">
-              Your record collection cadence: <span className="text-slate-500 font-medium">{deadline.recordCollectionCadence}</span>
-              <span className="text-slate-300"> (statutory due date is fixed and does not move)</span>
+            <p className="mt-1 text-[11px] text-slate-500">
+              Your record collection cadence: <span className="font-semibold text-slate-600">{deadline.recordCollectionCadence}</span>
+              <span className="text-slate-400"> (the statutory due date does not move)</span>
             </p>
           )}
 
           {deadline.isRecurring && deadline.nextOccurrenceDate && (
-            <p className="text-[10px] text-slate-400 mt-0.5">
+            <p className="mt-0.5 text-[11px] text-slate-500">
               Next cycle: {new Date(deadline.nextOccurrenceDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
             </p>
           )}
         </div>
       </div>
 
-      <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+      <div className="flex items-center justify-between gap-2 border-t border-slate-900/[0.06] pt-3 sm:justify-end sm:border-t-0 sm:pt-0">
         <StatusBadge status={deadline.status} size="sm" />
-        {onViewEvidence && (
-          <button
-            type="button"
-            onClick={() => onViewEvidence(deadline)}
-            className="text-slate-400 hover:text-indigo-600 transition-colors"
-            aria-label={`View basis for ${deadline.title}`}
-            title="Why? / View basis"
-          >
-            <HelpCircle size={15} />
-          </button>
-        )}
-        {!isNotApplicable && (
-          <button
-            type="button"
-            onClick={() => onSelect(deadline)}
-            className="text-xs text-indigo-600 font-semibold inline-flex items-center gap-1 hover:translate-x-0.5 transition-transform"
-          >
-            <span>Open Procedure</span>
-            <ArrowRight size={12} />
-          </button>
-        )}
+        <div className="flex items-center gap-1">
+          {onViewEvidence && (
+            <button
+              type="button"
+              onClick={() => onViewEvidence(deadline)}
+              className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-900/[0.05] hover:text-indigo-600"
+              aria-label={`Why does ${deadline.title} apply?`}
+              title="Why? View the basis"
+            >
+              <HelpCircle size={16} />
+            </button>
+          )}
+          {!isNotApplicable && (
+            <button
+              type="button"
+              onClick={() => onSelect(deadline)}
+              className="inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-50"
+            >
+              <span>Open Procedure</span>
+              <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 };

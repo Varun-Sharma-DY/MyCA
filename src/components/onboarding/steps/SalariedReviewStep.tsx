@@ -11,26 +11,26 @@ export const SalariedReviewStep: React.FC<SalariedReviewStepProps> = ({ salaried
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
           Review Your Tax Profile
         </h3>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">
           Confirm your details below. You can update these anytime in your Profile Settings.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 pt-2">
         {/* Personal Profile Summary */}
-        <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-3">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-white font-bold text-xs">
-              <User size={14} className="text-indigo-400" />
+              <User size={14} className="text-teal-300" />
               <span>Individual Identity</span>
             </div>
             <button
               type="button"
               onClick={() => onEditStep(2)}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+              className="text-[11px] text-teal-300 hover:text-teal-200 font-semibold flex items-center gap-1"
             >
               <Edit3 size={11} />
               <span>Edit</span>
@@ -57,16 +57,16 @@ export const SalariedReviewStep: React.FC<SalariedReviewStepProps> = ({ salaried
         </div>
 
         {/* Employment Summary */}
-        <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-3">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-white font-bold text-xs">
-              <Briefcase size={14} className="text-indigo-400" />
+              <Briefcase size={14} className="text-teal-300" />
               <span>Employment Details</span>
             </div>
             <button
               type="button"
               onClick={() => onEditStep(2)}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+              className="text-[11px] text-teal-300 hover:text-teal-200 font-semibold flex items-center gap-1"
             >
               <Edit3 size={11} />
               <span>Edit</span>
@@ -89,16 +89,16 @@ export const SalariedReviewStep: React.FC<SalariedReviewStepProps> = ({ salaried
         </div>
 
         {/* Tax Regime Summary */}
-        <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-3">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-3">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-white font-bold text-xs">
-              <ShieldCheck size={14} className="text-indigo-400" />
+              <ShieldCheck size={14} className="text-teal-300" />
               <span>Tax Setup</span>
             </div>
             <button
               type="button"
               onClick={() => onEditStep(3)}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+              className="text-[11px] text-teal-300 hover:text-teal-200 font-semibold flex items-center gap-1"
             >
               <Edit3 size={11} />
               <span>Edit</span>
@@ -113,6 +113,16 @@ export const SalariedReviewStep: React.FC<SalariedReviewStepProps> = ({ salaried
                 ? 'Old Tax Regime (With Deductions)'
                 : 'Regime Comparison Mode'}
             </span>
+          </div>
+          <div className="mt-3 text-xs">
+            <span className="text-slate-500 block text-[10px] uppercase">Deductions you usually claim</span>
+            {(salariedProfile.plannedDeductions ?? []).length > 0 ? (
+              <ul className="mt-1 space-y-0.5 text-slate-200">
+                {(salariedProfile.plannedDeductions ?? []).map(d => <li key={d}>• {d}</li>)}
+              </ul>
+            ) : (
+              <span className="text-slate-400">None selected</span>
+            )}
           </div>
         </div>
       </div>

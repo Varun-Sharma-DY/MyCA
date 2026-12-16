@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useBusiness } from '../../context/BusinessContext';
 import { readPreferencesSync } from '../../repositories/settingsRepository';
+import { useViewState } from '../../hooks/useViewState';
 import {
   BusinessRecordItem,
   RecordCategory,
@@ -49,10 +50,11 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
   linksForRecord,
   onOpenIntelligence
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-  const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const { activeBusiness } = useBusiness();
+  const vk = activeBusiness?.id ?? 'none';
+  const [selectedCategory, setSelectedCategory] = useViewState<string>(`records.category:${vk}`, 'ALL');
+  const [selectedStatus, setSelectedStatus] = useViewState<string>(`records.status:${vk}`, 'ALL');
+  const [searchQuery, setSearchQuery] = useViewState<string>(`records.query:${vk}`, '');
   const [showSuperseded, setShowSuperseded] = useState<boolean>(readPreferencesSync(activeBusiness?.id).records.showSupersededVersions);
 
   const filteredRecords = useMemo(() => {
@@ -295,8 +297,8 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                       <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
                         <FileText size={16} />
                       </div>
-                      <div>
-                        <h4 className="font-bold text-slate-900 text-sm leading-snug break-words">
+                      <div className="min-w-0">
+                        <h4 className="font-bold text-slate-900 text-sm leading-snug [overflow-wrap:anywhere]">
                           {rec.name}
                         </h4>
                         <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5 flex-wrap">
@@ -379,11 +381,11 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                   </div>
 
                   {/* Right Actions */}
-                  <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-2 sm:pt-0">
+                  <div className="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-2 sm:pt-0">
                     <button
                       type="button"
                       onClick={() => handleDownload(rec)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-white/85 px-3 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-900/[0.12] transition-colors hover:bg-white"
                       title="Download metadata & verification receipt"
                     >
                       <Download size={13} />
@@ -394,7 +396,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenIntelligence(rec.id)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition-colors"
+                        className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
                         aria-label={`View extracted data and usage for ${rec.name}`}
                       >
                         <Layers size={13} />

@@ -37,7 +37,7 @@ export const DeadlineBlock: React.FC<{ notice: GovernmentNotice; size?: 'card' |
   const banner = size === 'banner';
   return (
     <div
-      className={`rounded-lg border ${s.box} ${banner ? 'p-4 flex items-center gap-4' : 'p-2.5 min-w-[112px] text-center sm:text-left'}`}
+      className={`rounded-xl border ${s.box} ${banner ? 'p-4 flex items-center gap-4' : 'p-2.5 min-w-[112px] text-center sm:text-left'}`}
       data-deadline-state={info.state}
       aria-label={`Response deadline: ${info.headline}`}
     >

@@ -91,10 +91,10 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
         )}
 
         <div>
-          <label className="block font-semibold text-slate-700 mb-1">
+          <label htmlFor="addbusines-legal-business-name" className="block font-semibold text-slate-700 mb-1">
             Legal Business Name <span className="text-rose-500">*</span>
           </label>
-          <input
+          <input id="addbusines-legal-business-name"
             type="text"
             required
             placeholder="e.g. Apex Dynamics Private Limited"
@@ -106,8 +106,8 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Trade / Brand Name</label>
-            <input
+            <label htmlFor="addbusines-trade-brand-name" className="block font-semibold text-slate-700 mb-1">Trade / Brand Name</label>
+            <input id="addbusines-trade-brand-name"
               type="text"
               placeholder="e.g. Apex Labs"
               value={tradeName}
@@ -117,8 +117,8 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Entity Type</label>
-            <select
+            <label htmlFor="addbusines-entity-type" className="block font-semibold text-slate-700 mb-1">Entity Type</label>
+            <select id="addbusines-entity-type"
               value={entityType}
               onChange={e => setEntityType(e.target.value as EntityType)}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
@@ -134,10 +134,10 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="addbusines-pan-10-alphanumeric" className="block font-semibold text-slate-700 mb-1">
               PAN (10 Alphanumeric) <span className="text-rose-500">*</span>
             </label>
-            <input
+            <input id="addbusines-pan-10-alphanumeric"
               type="text"
               required
               maxLength={10}
@@ -149,8 +149,8 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">GSTIN (Optional)</label>
-            <input
+            <label htmlFor="addbusines-gstin-optional" className="block font-semibold text-slate-700 mb-1">GSTIN (Optional)</label>
+            <input id="addbusines-gstin-optional"
               type="text"
               maxLength={15}
               placeholder="e.g. 27AABCA1234D1Z5"
@@ -163,8 +163,8 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">State of Operation</label>
-            <select
+            <label htmlFor="addbusines-state-of-operation" className="block font-semibold text-slate-700 mb-1">State of Operation</label>
+            <select id="addbusines-state-of-operation"
               value={state}
               onChange={e => setState(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
@@ -179,8 +179,8 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Approx Employee Count</label>
-            <input
+            <label htmlFor="addbusines-approx-employee-count" className="block font-semibold text-slate-700 mb-1">Approx Employee Count</label>
+            <input id="addbusines-approx-employee-count"
               type="number"
               value={employeeCount}
               onChange={e => setEmployeeCount(e.target.value)}

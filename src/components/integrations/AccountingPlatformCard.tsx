@@ -215,7 +215,7 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
               type="button"
               onClick={() => onSyncNow(connection)}
               disabled={isSyncing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+              className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg disabled:opacity-50 text-xs font-bold transition-colors shadow-2xs cursor-pointer"
             >
               <RefreshCw size={12} className={isSyncing ? 'animate-spin' : ''} />
               <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
@@ -233,7 +233,7 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
           <button
             type="button"
             onClick={() => onConnect(platform)}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+            className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors shadow-2xs cursor-pointer"
           >
             <RefreshCw size={12} />
             <span>Reconnect {platform.name}</span>
@@ -255,7 +255,7 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
           <button
             type="button"
             onClick={() => onConnect(platform)}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+            className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors shadow-2xs cursor-pointer"
           >
             <span>Connect {platform.name}</span>
             <ChevronRight size={13} />

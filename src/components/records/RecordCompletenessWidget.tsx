@@ -40,32 +40,34 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
   onFilterMissing
 }) => {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs">
+    <div className="glass rounded-2xl p-5">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         {/* Period Selector */}
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
-            <Calendar size={18} />
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-indigo-50 ring-1 ring-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+            <Calendar size={18} aria-hidden="true" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider font-mono">
-                Record Cycle & Period
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
+                Record cycle &amp; period
               </span>
               {selectedPeriod.isCurrent && (
-                <span className="text-[10px] font-bold font-mono px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded">
-                  CURRENT CYCLE
+                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10.5px] font-bold text-teal-800 ring-1 ring-teal-200">
+                  Current cycle
                 </span>
               )}
             </div>
             <div className="relative mt-0.5">
+              <label htmlFor="records-period" className="sr-only">Record period</label>
               <select
+                id="records-period"
                 value={selectedPeriod.id}
                 onChange={e => {
                   const found = periods.find(p => p.id === e.target.value);
                   if (found) onSelectPeriod(found);
                 }}
-                className="font-bold text-slate-900 text-base bg-transparent border-0 focus:ring-0 cursor-pointer pr-6 appearance-none hover:text-indigo-600 transition-colors"
+                className="max-w-full truncate rounded-md font-bold text-slate-900 text-base bg-transparent border-0 cursor-pointer pr-6 appearance-none hover:text-indigo-700 transition-colors"
               >
                 {periods.map(p => (
                   <option key={p.id} value={p.id}>
@@ -79,7 +81,7 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
         </div>
 
         {/* Next Collection Window Notification */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+        <div className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-1.5 text-xs text-slate-600 ring-1 ring-slate-900/[0.07]">
           <Clock size={14} className="text-indigo-600 shrink-0" />
           <span>
             Next collection window: <strong className="text-slate-800 font-semibold">{nextWindow.start} – {nextWindow.end}</strong> (for {nextWindow.periodLabel})

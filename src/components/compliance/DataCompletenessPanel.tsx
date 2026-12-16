@@ -1,7 +1,8 @@
 import React from 'react';
-import { AlertTriangle, ArrowRight, HelpCircle, Info, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, ArrowRight, HelpCircle, Info, ShieldCheck } from 'lucide-react';
 import { DataGap } from '../../types/completeness';
 import { impactLabel, categoriesLabel } from '../../services/complianceEngine';
+import { Button } from '../ui/Button';
 
 interface DataCompletenessPanelProps {
   gaps: DataGap[];
@@ -12,9 +13,9 @@ interface DataCompletenessPanelProps {
 }
 
 const impactStyles: Record<DataGap['impact'], string> = {
-  BLOCKS_APPLICABILITY: 'bg-rose-50 text-rose-700 border-rose-200',
-  BLOCKS_FILING: 'bg-amber-50 text-amber-800 border-amber-200',
-  IMPROVES_ACCURACY: 'bg-slate-100 text-slate-600 border-slate-200'
+  BLOCKS_APPLICABILITY: 'bg-rose-50 text-rose-800 ring-rose-200',
+  BLOCKS_FILING: 'bg-amber-50 text-amber-900 ring-amber-200',
+  IMPROVES_ACCURACY: 'bg-slate-100 text-slate-700 ring-slate-200'
 };
 
 /**
@@ -30,8 +31,8 @@ export const DataCompletenessPanel: React.FC<DataCompletenessPanelProps> = ({
 }) => {
   if (gaps.length === 0) {
     return compact ? null : (
-      <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-center gap-2.5 text-xs text-emerald-800">
-        <ShieldAlert size={16} className="text-emerald-600 shrink-0" />
+      <div className="glass flex items-center gap-2.5 rounded-2xl p-4 text-sm text-teal-900">
+        <ShieldCheck size={17} className="shrink-0 text-teal-600" aria-hidden="true" />
         <span>No missing information is currently blocking your compliance obligations.</span>
       </div>
     );
@@ -41,40 +42,43 @@ export const DataCompletenessPanel: React.FC<DataCompletenessPanelProps> = ({
   const cosmetic = gaps.filter(g => g.impact === 'IMPROVES_ACCURACY');
 
   return (
-    <div className={compact ? 'space-y-2.5' : 'bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3'}>
+    <section
+      aria-label="Missing information"
+      className={compact ? 'space-y-2.5' : 'glass relative space-y-4 overflow-hidden rounded-2xl p-5 sm:p-6 before:absolute before:inset-y-4 before:left-0 before:w-[3px] before:rounded-r-full before:bg-amber-400'}
+    >
       {!compact && (
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertTriangle size={15} className="text-amber-600" />
-            <h3 className="text-sm font-bold text-slate-900">Missing Information</h3>
-            <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded">
-              {gaps.length}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700 ring-1 ring-amber-200">
+              <AlertTriangle size={17} aria-hidden="true" />
             </span>
+            <div>
+              <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+                Missing information
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold tabular-nums text-amber-900">{gaps.length}</span>
+              </h2>
+              <p className="text-xs text-slate-500">MyCA needs these details before it can confirm what applies or prepare a filing.</p>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={onProvideInformation}
-            className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
-          >
-            <span>Provide Information</span>
-            <ArrowRight size={11} />
-          </button>
+          <Button size="sm" variant="soft" trailingIcon={<ArrowRight size={13} aria-hidden="true" />} onClick={onProvideInformation}>
+            Provide Information
+          </Button>
         </div>
       )}
 
-      <div className="space-y-2">
+      <ul className="grid gap-2.5 sm:grid-cols-2">
         {[...blocking, ...cosmetic].map(gap => (
-          <div key={gap.id} className="p-3 rounded-lg border border-slate-200 bg-slate-50/60">
+          <li key={gap.id} className="rounded-xl bg-white/70 p-3.5 ring-1 ring-slate-900/[0.07]">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-                  <span className="text-xs font-bold text-slate-900">{gap.fieldLabel}</span>
-                  <span className={`text-[10px] font-semibold px-1.5 py-0.2 rounded border ${impactStyles[gap.impact]}`}>
+                <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[13px] font-bold text-slate-900">{gap.fieldLabel}</span>
+                  <span className={`rounded-md px-1.5 py-0.5 text-[10.5px] font-bold ring-1 ${impactStyles[gap.impact]}`}>
                     {impactLabel(gap.impact)}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-600 leading-relaxed">{gap.reason}</p>
-                <p className="text-[10px] text-slate-400 mt-1">
+                <p className="text-[12px] leading-relaxed text-slate-600">{gap.reason}</p>
+                <p className="mt-1 text-[11px] font-medium text-slate-500">
                   Affects: {categoriesLabel(gap.affectedCategories)}
                 </p>
               </div>
@@ -82,29 +86,29 @@ export const DataCompletenessPanel: React.FC<DataCompletenessPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => onViewBasis(gap)}
-                  className="shrink-0 text-slate-400 hover:text-indigo-600 transition-colors"
+                  className="-m-1 shrink-0 rounded-lg p-1 text-slate-400 transition-colors hover:bg-white hover:text-indigo-600"
                   aria-label={`Why is ${gap.fieldLabel} needed?`}
                   title="Why is this needed?"
                 >
-                  <HelpCircle size={15} />
+                  <HelpCircle size={16} />
                 </button>
               )}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {compact && (
         <button
           type="button"
           onClick={onProvideInformation}
-          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900"
         >
-          <Info size={12} />
+          <Info size={12} aria-hidden="true" />
           <span>Provide this information</span>
-          <ArrowRight size={11} />
+          <ArrowRight size={11} aria-hidden="true" />
         </button>
       )}
-    </div>
+    </section>
   );
 };

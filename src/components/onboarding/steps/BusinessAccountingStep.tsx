@@ -11,10 +11,10 @@ export const BusinessAccountingStep: React.FC<BusinessAccountingStepProps> = ({ 
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
           Accounting & ERP Integration Setup
         </h3>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">
           Which accounting system do you currently use for bookkeeping and invoicing?
         </p>
       </div>
@@ -30,7 +30,7 @@ export const BusinessAccountingStep: React.FC<BusinessAccountingStepProps> = ({ 
               className={`p-4 rounded-xl border text-left transition-all ${
                 isSelected
                   ? 'bg-indigo-600/15 border-indigo-500 ring-1 ring-indigo-500 shadow-xs'
-                  : 'bg-slate-900/80 border-slate-700 hover:border-slate-600'
+                  : 'border-white/10 bg-slate-950/40 hover:border-white/25'
               }`}
             >
               <h4 className="text-xs font-bold text-white">{sw.name}</h4>
@@ -40,7 +40,7 @@ export const BusinessAccountingStep: React.FC<BusinessAccountingStepProps> = ({ 
         })}
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700 mt-4 flex items-start gap-3">
+      <div className="p-4 rounded-xl bg-slate-900/80 border border-white/10 mt-4 flex items-start gap-3">
         <input
           type="checkbox"
           id="connectLater"

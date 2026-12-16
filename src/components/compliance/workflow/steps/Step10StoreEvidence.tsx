@@ -2,6 +2,8 @@ import React from 'react';
 import { CheckCircle2, Link2, ShieldCheck } from 'lucide-react';
 import { ComplianceItem, WorkflowCompletionRecord } from '../../../../types';
 import { RoleLimitNote, useCan } from '../RoleLimitNote';
+import { Button } from '../../../ui/Button';
+import { motion } from 'motion/react';
 import type { WorkflowData } from '../../../../hooks/useWorkflowData';
 import type { UseComplianceWorkflowResult } from '../../../../hooks/useComplianceWorkflow';
 
@@ -21,8 +23,8 @@ const Summary: React.FC<{ c: Pick<WorkflowCompletionRecord, 'completedOn' | 'ref
       ...(c.amountPaid !== undefined ? [['Amount paid', `₹${c.amountPaid.toLocaleString('en-IN')}`]] : []),
       ...(c.notes ? [['Notes', c.notes]] : [])
     ].map(([k, v]) => (
-      <div key={k} className="p-2 rounded-lg bg-white border border-slate-200">
-        <dt className="text-[10px] text-slate-500 uppercase">{k}</dt>
+      <div key={k} className="rounded-xl bg-white/80 p-2.5 ring-1 ring-slate-900/[0.07]">
+        <dt className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-500">{k}</dt>
         <dd className="font-semibold text-slate-900 break-words">{v}</dd>
       </div>
     ))}
@@ -38,12 +40,22 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
 
   if (saved) {
     return (
-      <div className="space-y-4 animate-in fade-in duration-150" data-testid="completion-saved">
-        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5">
-          <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-          <div className="text-xs text-emerald-950">
-            <p className="font-bold text-sm">Your completion record is stored</p>
+      <div className="space-y-4" data-testid="completion-saved">
+        <div className="wipe-down flex items-start gap-3 rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-200" role="status">
+          <motion.span
+            initial={{ scale: 0.4, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-500 text-white shadow-[0_8px_20px_-8px_oklch(0.66_0.13_178/0.9)]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <motion.path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.15 }} />
+            </svg>
+          </motion.span>
+          <div className="text-xs text-teal-950">
+            <p className="text-sm font-bold">Your completion record is stored</p>
             <p className="mt-0.5 leading-relaxed">{saved.userAttestation}</p>
+            <p className="mt-1 text-teal-800">{item.code} now shows as completed, and the action is in your activity history.</p>
           </div>
         </div>
         <Summary c={saved} />
@@ -54,7 +66,7 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
           )}
           <p className="text-[10px] text-slate-400 mt-1.5">These records are linked, not copied — they stay in Business Records and remain usable by other compliances. The action is logged in your audit trail.</p>
         </div>
-        <div className="flex justify-end"><button type="button" onClick={w.onClose} className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">Close</button></div>
+        <div className="flex justify-end"><Button variant="ink" onClick={w.onClose}>Close workflow</Button></div>
       </div>
     );
   }
@@ -81,8 +93,8 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
             <React.Fragment key={r.id}>
               {idx === data.matchedRecords.length && others.length > 0 && <li className="text-[11px] font-bold text-slate-500 uppercase tracking-wide pt-2">Other records you could link</li>}
               <li>
-                <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-white text-xs cursor-pointer hover:border-slate-300">
-                  <input type="checkbox" checked={evidenceIds.includes(r.id)} onChange={() => data.toggleEvidence(r.id)} className="mt-0.5 rounded border-slate-300 text-indigo-600" />
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-white/80 p-3 text-xs ring-1 ring-slate-900/[0.08] transition-[box-shadow,background-color] hover:bg-white has-[:checked]:bg-indigo-50/70 has-[:checked]:ring-indigo-300">
+                  <input type="checkbox" checked={evidenceIds.includes(r.id)} onChange={() => data.toggleEvidence(r.id)} className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600" />
                   <span className="min-w-0"><span className="font-semibold text-slate-900 break-all block">{r.name}</span><span className="text-slate-500">{r.category.replace(/_/g, ' ')} · {r.period.label}</span></span>
                 </label>
               </li>
@@ -98,9 +110,19 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
 
       <RoleLimitNote permission="compliance.record_completion" action="record a completion" />
       <div className="flex justify-end">
-        <button type="button" disabled={w.isSubmitting || !canRecord} onClick={w.handleSaveCompletion} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-bold text-xs shadow-xs">
-          <CheckCircle2 size={14} /><span>{w.isSubmitting ? 'Saving…' : 'Save my completion record'}</span>
-        </button>
+        <Button
+          variant="primary"
+          size="lg"
+          magnetic
+          onClick={w.handleSaveCompletion}
+          disabled={!canRecord}
+          disabledReason={canRecord ? undefined : 'Your role cannot record completions. Ask an owner or accountant.'}
+          status={w.isSubmitting ? 'pending' : 'idle'}
+          pendingLabel="Storing your record…"
+          leadingIcon={<CheckCircle2 size={16} aria-hidden="true" />}
+        >
+          Save my completion record
+        </Button>
       </div>
     </div>
   );

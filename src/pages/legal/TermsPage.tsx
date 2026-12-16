@@ -2,19 +2,24 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { ShieldCheck, FileText, CheckCircle2, AlertTriangle, ArrowLeft, Lock, Database, UserCheck } from 'lucide-react';
 import { BrandLogo } from '../../components/common/BrandLogo';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
+import { Button } from '../../components/ui/Button';
 
 interface TermsPageProps {
   initialTab?: 'TERMS' | 'PRIVACY';
   onBack?: () => void;
   isMandatoryConsent?: boolean;
   onConsentCompleted?: () => void;
+  /** Shown inside the workspace rather than as a full page. */
+  embedded?: boolean;
 }
 
 export const TermsPage: React.FC<TermsPageProps> = ({ 
   initialTab = 'TERMS', 
   onBack,
   isMandatoryConsent = false,
-  onConsentCompleted
+  onConsentCompleted,
+  embedded = false
 }) => {
   const { acceptTerms, user } = useAuth();
   const [activeTab, setActiveTab] = useState<'TERMS' | 'PRIVACY'>(initialTab);
@@ -39,16 +44,16 @@ export const TermsPage: React.FC<TermsPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto space-y-6">
+    <div className={`login-canvas ink-surface text-slate-100 px-4 sm:px-6 lg:px-8 ${embedded ? 'rounded-[1.75rem] py-6 sm:py-8' : 'min-h-[100dvh] py-8'}`}>
+      <div className="mx-auto max-w-3xl space-y-6">
         
         {/* Navigation Bar */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           {onBack ? (
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 transition-colors shadow-2xs"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.1] hover:text-white"
             >
               <ArrowLeft size={14} />
               <span>Back</span>
@@ -61,39 +66,22 @@ export const TermsPage: React.FC<TermsPageProps> = ({
           )}
 
           {/* Legal Document Switcher */}
-          <div className="flex rounded-lg bg-slate-800 border border-slate-700 p-1" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'TERMS'}
-              onClick={() => setActiveTab('TERMS')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-                activeTab === 'TERMS'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Terms of Use
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'PRIVACY'}
-              onClick={() => setActiveTab('PRIVACY')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-                activeTab === 'PRIVACY'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              Privacy Policy
-            </button>
-          </div>
+          <SegmentedControl
+            variant="ink"
+            size="sm"
+            ariaLabel="Choose document"
+            value={activeTab}
+            onChange={v => setActiveTab(v)}
+            options={[
+              { value: 'TERMS', label: 'Terms of Use' },
+              { value: 'PRIVACY', label: 'Privacy Policy' }
+            ]}
+          />
         </div>
 
         {/* Informative banner for new onboarding users */}
         {isMandatoryConsent && (
-          <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-xs text-indigo-300 flex items-start gap-3">
+          <div className="glass-ink flex items-start gap-3 rounded-2xl p-4 text-[13px] text-slate-200">
             <ShieldCheck size={18} className="shrink-0 text-indigo-400 mt-0.5" />
             <div>
               <p className="font-semibold text-white">Legal Agreement Required</p>
@@ -105,17 +93,17 @@ export const TermsPage: React.FC<TermsPageProps> = ({
         )}
 
         {/* Document Content Card */}
-        <div className="bg-slate-800/90 rounded-2xl border border-slate-700 shadow-xl p-6 sm:p-10 space-y-8 text-slate-200">
+        <div className="glass-ink rounded-[1.75rem] p-6 sm:p-10 space-y-8 text-slate-200">
           
           {/* Document Header */}
-          <div className="border-b border-slate-700 pb-5">
-            <div className="flex items-center gap-2 text-indigo-400 mb-1">
+          <div className="border-b border-white/10 pb-6">
+            <div className="mb-2 flex items-center gap-2 text-teal-300">
               <ShieldCheck size={18} />
               <span className="font-mono text-xs font-bold uppercase tracking-wider">
                 {activeTab === 'TERMS' ? 'Standard Enterprise Agreement' : 'Data Fiduciary & Privacy Architecture'}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-white">
               {activeTab === 'TERMS' ? 'Terms of Use & Regulatory Disclaimer' : 'Privacy Policy & DPDP Act 2023 Compliance'}
             </h1>
             <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400 font-mono">
@@ -131,12 +119,12 @@ export const TermsPage: React.FC<TermsPageProps> = ({
           {/* TAB 1: TERMS OF USE CONTENT */}
           {/* ========================================================================= */}
           {activeTab === 'TERMS' && (
-            <div className="space-y-6 text-xs leading-relaxed text-slate-300">
+            <div className="space-y-7 text-[13px] leading-relaxed text-slate-300 max-w-[68ch]">
               
               {/* Section 1 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">1</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">1</span>
                   Software Platform vs. Professional Advisory Disclaimer
                 </h2>
                 <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1.5">
@@ -151,8 +139,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Section 2 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">2</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">2</span>
                   Statutory Responsibility of Entity & Authorized Signatories
                 </h2>
                 <p>
@@ -165,8 +153,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Section 3 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">3</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">3</span>
                   Chartered Accountant (CA) & Auditor Sign-Off Mandate
                 </h2>
                 <p>
@@ -176,8 +164,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Section 4 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">4</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">4</span>
                   Government Portals & Third-Party Network Dependencies
                 </h2>
                 <p>
@@ -187,8 +175,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Section 5 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">5</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">5</span>
                   Workspace Security & User Credentials
                 </h2>
                 <p>
@@ -202,12 +190,12 @@ export const TermsPage: React.FC<TermsPageProps> = ({
           {/* TAB 2: PRIVACY POLICY CONTENT */}
           {/* ========================================================================= */}
           {activeTab === 'PRIVACY' && (
-            <div className="space-y-6 text-xs leading-relaxed text-slate-300">
+            <div className="space-y-7 text-[13px] leading-relaxed text-slate-300 max-w-[68ch]">
               
               {/* Privacy Section 1 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">1</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">1</span>
                   Digital Personal Data Protection (DPDP) Act 2023 Alignment
                 </h2>
                 <p>
@@ -217,8 +205,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Privacy Section 2 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">2</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">2</span>
                   Data Collected and Lawful Basis
                 </h2>
                 <ul className="list-disc pl-5 space-y-1">
@@ -233,8 +221,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Privacy Section 3 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">3</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">3</span>
                   Cryptographic Security & Data Storage
                 </h2>
                 <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
@@ -250,8 +238,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Privacy Section 4 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">4</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">4</span>
                   No Commercial Exploitation of Business Data
                 </h2>
                 <p>
@@ -261,8 +249,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({
 
               {/* Privacy Section 5 */}
               <div className="space-y-2">
-                <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-slate-700 flex items-center justify-center text-[10px] font-mono text-indigo-400">5</span>
+                <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">5</span>
                   Data Retention & Grievance Redressal
                 </h2>
                 <p>
@@ -272,44 +260,48 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             </div>
           )}
 
-          {/* Mandatory Consent Box */}
+          {/* Mandatory consent: pinned to the bottom so the decision is always within reach */}
           {isMandatoryConsent && (
-            <div className="pt-6 border-t border-slate-700 bg-slate-900/80 -mx-6 sm:-mx-10 -mb-6 sm:-mb-10 p-6 sm:p-10 rounded-b-2xl">
+            <div className="sticky bottom-3 -mx-3 sm:-mx-6 rounded-2xl border border-white/10 bg-slate-950/80 p-4 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl sm:p-5">
               {consentError && (
-                <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
-                  {consentError}
+                <div className="mb-4 rounded-xl border border-rose-400/30 bg-rose-500/10 p-3 text-xs text-rose-200" role="alert">
+                  {consentError} Your answer has not been recorded yet.
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <label className="flex items-start gap-3 cursor-pointer select-none text-xs text-slate-200">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <label className="flex cursor-pointer select-none items-start gap-3 text-[13px] text-slate-200">
                   <input
                     type="checkbox"
                     checked={hasAgreed}
                     onChange={e => setHasAgreed(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 rounded bg-slate-800 border-slate-600 text-indigo-600 focus:ring-indigo-500"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-teal-500"
                   />
                   <span>
                     I agree to the MyCA <strong className="text-white">Terms of Use</strong> and <strong className="text-white">Privacy Policy</strong>, acknowledging software limitations and statutory filing obligations.
                   </span>
                 </label>
 
-                <button
-                  type="button"
-                  disabled={!hasAgreed || isSubmitting}
+                <Button
+                  variant="primary"
+                  size="lg"
+                  disabled={!hasAgreed}
+                  disabledReason="Tick the agreement box first."
+                  status={isSubmitting ? 'pending' : 'idle'}
+                  pendingLabel="Recording your agreement…"
                   onClick={handleAgreeAndContinue}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed shadow-lg shadow-indigo-600/20 transition-all shrink-0"
+                  className="w-full sm:w-auto"
                 >
-                  {isSubmitting ? 'Recording Agreement...' : 'Agree & Continue'}
-                </button>
+                  Agree &amp; continue
+                </Button>
               </div>
             </div>
           )}
 
           {/* Non-mandatory viewing mode footer */}
           {!isMandatoryConsent && (
-            <div className="pt-4 border-t border-slate-700 flex items-center justify-between text-xs text-slate-400">
-              <span className="flex items-center gap-1.5 text-emerald-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-slate-400">
+              <span className="flex items-center gap-1.5 text-teal-300">
                 <CheckCircle2 size={14} />
                 <span>Consent Version 2025.1 Active</span>
               </span>

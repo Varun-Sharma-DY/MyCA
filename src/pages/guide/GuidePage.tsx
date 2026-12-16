@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { PageHeader } from '../../components/ui/PageHeader';
 import {
   BookOpen,
   LogIn,
@@ -23,8 +24,13 @@ interface GuideSection {
   title: string;
   where: string;
   icon: React.ElementType;
-  steps: string[];
+  steps: Step[];
 }
+
+type Step = string | { text: string; important: true };
+
+/** Marks a step the reader should not skip. */
+const key = (text: string): Step => ({ text, important: true });
 
 const GOOD_TO_KNOW: string[] = [
   'MyCA never files a return, pays a tax or contacts any authority. It helps you prepare; you file on the official portal yourself and then record what you did in MyCA.',
@@ -40,7 +46,7 @@ const SECTIONS: GuideSection[] = [
     where: 'Sign-in page and onboarding wizard',
     icon: LogIn,
     steps: [
-      'To try the app, click one of the demo accounts under the sign-in form and then click Log In: Rajesh Sharma (a private limited company with setup complete), Amit Patel (setup half-finished) or Priya Nair (a salaried individual).',
+      key('To try the app, click one of the demo accounts under the sign-in form and then click Log In: Rajesh Sharma (a private limited company with setup complete), Amit Patel (setup half-finished) or Priya Nair (a salaried individual).'),
       'To create your own account, choose Sign Up and enter your name, e-mail address and a password of at least 8 characters.',
       'Accept the Terms of Use and Privacy Policy when asked. The app opens only after the current version has been accepted.',
       'In the onboarding wizard, first choose what you are using MyCA for (ten types, such as Salaried Individual, Sole Proprietorship, Private Limited Company or LLP). A business then completes business information, identifiers, tax and financial scale, accounting systems and a final review; a salaried individual has four steps.',
@@ -55,7 +61,7 @@ const SECTIONS: GuideSection[] = [
     steps: [
       'The sidebar on the left (the bar at the bottom on a phone) holds the main pages: Home, Compliance, Notices, Calendar, Business Records, Accounting Software, Business Profile, Settings, More and this guide.',
       'The business name at the top of the sidebar is the business switcher. Click it to move between your businesses or to add another one.',
-      'In the top bar, the magnifier searches obligations, documents, records and profile details; Quick Action opens common tasks; Ask MyCA opens the assistant; the bell shows notifications; your initial opens the account menu, where you can sign out.'
+      'In the top bar, the magnifier searches obligations, notices, documents, records and profile details (press Ctrl K, or ⌘K on a Mac, to search from anywhere); Quick Action opens common tasks; Ask MyCA opens the assistant; the bell shows notifications; your initial opens the account menu, where you can sign out.'
     ]
   },
   {
@@ -67,7 +73,7 @@ const SECTIONS: GuideSection[] = [
       'Compliance Health tells you in plain sentences what is overdue, what is due soon and what is waiting for information. Next Deadline shows the nearest due date.',
       'Business Profile Health lists the details that would improve your recommendations. Click Complete Profile to add them.',
       'The records card shows how complete this period\'s records are. Use Upload Record to add one or View Business Records to see them all.',
-      'Action Needed Now, Waiting on Information and Upcoming Deadlines list your obligations in order of urgency. Use the button on a card to start working on it.'
+      key('Action Needed Now, Waiting on Information and Upcoming Deadlines list your obligations in order of urgency. Use the button on a card to start working on it.')
     ]
   },
   {
@@ -79,8 +85,8 @@ const SECTIONS: GuideSection[] = [
       'Open Compliance. Narrow the list with the status filters (Due Soon, Overdue, Upcoming, Completed, Needs Information) and the category filters (GST, Income Tax, MCA, Payroll, Other), or search by code or name.',
       'Each card explains why the obligation applies to you, when it is due, what information is required and which law it comes from.',
       'Click View Procedure to open the ten-stage guided workflow and use Continue to move through it. The first stages explain the obligation, why it applies, the information and documents needed, what MyCA already holds and where each value came from, and what is missing or in conflict.',
-      'Resolve every item marked Blocking, and confirm any value MyCA has inferred. If a professional\'s view is suggested, use Get Professional Assistance to prepare a hand-off package.',
-      'When everything is ready, file on the official portal that the workflow links to, then return and record the acknowledgement or reference number. MyCA stores the completion with its evidence and adds an entry to the activity history.',
+      key('Resolve every item marked Blocking, and confirm any value MyCA has inferred. If a professional\'s view is suggested, use Get Professional Assistance to prepare a hand-off package.'),
+      key('When everything is ready, file on the official portal that the workflow links to, then return and record the acknowledgement or reference number. MyCA stores the completion with its evidence and adds an entry to the activity history.'),
       'A card marked Needs Info cannot be prepared yet. It shows what is missing; click Provide Information to add it.'
     ]
   },
@@ -101,7 +107,7 @@ const SECTIONS: GuideSection[] = [
     icon: FileText,
     steps: [
       'Click Upload Record and follow the five steps: record type, period, source, file and review. MyCA saves a digital fingerprint of the file so that any later change to it can be detected, and a newer version replaces the older one.',
-      'Values that MyCA reads from a document show how confident it is. Confirm, correct or reject every value marked for confirmation; an obligation cannot be marked ready while a value still needs confirming, and a rejected value is never used.',
+      key('Values that MyCA reads from a document show how confident it is. Confirm, correct or reject every value marked for confirmation; an obligation cannot be marked ready while a value still needs confirming, and a rejected value is never used.'),
       'Use the tabs to switch views: Records Repository, Transaction Ledger (lines read from your records, which you can reclassify), Reconciliation & Cross-Checks, Collection Schedule (how often you collect records and your reminder preferences) and Statutory Audit Trail.'
     ]
   },
@@ -113,8 +119,8 @@ const SECTIONS: GuideSection[] = [
     steps: [
       'Each item shows the values that disagree side by side, where each value came from, which filings it affects and a suggested next action.',
       'MyCA ranks sources by trust (official documents first, then accounting software, uploaded records, values you typed and finally values read automatically), but it never picks a value for you.',
-      'Click Record my decision, choose one of the five options (accepted one source, corrected in the source system, explained, handed to a professional or deferred) and write a note. The note is required, and the original values stay visible.',
-      'A difference that is still open and affects an obligation stops that obligation from being marked ready.'
+      key('Click Record my decision, choose one of the five options (accepted one source, corrected in the source system, explained, handed to a professional or deferred) and write a note. The note is required, and the original values stay visible.'),
+      key('A difference that is still open and affects an obligation stops that obligation from being marked ready.')
     ]
   },
   {
@@ -123,7 +129,7 @@ const SECTIONS: GuideSection[] = [
     where: 'Notices',
     icon: Gavel,
     steps: [
-      'Click Record a notice to enter a notice you have received, with its details and response deadline.',
+      key('Click Record a notice to enter a notice you have received, with its details and response deadline.'),
       'Use the filters (Open, All, New, Under review, Action required, Responded, Closed) to find a notice, then click it to open it.',
       'Change its status with the buttons shown, such as Move to Responded. Recording a response needs the response details and a note; closing or reopening a notice needs a reason.',
       'Add files with Add document and record what happened under Notes and actions taken. Explain this notice gives a general explanation, and Get Professional Assistance prepares a hand-off. MyCA never replies to the authority for you.'
@@ -166,7 +172,7 @@ const SECTIONS: GuideSection[] = [
     where: 'Settings → Users & Access',
     icon: Users,
     steps: [
-      'The owner invites people by name and e-mail and gives each a role: Owner / Admin, Accountant / Finance, Employee or External CA / Professional. An external professional must be given an access end date.',
+      key('The owner invites people by name and e-mail and gives each a role: Owner / Admin, Accountant / Finance, Employee or External CA / Professional. An external professional must be given an access end date.'),
       'A member\'s role can be changed, or the member suspended or removed, at any time. Members are never deleted, and the last active owner cannot be removed or demoted.',
       'Each role sees only what it is allowed to. For example, an employee can view obligations and upload records but cannot open Accounting Software.'
     ]
@@ -194,90 +200,137 @@ const SECTIONS: GuideSection[] = [
 ];
 
 export const GuidePage: React.FC = () => {
+  const [activeId, setActiveId] = useState<string>(SECTIONS[0]?.id ?? '');
+
   const scrollTo = (id: string) => {
     document.getElementById(`guide-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setActiveId(id);
   };
+
+  // Scroll-spy: highlight the section currently being read.
+  useEffect(() => {
+    const root = document.getElementById('main-content');
+    if (typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      entries => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveId(visible[0].target.id.replace(/^guide-/, ''));
+      },
+      { root, rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+    );
+    SECTIONS.forEach(s => {
+      const el = document.getElementById(`guide-${s.id}`);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className="space-y-6 pb-8">
-      <div>
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
-          <BookOpen size={13} />
-          Guide
-        </span>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">How to use MyCA</h1>
-        <p className="mt-1 text-sm text-slate-600 max-w-3xl leading-relaxed">
-          A step-by-step guide to every part of the app. If you are new, read the sections in order once; afterwards, jump straight to the one you need.
+      <PageHeader
+        eyebrow="Guide"
+        eyebrowIcon={<BookOpen size={13} />}
+        title="How to use MyCA"
+        description="A step-by-step guide to every part of the app. If you are new, read the sections in order once; afterwards, jump straight to the one you need."
+      >
+        <p className="mt-3 text-sm text-slate-600">
+          Steps marked <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-bold text-indigo-800 ring-1 ring-indigo-200">Important</span> are the ones not to skip.
         </p>
-      </div>
+      </PageHeader>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
-        <h2 className="flex items-center gap-2 text-base text-amber-900">
-          <Info size={17} />
+      <div className="rounded-2xl bg-amber-50/85 p-5 ring-1 ring-amber-200/80 sm:p-6">
+        <h2 className="flex items-center gap-2 text-lg text-amber-950">
+          <Info size={18} aria-hidden="true" />
           Good to know before you start
         </h2>
         <ul className="mt-3 space-y-2">
           {GOOD_TO_KNOW.map(item => (
-            <li key={item} className="flex gap-2 text-sm text-amber-950 leading-relaxed">
-              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+            <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-amber-950">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <nav aria-label="Guide sections" className="bg-white border border-slate-200 rounded-xl p-5">
-        <h2 className="text-base text-slate-900">On this page</h2>
-        <ol className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
-          {SECTIONS.map((s, i) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => scrollTo(s.id)}
-                className="text-left text-sm text-slate-700 hover:text-indigo-700 transition-colors"
-              >
-                <span className="font-semibold text-indigo-700 mr-1.5">{i + 1}.</span>
-                {s.title}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <div className="grid gap-6 xl:grid-cols-[17rem_1fr] xl:items-start">
+        {/* Contents: a grid on smaller screens, a sticky rail with scroll-spy on wide ones */}
+        <nav aria-label="Guide sections" className="glass rounded-2xl p-5 xl:sticky xl:top-0 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto">
+          <h2 className="text-base text-slate-900">On this page</h2>
+          <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-1">
+            {SECTIONS.map((s, i) => {
+              const current = s.id === activeId;
+              return (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo(s.id)}
+                    aria-current={current ? 'location' : undefined}
+                    className={`flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] transition-colors ${
+                      current ? 'bg-indigo-50 font-semibold text-indigo-900' : 'text-slate-700 hover:bg-slate-900/[0.04] hover:text-indigo-800'
+                    }`}
+                  >
+                    <span className={`w-5 shrink-0 font-bold tabular-nums ${current ? 'text-indigo-700' : 'text-slate-400'}`}>{i + 1}.</span>
+                    <span>{s.title}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
-      <div className="space-y-4">
-        {SECTIONS.map((s, i) => {
-          const Icon = s.icon;
-          return (
-            <section
-              key={s.id}
-              id={`guide-${s.id}`}
-              className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 scroll-mt-4"
-            >
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-                  <Icon size={19} />
+        <div className="space-y-4">
+          {SECTIONS.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <section
+                key={s.id}
+                id={`guide-${s.id}`}
+                aria-labelledby={`guide-${s.id}-title`}
+                className="glass scroll-mt-4 rounded-2xl p-5 sm:p-6"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70">
+                    <Icon size={19} aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h2 id={`guide-${s.id}-title`} className="text-xl leading-snug text-slate-900">
+                      <span className="mr-1.5 text-indigo-700">{i + 1}.</span>
+                      {s.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-500">Where: {s.where}</p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <h2 className="text-lg text-slate-900 leading-snug">
-                    <span className="text-indigo-700 mr-1.5">{i + 1}.</span>
-                    {s.title}
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">Where: {s.where}</p>
-                </div>
-              </div>
-              <ol className="mt-4 space-y-3">
-                {s.steps.map((step, k) => (
-                  <li key={k} className="flex gap-3">
-                    <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      {k + 1}
-                    </span>
-                    <p className="text-sm text-slate-700 leading-relaxed">{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          );
-        })}
+                <ol className="mt-4 space-y-3">
+                  {s.steps.map((step, k) => {
+                    const important = typeof step !== 'string';
+                    const text = typeof step === 'string' ? step : step.text;
+                    return (
+                      <li
+                        key={k}
+                        className={`flex gap-3 ${important ? '-mx-3 rounded-xl border-l-4 border-indigo-600 bg-indigo-50/90 px-3 py-3' : ''}`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
+                            important ? 'bg-indigo-700 text-white' : 'bg-slate-900/[0.06] text-slate-700'
+                          }`}
+                        >
+                          {k + 1}
+                        </span>
+                        <p className={`max-w-[75ch] text-sm leading-relaxed ${important ? 'font-medium text-slate-900' : 'text-slate-700'}`}>
+                          {important && (
+                            <span className="mb-0.5 block text-xs font-bold uppercase tracking-wide text-indigo-800">Important</span>
+                          )}
+                          {text}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

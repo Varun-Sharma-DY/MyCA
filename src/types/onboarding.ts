@@ -30,6 +30,8 @@ export interface SalariedProfile {
   hasOtherIncome: boolean;
   otherIncomeNotes?: string;
   regimePreference?: 'NEW' | 'OLD' | 'NOT_SURE';
+  /** Deductions and exemptions the person usually claims (labels from TAX_DEDUCTION_OPTIONS). Optional; older drafts omit it. */
+  plannedDeductions?: string[];
 }
 
 export type BusinessTypeCategory = 

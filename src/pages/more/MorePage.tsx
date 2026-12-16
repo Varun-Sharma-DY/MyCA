@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ConfirmDialog } from '../../components/common/ConfirmDialog';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { useToast } from '../../components/ui/Toast';
 import { useAuth } from '../../context/AuthContext';
 import { useBusiness } from '../../context/BusinessContext';
 import { RequirePermission } from '../../components/common/RequirePermission';
@@ -17,7 +20,10 @@ import {
   Building,
   RefreshCw,
   LogOut,
-  Layers, BookOpen
+  Layers, BookOpen,
+  Calendar,
+  ChevronRight,
+  MoreHorizontal
 } from 'lucide-react';
 
 interface MorePageProps {
@@ -37,6 +43,8 @@ export const MorePage: React.FC<MorePageProps> = ({
 }) => {
   const { user, logout } = useAuth();
   const { activeBusiness, resetToDemoData } = useBusiness();
+  const [confirmReset, setConfirmReset] = useState(false);
+  const { notify } = useToast();
   const portals = [
     { name: 'Goods & Services Tax Network (GSTN)', url: 'https://services.gst.gov.in', authority: 'CBIC' },
     { name: 'MCA21 V3 Corporate Portal', url: 'https://www.mca.gov.in', authority: 'MCA' },
@@ -48,44 +56,47 @@ export const MorePage: React.FC<MorePageProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex items-center gap-2 mb-1">
-          <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
-            System Tools & Statutory References
-          </span>
-        </div>
-        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-          System Administration & Statutory Directory
-        </h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Audit logs, official government portals, legal disclaimers, and account settings
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="More"
+        eyebrowIcon={<MoreHorizontal size={13} />}
+        title="Tools, references and workspace"
+        description="Shortcuts to every other part of MyCA, official government portals, the activity history and workspace controls."
+      />
 
       {onNavigateToTab && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" onClick={() => onNavigateToTab('guide')} className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 text-left shadow-2xs sm:col-span-2">
-            <BookOpen size={18} className="text-indigo-600" />
-            <span><span className="block text-sm font-bold text-slate-900">How to use MyCA</span><span className="text-[11px] text-slate-500">Step-by-step guide to every part of the app</span></span>
-          </button>
-          <button type="button" onClick={() => onNavigateToTab('notices')} className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 text-left shadow-2xs">
-            <Gavel size={18} className="text-indigo-600" />
-            <span><span className="block text-sm font-bold text-slate-900">Government Notices</span><span className="text-[11px] text-slate-500">Record notices, track deadlines, get an explanation</span></span>
-          </button>
-          <button type="button" onClick={() => onNavigateToTab('settings')} className="flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 text-left shadow-2xs">
-            <SettingsIcon size={18} className="text-indigo-600" />
-            <span><span className="block text-sm font-bold text-slate-900">Settings</span><span className="text-[11px] text-slate-500">Account, users and access, data sources, export, privacy</span></span>
-          </button>
-        </div>
+        <nav aria-label="More sections" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 stagger-in">
+          {[
+            { tab: 'guide' as NavTab, icon: BookOpen, title: 'How to use MyCA', text: 'Step-by-step guide to every part of the app' },
+            { tab: 'calendar' as NavTab, icon: Calendar, title: 'Calendar', text: 'Every statutory deadline in date order' },
+            { tab: 'notices' as NavTab, icon: Gavel, title: 'Government Notices', text: 'Record notices, track deadlines, get an explanation' },
+            { tab: 'settings' as NavTab, icon: SettingsIcon, title: 'Settings', text: 'Account, users and access, data sources, export, privacy' }
+          ].map((item, i) => (
+            <button
+              key={item.tab}
+              type="button"
+              onClick={() => onNavigateToTab(item.tab)}
+              style={{ ['--i' as string]: i }}
+              className="group glass flex items-center gap-3 rounded-2xl p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--glass-shadow-raised)]"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70">
+                <item.icon size={18} aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-slate-900">{item.title}</span>
+                <span className="block text-xs text-slate-500">{item.text}</span>
+              </span>
+              <ChevronRight size={16} className="shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600" aria-hidden="true" />
+            </button>
+          ))}
+        </nav>
       )}
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Official Government Portals */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+        <div className="glass rounded-2xl p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono flex items-center gap-2">
+            <h3 className="flex items-center gap-2 text-[15px] font-bold text-slate-900">
               <Building size={15} className="text-indigo-600" />
               <span>Official Government Portals</span>
             </h3>
@@ -99,7 +110,7 @@ export const MorePage: React.FC<MorePageProps> = ({
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 transition-all text-xs group"
+                className="group flex items-center justify-between rounded-xl bg-white/70 p-3 text-xs ring-1 ring-slate-900/[0.07] transition-[background-color,box-shadow] hover:bg-white hover:ring-indigo-300"
               >
                 <div>
                   <span className="font-semibold text-slate-800 group-hover:text-indigo-600 transition-colors">
@@ -109,7 +120,7 @@ export const MorePage: React.FC<MorePageProps> = ({
                     Authority: {p.authority}
                   </span>
                 </div>
-                <ExternalLink size={13} className="text-slate-400 group-hover:text-indigo-600 transition-colors" />
+                <ExternalLink size={14} className="text-slate-400 group-hover:text-indigo-600 transition-colors" aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span>
               </a>
             ))}
           </div>
@@ -117,9 +128,9 @@ export const MorePage: React.FC<MorePageProps> = ({
 
         {/* Security & System Architecture */}
         <div className="space-y-6">
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+          <div className="glass rounded-2xl p-5 sm:p-6 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono flex items-center gap-2">
+              <h3 className="flex items-center gap-2 text-[15px] font-bold text-slate-900">
                 <ShieldCheck size={15} className="text-emerald-600" />
                 <span>Security & Regulatory Compliance</span>
               </h3>
@@ -156,8 +167,8 @@ export const MorePage: React.FC<MorePageProps> = ({
           </div>
 
           {/* Environment & Demo State Controls */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
-            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">
+          <div className="glass rounded-2xl p-5 sm:p-6 space-y-3">
+            <h3 className="text-[15px] font-bold text-slate-900">
               Workspace Operations
             </h3>
 
@@ -184,11 +195,7 @@ export const MorePage: React.FC<MorePageProps> = ({
 
               <button
                 type="button"
-                onClick={() => {
-                  if (confirm('Reset all demo compliances, filings, and test data to default prototype state?')) {
-                    resetToDemoData();
-                  }
-                }}
+                onClick={() => setConfirmReset(true)}
                 className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors"
               >
                 <RefreshCw size={14} />
@@ -208,13 +215,26 @@ export const MorePage: React.FC<MorePageProps> = ({
         </div>
       </div>
 
+      <ConfirmDialog
+        isOpen={confirmReset}
+        onClose={() => setConfirmReset(false)}
+        onConfirm={async () => {
+          await resetToDemoData();
+          notify({ title: 'Demo data reset', description: 'Every demonstration business, filing and record is back to its original state.' });
+        }}
+        title="Reset all demo data?"
+        message="This clears everything stored in this browser — filings you recorded, uploaded records, notices and settings — and restores the original demonstration data. It cannot be undone."
+        confirmLabel="Reset demo data"
+        isDestructive
+      />
+
       {/* Recent activity: the full, filterable history lives in Settings */}
       <RequirePermission permission="audit.view" fallback={null}>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+        <div className="glass rounded-2xl p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <Activity size={16} className="text-slate-600" />
-              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">Recent activity</h3>
+              <h3 className="text-[15px] font-bold text-slate-900">Recent activity</h3>
             </div>
             {onNavigateToTab && (
               <button type="button" onClick={() => onNavigateToTab('settings')} className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800">

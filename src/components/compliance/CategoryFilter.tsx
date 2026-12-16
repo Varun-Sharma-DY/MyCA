@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { Search, X } from 'lucide-react';
 import { ComplianceCategory, ComplianceStatus } from '../../types';
+import { SegmentedControl } from '../ui/SegmentedControl';
 
 interface CategoryFilterProps {
   statusFilter: 'ALL' | ComplianceStatus;
@@ -19,6 +21,7 @@ interface CategoryFilterProps {
   };
 }
 
+/** Status tabs, category chips and a search box for the obligation register. */
 export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   statusFilter,
   onSelectStatus,
@@ -28,97 +31,76 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   onSearchChange,
   counts
 }) => {
-  const statusTabs: { id: 'ALL' | ComplianceStatus; label: string; count?: number }[] = [
-    { id: 'ALL', label: 'All', count: counts.all },
-    { id: 'DUE_SOON', label: 'Due Soon', count: counts.dueSoon },
-    { id: 'OVERDUE', label: 'Overdue', count: counts.overdue },
-    { id: 'UPCOMING', label: 'Upcoming', count: counts.upcoming },
-    { id: 'COMPLETED', label: 'Completed', count: counts.completed },
-    { id: 'NEEDS_INFO', label: 'Needs Information', count: counts.needsInfo },
-    { id: 'NOT_APPLICABLE', label: 'Not Applicable', count: counts.notApplicable },
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const statusTabs: { value: 'ALL' | ComplianceStatus; label: string; count: number; countTone?: 'danger' | 'warn' }[] = [
+    { value: 'ALL', label: 'All', count: counts.all },
+    { value: 'OVERDUE', label: 'Overdue', count: counts.overdue, countTone: 'danger' },
+    { value: 'DUE_SOON', label: 'Due Soon', count: counts.dueSoon, countTone: 'warn' },
+    { value: 'NEEDS_INFO', label: 'Needs Information', count: counts.needsInfo },
+    { value: 'UPCOMING', label: 'Upcoming', count: counts.upcoming },
+    { value: 'COMPLETED', label: 'Completed', count: counts.completed },
+    { value: 'NOT_APPLICABLE', label: 'Not Applicable', count: counts.notApplicable }
   ];
 
-  const categories: { id: 'ALL' | ComplianceCategory; label: string }[] = [
-    { id: 'ALL', label: 'All Sectors' },
-    { id: 'GST', label: 'GST' },
-    { id: 'INCOME_TAX', label: 'Income Tax' },
-    { id: 'MCA', label: 'MCA' },
-    { id: 'PAYROLL', label: 'Payroll' },
-    { id: 'OTHER', label: 'Other' },
+  const categories: { value: 'ALL' | ComplianceCategory; label: string }[] = [
+    { value: 'ALL', label: 'All categories' },
+    { value: 'GST', label: 'GST' },
+    { value: 'INCOME_TAX', label: 'Income Tax' },
+    { value: 'MCA', label: 'MCA' },
+    { value: 'PAYROLL', label: 'Payroll' },
+    { value: 'OTHER', label: 'Other' }
   ];
 
   return (
-    <div className="space-y-3 bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-2xs">
-      {/* Top row: Search input & Status Filter pills */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        {/* Status Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-          {statusTabs.map(tab => {
-            const isActive = statusFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectStatus(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors focus:outline-none focus:ring-1 focus:ring-indigo-500 ${
-                  isActive
-                    ? 'bg-slate-900 text-white shadow-2xs'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                <span>{tab.label}</span>
-                {tab.count !== undefined && (
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                      isActive
-                        ? 'bg-slate-800 text-slate-200'
-                        : tab.id === 'OVERDUE' && tab.count > 0
-                        ? 'bg-rose-100 text-rose-700 font-bold'
-                        : 'bg-slate-200 text-slate-600'
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+    <div className="glass space-y-3 rounded-2xl p-3 sm:p-4">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <SegmentedControl
+          ariaLabel="Filter by status"
+          value={statusFilter}
+          onChange={onSelectStatus}
+          options={statusTabs}
+          showCheck
+          className="min-w-0"
+        />
 
-        {/* Search Input */}
-        <div className="relative min-w-[220px]">
+        <div className="relative xl:w-72 shrink-0">
+          <label htmlFor="compliance-search" className="sr-only">Search obligations</label>
+          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
-            type="text"
-            placeholder="Search by code, procedure, rule..."
+            ref={searchRef}
+            id="compliance-search"
+            type="search"
+            placeholder="Search code, name or law, e.g. GSTR-3B"
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
-            className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white placeholder:text-slate-400"
+            onKeyDown={e => { if (e.key === 'Escape' && searchQuery) { e.stopPropagation(); onSearchChange(''); } }}
+            className="h-10 w-full rounded-xl border border-slate-300/80 bg-white/90 pl-9 pr-9 text-[13px] text-slate-900 placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => { onSearchChange(''); searchRef.current?.focus(); }}
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 hover:bg-slate-900/5 hover:text-slate-700"
+              aria-label="Clear search"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Category Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pt-1 border-t border-slate-100 scrollbar-none">
-        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">
-          Category:
-        </span>
-        {categories.map(cat => {
-          const isCatActive = categoryFilter === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => onSelectCategory(cat.id)}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
-                isCatActive
-                  ? 'bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
+      <div className="flex items-center gap-2 border-t border-slate-900/[0.06] pt-3">
+        <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">Category</span>
+        <SegmentedControl
+          ariaLabel="Filter by category"
+          variant="underline"
+          size="sm"
+          value={categoryFilter}
+          onChange={onSelectCategory}
+          options={categories}
+          className="min-w-0 [&_[role=tablist]]:border-b-0"
+        />
       </div>
     </div>
   );

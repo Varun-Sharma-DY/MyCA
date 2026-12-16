@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { isValidEmail } from '../utils/validation';
 
+const EMAIL_HINT = 'Enter a valid email address, for example name@company.com.';
+
 export interface LoginFieldErrors {
   loginEmail?: string;
   loginPassword?: string;
@@ -43,18 +45,29 @@ export function useLoginForm() {
 
   const resetFieldErrors = () => setFieldErrors({});
 
+  /**
+   * Progressive validation when a field loses focus: only format problems in
+   * something the user has typed. "Required" is left for submit, so nobody is
+   * scolded for tabbing past an empty field.
+   */
+  const validateOnBlur = (field: keyof LoginFieldErrors) => {
+    if (field === 'loginEmail' && loginEmail.trim() && !isValidEmail(loginEmail)) {
+      setFieldErrors(prev => ({ ...prev, loginEmail: EMAIL_HINT }));
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors: LoginFieldErrors = {};
 
     if (!loginEmail.trim()) {
-      errors.loginEmail = 'Email address is required.';
+      errors.loginEmail = 'Enter the email address you signed up with.';
     } else if (!isValidEmail(loginEmail)) {
-      errors.loginEmail = 'Please enter a valid email address.';
+      errors.loginEmail = EMAIL_HINT;
     }
 
     if (!loginPassword) {
-      errors.loginPassword = 'Password is required.';
+      errors.loginPassword = 'Enter your password.';
     }
 
     if (Object.keys(errors).length > 0) {
@@ -104,6 +117,7 @@ export function useLoginForm() {
     updateLoginEmail,
     updateLoginPassword,
     resetFieldErrors,
+    validateOnBlur,
     handleSubmit,
     handleQuickDemo
   };

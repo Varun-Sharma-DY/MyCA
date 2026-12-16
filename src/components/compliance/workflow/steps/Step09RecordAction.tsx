@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ComplianceItem } from '../../../../types';
 import { RoleLimitNote } from '../RoleLimitNote';
+import { Button } from '../../../ui/Button';
 import type { WorkflowData } from '../../../../hooks/useWorkflowData';
 import type { UseComplianceWorkflowResult } from '../../../../hooks/useComplianceWorkflow';
 
@@ -33,36 +34,36 @@ export const Step09RecordAction: React.FC<Props> = ({ item, data, workflow: w })
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
       <div>
         <label htmlFor="wf-date" className="block font-semibold text-slate-700 mb-1">Date you completed it <span className="text-rose-500">*</span></label>
-        <input id="wf-date" type="date" value={w.filingDate} onChange={e => w.setFilingDate(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" />
+        <input id="wf-date" type="date" value={w.filingDate} onChange={e => w.setFilingDate(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px]" />
       </div>
       <div>
         <label htmlFor="wf-ack" className="block font-semibold text-slate-700 mb-1">Acknowledgement / ARN / BSR reference <span className="text-rose-500">*</span></label>
-        <input id="wf-ack" type="text" placeholder="e.g. AA2705250012984 or BSR 0210048" value={w.acknowledgementNumber} onChange={e => w.setAcknowledgementNumber(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-mono" />
+        <input id="wf-ack" type="text" placeholder="e.g. AA2705250012984 or BSR 0210048" value={w.acknowledgementNumber} onChange={e => w.setAcknowledgementNumber(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px] font-mono" />
       </div>
       <div>
         <label htmlFor="wf-challan" className="block font-semibold text-slate-700 mb-1">Challan number (if applicable)</label>
-        <input id="wf-challan" type="text" placeholder="e.g. CIN / TRRN / PMT-06 Ref" value={w.challanNumber} onChange={e => w.setChallanNumber(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-mono" />
+        <input id="wf-challan" type="text" placeholder="e.g. CIN / TRRN / PMT-06 Ref" value={w.challanNumber} onChange={e => w.setChallanNumber(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px] font-mono" />
       </div>
       <div>
         <label htmlFor="wf-amount" className="block font-semibold text-slate-700 mb-1">Tax / challan paid amount (₹)</label>
-        <input id="wf-amount" type="number" placeholder="e.g. 142850" value={w.challanAmount} onChange={e => w.setChallanAmount(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" />
+        <input id="wf-amount" type="number" placeholder="e.g. 142850" value={w.challanAmount} onChange={e => w.setChallanAmount(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px]" />
       </div>
     </div>
 
     <div className="text-xs">
       <label htmlFor="wf-notes" className="block font-semibold text-slate-700 mb-1">Notes (optional)</label>
-      <textarea id="wf-notes" rows={2} value={w.notes} onChange={e => w.setNotes(e.target.value)} placeholder="e.g. Paid via HDFC net banking; ITC matched to GSTR-2B" className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" />
+      <textarea id="wf-notes" rows={2} value={w.notes} onChange={e => w.setNotes(e.target.value)} placeholder="e.g. Paid via HDFC net banking; ITC matched to GSTR-2B" className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px]" />
     </div>
 
-    <label className="flex items-start gap-2.5 p-3 rounded-lg border border-indigo-200 bg-indigo-50/40 text-xs text-slate-800 cursor-pointer">
-      <input type="checkbox" checked={w.attested} onChange={e => w.setAttested(e.target.checked)} className="mt-0.5 rounded border-slate-300 text-indigo-600" />
+    <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-indigo-50/60 p-3.5 text-xs text-slate-800 ring-1 ring-indigo-200 has-[:checked]:bg-indigo-50 has-[:checked]:ring-indigo-400">
+      <input type="checkbox" checked={w.attested} onChange={e => w.setAttested(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-indigo-600" />
       <span className="leading-relaxed">I completed <strong>{item.code}</strong> myself, outside MyCA. I understand MyCA did not submit or file anything for me.</span>
     </label>
 
     <div className="flex justify-end">
-      <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs">
-        <span>Continue to evidence</span><ArrowRight size={13} />
-      </button>
+      <Button type="submit" variant="primary" trailingIcon={<ArrowRight size={15} aria-hidden="true" />}>
+        Continue to evidence
+      </Button>
     </div>
   </form>
 );

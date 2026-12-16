@@ -31,26 +31,26 @@ export const BusinessReviewStep: React.FC<BusinessReviewStepProps> = ({
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+        <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
           Review Enterprise Configuration
         </h3>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">
           Confirm statutory information. Upon completion, MyCA generates your personalized compliance obligations.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 pt-2">
         {/* 1. Entity & Profile */}
-        <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-2">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-white font-bold text-xs">
-              <Building2 size={14} className="text-indigo-400" />
+              <Building2 size={14} className="text-teal-300" />
               <span>Legal Entity & Operations</span>
             </div>
             <button
               type="button"
               onClick={() => onEditStep(2)}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+              className="text-[11px] text-teal-300 hover:text-teal-200 font-semibold flex items-center gap-1"
             >
               <Edit3 size={11} />
               <span>Edit</span>
@@ -77,16 +77,16 @@ export const BusinessReviewStep: React.FC<BusinessReviewStepProps> = ({
         </div>
 
         {/* 2. Identifiers */}
-        <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-2">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-white font-bold text-xs">
-              <ShieldCheck size={14} className="text-indigo-400" />
+              <ShieldCheck size={14} className="text-teal-300" />
               <span>Statutory Identifiers</span>
             </div>
             <button
               type="button"
               onClick={() => onEditStep(3)}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+              className="text-[11px] text-teal-300 hover:text-teal-200 font-semibold flex items-center gap-1"
             >
               <Edit3 size={11} />
               <span>Edit</span>
@@ -113,16 +113,16 @@ export const BusinessReviewStep: React.FC<BusinessReviewStepProps> = ({
         </div>
 
         {/* 3. Financial & Scale */}
-        <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 space-y-2">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+        <div className="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-white font-bold text-xs">
-              <FileText size={14} className="text-indigo-400" />
+              <FileText size={14} className="text-teal-300" />
               <span>Scale & Accounting System</span>
             </div>
             <button
               type="button"
               onClick={() => onEditStep(4)}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+              className="text-[11px] text-teal-300 hover:text-teal-200 font-semibold flex items-center gap-1"
             >
               <Edit3 size={11} />
               <span>Edit</span>

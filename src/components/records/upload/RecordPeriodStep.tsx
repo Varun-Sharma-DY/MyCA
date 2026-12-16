@@ -73,8 +73,8 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
         {isCustomPeriod && (
           <div className="grid grid-cols-2 gap-3 pt-2">
             <div>
-              <label className="block text-slate-600 mb-1 font-medium">Start Date</label>
-              <input
+              <label htmlFor="recordperi-start-date" className="block text-slate-600 mb-1 font-medium">Start Date</label>
+              <input id="recordperi-start-date"
                 type="date"
                 value={customStartDate}
                 onChange={e => onChangeCustomStartDate(e.target.value)}
@@ -82,8 +82,8 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
               />
             </div>
             <div>
-              <label className="block text-slate-600 mb-1 font-medium">End Date</label>
-              <input
+              <label htmlFor="recordperi-end-date" className="block text-slate-600 mb-1 font-medium">End Date</label>
+              <input id="recordperi-end-date"
                 type="date"
                 value={customEndDate}
                 onChange={e => onChangeCustomEndDate(e.target.value)}

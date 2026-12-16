@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal } from '../common/Modal';
+import { recordsService } from '../../services/recordsService';
+import { useBusiness } from '../../context/BusinessContext';
+import { useAuth } from '../../context/AuthContext';
+import type { BusinessRecordItem, RecordCategory } from '../../types';
+import { Button } from '../ui/Button';
 import { 
   UploadCloud, 
   FileSpreadsheet, 
@@ -22,33 +27,87 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
   onClose,
   onImportSuccess
 }) => {
+  const { activeBusiness } = useBusiness();
+  const { user } = useAuth();
   const [selectedFormat, setSelectedFormat] = useState<'CSV' | 'XLSX'>('XLSX');
   const [selectedRecordType, setSelectedRecordType] = useState<string>('SALES_REGISTER');
-  const [fileName, setFileName] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [stored, setStored] = useState<BusinessRecordItem | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const fileName = file?.name ?? null;
+
+  // A fresh start each time the dialog opens.
+  useEffect(() => {
+    if (isOpen) { setFile(null); setFileError(null); setStored(null); setImportError(null); }
+  }, [isOpen]);
+
+  const acceptFile = (f: File | undefined) => {
+    if (!f) return;
+    const ext = f.name.split('.').pop()?.toLowerCase();
+    if (!ext || !['csv', 'xlsx', 'xls'].includes(ext)) {
+      setFile(null);
+      setFileError(`“${f.name}” is not a spreadsheet. Choose a .csv, .xlsx or .xls export.`);
+      return;
+    }
+    if (f.size > 25 * 1024 * 1024) {
+      setFile(null);
+      setFileError(`“${f.name}” is larger than 25 MB. Export a shorter period and import each part.`);
+      return;
+    }
+    setFileError(null);
+    setFile(f);
+    setSelectedFormat(ext === 'csv' ? 'CSV' : 'XLSX');
+  };
 
   const handleFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      setFileName(e.dataTransfer.files[0].name);
-    }
+    acceptFile(e.dataTransfer.files?.[0]);
   };
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setFileName(e.target.files[0].name);
-    }
+    acceptFile(e.target.files?.[0]);
   };
 
-  const handleStartImport = () => {
-    if (!fileName) return;
+  const TYPE_TO_CATEGORY: Record<string, { category: RecordCategory; label: string }> = {
+    SALES_REGISTER: { category: 'SALES_RECORDS', label: 'Sales register / invoices' },
+    PURCHASE_REGISTER: { category: 'PURCHASE_RECORDS', label: 'Purchase register / bills' },
+    EXPENSE_LEDGER: { category: 'EXPENSE_RECORDS', label: 'Expense & payment ledger' },
+    TRIAL_BALANCE: { category: 'ACCOUNTING_RECORDS', label: 'Trial balance' },
+    JOURNAL_ENTRIES: { category: 'ACCOUNTING_RECORDS', label: 'General journal vouchers' }
+  };
+
+  /** Stores the export as a business record for the current period, through the normal record service. */
+  const handleStartImport = async () => {
+    if (!file) return;
+    const type = TYPE_TO_CATEGORY[selectedRecordType] ?? TYPE_TO_CATEGORY.SALES_REGISTER;
+    const period = recordsService.getPeriods().find(p => p.isCurrent) ?? recordsService.getPeriods()[0];
+    const ext = file.name.split('.').pop()?.toUpperCase();
+    const kb = file.size / 1024;
     setIsProcessing(true);
-    setTimeout(() => {
+    setImportError(null);
+    try {
+      const { record } = await recordsService.uploadRecord({
+        businessId: activeBusiness?.id || 'demo-b1',
+        name: file.name,
+        category: type.category,
+        subcategory: type.label,
+        period,
+        accountSource: 'Manual accounting import',
+        format: (ext === 'CSV' || ext === 'XLS' ? ext : 'XLSX') as BusinessRecordItem['format'],
+        fileSizeFormatted: kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(kb))} KB`,
+        notes: 'Imported manually from an accounting software export.',
+        userConfirmedAccuracy: false,
+        uploadedByUserName: user?.fullName ?? 'You'
+      });
+      setStored(record);
+      onImportSuccess?.();
+    } catch (err) {
+      setImportError((err as Error)?.message || 'The export could not be stored. Nothing was saved; please try again.');
+    } finally {
       setIsProcessing(false);
-      setIsSuccess(true);
-      if (onImportSuccess) onImportSuccess();
-    }, 1200);
+    }
   };
 
   return (
@@ -72,15 +131,16 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
           </p>
         </div>
 
-        {!isSuccess ? (
+        {!stored ? (
           <>
             {/* Record Type & File Format */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label htmlFor="import-type" className="block text-[11px] font-semibold text-slate-700 mb-1">
                   Accounting Export Type
                 </label>
                 <select
+                  id="import-type"
                   value={selectedRecordType}
                   onChange={e => setSelectedRecordType(e.target.value)}
                   className="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-indigo-500 outline-none"
@@ -144,7 +204,7 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
                       {fileName}
                     </span>
                     <span className="text-[10px] text-indigo-600 font-mono">
-                      Ready for schema validation & ingestion
+                      Ready to store in Business Records
                     </span>
                   </div>
                 ) : (
@@ -169,61 +229,42 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
               </div>
             </div>
 
-            {/* Template Download Shortcut */}
-            <div className="flex items-center justify-between p-2.5 bg-slate-50 rounded-lg border border-slate-200 text-xs">
-              <span className="text-slate-600 text-[11px]">
-                Need a compatible layout template?
-              </span>
-              <button
-                type="button"
-                onClick={() => alert('Standard MyCA Accounting CSV/XLSX template downloaded.')}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800"
-              >
-                <Download size={11} />
-                <span>Download Sample Template</span>
-              </button>
-            </div>
+            {fileError && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 ring-1 ring-rose-200">{fileError}</p>}
+            {importError && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 ring-1 ring-rose-200">{importError}</p>}
+
+            <p className="flex items-start gap-2 rounded-xl bg-slate-900/[0.035] p-3 text-[11.5px] leading-relaxed text-slate-600 ring-1 ring-slate-900/[0.06]">
+              <Info size={13} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
+              <span>Export the register from your accounting software as it is. MyCA stores the file in Business Records for the current period, labelled as a manual import, so it can be linked to filings and reviewed later.</span>
+            </p>
 
             {/* Actions */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
+            <div className="flex items-center justify-end gap-2 border-t border-slate-900/[0.06] pt-3">
+              <Button variant="ghost" onClick={onClose} disabled={isProcessing}>Cancel</Button>
+              <Button
+                variant="primary"
                 onClick={handleStartImport}
-                disabled={!fileName || isProcessing}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                disabled={!file}
+                disabledReason="Choose an export file first."
+                status={isProcessing ? 'pending' : 'idle'}
+                pendingLabel="Storing export…"
+                trailingIcon={<ArrowRight size={15} aria-hidden="true" />}
               >
-                <span>{isProcessing ? 'Validating Schema...' : 'Import Records'}</span>
-                <ArrowRight size={13} />
-              </button>
+                Import export file
+              </Button>
             </div>
           </>
         ) : (
-          <div className="space-y-4 text-center py-4">
-            <div className="w-12 h-12 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 mx-auto">
-              <CheckCircle2 size={24} />
+          <div className="space-y-4 py-4 text-center animate-in fade-in zoom-in-95" role="status">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200">
+              <CheckCircle2 size={24} aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-sm font-bold text-slate-900">
-                Accounting Records Ingested Successfully
-              </h4>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                <span className="font-semibold text-slate-700">{fileName}</span> has been parsed and normalized. 84 records added to your Business Records repository with source tag <strong className="font-mono text-slate-700">MANUAL_IMPORT</strong>.
+              <h4 className="text-sm font-bold text-slate-900">Export stored in Business Records</h4>
+              <p className="mx-auto max-w-sm text-xs leading-relaxed text-slate-600">
+                <span className="font-semibold text-slate-800">{stored.name}</span> is saved as {stored.subcategory.toLowerCase()} for {stored.period.label}, labelled <strong>Manual accounting import</strong>. Review and confirm it in Business Records before relying on it for a filing.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-colors"
-            >
-              Done
-            </button>
+            <Button variant="ink" onClick={onClose}>Done</Button>
           </div>
         )}
       </div>

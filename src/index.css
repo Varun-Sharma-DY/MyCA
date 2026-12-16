@@ -1,56 +1,191 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   Design tokens
-   Display: Fraunces (optical-size serif) for page titles and section heads.
-   Text: Manrope (humanist geometric) for everything else.
-   Depth: layered, light-from-above shadows give surfaces a soft 3D lift.
-   ------------------------------------------------------------------ */
+/* ==================================================================
+   MyCA design system — "Ledger Glass"
+   Identity is drawn from the MyCA logo: a deep ink-navy wordmark with a
+   single teal signal dot. Workspace surfaces are porcelain glass over a
+   softly lit canvas; authentication and onboarding use the ink surface.
+
+   Every colour family used by the app is defined here once, so all
+   components inherit one coherent palette:
+     indigo  -> brand ink-blue (primary actions, selection, links)
+     blue    -> same ramp as indigo (one blue, not three)
+     teal    -> brand signal (the logo dot; used sparingly)
+     slate   -> neutral, tinted toward the brand hue
+     violet  -> "needs information / inferred" (purple maps here too)
+     emerald -> success; mapped onto the brand teal ("complete / verified")
+     amber / rose / sky -> warning / error / info
+   ================================================================== */
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* Brand ink-blue (hue 262, from the logo navy) */
+  --color-indigo-50: oklch(0.972 0.013 262);
+  --color-indigo-100: oklch(0.938 0.03 262);
+  --color-indigo-200: oklch(0.878 0.058 262);
+  --color-indigo-300: oklch(0.79 0.096 262);
+  --color-indigo-400: oklch(0.676 0.138 262);
+  --color-indigo-500: oklch(0.57 0.165 262);
+  --color-indigo-600: oklch(0.492 0.162 262);
+  --color-indigo-700: oklch(0.425 0.142 262);
+  --color-indigo-800: oklch(0.36 0.118 262.5);
+  --color-indigo-900: oklch(0.302 0.094 263);
+  --color-indigo-950: oklch(0.218 0.064 264);
+
+  --color-blue-50: var(--color-indigo-50);
+  --color-blue-100: var(--color-indigo-100);
+  --color-blue-200: var(--color-indigo-200);
+  --color-blue-300: var(--color-indigo-300);
+  --color-blue-400: var(--color-indigo-400);
+  --color-blue-500: var(--color-indigo-500);
+  --color-blue-600: var(--color-indigo-600);
+  --color-blue-700: var(--color-indigo-700);
+  --color-blue-800: var(--color-indigo-800);
+  --color-blue-900: var(--color-indigo-900);
+  --color-blue-950: var(--color-indigo-950);
+
+  /* Brand signal teal (the logo dot) */
+  --color-teal-50: oklch(0.975 0.02 178);
+  --color-teal-100: oklch(0.945 0.045 178);
+  --color-teal-200: oklch(0.89 0.08 178);
+  --color-teal-300: oklch(0.83 0.11 178);
+  --color-teal-400: oklch(0.75 0.13 178);
+  --color-teal-500: oklch(0.66 0.13 178);
+  --color-teal-600: oklch(0.52 0.105 178);
+  --color-teal-700: oklch(0.47 0.092 179);
+  --color-teal-800: oklch(0.39 0.074 180);
+  --color-teal-900: oklch(0.33 0.058 181);
+  --color-teal-950: oklch(0.25 0.044 182);
+
+  /* Success shares the brand signal: "complete / verified" is the logo's teal */
+  --color-emerald-50: var(--color-teal-50);
+  --color-emerald-100: var(--color-teal-100);
+  --color-emerald-200: var(--color-teal-200);
+  --color-emerald-300: var(--color-teal-300);
+  --color-emerald-400: var(--color-teal-400);
+  --color-emerald-500: var(--color-teal-500);
+  --color-emerald-600: var(--color-teal-600);
+  --color-emerald-700: var(--color-teal-700);
+  --color-emerald-800: var(--color-teal-800);
+  --color-emerald-900: var(--color-teal-900);
+  --color-emerald-950: var(--color-teal-950);
+  --color-green-50: var(--color-teal-50);
+  --color-green-100: var(--color-teal-100);
+  --color-green-500: var(--color-teal-500);
+  --color-green-600: var(--color-teal-600);
+  --color-green-700: var(--color-teal-700);
+
+  /* Neutral, tinted toward the brand hue. 400–600 are darker than stock so
+     helper text keeps comfortable contrast on light glass. */
+  --color-slate-50: oklch(0.982 0.004 262);
+  --color-slate-100: oklch(0.962 0.008 262);
+  --color-slate-200: oklch(0.922 0.014 262);
+  --color-slate-300: oklch(0.862 0.022 262);
+  --color-slate-400: oklch(0.6 0.032 262);
+  --color-slate-500: oklch(0.5 0.036 262);
+  --color-slate-600: oklch(0.43 0.04 262);
+  --color-slate-700: oklch(0.37 0.042 262);
+  --color-slate-800: oklch(0.29 0.044 263);
+  --color-slate-900: oklch(0.222 0.046 264);
+  --color-slate-950: oklch(0.162 0.04 265);
+
+  /* "Needs information / inferred" — purple is folded into violet */
+  --color-purple-50: var(--color-violet-50);
+  --color-purple-100: var(--color-violet-100);
+  --color-purple-200: var(--color-violet-200);
+  --color-purple-300: var(--color-violet-300);
+  --color-purple-400: var(--color-violet-400);
+  --color-purple-500: var(--color-violet-500);
+  --color-purple-600: var(--color-violet-600);
+  --color-purple-700: var(--color-violet-700);
+  --color-purple-800: var(--color-violet-800);
+  --color-purple-900: var(--color-violet-900);
+
   --radius-lg: 0.625rem;
   --radius-xl: 0.875rem;
   --radius-2xl: 1.125rem;
+  --radius-3xl: 1.5rem;
 
-  --shadow-2xs: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(15 23 42 / 0.05), 0 2px 6px -2px rgb(15 23 42 / 0.06);
-  --shadow-xs: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 10px -4px rgb(15 23 42 / 0.08);
-  --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 3px rgb(15 23 42 / 0.07), 0 8px 18px -8px rgb(15 23 42 / 0.12);
-  --shadow-md: 0 2px 4px rgb(15 23 42 / 0.05), 0 12px 28px -10px rgb(15 23 42 / 0.18);
-  --shadow-lg: 0 4px 8px rgb(15 23 42 / 0.05), 0 20px 40px -14px rgb(15 23 42 / 0.22);
-  --shadow-xl: 0 8px 16px rgb(15 23 42 / 0.06), 0 28px 56px -18px rgb(15 23 42 / 0.28);
-  --shadow-2xl: 0 12px 24px rgb(15 23 42 / 0.08), 0 40px 80px -24px rgb(15 23 42 / 0.36);
+  /* Elevation: tinted toward the ink hue rather than neutral black */
+  --shadow-2xs: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(20 34 78 / 0.05), 0 2px 6px -2px rgb(20 34 78 / 0.06);
+  --shadow-xs: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(20 34 78 / 0.06), 0 4px 10px -4px rgb(20 34 78 / 0.08);
+  --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 3px rgb(20 34 78 / 0.07), 0 8px 18px -8px rgb(20 34 78 / 0.12);
+  --shadow-md: 0 2px 4px rgb(20 34 78 / 0.05), 0 12px 28px -10px rgb(20 34 78 / 0.18);
+  --shadow-lg: 0 4px 8px rgb(20 34 78 / 0.05), 0 20px 40px -14px rgb(20 34 78 / 0.22);
+  --shadow-xl: 0 8px 16px rgb(20 34 78 / 0.06), 0 28px 56px -18px rgb(20 34 78 / 0.28);
+  --shadow-2xl: 0 12px 24px rgb(20 34 78 / 0.08), 0 40px 80px -24px rgb(20 34 78 / 0.36);
 
+  /* Motion */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-quick: cubic-bezier(0.55, 0, 1, 0.45);
 
-  /* Readability: slightly larger small text with more generous line height */
+  /* Readability: slightly larger small text with generous line height */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.55;
   --text-sm: 0.90625rem;
   --text-sm--line-height: 1.6;
   --text-base--line-height: 1.65;
+
+  --breakpoint-xs: 25rem;
 }
 
 /* ------------------------------------------------------------------
-   Readability
-   Secondary greys are darkened on light surfaces so helper text meets
-   comfortable contrast; dark surfaces keep lighter greys.
+   Runtime tokens (not utilities)
    ------------------------------------------------------------------ */
 :root {
-  --color-slate-400: oklch(0.6 0.035 257);
-  --color-slate-500: oklch(0.49 0.04 257);
-  --color-slate-600: oklch(0.42 0.042 257);
+  color-scheme: light;
+
+  --surface-canvas: oklch(0.968 0.008 262);
+  --surface-ink: oklch(0.2 0.05 264);
+
+  --glass-bg: rgb(255 255 255 / 0.74);
+  --glass-bg-strong: rgb(255 255 255 / 0.88);
+  --glass-bg-chrome: rgb(250 251 255 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-hairline: rgb(30 48 110 / 0.09);
+  --glass-hairline-strong: rgb(30 48 110 / 0.14);
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.65) 0%, rgb(255 255 255 / 0) 42%);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.95) inset, 0 0 0 1px var(--glass-hairline), 0 1px 2px rgb(20 34 78 / 0.05), 0 10px 28px -16px rgb(20 34 78 / 0.22);
+  --glass-shadow-raised: 0 1px 0 rgb(255 255 255 / 0.95) inset, 0 0 0 1px var(--glass-hairline-strong), 0 2px 6px rgb(20 34 78 / 0.06), 0 22px 44px -20px rgb(20 34 78 / 0.32);
+  --glass-shadow-float: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 0 0 1px var(--glass-hairline-strong), 0 12px 24px rgb(20 34 78 / 0.08), 0 40px 80px -28px rgb(20 34 78 / 0.42);
+
+  --blur-sm: 10px;
+  --blur-md: 18px;
+  --blur-lg: 28px;
+
+  --focus-ring: var(--color-indigo-600);
+  --focus-ring-on-dark: var(--color-teal-300);
+
+  --dur-instant: 110ms;
+  --dur-fast: 170ms;
+  --dur-base: 240ms;
+  --dur-slow: 380ms;
+
+  --sidebar-w: 16.5rem;
+  --sidebar-w-collapsed: 5.25rem;
 }
 
+/* Lighter secondary greys on dark (ink) surfaces. Matches only real dark
+   backgrounds (opaque, or 80%+ / any slate-950 tint) as standalone class
+   tokens — never hover:/focus: variants or faint tints on light surfaces. */
 #desktop-sidebar,
 .login-canvas,
-[class*="bg-slate-9"],
-[class*="bg-slate-8"] {
-  --color-slate-400: oklch(0.8 0.025 257);
-  --color-slate-500: oklch(0.72 0.03 257);
-  --color-slate-600: oklch(0.62 0.035 257);
+.ink-surface,
+[class~="bg-slate-800"],
+[class~="bg-slate-900"],
+[class~="bg-slate-950"],
+[class^="bg-slate-800/"], [class*=" bg-slate-800/"],
+[class^="bg-slate-900/8"], [class*=" bg-slate-900/8"],
+[class^="bg-slate-900/9"], [class*=" bg-slate-900/9"],
+[class^="bg-slate-950/"], [class*=" bg-slate-950/"] {
+  --color-slate-400: oklch(0.78 0.025 262);
+  --color-slate-500: oklch(0.71 0.03 262);
+  --color-slate-600: oklch(0.62 0.035 262);
+  --focus-ring: var(--focus-ring-on-dark);
 }
 
 /* Tiny fixed sizes used across the app are raised to a legible minimum */
@@ -58,7 +193,7 @@
 .text-\[10px\] { font-size: 11.5px; }
 .text-\[11px\] { font-size: 12.5px; }
 
-/* Small uppercase labels: set in the text face with open tracking, not the mono face */
+/* Small uppercase labels: set in the text face with open tracking */
 .font-mono.uppercase {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -72,58 +207,141 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  background: var(--surface-canvas);
 }
 
 body {
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv11";
   color: var(--color-slate-800);
+  overscroll-behavior-y: none;
 }
 
-h1,
-h2 {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
+/* Element defaults live in the base layer so utility classes (font-sans,
+   font-bold, ...) can still override them on a specific heading. */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
+  }
+
+  h1 { letter-spacing: -0.022em; }
+
+  h3,
+  h4 {
+    letter-spacing: -0.006em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
 }
 
-h1 {
-  letter-spacing: -0.02em;
+/* Identifiers, codes and figures: tabular, slashed zero where the face supports it */
+.font-mono,
+code,
+kbd,
+samp {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
 }
 
-h3,
-h4 {
-  letter-spacing: -0.005em;
-}
-
-p {
-  text-wrap: pretty;
+td,
+th,
+time,
+.tabular-nums,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: rgb(99 102 241 / 0.22);
+  background: rgb(47 85 192 / 0.2);
   color: inherit;
 }
 
 /* Quiet, thin scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(148 163 184 / 0.55) transparent;
+  scrollbar-color: rgb(120 136 180 / 0.45) transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: rgb(148 163 184 / 0.5);
+  background: rgb(120 136 180 / 0.42);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
-*::-webkit-scrollbar-track {
-  background: transparent;
+*::-webkit-scrollbar-track { background: transparent; }
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Touch behaviour: no 300ms delay, no grey tap flash, no zoom on input focus */
+button,
+a,
+[role="button"],
+[role="tab"],
+label,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Compact action buttons never wrap their labels */
+:is(button, a).inline-flex:not(.text-left):not(.whitespace-normal) {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Focus: always visible for keyboard users, never hidden by glass
+   ------------------------------------------------------------------ */
+:where(a, button, summary, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], [role="option"], [role="radio"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+:is(input, select, textarea):focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--color-indigo-500);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-indigo-500) 32%, transparent);
+}
+
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--color-rose-500);
+}
+
+:is(input, select, textarea)[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-rose-500) 28%, transparent);
+}
+
+/* Inputs embedded in a composite field: the wrapper carries the focus ring */
+:is(input, textarea)[data-bare]:focus-visible {
+  box-shadow: none;
+  border-color: transparent;
+}
+.field-shell:focus-within {
+  box-shadow: 0 0 0 1px var(--color-indigo-500), 0 0 0 4px color-mix(in oklch, var(--color-indigo-500) 28%, transparent);
+}
+
+input,
+select,
+textarea {
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
 /* ------------------------------------------------------------------
@@ -134,87 +352,150 @@ p {
   font-optical-sizing: auto;
 }
 
+/* Porcelain canvas lit by two soft, static light sources (ink + signal teal) */
 .app-canvas {
-  background-color: #f4f5f9;
+  background-color: var(--surface-canvas);
   background-image:
-    radial-gradient(1200px 600px at 100% -10%, rgb(99 102 241 / 0.08), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgb(14 165 233 / 0.06), transparent 60%);
+    radial-gradient(1100px 620px at 102% -12%, oklch(0.62 0.14 262 / 0.13), transparent 62%),
+    radial-gradient(820px 520px at -8% 108%, oklch(0.72 0.12 178 / 0.1), transparent 60%),
+    radial-gradient(600px 380px at 45% 55%, oklch(0.98 0.01 262 / 0.7), transparent 70%);
 }
 
+/* Ink canvas for sign-in and onboarding */
 .login-canvas {
-  background-color: #0b1020;
+  background-color: oklch(0.17 0.045 265);
   background-image:
-    radial-gradient(800px 480px at 50% -10%, rgb(99 102 241 / 0.28), transparent 65%),
-    radial-gradient(600px 400px at 100% 100%, rgb(14 165 233 / 0.12), transparent 60%);
+    radial-gradient(900px 520px at 50% -14%, oklch(0.5 0.16 262 / 0.42), transparent 66%),
+    radial-gradient(640px 420px at 104% 102%, oklch(0.62 0.12 178 / 0.2), transparent 62%),
+    radial-gradient(520px 360px at -6% 70%, oklch(0.42 0.12 262 / 0.22), transparent 64%);
 }
 
+/* Glass navigation rail (ink glass) */
 #desktop-sidebar {
-  background: linear-gradient(180deg, #121a33 0%, #0d1428 55%, #0a1022 100%);
+  background:
+    linear-gradient(180deg, oklch(0.26 0.06 263 / 0.94) 0%, oklch(0.205 0.052 264 / 0.96) 52%, oklch(0.18 0.048 265 / 0.97) 100%);
   border-right-color: rgb(255 255 255 / 0.06);
-  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.04), 8px 0 24px -16px rgb(2 6 23 / 0.6);
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / 0.05),
+    inset 1px 0 0 rgb(255 255 255 / 0.03),
+    10px 0 32px -18px rgb(8 14 40 / 0.55);
 }
 
 .app-header {
-  background: rgb(255 255 255 / 0.72);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  border-bottom-color: rgb(226 232 240 / 0.8);
+  background: var(--glass-bg-chrome);
+  -webkit-backdrop-filter: saturate(170%) blur(var(--blur-md));
+  backdrop-filter: saturate(170%) blur(var(--blur-md));
+  border-bottom-color: var(--glass-hairline);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset;
 }
 
 nav[aria-label="Mobile Navigation"] {
-  background: rgb(255 255 255 / 0.82);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: rgb(252 253 255 / 0.8);
+  -webkit-backdrop-filter: saturate(170%) blur(var(--blur-md));
+  backdrop-filter: saturate(170%) blur(var(--blur-md));
+  border-top-color: var(--glass-hairline);
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
 }
 
 /* ------------------------------------------------------------------
-   Surfaces: cards lift slightly toward the viewer when interactive
+   Glass surfaces (utilities, usable from className)
+   Ordinary cards are translucent porcelain without backdrop blur (cheap
+   and crisp over the static canvas); blur is reserved for floating chrome.
    ------------------------------------------------------------------ */
-main .bg-white.border:is(.rounded-xl, .rounded-2xl):not(.absolute) {
-  box-shadow: var(--shadow-xs);
-  border-color: rgb(226 232 240 / 0.85);
+@utility glass {
+  background-color: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-shadow);
 }
 
-main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl),
-main .cursor-pointer.bg-white.border:is(.rounded-xl, .rounded-2xl),
-main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover\:shadow-sm, .hover\:shadow-lg) {
-  transition: transform 260ms var(--ease-soft), box-shadow 260ms var(--ease-soft), border-color 200ms ease;
-  transform: perspective(1200px) translateZ(0);
+@utility glass-strong {
+  background-color: var(--glass-bg-strong);
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-shadow-raised);
 }
 
-main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl):hover,
-main .cursor-pointer.bg-white.border:is(.rounded-xl, .rounded-2xl):hover,
-main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover\:shadow-sm, .hover\:shadow-lg):hover {
-  transform: perspective(1200px) translateY(-3px) rotateX(1.2deg);
-  box-shadow: var(--shadow-lg);
-  border-color: rgb(199 210 254 / 0.9);
+@utility glass-float {
+  background-color: rgb(255 255 255 / 0.91);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: saturate(180%) blur(var(--blur-lg));
+  backdrop-filter: saturate(180%) blur(var(--blur-lg));
+  box-shadow: var(--glass-shadow-float);
 }
 
-[role="dialog"] > div.bg-white,
-[role="dialog"] .bg-white.rounded-2xl {
-  box-shadow: var(--shadow-2xl);
+@utility glass-ink {
+  background-color: oklch(0.25 0.055 263 / 0.62);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 45%);
+  -webkit-backdrop-filter: saturate(160%) blur(var(--blur-lg));
+  backdrop-filter: saturate(160%) blur(var(--blur-lg));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.07), 0 30px 70px -30px rgb(2 6 23 / 0.8);
+}
+
+@utility ink-surface {
+  background-color: oklch(0.2 0.05 264);
+  color: var(--color-slate-100);
+}
+
+/* Cards inside the workspace become porcelain glass. Only structural
+   elements: buttons, links and fields keep their own fills and hover states. */
+main :is(div, section, article, aside, li, ul, ol, form, details, header, footer, dl).bg-white.border:is(.rounded-xl, .rounded-2xl):not(.absolute),
+main :is(div, section, article, li).bg-white.border.rounded-lg.shadow-2xs:not(.absolute) {
+  background-color: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  border-color: transparent;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Interactive card buttons get the same porcelain glass */
+main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl):not(:hover) {
+  background-image: var(--glass-sheen);
+}
+
+/* Interactive cards lift toward the viewer */
+@media (hover: hover) {
+  main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl),
+  main .cursor-pointer.bg-white.border:is(.rounded-xl, .rounded-2xl),
+  main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover\:shadow-sm, .hover\:shadow-lg, .hover\:border-indigo-300) {
+    transition: transform 260ms var(--ease-soft), box-shadow 260ms var(--ease-soft), border-color 200ms ease;
+  }
+
+  main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl):hover,
+  main .cursor-pointer.bg-white.border:is(.rounded-xl, .rounded-2xl):hover,
+  main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover\:shadow-sm, .hover\:shadow-lg, .hover\:border-indigo-300):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow-raised);
+  }
+}
+
+main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl):active {
+  transform: translateY(0) scale(0.995);
 }
 
 /* ------------------------------------------------------------------
-   Buttons: primary actions read as raised, pressable keys
+   Buttons: primary actions read as raised, pressable glass keys
    ------------------------------------------------------------------ */
 :is(button, a).bg-indigo-600 {
-  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 55%);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 55%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.28),
-    inset 0 -1px 0 rgb(30 27 75 / 0.35),
-    0 1px 2px rgb(30 27 75 / 0.25),
-    0 6px 14px -6px rgb(79 70 229 / 0.6);
+    inset 0 -1px 0 rgb(12 22 60 / 0.35),
+    0 1px 2px rgb(12 22 60 / 0.25),
+    0 6px 16px -6px oklch(0.49 0.16 262 / 0.65);
   transition: transform 160ms var(--ease-soft), box-shadow 160ms var(--ease-soft), background-color 160ms ease;
 }
 
-:is(button, a).bg-indigo-600:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 0 rgb(30 27 75 / 0.35),
-    0 2px 4px rgb(30 27 75 / 0.25),
-    0 10px 22px -8px rgb(79 70 229 / 0.7);
+@media (hover: hover) {
+  :is(button, a).bg-indigo-600:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset 0 -1px 0 rgb(12 22 60 / 0.35),
+      0 2px 4px rgb(12 22 60 / 0.25),
+      0 12px 24px -8px oklch(0.49 0.16 262 / 0.7);
+  }
+  :is(button, a).bg-slate-900:not(:disabled):hover,
+  :is(button, a):is(.bg-rose-600, .bg-emerald-600, .bg-amber-600, .bg-violet-600, .bg-teal-600, .bg-sky-600, .bg-purple-600, .bg-blue-600, .bg-red-600, .bg-orange-600, .bg-green-600):not(:disabled):hover {
+    transform: translateY(-1px);
+  }
 }
 
 :is(button, a).bg-slate-900 {
@@ -223,36 +504,150 @@ main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover
   transition: transform 160ms var(--ease-soft), box-shadow 160ms var(--ease-soft);
 }
 
-:is(button, a).bg-slate-900:hover {
-  transform: translateY(-1px);
-}
-
-:is(button, a):is(.bg-indigo-600, .bg-slate-900):active {
-  transform: translateY(1px);
+:is(button, a):is(.bg-indigo-600, .bg-slate-900):not(:disabled):active {
+  transform: translateY(1px) scale(0.985);
   box-shadow: inset 0 2px 4px rgb(2 6 23 / 0.25);
 }
 
 :is(button, a).bg-white.border:not(.rounded-xl):not(.rounded-2xl) {
-  box-shadow: inset 0 -1px 0 rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.05);
+  box-shadow: inset 0 -1px 0 rgb(20 34 78 / 0.04), 0 1px 2px rgb(20 34 78 / 0.05);
 }
 
-/* Other solid action colours (rose, emerald, amber, violet...) get the same raised finish */
-:is(button, a)[class*="bg-"][class*="-600"]:not(.bg-indigo-600):not(.bg-white) {
+/* Other solid action colours (rose, emerald, amber, violet...) share the raised
+   finish. Listed explicitly: a substring match would also catch light buttons
+   whose classes merely contain "bg-" and "-600" (e.g. text-slate-600). */
+:is(button, a):is(.bg-rose-600, .bg-emerald-600, .bg-amber-600, .bg-violet-600, .bg-teal-600, .bg-sky-600, .bg-purple-600, .bg-blue-600, .bg-red-600, .bg-orange-600, .bg-green-600) {
   background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 55%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(15 23 42 / 0.2), 0 6px 14px -8px rgb(15 23 42 / 0.45);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(20 34 78 / 0.2), 0 6px 14px -8px rgb(20 34 78 / 0.45);
   transition: transform 160ms var(--ease-soft), box-shadow 160ms var(--ease-soft);
 }
 
-:is(button, a)[class*="bg-"][class*="-600"]:not(.bg-indigo-600):not(.bg-white):hover {
-  transform: translateY(-1px);
+/* Every pressable thing acknowledges the press immediately */
+button:not(:disabled):active {
+  transition-duration: 80ms;
 }
 
-/* Form fields: calm focus halo instead of a hard ring */
-:is(input, select, textarea):focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px rgb(99 102 241 / 0.14);
-  border-color: rgb(129 140 248);
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
+
+/* ------------------------------------------------------------------
+   Enter animations (the app's existing animate-in / fade-in / zoom-in
+   classes, which previously had no implementation)
+   ------------------------------------------------------------------ */
+@keyframes myca-enter {
+  from {
+    opacity: var(--enter-opacity, 1);
+    transform: translate3d(var(--enter-tx, 0), var(--enter-ty, 0), 0) scale(var(--enter-scale, 1));
+    filter: blur(var(--enter-blur, 0));
+  }
+}
+
+.animate-in {
+  animation-name: myca-enter;
+  animation-duration: var(--tw-duration, 220ms);
+  animation-timing-function: var(--ease-out-quint);
+  animation-fill-mode: both;
+}
+.fade-in { --enter-opacity: 0; }
+.zoom-in-95 { --enter-scale: 0.95; }
+.zoom-in-90 { --enter-scale: 0.9; }
+.slide-in-from-top-1 { --enter-ty: -0.25rem; }
+.slide-in-from-top-2 { --enter-ty: -0.5rem; }
+.slide-in-from-bottom-2 { --enter-ty: 0.5rem; }
+.slide-in-from-bottom-4 { --enter-ty: 1rem; }
+.slide-in-from-right-4 { --enter-tx: 1rem; }
+.blur-in { --enter-blur: 6px; }
+
+/* Content revealed through its loading shimmer (skeleton handoff) */
+@keyframes myca-reveal-sweep {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 0.35; }
+  to { -webkit-mask-position: 0% 0; mask-position: 0% 0; opacity: 1; }
+}
+
+.reveal-from-skeleton {
+  -webkit-mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.25) 50%, transparent 60%);
+  mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.25) 50%, transparent 60%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  animation: myca-reveal-sweep 560ms var(--ease-out-quint) both;
+}
+
+/* Shimmer for skeletons */
+@keyframes myca-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+.skeleton {
+  border-radius: 0.5rem;
+  background-color: oklch(0.93 0.012 262);
+  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: myca-shimmer 1.5s var(--ease-in-out-smooth) infinite;
+}
+
+/* Indeterminate progress sweep inside a button */
+@keyframes myca-btn-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(300%); }
+}
+
+/* Directional wipe for newly revealed panels */
+@keyframes myca-wipe-down {
+  from { clip-path: inset(0 0 100% 0 round 1rem); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0 round 1rem); opacity: 1; }
+}
+@keyframes myca-wipe-right {
+  from { clip-path: inset(0 100% 0 0 round 1rem); }
+  to { clip-path: inset(0 0 0 0 round 1rem); }
+}
+.wipe-down { animation: myca-wipe-down 420ms var(--ease-out-quint) both; }
+.wipe-right { animation: myca-wipe-right 520ms var(--ease-out-quint) both; }
+
+/* Staggered entrance for groups (set --i on each child) */
+.stagger-in > * {
+  animation: myca-enter 360ms var(--ease-out-quint) both;
+  --enter-opacity: 0;
+  --enter-ty: 6px;
+  animation-delay: calc(min(var(--i, 0), 8) * 40ms);
+}
+
+/* Slow ambient float for decorative 3D objects (paused when off-screen via
+   [data-offscreen]; disabled for reduced motion below) */
+@keyframes myca-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  50% { transform: translate3d(0, -6px, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+}
+.float-slow { animation: myca-float 7s var(--ease-in-out-smooth) infinite; }
+[data-offscreen="true"] .float-slow,
+[data-offscreen="true"].float-slow { animation-play-state: paused; }
+
+/* Tooltips: hover (after a short intent delay) or keyboard focus; hidden while
+   the control's own popover is open */
+.tip-bubble {
+  opacity: 0;
+  scale: 0.94;
+  transition: opacity 140ms ease, scale 140ms var(--ease-out-quint);
+}
+@media (hover: hover) {
+  .tip-root:hover > .tip-bubble {
+    opacity: 1;
+    scale: 1;
+    transition-delay: 380ms;
+  }
+}
+.tip-root:has(:focus-visible) > .tip-bubble {
+  opacity: 1;
+  scale: 1;
+}
+.tip-root:has([aria-expanded="true"]) > .tip-bubble {
+  opacity: 0 !important;
+}
+
+/* Hanging punctuation for pulled quotes */
+.hang-quote { text-indent: -0.42em; }
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
@@ -261,9 +656,19 @@ main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
   main .bg-white.border:is(.rounded-xl, .rounded-2xl):hover,
   :is(button, a):hover {
     transform: none !important;
   }
+}
+
+/* Print: drop chrome and glass */
+@media print {
+  #desktop-sidebar,
+  .app-header,
+  nav[aria-label="Mobile Navigation"] { display: none !important; }
+  .app-canvas { background: #fff !important; }
 }

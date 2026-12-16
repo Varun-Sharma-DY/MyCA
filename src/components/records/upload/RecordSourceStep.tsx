@@ -43,8 +43,8 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Bank Name</label>
-              <select
+              <label htmlFor="recordsour-bank-name" className="block font-semibold text-slate-700 mb-1">Bank Name</label>
+              <select id="recordsour-bank-name"
                 value={bankName}
                 onChange={e => onChangeBankName(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium"
@@ -56,8 +56,8 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Account Type</label>
-              <select
+              <label htmlFor="recordsour-account-type" className="block font-semibold text-slate-700 mb-1">Account Type</label>
+              <select id="recordsour-account-type"
                 value={accountType}
                 onChange={e => onChangeAccountType(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium"
@@ -70,14 +70,14 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="recordsour-masked-account-identifier-last-4" className="block font-semibold text-slate-700 mb-1">
               Masked Account Identifier (Last 4 digits only)
             </label>
             <div className="flex items-center gap-2">
               <span className="px-3 py-2 bg-slate-100 rounded-lg font-mono text-slate-500 font-bold border border-slate-200">
                 XXXX
               </span>
-              <input
+              <input id="recordsour-masked-account-identifier-last-4"
                 type="text"
                 maxLength={4}
                 value={maskedAccountLast4}
@@ -93,10 +93,10 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
         </div>
       ) : (
         <div>
-          <label className="block font-bold text-slate-800 mb-1">
+          <label htmlFor="recordsour-accounting-invoicing-source-refe" className="block font-bold text-slate-800 mb-1">
             Accounting / Invoicing Source Reference
           </label>
-          <input
+          <input id="recordsour-accounting-invoicing-source-refe"
             type="text"
             value={customSource}
             onChange={e => onChangeCustomSource(e.target.value)}

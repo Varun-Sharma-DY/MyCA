@@ -50,10 +50,10 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
 
       {currentCategoryMeta && (
         <div>
-          <label className="block font-bold text-slate-800 mb-1.5">
+          <label htmlFor="recordtype-subcategory" className="block font-bold text-slate-800 mb-1.5">
             Subcategory
           </label>
-          <select
+          <select id="recordtype-subcategory"
             value={selectedSubcategory}
             onChange={e => onSelectSubcategory(e.target.value)}
             className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 bg-white"

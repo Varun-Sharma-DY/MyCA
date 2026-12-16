@@ -3,6 +3,7 @@ import { ArrowRight, Mail, User as UserIcon } from 'lucide-react';
 import { AuthTextField } from './AuthTextField';
 import { AuthPasswordField } from './AuthPasswordField';
 import { UseSignupFormResult } from '../../hooks/useSignupForm';
+import { Button } from '../ui/Button';
 
 interface SignupFormProps {
   form: UseSignupFormResult;
@@ -11,7 +12,7 @@ interface SignupFormProps {
 
 export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin }) => {
   return (
-    <form className="space-y-4" onSubmit={form.handleSubmit} noValidate>
+    <form className="space-y-4" onSubmit={form.handleSubmit} noValidate aria-label="Create an account">
       <AuthTextField
         id="signup-name"
         label="Full Name"
@@ -20,6 +21,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin })
         autoComplete="name"
         value={form.fullName}
         onChange={form.updateFullName}
+        onBlur={() => form.validateOnBlur('fullName')}
         placeholder="e.g. Rajesh Sharma"
         error={form.fieldErrors.fullName}
       />
@@ -31,8 +33,10 @@ export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin })
         type="email"
         autoComplete="email"
         value={form.signupEmail}
+        inputMode="email"
         onChange={form.updateSignupEmail}
-        placeholder="name@company.in"
+        onBlur={() => form.validateOnBlur('signupEmail')}
+        placeholder="e.g. name@company.in"
         error={form.fieldErrors.signupEmail}
       />
 
@@ -42,9 +46,11 @@ export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin })
         autoComplete="new-password"
         value={form.signupPassword}
         onChange={form.updateSignupPassword}
-        placeholder="Minimum 8 characters"
+        onBlur={() => form.validateOnBlur('signupPassword')}
+        placeholder="At least 8 characters"
         error={form.fieldErrors.signupPassword}
-        helperText="Must be at least 8 characters"
+        helperText="At least 8 characters"
+        minLength={8}
       />
 
       <AuthPasswordField
@@ -53,29 +59,34 @@ export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin })
         autoComplete="new-password"
         value={form.confirmPassword}
         onChange={form.updateConfirmPassword}
-        placeholder="Re-enter password"
+        onBlur={() => form.validateOnBlur('confirmPassword')}
+        placeholder="Type the same password again"
         error={form.fieldErrors.confirmPassword}
       />
 
-      {/* Submit Sign Up Button */}
+      {/* Submit */}
       <div className="pt-2">
-        <button
+        <Button
           type="submit"
-          disabled={form.isLoading}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:cursor-not-allowed text-white font-semibold text-xs shadow-md shadow-indigo-600/20 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          variant="primary"
+          size="lg"
+          fullWidth
+          status={form.isLoading ? 'pending' : 'idle'}
+          pendingLabel="Creating your account…"
+          trailingIcon={<ArrowRight size={16} aria-hidden="true" />}
         >
-          <span>{form.isLoading ? 'Creating Account...' : 'Continue to Legal Consent'}</span>
-          <ArrowRight size={14} />
-        </button>
+          Continue to legal consent
+        </Button>
+        <p className="mt-2 text-center text-[11.5px] text-slate-400">Step 1 of 3 · next you review the terms, then set up your business.</p>
       </div>
 
       {/* OAuth Future Section */}
       <div className="relative my-4">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-slate-700"></div>
+          <div className="w-full border-t border-white/10"></div>
         </div>
         <div className="relative flex justify-center text-[10px] uppercase">
-          <span className="bg-slate-800 px-2 text-slate-400 font-medium">Or</span>
+          <span className="rounded-full bg-slate-900 px-2.5 py-0.5 font-semibold text-slate-400">Or</span>
         </div>
       </div>
 
@@ -83,7 +94,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin })
         <button
           type="button"
           onClick={form.triggerOauthNotice}
-          className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs border border-slate-300 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400"
+          className="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-white/[0.1]"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
             <path
@@ -114,7 +125,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({ form, onSwitchToLogin })
           <button
             type="button"
             onClick={onSwitchToLogin}
-            className="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2"
+            className="font-semibold text-teal-300 underline underline-offset-2 hover:text-teal-200"
           >
             Log in
           </button>

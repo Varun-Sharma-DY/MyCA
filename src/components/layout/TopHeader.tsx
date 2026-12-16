@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Bell,
   Sparkles,
   Plus,
   Search,
-  User as UserIcon,
   LogOut,
   Building,
   ShieldAlert,
-  Check,
-  ExternalLink
+  Settings as SettingsIcon,
+  ChevronRight,
+  BellOff,
+  CheckCheck
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useBusiness } from '../../context/BusinessContext';
@@ -18,22 +20,46 @@ import { maskIdentifier } from '../../services/accessControl';
 import { notificationService } from '../../services';
 import { NotificationItem } from '../../types';
 import { BrandLogo } from '../common/BrandLogo';
+import { Popover, MenuItem } from '../ui/Popover';
+import { IconButton } from '../ui/Tooltip';
+import { SPRING } from '../ui/motionTokens';
+import type { NavTab } from './Sidebar';
 
 interface TopHeaderProps {
   onOpenMyCA: () => void;
   onOpenQuickAction: () => void;
   onOpenSearch: () => void;
   onNavigateToTab: (tab: any) => void;
+  currentTab?: NavTab;
+  isSearchOpen?: boolean;
 }
+
+const SECTION_LABEL: Record<NavTab, string> = {
+  home: 'Home',
+  compliance: 'Compliance',
+  calendar: 'Calendar',
+  documents: 'Business Records',
+  integrations: 'Accounting Software',
+  business: 'Business Profile',
+  notices: 'Notices',
+  settings: 'Settings',
+  more: 'More',
+  guide: 'How to use'
+};
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 export const TopHeader: React.FC<TopHeaderProps> = ({
   onOpenMyCA,
   onOpenQuickAction,
   onOpenSearch,
-  onNavigateToTab
+  onNavigateToTab,
+  currentTab = 'home',
+  isSearchOpen = false
 }) => {
   const { user, logout } = useAuth();
   const { activeBusiness } = useBusiness();
+  const reduce = useReducedMotion();
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -45,7 +71,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         const list = await notificationService.getNotifications();
         if (isMounted) setNotifications(list);
       } catch {
-        // silent fallback
+        // Notifications are supplementary; the bell simply stays empty.
       }
     }
     loadNotifs();
@@ -55,204 +81,197 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   const unreadCount = notifications.filter(n => !n.read).length;
 
   const markAllAsRead = async () => {
-    notifications.forEach(n => notificationService.markAsRead(n.id));
-    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+    const unread = notifications.filter(n => !n.read);
+    try {
+      await Promise.all(unread.map(n => notificationService.markAsRead(n.id)));
+      setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+    } catch {
+      // Leave them unread if the change could not be stored.
+    }
   };
 
   const { roleLabel, can } = usePermissions();
   const gstin = activeBusiness?.registrations?.gstin;
 
   return (
-    <header className="app-header h-14 bg-white border-b border-slate-200/90 px-4 md:px-6 flex items-center justify-between shrink-0 z-20">
-      {/* Left: Mobile Title or Desktop Status */}
-      <div className="flex items-center gap-3">
-        <div className="md:hidden flex items-center gap-2">
-          <BrandLogo size={28} />
-          <span className="font-bold text-slate-900 tracking-tight text-sm">MyCA</span>
+    <header className="app-header relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 md:px-6">
+      {/* Left: brand on mobile, location on desktop */}
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="flex items-center gap-2 md:hidden">
+          <BrandLogo size={30} />
+          <span className="font-display text-base font-semibold tracking-tight text-slate-900">MyCA</span>
         </div>
 
-        <div className="hidden md:flex items-center gap-2 text-xs text-slate-500">
-          <span className="font-medium text-slate-800">{activeBusiness?.legalName}</span>
-          <span className="text-slate-300">•</span>
-          <span className="font-mono text-[11px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">
-            GSTIN: {gstin ? (can('business.view_identifiers') ? gstin : maskIdentifier(gstin)) : 'Unregistered'}
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="text-[11px] text-slate-500">
-            Role: <strong className="font-semibold text-indigo-700">{roleLabel}</strong>
-          </span>
+        <div className="hidden min-w-0 md:block">
+          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs text-slate-500">
+            <span className="truncate font-medium">{activeBusiness?.legalName}</span>
+            <ChevronRight size={12} className="shrink-0 text-slate-300" aria-hidden="true" />
+            <span className="shrink-0 font-semibold text-slate-900" aria-current="page">{SECTION_LABEL[currentTab]}</span>
+          </nav>
+          <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-500">
+            <span className="font-mono">
+              GSTIN {gstin ? (can('business.view_identifiers') ? gstin : maskIdentifier(gstin)) : 'not registered'}
+            </span>
+            <span className="h-3 w-px bg-slate-300" aria-hidden="true" />
+            <span>
+              Signed in as <strong className="font-semibold text-indigo-800">{roleLabel}</strong>
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* Right Controls */}
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* Global Search */}
-        <button
-          type="button"
+      {/* Right controls */}
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        {/* Search: a field-like control on desktop that morphs into the search palette */}
+        <div className="hidden lg:block w-64 xl:w-72">
+          {!isSearchOpen ? (
+            <motion.button
+              layoutId={reduce ? undefined : 'global-search-surface'}
+              transition={SPRING.panel}
+              type="button"
+              onClick={onOpenSearch}
+              className="flex h-10 w-full items-center gap-2.5 rounded-2xl bg-white/80 px-3 text-left text-[13px] text-slate-500 shadow-[0_0_0_1px_rgb(30_48_110/0.1),0_1px_2px_rgb(20_34_78/0.06)] transition-colors hover:bg-white hover:text-slate-700"
+              aria-label="Search MyCA"
+              aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
+            >
+              <Search size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+              <span className="flex-1 truncate">Search obligations, records…</span>
+              <kbd className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-px font-sans text-[10.5px] font-bold text-slate-500">
+                {isMac ? '⌘K' : 'Ctrl K'}
+              </kbd>
+            </motion.button>
+          ) : (
+            <div className="h-10 w-full" aria-hidden="true" />
+          )}
+        </div>
+        <IconButton
+          className="lg:hidden"
+          label="Search"
+          icon={<Search size={18} />}
           onClick={onOpenSearch}
-          className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-slate-400"
-          aria-label="Search MyCA"
-          title="Search obligations, records, documents, business info"
-        >
-          <Search size={18} />
-        </button>
+        />
 
-        {/* Quick Action Button */}
         <button
           type="button"
           onClick={onOpenQuickAction}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors focus:outline-none focus:ring-1 focus:ring-indigo-500"
-          title="Quick compliance actions"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-900"
+          aria-label="Quick actions"
         >
-          <Plus size={14} />
-          <span className="hidden sm:inline">Quick Action</span>
+          <Plus size={16} aria-hidden="true" />
+          <span className="hidden sm:inline">Quick action</span>
         </button>
 
-        {/* Ask MyCA Button */}
         <button
           type="button"
           onClick={onOpenMyCA}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-2xs transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          aria-label="Open MyCA Grounded Assistant"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-teal-200/80 bg-teal-50/80 px-2.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100/80 sm:px-3"
+          aria-label="Ask MyCA assistant"
         >
-          <Sparkles size={13} className="text-amber-300" />
-          <span>Ask MyCA</span>
+          <Sparkles size={14} className="text-teal-600" aria-hidden="true" />
+          <span className="hidden sm:inline">Ask MyCA</span>
         </button>
 
-        {/* Notifications Popover */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setShowNotifications(!showNotifications)}
-            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors relative focus:outline-none focus:ring-1 focus:ring-slate-400"
-            aria-label="Notifications"
-            aria-expanded={showNotifications}
-          >
-            <Bell size={18} />
+        {/* Notifications */}
+        <Popover
+          open={showNotifications}
+          onOpenChange={setShowNotifications}
+          align="end"
+          label="Notifications"
+          className="w-96 max-sm:fixed max-sm:left-3 max-sm:right-3 max-sm:top-[4.25rem] max-sm:w-auto"
+          trigger={props => (
+            <IconButton
+              {...props}
+              label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+              icon={<Bell size={18} />}
+              badge={unreadCount > 0 ? <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-white" aria-hidden="true" /> : undefined}
+            />
+          )}
+        >
+          <div className="flex items-center justify-between border-b border-slate-900/[0.06] px-4 py-3">
+            <div className="flex items-center gap-2">
+              <h2 className="font-sans text-[13px] font-bold text-slate-900">Notifications</h2>
+              {unreadCount > 0 && (
+                <span className="rounded-full bg-rose-100 px-1.5 text-[10.5px] font-bold leading-[18px] text-rose-700 tabular-nums">{unreadCount} new</span>
+              )}
+            </div>
             {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white" />
+              <button type="button" onClick={markAllAsRead} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-indigo-700 hover:bg-indigo-50">
+                <CheckCheck size={13} aria-hidden="true" /> Mark all read
+              </button>
             )}
-          </button>
-
-          {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden z-40 animate-in fade-in zoom-in-95 duration-100">
-              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-                <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold text-slate-900">Regulatory Notifications</h4>
-                  {unreadCount > 0 && (
-                    <span className="text-[10px] font-mono bg-rose-100 text-rose-700 px-1.5 py-0.2 rounded-full font-bold">
-                      {unreadCount} new
-                    </span>
-                  )}
-                </div>
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={markAllAsRead}
-                    className="text-[11px] text-indigo-600 hover:text-indigo-800 font-medium"
-                  >
-                    Mark read
-                  </button>
-                )}
-              </div>
-
-              <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
-                {notifications.map(n => (
-                  <div
-                    key={n.id}
-                    className={`p-3 text-xs transition-colors hover:bg-slate-50 ${
-                      !n.read ? 'bg-indigo-50/30' : ''
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2 mb-1">
-                      <span className="font-semibold text-slate-900">{n.title}</span>
-                      <span className="text-[10px] text-slate-400 whitespace-nowrap">
-                        {new Date(n.timestamp).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}
-                      </span>
-                    </div>
-                    <p className="text-slate-600 leading-relaxed text-[11px]">{n.message}</p>
-                    {n.link && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowNotifications(false);
-                          onNavigateToTab(n.link === 'COMPLIANCE' ? 'compliance' : 'home');
-                        }}
-                        className="mt-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
-                      >
-                        <span>View item</span>
-                        <ExternalLink size={10} />
-                      </button>
-                    )}
+          </div>
+          {notifications.length === 0 ? (
+            <div className="px-6 py-8 text-center">
+              <BellOff size={20} className="mx-auto mb-2 text-slate-400" aria-hidden="true" />
+              <p className="text-xs font-semibold text-slate-800">You're all caught up</p>
+              <p className="mt-0.5 text-[11.5px] text-slate-500">Deadline reminders and changes to your obligations appear here.</p>
+            </div>
+          ) : (
+            <ul className="max-h-[22rem] divide-y divide-slate-900/[0.05] overflow-y-auto">
+              {notifications.map(n => (
+                <li key={n.id} className={`relative px-4 py-3 text-xs transition-colors hover:bg-slate-900/[0.025] ${!n.read ? 'bg-indigo-50/40' : ''}`}>
+                  {!n.read && <span className="absolute left-1.5 top-4 h-1.5 w-1.5 rounded-full bg-indigo-600" aria-label="Unread" />}
+                  <div className="mb-0.5 flex items-start justify-between gap-2">
+                    <span className="font-semibold text-slate-900">{n.title}</span>
+                    <time className="whitespace-nowrap text-[11px] text-slate-400" dateTime={n.timestamp}>
+                      {new Date(n.timestamp).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}
+                    </time>
                   </div>
-                ))}
-              </div>
-            </div>
+                  <p className="text-[11.5px] leading-relaxed text-slate-600">{n.message}</p>
+                  {n.link && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowNotifications(false);
+                        onNavigateToTab(n.link === 'COMPLIANCE' ? 'compliance' : 'home');
+                      }}
+                      className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-semibold text-indigo-700 hover:text-indigo-900"
+                    >
+                      View in {n.link === 'COMPLIANCE' ? 'Compliance' : 'Home'}
+                      <ChevronRight size={12} aria-hidden="true" />
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
-        </div>
+        </Popover>
 
-        {/* User Profile / Menu */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-1.5 p-1 rounded-lg hover:bg-slate-100 transition-colors focus:outline-none focus:ring-1 focus:ring-slate-400"
-            aria-expanded={showUserMenu}
-            aria-label="User Account Menu"
-          >
-            <div className="w-7 h-7 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-700 flex items-center justify-center font-bold text-xs">
-              {user?.fullName?.charAt(0) || 'U'}
-            </div>
-          </button>
-
-          {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden z-40 animate-in fade-in zoom-in-95 duration-100 text-xs">
-              <div className="p-3 border-b border-slate-100 bg-slate-50/50">
-                <p className="font-bold text-slate-900 truncate">{user?.fullName || 'User'}</p>
-                <p className="text-[11px] text-slate-500 truncate">{user?.email}</p>
-              </div>
-
-              <div className="p-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowUserMenu(false);
-                    onNavigateToTab('business');
-                  }}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-slate-700 hover:bg-slate-50 rounded text-left font-medium"
-                >
-                  <Building size={14} className="text-slate-400" />
-                  <span>Business Profile</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowUserMenu(false);
-                    onNavigateToTab('more');
-                  }}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-slate-700 hover:bg-slate-50 rounded text-left font-medium"
-                >
-                  <ShieldAlert size={14} className="text-slate-400" />
-                  <span>Security & Audit Logs</span>
-                </button>
-              </div>
-
-              <div className="p-1 border-t border-slate-100 bg-slate-50/30">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setShowUserMenu(false);
-                    await logout();
-                  }}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-rose-600 hover:bg-rose-50 rounded text-left font-semibold"
-                >
-                  <LogOut size={14} />
-                  <span>Sign out</span>
-                </button>
-              </div>
-            </div>
+        {/* Account */}
+        <Popover
+          open={showUserMenu}
+          onOpenChange={setShowUserMenu}
+          align="end"
+          role="menu"
+          label="Account"
+          className="w-64"
+          trigger={props => (
+            <button
+              {...props}
+              type="button"
+              className="ml-0.5 rounded-full p-0.5 transition-transform active:scale-95"
+              aria-label={`Account menu for ${user?.fullName ?? 'you'}`}
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-indigo-800 text-xs font-bold text-white ring-2 ring-white shadow-sm">
+                {user?.fullName?.charAt(0) || 'U'}
+              </span>
+            </button>
           )}
-        </div>
+        >
+          <div className="border-b border-slate-900/[0.06] px-4 py-3">
+            <p className="truncate text-[13px] font-bold text-slate-900">{user?.fullName || 'User'}</p>
+            <p className="truncate text-[11.5px] text-slate-500">{user?.email}</p>
+            <p className="mt-1 text-[11px] font-semibold text-indigo-800">{roleLabel}</p>
+          </div>
+          <div className="p-1.5">
+            <MenuItem icon={<Building size={15} />} onSelect={() => { setShowUserMenu(false); onNavigateToTab('business'); }}>Business profile</MenuItem>
+            <MenuItem icon={<SettingsIcon size={15} />} onSelect={() => { setShowUserMenu(false); onNavigateToTab('settings'); }}>Settings</MenuItem>
+            <MenuItem icon={<ShieldAlert size={15} />} onSelect={() => { setShowUserMenu(false); onNavigateToTab('more'); }}>Security &amp; audit logs</MenuItem>
+          </div>
+          <div className="border-t border-slate-900/[0.06] p-1.5">
+            <MenuItem tone="danger" icon={<LogOut size={15} />} onSelect={async () => { setShowUserMenu(false); await logout(); }}>Sign out</MenuItem>
+          </div>
+        </Popover>
       </div>
     </header>
   );

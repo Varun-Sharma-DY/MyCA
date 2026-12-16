@@ -119,8 +119,8 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
 
       {/* Notes / Remarks */}
       <div>
-        <label className="block font-semibold text-slate-700 mb-1">Remarks or Internal Audit Notes (Optional)</label>
-        <input
+        <label htmlFor="recordrevi-remarks-or-internal-audit-notes-" className="block font-semibold text-slate-700 mb-1">Remarks or Internal Audit Notes (Optional)</label>
+        <input id="recordrevi-remarks-or-internal-audit-notes-"
           type="text"
           value={notes}
           onChange={e => onChangeNotes(e.target.value)}

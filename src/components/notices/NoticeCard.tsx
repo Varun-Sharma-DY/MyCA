@@ -14,7 +14,7 @@ export const NoticeCard: React.FC<Props> = ({ notice, relatedCompliance, onOpen 
   <button
     type="button"
     onClick={() => onOpen(notice.id)}
-    className="w-full text-left bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-xs transition-all p-4 flex flex-col sm:flex-row gap-3 sm:gap-4 shadow-2xs"
+    className="group glass flex w-full flex-col gap-3 rounded-2xl p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--glass-shadow-raised)] active:translate-y-0 sm:flex-row sm:gap-4"
     id={`notice-card-${notice.id}`}
     aria-label={`Open notice ${notice.referenceNumber}`}
   >
@@ -27,7 +27,7 @@ export const NoticeCard: React.FC<Props> = ({ notice, relatedCompliance, onOpen 
         <span className="text-[10px] font-mono text-slate-400">·</span>
         <span className="text-[10px] font-mono text-slate-500">{NOTICE_CATEGORY_LABEL[notice.category]}</span>
       </div>
-      <h3 className="text-sm font-bold text-slate-900 leading-snug">{notice.title}</h3>
+      <h3 className="text-[14px] font-bold leading-snug text-slate-900 group-hover:text-indigo-800">{notice.title}</h3>
       <p className="text-[11px] text-slate-500 font-mono">
         Ref {notice.referenceNumber} · dated {new Date(notice.noticeDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
         {notice.periodLabel ? ` · ${notice.periodLabel}` : ''}
@@ -41,6 +41,6 @@ export const NoticeCard: React.FC<Props> = ({ notice, relatedCompliance, onOpen 
       </div>
     </div>
 
-    <ChevronRight size={16} className="text-slate-400 self-center hidden sm:block shrink-0" aria-hidden="true" />
+    <ChevronRight size={17} className="hidden shrink-0 self-center text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600 sm:block" aria-hidden="true" />
   </button>
 );

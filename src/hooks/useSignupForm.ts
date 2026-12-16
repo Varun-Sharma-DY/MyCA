@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { isValidEmail, isValidPasswordLength, passwordsMatch } from '../utils/validation';
 
+const EMAIL_HINT = 'Enter a valid email address, for example name@company.com.';
+
 export interface SignupFieldErrors {
   fullName?: string;
   signupEmail?: string;
@@ -42,32 +44,41 @@ export function useSignupForm() {
 
   const resetFieldErrors = () => setFieldErrors({});
 
+  /** Progressive validation on blur — format problems only; "required" waits for submit. */
+  const validateOnBlur = (field: keyof SignupFieldErrors) => {
+    const set = (msg: string) => setFieldErrors(prev => ({ ...prev, [field]: msg }));
+    if (field === 'fullName' && fullName.trim() && fullName.trim().length < 2) set('Enter your full name (at least 2 characters).');
+    if (field === 'signupEmail' && signupEmail.trim() && !isValidEmail(signupEmail)) set(EMAIL_HINT);
+    if (field === 'signupPassword' && signupPassword && !isValidPasswordLength(signupPassword)) set(`Use at least 8 characters — ${8 - signupPassword.length} more needed.`);
+    if (field === 'confirmPassword' && confirmPassword && !passwordsMatch(signupPassword, confirmPassword)) set('This does not match the password above. Re-type it exactly.');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors: SignupFieldErrors = {};
 
     if (!fullName.trim()) {
-      errors.fullName = 'Full name is required.';
+      errors.fullName = 'Enter your full name as it should appear on records.';
     } else if (fullName.trim().length < 2) {
-      errors.fullName = 'Full name must be at least 2 characters.';
+      errors.fullName = 'Enter your full name (at least 2 characters).';
     }
 
     if (!signupEmail.trim()) {
-      errors.signupEmail = 'Email address is required.';
+      errors.signupEmail = 'Enter an email address — you will sign in with it.';
     } else if (!isValidEmail(signupEmail)) {
-      errors.signupEmail = 'Please enter a valid email address.';
+      errors.signupEmail = EMAIL_HINT;
     }
 
     if (!signupPassword) {
-      errors.signupPassword = 'Password is required.';
+      errors.signupPassword = 'Choose a password of at least 8 characters.';
     } else if (!isValidPasswordLength(signupPassword)) {
-      errors.signupPassword = 'Password must be at least 8 characters long.';
+      errors.signupPassword = 'Use at least 8 characters for your password.';
     }
 
     if (!confirmPassword) {
-      errors.confirmPassword = 'Confirm password is required.';
+      errors.confirmPassword = 'Re-type your password to confirm it.';
     } else if (!passwordsMatch(signupPassword, confirmPassword)) {
-      errors.confirmPassword = 'Passwords do not match.';
+      errors.confirmPassword = 'This does not match the password above. Re-type it exactly.';
     }
 
     if (Object.keys(errors).length > 0) {
@@ -109,6 +120,7 @@ export function useSignupForm() {
     updateSignupPassword,
     updateConfirmPassword,
     resetFieldErrors,
+    validateOnBlur,
     handleSubmit,
     triggerOauthNotice,
     dismissOauthNotice

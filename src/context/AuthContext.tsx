@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User, LoginCredentials, RegisterCredentials } from '../types';
 import { authService } from '../services';
+import { clearViewState } from '../hooks/useViewState';
 
 interface AuthContextType {
   user: User | null;
@@ -105,6 +106,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setIsLoading(true);
     try {
       await authService.logout();
+      // Remembered filters and tabs belong to the signed-in session only.
+      clearViewState();
       setUser(null);
     } finally {
       setIsLoading(false);

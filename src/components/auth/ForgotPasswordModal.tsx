@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Mail, MailCheck } from 'lucide-react';
 import { isValidEmail } from '../../utils/validation';
+import { authService } from '../../services';
+import { isDemoMode } from '../../config/appConfig';
+import { Modal } from '../common/Modal';
+import { FormField } from '../common/FormField';
+import { Button } from '../ui/Button';
 
 interface ForgotPasswordModalProps {
   isOpen: boolean;
@@ -9,81 +14,85 @@ interface ForgotPasswordModalProps {
   onClose: () => void;
 }
 
+/**
+ * Requests password-reset instructions through the auth service. The
+ * confirmation shown is the service's own response, and only appears after
+ * the request has completed.
+ */
 export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
   isOpen,
   email,
   onEmailChange,
   onClose
 }) => {
-  const [forgotStatus, setForgotStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<'idle' | 'pending' | 'sent'>('idle');
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | undefined>(undefined);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (isOpen) { setStatus('idle'); setMessage(null); setError(undefined); }
+  }, [isOpen]);
 
-  const handleForgotPasswordSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !isValidEmail(email)) {
-      setForgotStatus('Please enter a valid email address to reset your password.');
+      setError('Enter a valid email address, for example name@company.com.');
       return;
     }
-    setForgotStatus(`A password reset link has been dispatched to ${email}. Please check your inbox within 5 minutes.`);
+    setError(undefined);
+    setStatus('pending');
+    try {
+      const msg = await authService.forgotPassword(email.trim());
+      setMessage(msg);
+      setStatus('sent');
+    } catch (err) {
+      setStatus('idle');
+      setError((err as Error)?.message || 'We could not request a reset right now. Please try again.');
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="w-full max-w-sm rounded-2xl bg-slate-800 border border-slate-700 p-6 shadow-2xl">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-700">
-          <h3 className="text-sm font-bold text-white">Reset Password</h3>
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-slate-400 hover:text-white"
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        <form onSubmit={handleForgotPasswordSubmit} className="mt-4 space-y-4">
-          <p className="text-xs text-slate-300">
-            Enter your registered corporate or personal email address to receive password recovery instructions.
-          </p>
-
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Email Address
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={e => onEmailChange(e.target.value)}
-              placeholder="name@company.in"
-              className="w-full px-3 py-2 text-xs rounded-lg bg-slate-900 border border-slate-700 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-
-          {forgotStatus && (
-            <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs">
-              {forgotStatus}
-            </div>
+    <Modal isOpen={isOpen} onClose={onClose} title="Reset your password" description="We'll send reset instructions to the email address on your account." maxWidth="sm" id="forgot-password-dialog">
+      {status === 'sent' && message ? (
+        <div className="text-center animate-in fade-in zoom-in-95">
+          <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200">
+            <MailCheck size={22} aria-hidden="true" />
+          </span>
+          <p className="text-sm font-semibold text-slate-900" role="status">{message}</p>
+          {isDemoMode() && (
+            <p className="mt-2 text-xs text-slate-500">This is a demonstration build, so no email is actually delivered. Use a demo account to sign in.</p>
           )}
-
-          <div className="flex items-center justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700/60"
-            >
-              Close
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-xs"
-            >
-              Send Reset Link
-            </button>
+          <div className="mt-5 flex justify-center">
+            <Button variant="secondary" onClick={onClose}>Back to sign in</Button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <FormField id="forgot-email" label="Email address" required error={error}>
+            <div className="relative">
+              <input
+                id="forgot-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={email}
+                onChange={e => { onEmailChange(e.target.value); if (error) setError(undefined); }}
+                placeholder="e.g. name@company.in"
+                aria-invalid={!!error}
+                aria-describedby={error ? 'error-forgot-email' : undefined}
+                className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-[13px] text-slate-900 placeholder:text-slate-400"
+              />
+              <Mail size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+            </div>
+          </FormField>
+          <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+            <Button variant="ghost" onClick={onClose}>Cancel</Button>
+            <Button type="submit" variant="primary" status={status === 'pending' ? 'pending' : 'idle'} pendingLabel="Requesting…">
+              Send reset instructions
+            </Button>
           </div>
         </form>
-      </div>
-    </div>
+      )}
+    </Modal>
   );
 };
