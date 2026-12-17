@@ -67,6 +67,8 @@ export const recordsService = {
     extractedSummary?: BusinessRecordItem['extractedSummary'];
     userConfirmedAccuracy: boolean;
     uploadedByUserName: string;
+    /** SHA-256 of the file's bytes. Omitted when it could not be computed. */
+    sha256Hash?: string | null;
   }): Promise<{ record: BusinessRecordItem; supersededVersion?: BusinessRecordItem }> {
     requirePermission('records.upload');
     const all = getStorage<BusinessRecordItem[]>(STORAGE_KEYS.RECORDS, SAMPLE_BUSINESS_RECORDS);
@@ -93,7 +95,7 @@ export const recordsService = {
 
     const newRecordId = supersededVersion ? supersededVersion.supersededById! : `rec_${Date.now()}`;
     const timestamp = new Date().toISOString();
-    const shaSimulated = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+    const fingerprint = payload.sha256Hash ?? '';
 
     const newRecord: BusinessRecordItem = {
       id: newRecordId,
@@ -106,7 +108,7 @@ export const recordsService = {
       accountIdentifierMasked: payload.accountIdentifierMasked,
       format: payload.format,
       fileSizeFormatted: payload.fileSizeFormatted,
-      sha256Hash: shaSimulated,
+      sha256Hash: fingerprint,
       status: payload.extractedSummary ? 'PROCESSED' : 'UPLOADED',
       version: nextVersion,
       isCurrentVersion: true,
@@ -140,7 +142,7 @@ export const recordsService = {
       eventType: 'RECORD_UPLOADED',
       userFullName: payload.uploadedByUserName,
       details: `Uploaded ${newRecord.name} (${newRecord.category}) for ${payload.period.label}.`,
-      metadataHash: shaSimulated,
+      metadataHash: fingerprint || undefined,
       versionNumber: nextVersion
     });
 

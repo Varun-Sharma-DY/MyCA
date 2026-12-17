@@ -6,11 +6,11 @@ import { useAuth } from '../../context/AuthContext';
 import { useBusiness } from '../../context/BusinessContext';
 import { RequirePermission } from '../../components/common/RequirePermission';
 import { ActivityHistoryPanel } from '../../components/settings/ActivityHistoryPanel';
+import { DataHandlingCard } from '../../components/settings/DataHandlingCard';
 import { ROUTES } from '../../constants/routes';
 import type { NavTab } from '../../components/layout/Sidebar';
 import { 
   Activity, 
-  ShieldCheck, 
   ExternalLink, 
   FileText, 
   Lock, 
@@ -76,7 +76,7 @@ export const MorePage: React.FC<MorePageProps> = ({
               type="button"
               onClick={() => onNavigateToTab(item.tab)}
               style={{ ['--i' as string]: i }}
-              className="group glass flex items-center gap-3 rounded-2xl p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--glass-shadow-raised)]"
+              className="group glass flex items-center gap-3 rounded-2xl p-4 text-left"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70">
                 <item.icon size={18} aria-hidden="true" />
@@ -128,43 +128,7 @@ export const MorePage: React.FC<MorePageProps> = ({
 
         {/* Security & System Architecture */}
         <div className="space-y-6">
-          <div className="glass rounded-2xl p-5 sm:p-6 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="flex items-center gap-2 text-[15px] font-bold text-slate-900">
-                <ShieldCheck size={15} className="text-emerald-600" />
-                <span>Security & Regulatory Compliance</span>
-              </h3>
-              <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                SOC2 / DPDP Active
-              </span>
-            </div>
-
-            <div className="space-y-2 text-xs text-slate-600">
-              <div className="flex items-center justify-between p-2 rounded bg-slate-50">
-                <span>Encryption standard:</span>
-                <span className="font-mono font-semibold text-slate-800">AES-256 (At rest & TLS 1.3)</span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded bg-slate-50">
-                <span>Data Protection Law:</span>
-                <span className="font-semibold text-slate-800">DPDP Act 2023 Compliant</span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded bg-slate-50">
-                <span>Tenant Isolation:</span>
-                <span className="font-semibold text-slate-800">Multi-Entity Row-Level Isolation</span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={onOpenTerms}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors"
-              >
-                <FileText size={14} />
-                <span>View Full Terms & Regulatory Disclaimer</span>
-              </button>
-            </div>
-          </div>
+          <DataHandlingCard onOpenTerms={onOpenTerms} />
 
           {/* Environment & Demo State Controls */}
           <div className="glass rounded-2xl p-5 sm:p-6 space-y-3">

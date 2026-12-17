@@ -15,6 +15,7 @@ import { SyncSummaryModal } from './SyncSummaryModal';
 import { DataMappingModal } from './DataMappingModal';
 import { NormalizedDataViewerModal } from './NormalizedDataViewerModal';
 import { ManualImportModal } from './ManualImportModal';
+import { resourceCache, cacheKeys } from '../../hooks/resourceCache';
 import { SyncHistoryModal } from './SyncHistoryModal';
 import { PageHeader } from '../ui/PageHeader';
 import { SegmentedControl } from '../ui/SegmentedControl';
@@ -39,6 +40,7 @@ import {
   Building2,
   FileSpreadsheet
 } from 'lucide-react';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface AccountingSoftwareViewProps {
   onNavigateToBusinessProfile?: () => void;
@@ -57,7 +59,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
 
   // Platforms and Connections state
   const platforms = useMemo(() => integrationsService.getSupportedPlatforms(), []);
-  const [connections, setConnections] = useState<AccountingConnection[]>([]);
+  const [connections, setConnections] = useState<AccountingConnection[]>(() => resourceCache.get<AccountingConnection[]>(cacheKeys.connections(businessId)) ?? []);
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'CONNECTED' | 'AVAILABLE' | 'COMING_SOON'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -80,6 +82,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
   const loadConnections = async () => {
     try {
       const conns = await integrationsService.getConnections(businessId);
+      resourceCache.set(cacheKeys.connections(businessId), conns);
       setConnections(conns);
     } catch {
       // fallback
@@ -256,7 +259,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
         </div>
 
         {/* Source Comparison Table */}
-        <div className="overflow-x-auto rounded-xl ring-1 ring-slate-900/[0.08] text-xs">
+        <ScrollArea className="rounded-xl ring-1 ring-slate-900/[0.08] text-xs">
           <table className="w-full min-w-[640px] text-left border-collapse">
             <caption className="sr-only">Comparison of the same figures across accounting software, uploaded registers and bank receipts</caption>
             <thead className="bg-slate-900/[0.035] text-[11px] font-bold uppercase tracking-wide text-slate-600 border-b border-slate-900/[0.08]">
@@ -311,7 +314,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
 
         {/* Non-accusatory guidance, from the actual comparison above */}
         {openVariances.length > 0 && (
@@ -378,7 +381,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
                 We don't currently support a direct connection to "{searchQuery}".
               </h4>
               <p className="text-[11px] text-slate-500 max-w-md mx-auto">
-                MyCA only connects to certified platforms to protect data integrity. Please do not enter credentials or API keys into any external tools.
+                MyCA only connects to the platforms listed here. Please do not enter credentials or API keys into any external tools.
               </p>
             </div>
             <button

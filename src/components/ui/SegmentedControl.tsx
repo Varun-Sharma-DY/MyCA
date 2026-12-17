@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Check } from 'lucide-react';
 import { useLiquidIndicator } from './useLiquidIndicator';
+import { useScrollFade } from './useScrollFade';
 
 export interface SegmentOption<T extends string> {
   value: T;
@@ -50,31 +51,14 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   const liquid = useLiquidIndicator(value, 'x');
   const buttons = useRef(new Map<string, HTMLButtonElement>());
-  const scrollerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [fade, setFade] = useState<{ left: boolean; right: boolean }>({ left: false, right: false });
-
-  // Soft edge fades tell the user there are more options to scroll to.
-  useEffect(() => {
-    const sc = scrollerRef.current;
-    if (!sc) return;
-    const update = () => {
-      const left = sc.scrollLeft > 2;
-      const right = sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 2;
-      setFade(f => (f.left === left && f.right === right ? f : { left, right }));
-    };
-    update();
-    sc.addEventListener('scroll', update, { passive: true });
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
-    ro?.observe(sc);
-    return () => { sc.removeEventListener('scroll', update); ro?.disconnect(); };
-  }, []);
+  const scroller = useScrollFade<HTMLDivElement>({ axis: 'x', wheelToHorizontal: true, dragScroll: true });
 
   // Keep the selected option in view when the track scrolls horizontally.
   // Only this track scrolls — never the page — so returning to a page keeps
   // its restored scroll position.
   useEffect(() => {
-    const sc = scrollerRef.current;
+    const sc = scroller.node;
     const el = buttons.current.get(value);
     if (!sc || !el || sc.scrollWidth <= sc.clientWidth + 1) return;
     const s = sc.getBoundingClientRect();
@@ -82,7 +66,7 @@ export function SegmentedControl<T extends string>({
     const pad = 16;
     const delta = r.left < s.left ? r.left - s.left - pad : r.right > s.right ? r.right - s.right + pad : 0;
     if (delta) sc.scrollBy({ left: delta, behavior: reduce ? 'auto' : 'smooth' });
-  }, [value, reduce]);
+  }, [value, reduce, scroller.node]);
 
   const enabled = options.filter(o => !o.disabled);
 
@@ -110,12 +94,9 @@ export function SegmentedControl<T extends string>({
 
   return (
     <div
-      ref={scrollerRef}
-      className={`${fullWidth ? 'w-full' : 'max-w-full'} overflow-x-auto scrollbar-none ${className}`}
-      style={fade.left || fade.right ? {
-        WebkitMaskImage: `linear-gradient(to right, ${fade.left ? 'transparent, black 28px' : 'black'}, ${fade.right ? 'black calc(100% - 28px), transparent' : 'black'})`,
-        maskImage: `linear-gradient(to right, ${fade.left ? 'transparent, black 28px' : 'black'}, ${fade.right ? 'black calc(100% - 28px), transparent' : 'black'})`
-      } : undefined}
+      ref={scroller.ref}
+      className={`${fullWidth ? 'w-full' : 'max-w-full'} overflow-x-auto ${className}`}
+      style={scroller.style}
     >
       <div
         ref={liquid.containerRef as React.RefObject<HTMLDivElement>}

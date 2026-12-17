@@ -28,6 +28,8 @@ import { DataCompletenessPanel } from '../../components/compliance/DataCompleten
 import { getReferenceDate } from '../../services/clock';
 import { isDemoMode } from '../../config/appConfig';
 import { presetViewState } from '../../hooks/useViewState';
+import { DeadlineTimeline } from '../../components/home/DeadlineTimeline';
+import { resourceCache, cacheKeys } from '../../hooks/resourceCache';
 import { Button } from '../../components/ui/Button';
 import { SectionHeading } from '../../components/ui/PageHeader';
 import { ComplianceStack, type HealthTone } from '../../components/ui/Glass3D';
@@ -66,9 +68,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { user } = useAuth();
   const { can } = usePermissions();
   const { activeBusiness, compliances } = useBusiness();
-  const [activities, setActivities] = useState<ActivityLogItem[] | null>(null);
-  const [records, setRecords] = useState<BusinessRecordItem[] | null>(null);
-  const [reconciliations, setReconciliations] = useState<ReconciliationStream[]>([]);
+  const bizKey = activeBusiness?.id ?? 'none';
+  const [activities, setActivities] = useState<ActivityLogItem[] | null>(() => resourceCache.get<ActivityLogItem[]>(cacheKeys.activities(bizKey))?.slice(0, 5) ?? null);
+  const [records, setRecords] = useState<BusinessRecordItem[] | null>(() => resourceCache.get<BusinessRecordItem[]>(cacheKeys.records(bizKey)) ?? null);
+  const [reconciliations, setReconciliations] = useState<ReconciliationStream[]>(() => resourceCache.get<ReconciliationStream[]>(cacheKeys.reconciliations(bizKey)) ?? []);
   const [evidence, setEvidence] = useState<EvidenceBasis | null>(null);
   const canRecords = can('records.view');
   const canFinancials = can('financials.view');
@@ -76,7 +79,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   useEffect(() => {
     let isMounted = true;
     activityService.getActivityLogs()
-      .then(list => { if (isMounted) setActivities(list.slice(0, 5)); })
+      .then(list => { resourceCache.set(cacheKeys.activities(bizKey), list); if (isMounted) setActivities(list.slice(0, 5)); })
       .catch(() => { if (isMounted) setActivities([]); });
     return () => { isMounted = false; };
   }, [activeBusiness?.id]);
@@ -89,7 +92,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       recordsService.getRecords(activeBusiness.id),
       canFinancials ? recordsService.getReconciliations(activeBusiness.id) : Promise.resolve([] as ReconciliationStream[])
     ])
-      .then(([recs, recons]) => { if (isMounted) { setRecords(recs); setReconciliations(recons); } })
+      .then(([recs, recons]) => {
+        resourceCache.set(cacheKeys.records(bizKey), recs);
+        if (canFinancials) resourceCache.set(cacheKeys.reconciliations(bizKey), recons);
+        if (isMounted) { setRecords(recs); setReconciliations(recons); }
+      })
       .catch(() => { if (isMounted) setRecords([]); });
     return () => { isMounted = false; };
   }, [activeBusiness?.id, canRecords, canFinancials]);
@@ -145,6 +152,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       value: healthFacts.overdueCount,
       note: healthFacts.overdueCount === 0 ? 'Nothing is past its due date.' : 'Past the statutory due date.',
       icon: AlertTriangle,
+      accent: healthFacts.overdueCount ? 'var(--color-rose-500)' : 'var(--color-slate-400)',
       iconTone: healthFacts.overdueCount ? 'text-rose-600 bg-rose-50 ring-rose-200' : 'text-slate-500 bg-slate-100 ring-slate-200',
       onClick: () => openComplianceFiltered('OVERDUE')
     },
@@ -153,6 +161,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       value: healthFacts.dueSoonCount,
       note: healthFacts.dueSoonCount === 0 ? 'No deadlines this week.' : 'Prepare these first.',
       icon: Clock,
+      accent: healthFacts.dueSoonCount ? 'var(--color-amber-500)' : 'var(--color-slate-400)',
       iconTone: healthFacts.dueSoonCount ? 'text-amber-700 bg-amber-50 ring-amber-200' : 'text-slate-500 bg-slate-100 ring-slate-200',
       onClick: () => openComplianceFiltered('DUE_SOON')
     },
@@ -161,6 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       value: healthFacts.needsInfoCount,
       note: healthFacts.needsInfoCount === 0 ? 'Nothing is blocked.' : 'Cannot be prepared yet.',
       icon: FileQuestion,
+      accent: healthFacts.needsInfoCount ? 'var(--color-violet-500)' : 'var(--color-slate-400)',
       iconTone: healthFacts.needsInfoCount ? 'text-violet-700 bg-violet-50 ring-violet-200' : 'text-slate-500 bg-slate-100 ring-slate-200',
       onClick: () => openComplianceFiltered('NEEDS_INFO')
     },
@@ -170,6 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       suffix: `/ ${healthFacts.totalApplicable}`,
       note: `${healthFacts.upcomingCount} upcoming${healthFacts.notApplicableCount ? ` · ${healthFacts.notApplicableCount} not applicable` : ''}.`,
       icon: CheckCircle2,
+      accent: 'var(--color-teal-500)',
       iconTone: 'text-teal-700 bg-teal-50 ring-teal-200',
       onClick: () => openComplianceFiltered('COMPLETED')
     }
@@ -178,7 +189,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-8">
       {/* ── Hero: where things stand, in words, with the one next step ── */}
-      <section aria-labelledby="home-title" className="glass-strong relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 lg:p-8">
+      <section aria-labelledby="home-title" data-edge="" className="glass-strong relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 lg:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-teal-300/20 blur-3xl" />
 
@@ -282,10 +293,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             key={t.label}
             type="button"
             onClick={t.onClick}
-            style={{ ['--i' as string]: i }}
-            className="group glass flex flex-col rounded-2xl p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--glass-shadow-raised)] sm:p-5"
+            style={{ ['--i' as string]: i, ['--spot' as string]: `color-mix(in oklch, ${t.accent} 20%, transparent)` }}
+            className="group glass flex flex-col overflow-hidden rounded-2xl p-4 text-left sm:p-5"
             aria-label={`${t.label}: ${t.value}${t.suffix ? ` ${t.suffix}` : ''}. Show in Compliance`}
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full opacity-70 transition-[opacity,scale] duration-300 group-hover:scale-125 group-hover:opacity-100"
+              style={{ background: `radial-gradient(closest-side, color-mix(in oklch, ${t.accent} 22%, transparent), transparent)` }}
+            />
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">{t.label}</span>
               <span className={`flex h-8 w-8 items-center justify-center rounded-xl ring-1 ${t.iconTone}`}>
@@ -425,6 +441,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </section>
         )}
       </div>
+
+      {/* ── The next 60 days ── */}
+      <DeadlineTimeline onOpenWorkflow={onOpenWorkflow} onOpenCalendar={() => onNavigateToTab('calendar')} />
 
       {/* ── Missing information that blocks applicability or filing ── */}
       {blockingGaps.length > 0 && (

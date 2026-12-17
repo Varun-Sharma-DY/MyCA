@@ -37,6 +37,7 @@ import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { Reveal, SkeletonCard, SkeletonList } from '../../components/ui/Skeleton';
 import { useViewState } from '../../hooks/useViewState';
 import { useToast } from '../../components/ui/Toast';
+import { resourceCache, cacheKeys } from '../../hooks/resourceCache';
 
 type RecordsTab = 'REPOSITORY' | 'LEDGER' | 'RECONCILIATION' | 'SCHEDULE' | 'AUDIT' | 'INTEGRATIONS';
 
@@ -72,14 +73,15 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
   // Periods
   const periods = useMemo(() => recordsService.getPeriods(), []);
   const [selectedPeriod, setSelectedPeriod] = useViewState<RecordPeriod>(`records.period:${vk}`, periods[0]);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(() => resourceCache.has(cacheKeys.records(activeBusiness?.id || 'demo-b1')));
 
-  // Data states
-  const [records, setRecords] = useState<BusinessRecordItem[]>([]);
-  const [transactions, setTransactions] = useState<RecordTransaction[]>([]);
-  const [reconciliations, setReconciliations] = useState<ReconciliationStream[]>([]);
-  const [scheduleConfig, setScheduleConfig] = useState<RecordScheduleConfig | null>(null);
-  const [auditEvents, setAuditEvents] = useState<RecordAuditEvent[]>([]);
+  // Data states — start from the last loaded copy so revisits render complete
+  const cacheBiz = activeBusiness?.id || 'demo-b1';
+  const [records, setRecords] = useState<BusinessRecordItem[]>(() => resourceCache.get<BusinessRecordItem[]>(cacheKeys.records(cacheBiz)) ?? []);
+  const [transactions, setTransactions] = useState<RecordTransaction[]>(() => resourceCache.get<RecordTransaction[]>(cacheKeys.transactions(cacheBiz)) ?? []);
+  const [reconciliations, setReconciliations] = useState<ReconciliationStream[]>(() => resourceCache.get<ReconciliationStream[]>(cacheKeys.reconciliations(cacheBiz)) ?? []);
+  const [scheduleConfig, setScheduleConfig] = useState<RecordScheduleConfig | null>(() => resourceCache.get<RecordScheduleConfig>(cacheKeys.schedule(cacheBiz)) ?? null);
+  const [auditEvents, setAuditEvents] = useState<RecordAuditEvent[]>(() => resourceCache.get<RecordAuditEvent[]>(cacheKeys.auditEvents(cacheBiz)) ?? []);
 
   // Filter state for Audit Trail if launched from a specific record
   const [auditFilterRecordId, setAuditFilterRecordId] = useState<string | undefined>(undefined);
@@ -109,6 +111,11 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
       setReconciliations(recons);
       setScheduleConfig(sched);
       setAuditEvents(audits);
+      resourceCache.set(cacheKeys.records(bizId), recs);
+      resourceCache.set(cacheKeys.transactions(bizId), txns);
+      resourceCache.set(cacheKeys.reconciliations(bizId), recons);
+      resourceCache.set(cacheKeys.schedule(bizId), sched);
+      resourceCache.set(cacheKeys.auditEvents(bizId), audits);
     } catch {
       // Keep whatever was already shown; the tabs show their own empty states.
     } finally {

@@ -114,6 +114,7 @@ export const RecordUploadModal: React.FC<RecordUploadModalProps> = ({
             selectedFile={wizard.selectedFile}
             extractedData={wizard.extractedData}
             existingVersionNotice={wizard.existingVersionNotice}
+            duplicateNotice={wizard.duplicateNotice}
             notes={wizard.notes}
             onChangeNotes={wizard.setNotes}
             confirmedAccuracy={wizard.confirmedAccuracy}

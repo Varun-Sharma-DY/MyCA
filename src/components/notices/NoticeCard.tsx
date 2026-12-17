@@ -14,7 +14,7 @@ export const NoticeCard: React.FC<Props> = ({ notice, relatedCompliance, onOpen 
   <button
     type="button"
     onClick={() => onOpen(notice.id)}
-    className="group glass flex w-full flex-col gap-3 rounded-2xl p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--glass-shadow-raised)] active:translate-y-0 sm:flex-row sm:gap-4"
+    className="group glass flex w-full flex-col gap-3 rounded-2xl p-4 text-left sm:flex-row sm:gap-4"
     id={`notice-card-${notice.id}`}
     aria-label={`Open notice ${notice.referenceNumber}`}
   >

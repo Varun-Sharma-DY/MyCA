@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Check, Clock, AlertTriangle, type LucideIcon } from 'lucide-react';
 import { useVelocityTilt } from './useVelocityTilt';
 import { useInView } from './useInView';
+import { usePageVisit } from './PageVisit';
 
 /*
  * Lightweight 3D for MyCA, built from CSS 3D transforms and SVG only — no
@@ -41,6 +42,7 @@ interface ComplianceStackProps {
  */
 export const ComplianceStack: React.FC<ComplianceStackProps> = ({ completed, total, tone, className = '' }) => {
   const reduce = useReducedMotion();
+  const { revisit } = usePageVisit();
   const tilt = useVelocityTilt<HTMLDivElement>(7);
   const [viewRef, inView] = useInView<HTMLDivElement>();
   const ratio = total > 0 ? completed / total : 0;
@@ -78,9 +80,9 @@ export const ComplianceStack: React.FC<ComplianceStackProps> = ({ completed, tot
                     stroke="url(#myca-ring)" strokeWidth="7" strokeLinecap="round"
                     transform="rotate(-90 40 40)"
                     strokeDasharray={C}
-                    initial={{ strokeDashoffset: C }}
+                    initial={revisit ? false : { strokeDashoffset: C }}
                     animate={{ strokeDashoffset: C * (1 - ratio) }}
-                    transition={reduce ? { duration: 0 } : { duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+                    transition={reduce || revisit ? { duration: 0 } : { duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
                   />
                   <defs>
                     <linearGradient id="myca-ring" x1="0" y1="0" x2="1" y2="1">

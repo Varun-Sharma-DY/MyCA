@@ -12,6 +12,7 @@ import {
   Info,
   Code2
 } from 'lucide-react';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface DataMappingModalProps {
   isOpen: boolean;
@@ -46,7 +47,7 @@ export const DataMappingModal: React.FC<DataMappingModalProps> = ({
             <span className="text-indigo-400">Backend Layer</span>
           </div>
 
-          <div className="flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto py-2 text-[11px] font-mono">
+          <ScrollArea className="flex items-center justify-between gap-1 sm:gap-2 py-2 text-[11px] font-mono">
             <div className="p-2 rounded bg-slate-800 border border-slate-700 text-center shrink-0">
               <span className="text-slate-400 block text-[9px]">SOURCE</span>
               <span className="font-bold text-white">Tally / Zoho</span>
@@ -71,7 +72,7 @@ export const DataMappingModal: React.FC<DataMappingModalProps> = ({
               <span className="text-slate-400 block text-[9px]">DECISION</span>
               <span className="font-bold text-amber-300">Compliance Engine</span>
             </div>
-          </div>
+          </ScrollArea>
 
           <p className="text-xs text-slate-300 leading-relaxed">
             Accounting software fields vary across vendors. MyCA normalizes raw entries into standard entities (<code className="text-indigo-300 text-[11px]">Transaction</code>, <code className="text-indigo-300 text-[11px]">Invoice</code>, <code className="text-indigo-300 text-[11px]">Purchase</code>, <code className="text-indigo-300 text-[11px]">Ledger</code>, <code className="text-indigo-300 text-[11px]">TaxRecord</code>). Compliance rules never depend on vendor-specific schemas.
@@ -103,7 +104,7 @@ export const DataMappingModal: React.FC<DataMappingModalProps> = ({
         </div>
 
         {/* Mapping Rules List */}
-        <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+        <ScrollArea axis="y" className="space-y-3 max-h-96 pr-1">
           {filteredRules.map(rule => (
             <div 
               key={rule.id}
@@ -150,7 +151,7 @@ export const DataMappingModal: React.FC<DataMappingModalProps> = ({
               </p>
             </div>
           ))}
-        </div>
+        </ScrollArea>
 
         {/* Footer */}
         <div className="flex items-center justify-between pt-2 border-t border-slate-100">

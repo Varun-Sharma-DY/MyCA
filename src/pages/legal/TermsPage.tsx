@@ -100,14 +100,14 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             <div className="mb-2 flex items-center gap-2 text-teal-300">
               <ShieldCheck size={18} />
               <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                {activeTab === 'TERMS' ? 'Standard Enterprise Agreement' : 'Data Fiduciary & Privacy Architecture'}
+                {activeTab === 'TERMS' ? 'Standard Enterprise Agreement' : 'Privacy'}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-semibold text-white">
-              {activeTab === 'TERMS' ? 'Terms of Use & Regulatory Disclaimer' : 'Privacy Policy & DPDP Act 2023 Compliance'}
+              {activeTab === 'TERMS' ? 'Terms of Use & Regulatory Disclaimer' : 'Privacy Policy'}
             </h1>
             <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-400 font-mono">
-              <span>Version: <strong>2025.1-PROD</strong></span>
+              <span>Version: <strong>2025.1</strong></span>
               <span>•</span>
               <span>Effective: <strong>April 1, 2025</strong></span>
               <span>•</span>
@@ -196,10 +196,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               <div className="space-y-2">
                 <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">1</span>
-                  Digital Personal Data Protection (DPDP) Act 2023 Alignment
+                  How your data is handled
                 </h2>
                 <p>
-                  MyCA operates as a Data Processor on behalf of the subscriber organization (the Data Fiduciary). All personal and financial data—including Director PANs, Aadhaar references, employee salary statements, and contact details—is collected strictly for the purpose of executing statutory compliance obligations.
+                  This is a demonstration build. Everything you enter (business details, identifiers, records, notices and the activity history) is kept in this browser's local storage on this device. MyCA does not send it to a server.
                 </p>
               </div>
 
@@ -207,7 +207,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               <div className="space-y-2">
                 <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">2</span>
-                  Data Collected and Lawful Basis
+                  What is stored, and why
                 </h2>
                 <ul className="list-disc pl-5 space-y-1">
                   <li><strong>Entity Identifiers:</strong> Company Legal Name, Trade Name, CIN, LLPIN, PAN, TAN, GSTIN, and MSME Udyam details.</li>
@@ -215,7 +215,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                   <li><strong>User Credentials:</strong> Name, professional email, contact telephone, and audit access activity logs.</li>
                 </ul>
                 <p>
-                  Processing is conducted pursuant to the performance of our software agreement and to facilitate compliance with statutory obligations under Indian tax and corporate laws.
+                  These details are used to work out which obligations apply to your business, when they are due, and what to prepare.
                 </p>
               </div>
 
@@ -223,15 +223,15 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               <div className="space-y-2">
                 <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">3</span>
-                  Cryptographic Security & Data Storage
+                  Security of stored data
                 </h2>
                 <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
-                  <div className="flex items-center gap-2 text-indigo-400 font-semibold">
-                    <Lock size={14} />
-                    <span>Multi-Tier Cryptographic Protection</span>
+                  <div className="flex items-center gap-2 text-teal-300 font-semibold">
+                    <Lock size={14} aria-hidden="true" />
+                    <span>What protects it, and what does not</span>
                   </div>
                   <p>
-                    All statutory records, financial registers, and KYC identity documents are encrypted in transit using TLS 1.3 protocols and encrypted at rest utilizing AES-256 standard encryption keys. Production data is stored within ISO 27001 certified cloud facilities situated within the territory of India.
+                    MyCA does not encrypt the stored data itself: anyone who can use this browser profile can read it, so use a device and account you trust. Access inside the app follows each member's role. The activity history is chained with SHA-256 hashes, so editing or removing an entry can be detected.
                   </p>
                 </div>
               </div>
@@ -251,10 +251,10 @@ export const TermsPage: React.FC<TermsPageProps> = ({
               <div className="space-y-2">
                 <h2 className="flex items-center gap-2.5 font-sans text-[15px] font-bold text-white">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-teal-400/15 text-[11px] font-mono font-bold text-teal-200 ring-1 ring-teal-300/25">5</span>
-                  Data Retention & Grievance Redressal
+                  Keeping, deleting and questions
                 </h2>
                 <p>
-                  In accordance with Rule 3 of the Information Technology (Intermediary Guidelines) Rules and the DPDP Act 2023, you may request data deletion or port your compliance records upon workspace termination. For privacy inquiries or grievances, contact our designated Grievance Officer at <code className="text-indigo-300">grievance@myca.in</code>.
+                  Data stays until you reset the demo data or clear this site's storage in your browser. Business data can be downloaded from Settings → Data Export. For privacy questions, contact <code className="text-indigo-300">[project contact e-mail]</code>.
                 </p>
               </div>
             </div>
@@ -305,7 +305,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 <CheckCircle2 size={14} />
                 <span>Consent Version 2025.1 Active</span>
               </span>
-              <span>MyCA Technologies India Pvt Ltd</span>
+              <span>[Project / organisation name]</span>
             </div>
           )}
         </div>

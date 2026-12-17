@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import { Sidebar, NavTab } from './Sidebar';
 import { TopHeader } from './TopHeader';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -15,7 +15,11 @@ import { LoadingState } from '../common/LoadingState';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 import { GlobalSearchModal } from '../search/GlobalSearchModal';
 import { ToastProvider, useToast } from '../ui/Toast';
-import { PAGE_VARIANTS, REDUCED_PAGE_VARIANTS } from '../ui/motionTokens';
+import { ScrollAids } from '../ui/ScrollAids';
+import { PageVisitContext } from '../ui/PageVisit';
+import { lazyPage } from './lazyPage';
+import { usePageTransition } from './usePageTransition';
+import { prefetchPageData } from './pageData';
 
 import { useBusiness } from '../../context/BusinessContext';
 import { useAuth } from '../../context/AuthContext';
@@ -28,33 +32,33 @@ import { recentRepository } from '../../repositories/recentRepository';
 import { getNavTabFromPathname, tabToPath } from '../../routes/navTab';
 
 // Tab pages are code-split out of the initial bundle, then preloaded as soon
-// as the shell mounts (see useEffect below). React Router runs navigations
-// as transitions, which keep the previous page on screen while a lazy chunk
-// loads — without preloading, a first click on a tab would appear to do
-// nothing until its chunk arrived. Preloading keeps tab switches instant.
-const pageLoaders = {
-  home: () => import('../../pages/home/HomePage'),
-  compliance: () => import('../../pages/compliance/CompliancePage'),
-  calendar: () => import('../../pages/calendar/CalendarPage'),
-  documents: () => import('../../pages/documents/DocumentsPage'),
-  business: () => import('../../pages/business/BusinessProfilePage'),
-  more: () => import('../../pages/more/MorePage'),
-  guide: () => import('../../pages/guide/GuidePage'),
-  notices: () => import('../../pages/notices/NoticesPage'),
-  settings: () => import('../../pages/settings/SettingsPage'),
-  integrations: () => import('../integrations/AccountingSoftwareView')
+// as the shell mounts. A loaded page renders synchronously, so the incoming
+// half of a page transition is always complete.
+const pages = {
+  home: lazyPage(() => import('../../pages/home/HomePage').then(m => m.HomePage)),
+  compliance: lazyPage(() => import('../../pages/compliance/CompliancePage').then(m => m.CompliancePage)),
+  calendar: lazyPage(() => import('../../pages/calendar/CalendarPage').then(m => m.CalendarPage)),
+  documents: lazyPage(() => import('../../pages/documents/DocumentsPage').then(m => m.DocumentsPage)),
+  business: lazyPage(() => import('../../pages/business/BusinessProfilePage').then(m => m.BusinessProfilePage)),
+  more: lazyPage(() => import('../../pages/more/MorePage').then(m => m.MorePage)),
+  guide: lazyPage(() => import('../../pages/guide/GuidePage').then(m => m.GuidePage)),
+  notices: lazyPage(() => import('../../pages/notices/NoticesPage').then(m => m.NoticesPage)),
+  settings: lazyPage(() => import('../../pages/settings/SettingsPage').then(m => m.SettingsPage)),
+  integrations: lazyPage(() => import('../integrations/AccountingSoftwareView').then(m => m.AccountingSoftwareView))
 };
 
-const HomePage = lazy(() => pageLoaders.home().then(m => ({ default: m.HomePage })));
-const CompliancePage = lazy(() => pageLoaders.compliance().then(m => ({ default: m.CompliancePage })));
-const CalendarPage = lazy(() => pageLoaders.calendar().then(m => ({ default: m.CalendarPage })));
-const DocumentsPage = lazy(() => pageLoaders.documents().then(m => ({ default: m.DocumentsPage })));
-const BusinessProfilePage = lazy(() => pageLoaders.business().then(m => ({ default: m.BusinessProfilePage })));
-const NoticesPage = lazy(() => pageLoaders.notices().then(m => ({ default: m.NoticesPage })));
-const SettingsPage = lazy(() => pageLoaders.settings().then(m => ({ default: m.SettingsPage })));
-const MorePage = lazy(() => pageLoaders.more().then(m => ({ default: m.MorePage })));
-const GuidePage = lazy(() => pageLoaders.guide().then(m => ({ default: m.GuidePage })));
-const AccountingSoftwareView = lazy(() => pageLoaders.integrations().then(m => ({ default: m.AccountingSoftwareView })));
+const HomePage = pages.home.Page;
+const CompliancePage = pages.compliance.Page;
+const CalendarPage = pages.calendar.Page;
+const DocumentsPage = pages.documents.Page;
+const BusinessProfilePage = pages.business.Page;
+const NoticesPage = pages.notices.Page;
+const SettingsPage = pages.settings.Page;
+const MorePage = pages.more.Page;
+const GuidePage = pages.guide.Page;
+const AccountingSoftwareView = pages.integrations.Page;
+
+const TAB_ORDER: NavTab[] = ['home', 'compliance', 'notices', 'calendar', 'documents', 'integrations', 'business', 'settings', 'more', 'guide'];
 
 const TAB_PERMISSION: Partial<Record<NavTab, Permission>> = {
   compliance: 'compliance.view',
@@ -64,13 +68,13 @@ const TAB_PERMISSION: Partial<Record<NavTab, Permission>> = {
 };
 
 /**
- * Restores each section's scroll position when the user comes back to it,
- * and starts new sections at the top. Positions live in memory for the session.
+ * Remembers each section's scroll position, so coming back returns you to
+ * where you were and new sections start at the top. Kept for the session.
  */
-function useSectionScrollMemory(scrollRef: React.RefObject<HTMLElement | null>, pathKey: string) {
+function useSectionScrollMemory(scrollRef: React.RefObject<HTMLElement | null>) {
   const positions = useRef(new Map<string, number>());
-  const current = useRef(pathKey);
-  current.current = pathKey;
+  /** The section actually on screen; the shell keeps it up to date. */
+  const current = useRef('');
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -87,32 +91,30 @@ function useSectionScrollMemory(scrollRef: React.RefObject<HTMLElement | null>, 
     return () => { cancelAnimationFrame(frame); el.removeEventListener('scroll', onScroll); };
   }, [scrollRef]);
 
-  /** Called when the incoming section has mounted. Retries briefly while async content fills in. */
-  const restore = useCallback(() => {
+  const save = useCallback((key: string) => {
+    if (scrollRef.current) positions.current.set(key, scrollRef.current.scrollTop);
+  }, [scrollRef]);
+
+  /** Call once the incoming section is in the DOM. Retries if its content is still loading. */
+  const restore = useCallback((key: string) => {
     const el = scrollRef.current;
     if (!el) return;
-    const target = positions.current.get(current.current) ?? 0;
+    const target = positions.current.get(key) ?? 0;
     el.scrollTop = target;
-    if (target === 0) return;
     let tries = 0;
     const retry = () => {
-      if (!scrollRef.current || tries++ > 8) return;
-      if (Math.abs(scrollRef.current.scrollTop - target) > 2) {
-        scrollRef.current.scrollTop = target;
+      const node = scrollRef.current;
+      if (!node || tries++ > 8 || current.current !== key) return;
+      if (Math.abs(node.scrollTop - target) > 2) {
+        node.scrollTop = target;
         window.setTimeout(retry, 60);
       }
     };
-    window.setTimeout(retry, 60);
+    if (target > 0) window.setTimeout(retry, 60);
   }, [scrollRef]);
 
-  return restore;
+  return { current, save, restore };
 }
-
-/** Mount hook for the incoming page, so scroll is restored before the user sees it. */
-const OnMount: React.FC<{ run: () => void; children: React.ReactNode }> = ({ run, children }) => {
-  useLayoutEffect(() => { run(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return <>{children}</>;
-};
 
 const ShellContent: React.FC = () => {
   const { compliances, recordFiling, activeBusiness } = useBusiness();
@@ -120,16 +122,52 @@ const ShellContent: React.FC = () => {
   const { access, isResolving, can } = usePermissions();
   const location = useLocation();
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
+  const reduce = !!useReducedMotion();
   const { notify } = useToast();
   const mainRef = useRef<HTMLElement>(null);
 
   // Navigation state — derived from the URL rather than local state, so
   // browser back/forward, refresh, and direct links all work naturally.
+  // `currentTab` follows the address at once (it drives the navigation
+  // highlight); the page area follows `shown`, which switches with a fade.
   const currentTab: NavTab = getNavTabFromPathname(location.pathname);
   const [showTerms, setShowTerms] = useState<boolean>(false);
-  // Settings sections and notice deep links share their section's scroll memory.
-  const restoreScroll = useSectionScrollMemory(mainRef, currentTab);
+
+  const scrollMemory = useSectionScrollMemory(mainRef);
+  const businessId = activeBusiness?.id;
+  const { shown, leaving } = usePageTransition({
+    location,
+    keyOf: getNavTabFromPathname,
+    prepare: pathname => {
+      const tab = getNavTabFromPathname(pathname);
+      return Promise.all([
+        tab in pages ? pages[tab as keyof typeof pages].preload() : Promise.resolve(),
+        businessId ? prefetchPageData(tab, businessId, can) : Promise.resolve()
+      ]);
+    },
+    beforeSwap: scrollMemory.save,
+    afterSwap: key => scrollMemory.restore(key)
+  });
+  const shownTab: NavTab = getNavTabFromPathname(shown.pathname);
+  scrollMemory.current.current = shownTab;
+  const pageKey = showTerms ? 'terms' : shownTab;
+
+  // Entrance effects play the first time a section is seen; after that the
+  // page simply fades in with everything in place.
+  const visited = useRef(new Set<string>());
+  const visit = useRef<{ key: string; revisit: boolean } | null>(null);
+  if (visit.current?.key !== pageKey) {
+    visit.current = { key: pageKey, revisit: visited.current.has(pageKey) };
+    visited.current.add(pageKey);
+  }
+  const revisit = visit.current.revisit;
+
+  // Slide the way the navigation reads: further down the menu comes in from the
+  // right, going back up comes in from the left.
+  const direction = useRef<{ tab: NavTab; dir: 1 | -1 }>({ tab: currentTab, dir: 1 });
+  if (direction.current.tab !== currentTab) {
+    direction.current = { tab: currentTab, dir: TAB_ORDER.indexOf(currentTab) >= TAB_ORDER.indexOf(direction.current.tab) ? 1 : -1 };
+  }
 
   const handleSelectTab = (tab: NavTab) => {
     setShowTerms(false);
@@ -143,13 +181,19 @@ const ShellContent: React.FC = () => {
   };
 
   useEffect(() => {
-    Object.values(pageLoaders).forEach(load => {
-      load().catch(() => {
-        // A failed preload is harmless: the tab's own lazy load retries on
-        // first visit and the ErrorBoundary below handles a genuine failure.
+    Object.values(pages).forEach(page => {
+      page.preload().catch(() => {
+        // A failed preload is harmless: the page retries on first visit and
+        // the ErrorBoundary below handles a genuine failure.
       });
     });
   }, []);
+
+  // Warm the data cache for every section this role can open.
+  useEffect(() => {
+    if (!businessId || isResolving) return;
+    (Object.keys(pages) as NavTab[]).forEach(tab => void prefetchPageData(tab, businessId, can));
+  }, [businessId, isResolving]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Dialog & Drawer state
   const [isMyCAOpen, setIsMyCAOpen] = useState(false);
@@ -210,8 +254,7 @@ const ShellContent: React.FC = () => {
     );
   }
 
-  const tabLocked = !!TAB_PERMISSION[currentTab] && !can(TAB_PERMISSION[currentTab]!);
-  const pageKey = showTerms ? 'terms' : currentTab;
+  const tabLocked = !!TAB_PERMISSION[shownTab] && !can(TAB_PERMISSION[shownTab]!);
 
   return (
     <div className="app-canvas flex h-dvh overflow-hidden font-sans text-slate-800">
@@ -242,38 +285,34 @@ const ShellContent: React.FC = () => {
           isSearchOpen={isSearchOpen}
         />
 
+        <ScrollAids scrollRef={mainRef} resetKey={pageKey} />
+
         {/* Page scroll area */}
         <main
           ref={mainRef}
           id="main-content"
           tabIndex={-1}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-5 outline-none sm:px-6 sm:pt-7 md:px-8 md:pb-12 [scrollbar-gutter:stable]"
+          className="flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-5 outline-none sm:px-6 sm:pt-7 md:px-8 md:pb-12"
         >
-          <div className="relative mx-auto max-w-7xl">
-            {/* Outgoing and incoming pages cross-fade: the new page mounts at once
-                (no waiting for the old one to leave) while the old one fades out. */}
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={pageKey}
-                variants={reduce ? REDUCED_PAGE_VARIANTS : PAGE_VARIANTS}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-              >
-                {/* The outgoing page keeps the location it was rendered for while it
-                    animates out; otherwise it would react to the new URL (e.g.
-                    Settings redirecting an unknown section) mid-transition. */}
-                <Routes location={location}>
+          <div
+            key={pageKey}
+            className={`mx-auto max-w-7xl ${revisit ? 'is-revisit' : ''} ${leaving ? 'page-leave' : 'page-enter'}`}
+            style={{ ['--page-dir' as string]: direction.current.dir }}
+          >
+            <PageVisitContext.Provider value={{ revisit }}>
+              {/* The page area renders for the address it is showing, so the outgoing
+                  page never reacts to the next address mid-transition. */}
+              <Routes location={shown}>
                 <Route path="*" element={
-                <OnMount run={restoreScroll}>
+                  <>
                   {showTerms ? (
                     <TermsPage embedded onBack={() => setShowTerms(false)} />
                   ) : tabLocked ? (
-                    <RequirePermission permission={TAB_PERMISSION[currentTab]!}><span /></RequirePermission>
+                    <RequirePermission permission={TAB_PERMISSION[shownTab]!}><span /></RequirePermission>
                   ) : (
-                    <ErrorBoundary resetKey={currentTab}>
+                    <ErrorBoundary resetKey={shownTab}>
                       <Suspense fallback={<LoadingState message="Loading this section…" subMessage="" />}>
-                        {currentTab === 'home' && (
+                        {shownTab === 'home' && (
                           <HomePage
                             onNavigateToTab={tab => navigate(tabToPath(tab))}
                             onOpenWorkflow={openWorkflow}
@@ -283,13 +322,13 @@ const ShellContent: React.FC = () => {
                           />
                         )}
 
-                        {currentTab === 'notices' && (
+                        {shownTab === 'notices' && (
                           <NoticesPage onOpenComplianceWorkflow={handleOpenWorkflowById} />
                         )}
 
-                        {currentTab === 'settings' && <SettingsPage />}
+                        {shownTab === 'settings' && <SettingsPage />}
 
-                        {currentTab === 'compliance' && (
+                        {shownTab === 'compliance' && (
                           <CompliancePage
                             onOpenWorkflow={openWorkflow}
                             onOpenQuickAction={() => setIsQuickActionOpen(true)}
@@ -297,11 +336,11 @@ const ShellContent: React.FC = () => {
                           />
                         )}
 
-                        {currentTab === 'calendar' && (
+                        {shownTab === 'calendar' && (
                           <CalendarPage onOpenWorkflowById={handleOpenWorkflowById} />
                         )}
 
-                        {currentTab === 'documents' && (
+                        {shownTab === 'documents' && (
                           <DocumentsPage
                             onOpenUpload={() => setIsUploadDocOpen(true)}
                             onNavigateToBusinessProfile={() => navigate(tabToPath('business'))}
@@ -310,18 +349,18 @@ const ShellContent: React.FC = () => {
                           />
                         )}
 
-                        {currentTab === 'integrations' && (
+                        {shownTab === 'integrations' && (
                           <AccountingSoftwareView
                             onNavigateToBusinessProfile={() => navigate(tabToPath('business'))}
                             onNavigateToRecordsRepository={() => navigate(tabToPath('documents'))}
                           />
                         )}
 
-                        {currentTab === 'business' && <BusinessProfilePage />}
+                        {shownTab === 'business' && <BusinessProfilePage />}
 
-                        {currentTab === 'guide' && <GuidePage />}
+                        {shownTab === 'guide' && <GuidePage />}
 
-                        {currentTab === 'more' && (
+                        {shownTab === 'more' && (
                           <MorePage
                             onNavigateToTab={tab => navigate(tabToPath(tab))}
                             onOpenTerms={() => setShowTerms(true)}
@@ -333,11 +372,10 @@ const ShellContent: React.FC = () => {
                       </Suspense>
                     </ErrorBoundary>
                   )}
-                </OnMount>
+                  </>
                 } />
-                </Routes>
-              </motion.div>
-            </AnimatePresence>
+              </Routes>
+            </PageVisitContext.Provider>
           </div>
         </main>
 

@@ -7,6 +7,7 @@ interface RecordReviewStepProps {
   selectedFile: SelectedUploadFile;
   extractedData: ExtractedSummary | null;
   existingVersionNotice: string | null;
+  duplicateNotice?: string | null;
   notes: string;
   onChangeNotes: (value: string) => void;
   confirmedAccuracy: boolean;
@@ -20,6 +21,7 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
   selectedFile,
   extractedData,
   existingVersionNotice,
+  duplicateNotice,
   notes,
   onChangeNotes,
   confirmedAccuracy,
@@ -40,17 +42,29 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
         </div>
       )}
 
+      {duplicateNotice && (
+        <p role="alert" className="rounded-xl bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-950 ring-1 ring-amber-200">{duplicateNotice}</p>
+      )}
+
+      {/* File fingerprint */}
+      <div className="rounded-xl bg-slate-900/[0.035] p-3.5 ring-1 ring-slate-900/[0.06]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">File fingerprint (SHA-256)</p>
+        {selectedFile.sha256
+          ? <p className="mt-1 break-all font-mono text-[11.5px] text-slate-800">{selectedFile.sha256}</p>
+          : <p className="mt-1 text-xs text-slate-600">Not available: this browser can only compute it over a secure (https or localhost) connection.</p>}
+      </div>
+
       {/* Extracted Preview Banner */}
       <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles size={14} className="text-indigo-600" />
             <span className="font-bold text-slate-900 uppercase tracking-wider font-mono text-[11px]">
-              System-Extracted Preview
+              Extracted values (sample)
             </span>
           </div>
           <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-100 text-purple-800 font-bold">
-            Extracted from Uploaded Record
+            Demo: not read from your file
           </span>
         </div>
 
@@ -113,7 +127,7 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
         )}
 
         <p className="text-[10px] text-slate-500 italic">
-          * Note: Values extracted above are parsed indicators. They will be reconciled against your statutory filings before finalizing workflows.
+          This demonstration build does not parse files. The figures above are sample values, so check them against your own document.
         </p>
       </div>
 
@@ -144,7 +158,7 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
           </label>
         </div>
         <p className="text-[10px] text-slate-500 pl-6">
-          This confirmation is timestamped and recorded in the immutable audit event log with SHA-256 integrity hash.
+          This confirmation is timestamped and recorded in the activity history.
         </p>
       </div>
 
@@ -166,7 +180,7 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
           className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg font-bold shadow-xs transition-colors"
         >
           <ShieldCheck size={14} />
-          <span>{isSubmitting ? 'Recording & Encrypting...' : 'Confirm & Save Record'}</span>
+          <span>{isSubmitting ? 'Saving record…' : 'Confirm & Save Record'}</span>
         </button>
       </div>
     </div>

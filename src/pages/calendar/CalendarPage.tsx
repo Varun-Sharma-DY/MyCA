@@ -12,6 +12,7 @@ import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { Reveal, SkeletonList } from '../../components/ui/Skeleton';
 import { useViewState } from '../../hooks/useViewState';
 import { getReferenceDate } from '../../services/clock';
+import { resourceCache, cacheKeys } from '../../hooks/resourceCache';
 
 interface CalendarPageProps {
   onOpenWorkflowById: (complianceId: string) => void;
@@ -21,7 +22,8 @@ type Range = 'ALL' | 'THIS_WEEK' | 'THIS_MONTH';
 
 export const CalendarPage: React.FC<CalendarPageProps> = ({ onOpenWorkflowById }) => {
   const { activeBusiness } = useBusiness();
-  const [deadlines, setDeadlines] = useState<CalendarDeadline[] | null>(null);
+  const bizKey = activeBusiness?.id || 'demo-b1';
+  const [deadlines, setDeadlines] = useState<CalendarDeadline[] | null>(() => resourceCache.get<CalendarDeadline[]>(cacheKeys.deadlines(bizKey)) ?? null);
   const preferredRange = readPreferencesSync(activeBusiness?.id).compliance.defaultCalendarRange;
   const [selectedRange, setSelectedRange] = useViewState<Range>(
     `calendar.range:${activeBusiness?.id ?? 'none'}`,
@@ -34,7 +36,7 @@ export const CalendarPage: React.FC<CalendarPageProps> = ({ onOpenWorkflowById }
   useEffect(() => {
     let isMounted = true;
     calendarService.getDeadlines(activeBusiness?.id || 'demo-b1')
-      .then(list => { if (isMounted) setDeadlines(list); })
+      .then(list => { resourceCache.set(cacheKeys.deadlines(bizKey), list); if (isMounted) setDeadlines(list); })
       .catch(() => { if (isMounted) setDeadlines([]); });
     return () => { isMounted = false; };
   }, [activeBusiness?.id]);

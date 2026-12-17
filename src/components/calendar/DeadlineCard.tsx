@@ -25,8 +25,9 @@ export const DeadlineCard: React.FC<DeadlineCardProps> = ({ deadline, onSelect, 
 
   return (
     <article
-      className={`glass group relative flex flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 pl-5 transition-shadow duration-200 hover:shadow-[var(--glass-shadow-raised)] sm:flex-row sm:items-center before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full ${RAIL[deadline.status] ?? RAIL.UPCOMING} ${isNotApplicable ? 'opacity-85' : ''}`}
+      className={`glass group relative flex flex-col justify-between gap-3 overflow-hidden rounded-2xl p-4 pl-5 sm:flex-row sm:items-center before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full ${RAIL[deadline.status] ?? RAIL.UPCOMING} ${isNotApplicable ? 'opacity-85' : ''}`}
       aria-labelledby={`deadline-${deadline.id}`}
+      data-lift={isNotApplicable ? undefined : ''}
     >
       <div
         onClick={() => !isNotApplicable && onSelect(deadline)}

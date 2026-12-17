@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, DependencyList } from 'react';
+import { resourceCache } from './resourceCache';
 
 export interface AsyncState<T> {
   data: T | undefined;
@@ -18,22 +19,27 @@ export interface AsyncState<T> {
  *   );
  *
  * Results from a superseded run (deps changed mid-flight) are ignored.
+ * With a `cacheKey`, the last result is shown immediately (no loading state)
+ * while a fresh one is fetched.
  */
-export function useAsync<T>(loader: () => Promise<T>, deps: DependencyList): AsyncState<T> {
-  const [data, setData] = useState<T | undefined>(undefined);
+export function useAsync<T>(loader: () => Promise<T>, deps: DependencyList, cacheKey?: string): AsyncState<T> {
+  const cached = cacheKey ? resourceCache.get<T>(cacheKey) : undefined;
+  const [state, setState] = useState<{ key?: string; data: T | undefined }>({ key: cacheKey, data: cached });
   const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(cached === undefined);
   const [attempt, setAttempt] = useState(0);
   const runId = useRef(0);
 
   useEffect(() => {
     const thisRun = ++runId.current;
-    setIsLoading(true);
+    setIsLoading(!(cacheKey && resourceCache.has(cacheKey)));
     setError(null);
 
     loader()
       .then(result => {
-        if (runId.current === thisRun) setData(result);
+        if (runId.current !== thisRun) return;
+        if (cacheKey) resourceCache.set(cacheKey, result);
+        setState({ key: cacheKey, data: result });
       })
       .catch((err: any) => {
         if (runId.current === thisRun) setError(err?.message || 'Something went wrong. Please try again.');
@@ -46,5 +52,7 @@ export function useAsync<T>(loader: () => Promise<T>, deps: DependencyList): Asy
 
   const retry = useCallback(() => setAttempt(a => a + 1), []);
 
-  return { data, error, isLoading, retry };
+  // After a key change (another business), never show the previous key's data.
+  const data = cacheKey && state.key !== cacheKey ? cached : state.data;
+  return { data, error, isLoading: isLoading && data === undefined, retry };
 }

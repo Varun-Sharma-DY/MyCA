@@ -112,7 +112,7 @@ const NoticesContent: React.FC<Props> = ({ onOpenComplianceWorkflow }) => {
             onClick={() => setFilter(t.filter)}
             style={{ ['--i' as string]: i }}
             aria-pressed={filter === t.filter && t.label !== 'Due within 7 days'}
-            className={`glass rounded-2xl p-4 text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--glass-shadow-raised)] ${filter === t.filter && t.label !== 'Due within 7 days' ? 'ring-2 ring-indigo-500/60' : ''}`}
+            className={`glass rounded-2xl p-4 text-left ${filter === t.filter && t.label !== 'Due within 7 days' ? 'ring-2 ring-indigo-500/60' : ''}`}
           >
             <span className={`block font-display text-3xl font-semibold leading-none tabular-nums ${t.tone}`}>{t.value}</span>
             <span className="mt-1.5 block text-xs font-semibold text-slate-600">{t.label}</span>

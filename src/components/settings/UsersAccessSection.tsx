@@ -14,6 +14,7 @@ import { ErrorState } from '../common/ErrorState';
 import { FormField } from '../common/FormField';
 import { LoadingState } from '../common/LoadingState';
 import { BODY, BTN_DANGER, BTN_PRIMARY, BTN_SECONDARY, INPUT, Notice, SettingsCard, StatusPill, formatDate } from './settingsUi';
+import { ScrollArea } from '../ui/ScrollArea';
 
 const STATUS_TONE: Record<MemberStatus, 'green' | 'amber' | 'rose' | 'slate'> = { ACTIVE: 'green', INVITED: 'amber', SUSPENDED: 'rose', REMOVED: 'slate' };
 const MATRIX_ROLES: UserRole[] = ['OWNER', 'FINANCE_ADMIN', 'EMPLOYEE', 'EXTERNAL_CA'];
@@ -152,7 +153,7 @@ const RolesPanel: React.FC = () => {
         {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />} {open ? 'Hide' : 'Show'} full permission table
       </button>
       {open && (
-        <div className="mt-3 overflow-x-auto">
+        <ScrollArea className="mt-3">
           <table className="w-full text-xs">
             <thead>
               <tr className="text-left text-slate-500">
@@ -173,7 +174,7 @@ const RolesPanel: React.FC = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       )}
     </SettingsCard>
   );

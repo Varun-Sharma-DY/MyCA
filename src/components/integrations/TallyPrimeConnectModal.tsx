@@ -301,7 +301,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                 </div>
               </div>
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                The local bridge will securely read vouchers via Tally's standard XML endpoint, strip sensitive credentials, encrypt with TLS 1.3, and push read-only normalized payloads to your MyCA ledger.
+                A local bridge is planned to read vouchers through Tally's XML endpoint, read-only. It is not part of this build, so no data is read from your Tally installation.
               </p>
             </div>
 

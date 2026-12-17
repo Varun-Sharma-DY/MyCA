@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import { Business, ComplianceItem, FilingSubmissionPayload } from '../types';
 import { appStorageRepository } from '../repositories/appStorageRepository';
+import { resourceCache } from '../hooks/resourceCache';
 import { BusinessCoreProvider, useBusinessCore } from './business/BusinessCoreContext';
 import { ComplianceProvider, useCompliance, ComplianceHealthMetrics } from './business/ComplianceContext';
 
@@ -67,6 +68,7 @@ export const useBusiness = (): BusinessContextType => {
     recordFiling: compliance.submitComplianceFiling,
     resetToDemoData: async () => {
       appStorageRepository.clearAll();
+      resourceCache.clear();
       await core.refetchBusinesses();
     },
     refreshAll: async () => {

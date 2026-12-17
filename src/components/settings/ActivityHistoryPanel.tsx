@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronRight, History, ShieldCheck, ShieldAlert } from 'lucide-react';
 import type { ActivityHistoryItem, AuditCategory, AuditValue, ChainVerification } from '../../types';
 import { useAsync } from '../../hooks/useAsync';
+import { cacheKeys } from '../../hooks/resourceCache';
 import { useBusiness } from '../../context/BusinessContext';
 import { usePermissions } from '../../context/PermissionContext';
 import { activityHistoryService, filterHistory } from '../../services/activityHistoryService';
@@ -74,7 +75,8 @@ export const ActivityHistoryPanel: React.FC<Props> = ({ limit, compact = false }
   const allowed = can('audit.view');
   const { data, error, isLoading, retry } = useAsync(
     () => (businessId && allowed ? activityHistoryService.list(businessId) : Promise.resolve([] as ActivityHistoryItem[])),
-    [businessId, allowed]
+    [businessId, allowed],
+    businessId && allowed ? cacheKeys.history(businessId) : undefined
   );
 
   const [category, setCategory] = useState<AuditCategory | 'ALL'>('ALL');

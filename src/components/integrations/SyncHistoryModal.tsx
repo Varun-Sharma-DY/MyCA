@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Info
 } from 'lucide-react';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface SyncHistoryModalProps {
   isOpen: boolean;
@@ -46,7 +47,7 @@ export const SyncHistoryModal: React.FC<SyncHistoryModalProps> = ({
         </div>
 
         {/* Chronological Log List */}
-        <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden max-h-96 overflow-y-auto">
+        <ScrollArea axis="y" className="divide-y divide-slate-100 border border-slate-200 rounded-xl max-h-96">
           {history.map(entry => (
             <div key={entry.id} className="p-3.5 bg-white hover:bg-slate-50/80 transition-colors space-y-1.5">
               <div className="flex items-center justify-between">
@@ -94,7 +95,7 @@ export const SyncHistoryModal: React.FC<SyncHistoryModalProps> = ({
               )}
             </div>
           ))}
-        </div>
+        </ScrollArea>
 
         {/* Footer */}
         <div className="flex items-center justify-end pt-2 border-t border-slate-100">

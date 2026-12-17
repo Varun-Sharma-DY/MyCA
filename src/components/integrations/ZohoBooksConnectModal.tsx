@@ -238,10 +238,10 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-slate-800">
                 <ShieldCheck size={13} className="text-indigo-600" />
-                <span>Enterprise Security & Token Handling</span>
+                <span>Sign-in and tokens</span>
               </div>
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                OAuth token exchange is handled strictly through MyCA's secure backend service. MyCA never asks you to paste passwords or API secrets, and tokens are stored in hardware-encrypted secret vaults.
+                A live connection would use Zoho's own sign-in (OAuth), so MyCA never asks for your password or API secrets. This build has no server, so it connects to sample data only and stores no tokens.
               </p>
             </div>
 

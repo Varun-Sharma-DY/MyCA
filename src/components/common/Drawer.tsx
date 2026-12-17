@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useDialogFocus } from '../ui/useDialogFocus';
 import { SPRING } from '../ui/motionTokens';
+import { useScrollFade } from '../ui/useScrollFade';
 
 interface DrawerProps {
   isOpen: boolean;
@@ -23,6 +24,7 @@ const DrawerPanel: React.FC<Omit<DrawerProps, 'isOpen'>> = ({ onClose, title, su
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   useDialogFocus(true, panelRef);
+  const bodyFade = useScrollFade<HTMLDivElement>({ axis: 'y' });
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -76,7 +78,7 @@ const DrawerPanel: React.FC<Omit<DrawerProps, 'isOpen'>> = ({ onClose, title, su
             </button>
           </div>
 
-          <div className="relative flex-1 overflow-y-auto overscroll-contain">{children}</div>
+          <div ref={bodyFade.ref} style={bodyFade.style} className="relative flex-1 overflow-y-auto overscroll-contain">{children}</div>
         </motion.div>
       </div>
     </div>

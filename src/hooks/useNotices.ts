@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { GovernmentNotice, NoticeAttachmentKind, NoticeStatus } from '../types';
 import { useBusiness } from '../context/BusinessContext';
 import { useAsync } from './useAsync';
+import { resourceCache, cacheKeys } from './resourceCache';
 import { noticeService } from '../services/noticeService';
 import { NoticeInput, summarizeNotices } from '../services/noticeLogic';
 import { reconciliationService } from '../services/reconciliationService';
@@ -22,12 +23,16 @@ export function useNotices() {
   const { activeBusiness, compliances } = useBusiness();
   const businessId = activeBusiness?.id;
 
+  const cacheKey = businessId ? cacheKeys.notices(businessId) : undefined;
   const { data, error, isLoading, retry } = useAsync(
     async () => (businessId ? noticeService.list(businessId) : []),
-    [businessId]
+    [businessId],
+    cacheKey
   );
-  const [notices, setNotices] = useState<GovernmentNotice[]>([]);
+  const [notices, setNotices] = useState<GovernmentNotice[]>(() => (cacheKey ? resourceCache.get<GovernmentNotice[]>(cacheKey) : undefined) ?? []);
   useEffect(() => { if (data) setNotices(data); }, [data]);
+  // Changes made here (new notice, status change) are what the next visit should show first.
+  useEffect(() => { if (cacheKey && data) resourceCache.set(cacheKey, notices); }, [cacheKey, data, notices]);
 
   const replace = useCallback((n: GovernmentNotice) => {
     setNotices(prev => prev.map(x => (x.id === n.id ? n : x)));

@@ -17,6 +17,7 @@ import {
   Tag,
   ArrowRight
 } from 'lucide-react';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface NormalizedDataViewerModalProps {
   isOpen: boolean;
@@ -96,7 +97,7 @@ export const NormalizedDataViewerModal: React.FC<NormalizedDataViewerModalProps>
 
         {/* Records Table */}
         <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-          <div className="overflow-x-auto max-h-80">
+          <ScrollArea className="max-h-80 overflow-y-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead className="bg-slate-50 border-b border-slate-200 font-mono text-[11px] text-slate-600 sticky top-0 z-10">
                 <tr>
@@ -178,7 +179,7 @@ export const NormalizedDataViewerModal: React.FC<NormalizedDataViewerModalProps>
                 )}
               </tbody>
             </table>
-          </div>
+          </ScrollArea>
         </div>
 
         {/* Selected Record Source Traceability Drawer / Inspection */}

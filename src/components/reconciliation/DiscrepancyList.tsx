@@ -3,6 +3,7 @@ import { DiscrepancyResolutionKind, ReconciliationDiscrepancy, ReconciliationIte
 import { DiscrepancyCard } from './DiscrepancyCard';
 import { ResolveDiscrepancyModal } from './ResolveDiscrepancyModal';
 import { summarizeDiscrepancies } from '../../services/reconciliationService';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface DiscrepancyListProps {
   discrepancies: ReconciliationDiscrepancy[];
@@ -44,7 +45,7 @@ export const DiscrepancyList: React.FC<DiscrepancyListProps> = ({ discrepancies,
   return (
     <div className="space-y-3">
       {showFilters && (
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" role="tablist" aria-label="Filter discrepancies">
+        <ScrollArea className="flex items-center gap-1.5 pb-1" role="tablist" aria-label="Filter discrepancies">
           {chips.map(c => (
             <button
               key={c.id}
@@ -58,7 +59,7 @@ export const DiscrepancyList: React.FC<DiscrepancyListProps> = ({ discrepancies,
               <span className={`text-[10px] font-mono px-1.5 rounded-full ${filter === c.id ? 'bg-slate-700 text-slate-100' : 'bg-slate-200 text-slate-600'}`}>{c.count}</span>
             </button>
           ))}
-        </div>
+        </ScrollArea>
       )}
 
       {shown.length === 0 ? (

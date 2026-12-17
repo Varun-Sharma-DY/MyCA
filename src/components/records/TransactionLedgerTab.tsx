@@ -18,6 +18,7 @@ import {
 import { SourceTraceabilityModal } from './SourceTraceabilityModal';
 import { recordsService } from '../../services';
 import { useAuth } from '../../context/AuthContext';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface TransactionLedgerTabProps {
   transactions: RecordTransaction[];
@@ -148,7 +149,7 @@ export const TransactionLedgerTab: React.FC<TransactionLedgerTabProps> = ({
 
       {/* Ledger Table */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-        <div className="overflow-x-auto">
+        <ScrollArea>
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-mono text-[11px]">
               <tr>
@@ -278,7 +279,7 @@ export const TransactionLedgerTab: React.FC<TransactionLedgerTabProps> = ({
               )}
             </tbody>
           </table>
-        </div>
+        </ScrollArea>
       </div>
 
       {/* Traceability Modal */}

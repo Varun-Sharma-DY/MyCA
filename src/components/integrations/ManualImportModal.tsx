@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Modal } from '../common/Modal';
 import { recordsService } from '../../services/recordsService';
+import { sha256Bytes } from '../../utils/hash';
 import { useBusiness } from '../../context/BusinessContext';
 import { useAuth } from '../../context/AuthContext';
 import type { BusinessRecordItem, RecordCategory } from '../../types';
@@ -89,6 +90,7 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
     setImportError(null);
     try {
       const { record } = await recordsService.uploadRecord({
+        sha256Hash: await sha256Bytes(await file.arrayBuffer()),
         businessId: activeBusiness?.id || 'demo-b1',
         name: file.name,
         category: type.category,

@@ -574,7 +574,7 @@ export const apiClient = {
         businessId,
         type: 'DOCUMENT_UPLOAD',
         title: `Uploaded ${metadata.name}`,
-        description: `Stored to encrypted vault under ${metadata.category} category.`,
+        description: `Stored under the ${metadata.category} category.`,
         timestamp: new Date().toISOString(),
         userFullName: user?.fullName || 'User',
         documentId: newDoc.id

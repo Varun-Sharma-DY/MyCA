@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useDialogFocus } from '../ui/useDialogFocus';
 import { SPRING } from '../ui/motionTokens';
+import { useScrollFade } from '../ui/useScrollFade';
 
 interface ModalProps {
   isOpen: boolean;
@@ -32,6 +33,7 @@ const ModalPanel: React.FC<Omit<ModalProps, 'isOpen'>> = ({ onClose, title, desc
   onCloseRef.current = onClose;
 
   const originRect = useDialogFocus(true, panelRef);
+  const bodyFade = useScrollFade<HTMLDivElement>({ axis: 'y' });
 
   // Grow out of the control that opened the dialog.
   useLayoutEffect(() => {
@@ -134,7 +136,7 @@ const ModalPanel: React.FC<Omit<ModalProps, 'isOpen'>> = ({ onClose, title, desc
           </div>
         )}
 
-        <div className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
+        <div ref={bodyFade.ref} style={bodyFade.style} className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
 
         {footer && (
           <div className="shrink-0 border-t border-slate-900/[0.07] bg-white/80 px-5 py-3 sm:px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]">

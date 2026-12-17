@@ -25,3 +25,16 @@ export async function sha256Hex(text: string): Promise<string> {
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return 'fallback_' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
 }
+
+const toHex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+
+/**
+ * SHA-256 of a file's bytes, as lower-case hex. Returns null where WebCrypto
+ * is unavailable (plain-http hosting), so callers show "no fingerprint"
+ * rather than an imitation one.
+ */
+export async function sha256Bytes(data: ArrayBuffer): Promise<string | null> {
+  const subtle: SubtleCrypto | undefined = (globalThis as any).crypto?.subtle;
+  if (!subtle) return null;
+  return toHex(await subtle.digest('SHA-256', data));
+}

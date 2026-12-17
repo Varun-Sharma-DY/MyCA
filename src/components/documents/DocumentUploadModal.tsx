@@ -111,7 +111,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title="Upload Compliance Document"
-      description="Ingest filing returns, challans, or audit certificates to encrypted cloud vault"
+      description="Add filing returns, challans or audit certificates"
       maxWidth="lg"
       id="upload-document-modal"
     >
@@ -236,7 +236,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
 
         {/* Security Note */}
         <p className="text-[11px] text-slate-500 italic">
-          * Cloud Object Storage: Documents are stored with AES-256 server-side encryption with strict role-based access control.
+          * The file's details are stored in this browser. The file itself is not uploaded anywhere.
         </p>
 
         {/* Submit Button */}
@@ -254,7 +254,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
             className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg shadow-2xs transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <UploadCloud size={14} />
-            <span>{isUploading ? 'Encrypting & Storing...' : 'Upload Document'}</span>
+            <span>{isUploading ? 'Saving…' : 'Upload Document'}</span>
           </button>
         </div>
       </form>

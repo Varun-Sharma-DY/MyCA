@@ -32,8 +32,9 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
 
   return (
     <article
-      className={`glass relative flex w-full flex-col justify-between overflow-hidden rounded-2xl p-4 pl-5 sm:p-5 sm:pl-6 transition-[transform,box-shadow] duration-200 hover:shadow-[var(--glass-shadow-raised)] before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full ${RAIL[item.status] ?? RAIL.UPCOMING} ${isNotApplicable ? 'opacity-90' : ''}`}
+      className={`glass relative flex w-full flex-col justify-between overflow-hidden rounded-2xl p-4 pl-5 sm:p-5 sm:pl-6 before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full ${RAIL[item.status] ?? RAIL.UPCOMING} ${isNotApplicable ? 'opacity-90' : ''}`}
       id={`compliance-card-${item.id}`}
+      data-lift={isNotApplicable ? undefined : ''}
       aria-labelledby={`compliance-card-title-${item.id}`}
     >
       <div>

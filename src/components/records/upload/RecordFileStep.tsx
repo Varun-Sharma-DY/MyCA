@@ -67,9 +67,9 @@ export const RecordFileStep: React.FC<RecordFileStepProps> = ({
         {isExtracting ? (
           <div className="flex flex-col items-center py-4 space-y-2">
             <div className="w-10 h-10 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin" />
-            <p className="font-bold text-slate-900">Parsing and extracting records...</p>
+            <p className="font-bold text-slate-900">Reading your file…</p>
             <p className="text-[11px] text-slate-500">
-              Running optical and columnar structure extraction algorithms.
+              Computing its fingerprint so later changes can be spotted.
             </p>
           </div>
         ) : selectedFile ? (

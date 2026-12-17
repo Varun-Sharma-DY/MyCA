@@ -106,7 +106,7 @@ export const SourceTraceabilityModal: React.FC<SourceTraceabilityModalProps> = (
         <div className="p-3 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 flex items-start gap-2.5">
           <Info size={15} className="text-blue-600 shrink-0 mt-0.5" />
           <p className="text-[11px] leading-relaxed">
-            <strong>Evidence Citation Guarantee:</strong> In case of departmental tax inquiries or statutory audit, this transaction maps directly to the uploaded customer statement citation above. Raw binary files are cryptographically pinned in the secure cloud vault.
+            <strong>Evidence citation:</strong> this transaction points to the statement entry cited above. Keep the original file: MyCA stores its details and fingerprint, not the file itself.
           </p>
         </div>
 

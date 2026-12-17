@@ -13,6 +13,7 @@ import { documentIntelligenceService } from '../services/documentIntelligenceSer
 import { reconciliationService } from '../services/reconciliationService';
 import { buildRecordLinks, linksForRecord, recordLinkService } from '../services/recordLinkService';
 import { workflowExecutionService } from '../services/workflowExecutionService';
+import { resourceCache, cacheKeys } from './resourceCache';
 
 /**
  * Data + actions the Business Records screens need for the execution layer:
@@ -25,8 +26,8 @@ export function useRecordExecutionData(records: BusinessRecordItem[]) {
   const userName = user?.fullName || 'Authorized Signatory';
   const businessId = activeBusiness?.id || 'demo-b1';
 
-  const [intelligence, setIntelligence] = useState<RecordIntelligence[]>([]);
-  const [discrepancies, setDiscrepancies] = useState<ReconciliationDiscrepancy[]>([]);
+  const [intelligence, setIntelligence] = useState<RecordIntelligence[]>(() => resourceCache.get<RecordIntelligence[]>(cacheKeys.intelligence(businessId)) ?? []);
+  const [discrepancies, setDiscrepancies] = useState<ReconciliationDiscrepancy[]>(() => resourceCache.get<ReconciliationDiscrepancy[]>(cacheKeys.discrepancies(businessId)) ?? []);
   const [version, setVersion] = useState(0);
 
   const reload = useCallback(async () => {
@@ -34,6 +35,8 @@ export function useRecordExecutionData(records: BusinessRecordItem[]) {
       documentIntelligenceService.getAllIntelligence(),
       reconciliationService.getDiscrepancies(businessId)
     ]);
+    resourceCache.set(cacheKeys.intelligence(businessId), intel);
+    resourceCache.set(cacheKeys.discrepancies(businessId), discs);
     setIntelligence(intel);
     setDiscrepancies(discs);
     setVersion(v => v + 1);

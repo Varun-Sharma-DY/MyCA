@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { RecordCategory } from '../../../types';
 import { RECORD_CATEGORIES } from '../../../api/mockData/sampleBusinessRecords';
+import { ScrollArea } from '../../ui/ScrollArea';
 
 interface RecordTypeStepProps {
   selectedCategory: RecordCategory;
@@ -26,7 +27,7 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
         <label className="block font-bold text-slate-800 mb-1.5">
           Select Record Category (A through H)
         </label>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+        <ScrollArea axis="y" className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 pr-1">
           {RECORD_CATEGORIES.map(cat => (
             <button
               key={cat.id}
@@ -45,7 +46,7 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
               <p className="text-[11px] text-slate-500 line-clamp-2">{cat.description}</p>
             </button>
           ))}
-        </div>
+        </ScrollArea>
       </div>
 
       {currentCategoryMeta && (

@@ -168,7 +168,7 @@ export const APPROVED_ACCOUNTING_PLATFORMS: AccountingIntegrationMeta[] = [
     plannedScope: {
       accessibleItems: ['Vouchers', 'Ledger Masters', 'Tax Summaries'],
       restrictedItems: ['Cannot alter Busy database files'],
-      disclaimer: 'Connector in development for certified Busy partners.'
+      disclaimer: 'Connector not available yet.'
     }
   },
   {

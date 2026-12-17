@@ -35,23 +35,6 @@ export const SPRING = {
   soft: { type: 'spring', stiffness: 180, damping: 18, mass: 0.6 } as Transition
 };
 
-/**
- * Page-to-page continuity: short exit, slightly longer arrival. Opacity and
- * transform only — a blur over a whole page is too expensive to animate on
- * ordinary hardware, so blur is kept to small surfaces (icons, popovers).
- */
-export const PAGE_VARIANTS = {
-  initial: { opacity: 0, y: 8 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.22, ease: EASE.out } },
-  exit: { opacity: 0, y: -4, transition: { duration: 0.1, ease: EASE.in } }
-};
-
-export const REDUCED_PAGE_VARIANTS = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.12 } },
-  exit: { opacity: 0, transition: { duration: 0.08 } }
-};
-
 /** Popovers and menus grow out of the control that opened them. */
 export const POPOVER_VARIANTS = {
   initial: { opacity: 0, scale: 0.94, y: -4, filter: 'blur(6px)' },

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { sha256Bytes } from '../utils/hash';
 import {
   RecordCategory,
   RecordPeriod,
@@ -16,7 +17,11 @@ export interface SelectedUploadFile {
   name: string;
   sizeFormatted: string;
   format: UploadFileFormat;
+  /** SHA-256 of the file's bytes; null when the browser cannot compute it. */
+  sha256: string | null;
 }
+
+export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 
 interface UseRecordUploadWizardArgs {
   isOpen: boolean;
@@ -64,6 +69,7 @@ export function useRecordUploadWizard({
   const [isExtracting, setIsExtracting] = useState<boolean>(false);
   const [extractedData, setExtractedData] = useState<ExtractedSummary | null>(null);
   const [existingVersionNotice, setExistingVersionNotice] = useState<string | null>(null);
+  const [duplicateNotice, setDuplicateNotice] = useState<string | null>(null);
 
   // Confirmation
   const [confirmedAccuracy, setConfirmedAccuracy] = useState<boolean>(false);
@@ -79,6 +85,8 @@ export function useRecordUploadWizard({
       setStep(1);
       setConfirmedAccuracy(false);
       setErrorMessage(null);
+      setSelectedFile(null);
+      setDuplicateNotice(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, initialCategory, initialPeriod]);
@@ -93,22 +101,37 @@ export function useRecordUploadWizard({
 
   const currentCategoryMeta = RECORD_CATEGORIES.find(c => c.id === selectedCategory);
 
-  const handleProcessFile = (file: File) => {
+  const handleProcessFile = async (file: File) => {
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setErrorMessage(`“${file.name}” is larger than 25 MB. Export a shorter period, or split the file.`);
+      return;
+    }
+    setErrorMessage(null);
     const formatNorm = normalizeFileFormat(file.name);
     const formattedSize = formatFileSize(file.size);
 
-    setSelectedFile({
-      name: file.name,
-      sizeFormatted: formattedSize,
-      format: formatNorm
-    });
-
-    // Simulate system extraction
     setIsExtracting(true);
+    let sha256: string | null = null;
+    try {
+      sha256 = await sha256Bytes(await file.arrayBuffer());
+    } catch {
+      setErrorMessage('This file could not be read. Choose it again, or try another copy.');
+      setIsExtracting(false);
+      return;
+    }
+    setSelectedFile({ name: file.name, sizeFormatted: formattedSize, format: formatNorm, sha256 });
+
+    // Simulate system extraction (sample values: nothing is parsed from the file)
     setTimeout(async () => {
       const summary = simulateExtraction(selectedCategory);
       setExtractedData(summary);
       setIsExtracting(false);
+
+      const stored = await recordsService.getRecords(activeBusiness?.id || 'demo-b1');
+      const same = sha256 ? stored.find(r => r.sha256Hash === sha256) : undefined;
+      setDuplicateNotice(same
+        ? `This exact file is already stored as “${same.name}” (${same.period.label}). Saving again will keep a second copy.`
+        : null);
 
       // Check existing version
       const existingRecords = await recordsService.getRecords(activeBusiness?.id || 'demo-b1', selectedPeriod.code);
@@ -166,7 +189,8 @@ export function useRecordUploadWizard({
         notes: notes || undefined,
         extractedSummary: extractedData || undefined,
         userConfirmedAccuracy: true,
-        uploadedByUserName: user?.fullName || 'Authorized Signatory'
+        uploadedByUserName: user?.fullName || 'Authorized Signatory',
+        sha256Hash: selectedFile.sha256
       });
 
       // New record gets structured fields immediately; important ones await the user's confirmation.
@@ -207,6 +231,7 @@ export function useRecordUploadWizard({
     isExtracting,
     extractedData,
     existingVersionNotice,
+    duplicateNotice,
     confirmedAccuracy,
     setConfirmedAccuracy,
     notes,

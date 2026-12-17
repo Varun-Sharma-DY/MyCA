@@ -19,7 +19,7 @@ interface PageHeaderProps {
  * opens with the same hierarchy: context, title, purpose, then actions.
  */
 export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, eyebrowIcon, title, description, meta, actions, children, id }) => (
-  <header id={id} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+  <header id={id} className="page-glow flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
     <div className="min-w-0">
       {(eyebrow || meta) && (
         <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">

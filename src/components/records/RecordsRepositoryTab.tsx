@@ -27,6 +27,7 @@ import {
   HardDrive
 } from 'lucide-react';
 import { RECORD_CATEGORIES } from '../../api/mockData/sampleBusinessRecords';
+import { ScrollArea } from '../ui/ScrollArea';
 
 interface RecordsRepositoryTabProps {
   records: BusinessRecordItem[];
@@ -94,17 +95,17 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
   }, [records, selectedPeriod, showSuperseded, selectedCategory, selectedStatus, searchQuery]);
 
   const handleDownload = (rec: BusinessRecordItem) => {
-    const content = `MYCA ENCRYPTED CLOUD VAULT - AUTHORITATIVE RECORD METADATA:\n\n` +
+    const content = `MYCA BUSINESS RECORD - METADATA SUMMARY:\n\n` +
       `Record ID: ${rec.id}\n` +
       `Filename: ${rec.name}\n` +
       `Category: ${rec.category} (${rec.subcategory})\n` +
       `Period: ${rec.period.label} (${rec.period.startDate} to ${rec.period.endDate})\n` +
       `Account / Source: ${rec.accountSource}\n` +
       `Version: ${rec.version} (${rec.isCurrentVersion ? 'CURRENT' : 'SUPERSEDED'})\n` +
-      `SHA-256 Digest: ${rec.sha256Hash}\n` +
+      `SHA-256 Digest: ${rec.sha256Hash || 'not available'}\n` +
       `Trust Level: ${rec.trustLevel}\n` +
       `Uploaded By: ${rec.uploadedByUserName} on ${rec.uploadDate}\n` +
-      `Cloud Storage Key: ${rec.storageRefKey}\n` +
+      `Stored in: this browser (demonstration build; the file itself is not kept)\n` +
       `Extracted Metrics: ${JSON.stringify(rec.extractedSummary || {}, null, 2)}\n`;
 
     const blob = new Blob([content], { type: 'text/plain' });
@@ -158,7 +159,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
     <div className="space-y-4">
       {/* Category Filter Bar */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-3">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        <ScrollArea className="flex items-center gap-1.5 pb-1">
           <button
             type="button"
             onClick={() => setSelectedCategory('ALL')}
@@ -193,7 +194,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
               </button>
             );
           })}
-        </div>
+        </ScrollArea>
 
         {/* Filter Controls Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
@@ -305,8 +306,12 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                           <span>Source: <strong className="text-slate-800">{rec.accountSource}</strong></span>
                           <span>•</span>
                           <span>{rec.fileSizeFormatted} ({rec.format})</span>
-                          <span>•</span>
-                          <span className="font-mono text-[11px]">SHA: {rec.sha256Hash.substring(0, 10)}...</span>
+                          {rec.sha256Hash && (
+                            <>
+                              <span>•</span>
+                              <span className="font-mono text-[11px]" title={rec.sha256Hash}>SHA: {rec.sha256Hash.substring(0, 10)}…</span>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>

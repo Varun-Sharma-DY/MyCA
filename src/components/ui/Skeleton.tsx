@@ -60,7 +60,8 @@ interface RevealProps {
 export const Reveal: React.FC<RevealProps> = ({ loading, skeleton, children, label = 'Loading', className = '' }) => {
   // The mask is only needed while the reveal runs; dropping it afterwards
   // keeps popovers and focus rings inside the content from being clipped.
-  const [revealing, setRevealing] = React.useState(true);
+  // Content that was never loading (cached) simply appears with the page fade.
+  const [revealing, setRevealing] = React.useState(loading);
   React.useEffect(() => { if (loading) setRevealing(true); }, [loading]);
 
   if (loading) {
