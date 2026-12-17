@@ -19,6 +19,8 @@ import { ScrollAids } from '../ui/ScrollAids';
 import { PageVisitContext } from '../ui/PageVisit';
 import { lazyPage } from './lazyPage';
 import { usePageTransition } from './usePageTransition';
+import { PageSwap } from './PageSwap';
+import { useScrollReveal } from '../ui/useScrollReveal';
 import { prefetchPageData } from './pageData';
 
 import { useBusiness } from '../../context/BusinessContext';
@@ -134,8 +136,9 @@ const ShellContent: React.FC = () => {
   const [showTerms, setShowTerms] = useState<boolean>(false);
 
   const scrollMemory = useSectionScrollMemory(mainRef);
+  useScrollReveal(mainRef);
   const businessId = activeBusiness?.id;
-  const { shown, leaving } = usePageTransition({
+  const { shown, pending } = usePageTransition({
     location,
     keyOf: getNavTabFromPathname,
     prepare: pathname => {
@@ -295,9 +298,10 @@ const ShellContent: React.FC = () => {
           tabIndex={-1}
           className="flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-5 outline-none sm:px-6 sm:pt-7 md:px-8 md:pb-12"
         >
+          <PageSwap swapKey={pageKey} direction={direction.current.dir} viewport={mainRef}>
           <div
             key={pageKey}
-            className={`mx-auto max-w-7xl ${revisit ? 'is-revisit' : ''} ${leaving ? 'page-leave' : 'page-enter'}`}
+            className={`mx-auto max-w-7xl page-enter ${revisit ? 'is-revisit' : ''} ${pending ? 'page-pending' : ''}`}
             style={{ ['--page-dir' as string]: direction.current.dir }}
           >
             <PageVisitContext.Provider value={{ revisit }}>
@@ -378,6 +382,7 @@ const ShellContent: React.FC = () => {
               </Routes>
             </PageVisitContext.Provider>
           </div>
+          </PageSwap>
         </main>
 
         {/* Mobile Bottom Navigation */}

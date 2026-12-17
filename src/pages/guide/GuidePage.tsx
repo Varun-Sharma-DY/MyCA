@@ -279,7 +279,7 @@ export const GuidePage: React.FC = () => {
           </ol>
         </nav>
 
-        <div className="space-y-4">
+        <div className="space-y-4" data-reveal-children="">
           {SECTIONS.map((s, i) => {
             const Icon = s.icon;
             return (

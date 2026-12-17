@@ -24,7 +24,7 @@ const SIZE: Record<ButtonSize, string> = {
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', extra = ''): string {
-  return `relative inline-flex items-center justify-center font-semibold select-none transition-[background-color,border-color,color,box-shadow,transform] duration-150 disabled:opacity-55 aria-disabled:opacity-55 ${VARIANT[variant]} ${SIZE[size]} ${extra}`;
+  return `relative inline-flex items-center justify-center font-semibold select-none transition-[background-color,border-color,color,box-shadow,transform,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.97] aria-disabled:active:scale-100 disabled:opacity-55 aria-disabled:opacity-55 ${VARIANT[variant]} ${SIZE[size]} ${extra}`;
 }
 
 type NativeButtonProps = Omit<

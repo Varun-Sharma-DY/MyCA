@@ -170,8 +170,30 @@
   --dur-base: 240ms;
   --dur-slow: 380ms;
 
+  /* Springs sampled into CSS easing (generated from Motion's spring model:
+     visual duration / bounce). Each is paired with the time it takes to
+     settle. Older browsers get the closest cubic-bezier (set below). */
+  --spring-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --spring-snappy-dur: 360ms;
+  --spring-glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-glide-dur: 700ms;
+  --spring-pop: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --spring-pop-dur: 530ms;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
   --sidebar-w: 16.5rem;
   --sidebar-w-collapsed: 5.25rem;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* 0.3s visual, bounce 0.12 — presses, hovers, lifts */
+    --spring-snappy: linear(0, 0.0159, 0.0534, 0.1058, 0.1679, 0.2353, 0.3049, 0.3777, 0.445, 0.5089, 0.5688, 0.6241, 0.6746, 0.7223, 0.7629, 0.7989, 0.8307, 0.8584, 0.8825, 0.9042, 0.9219, 0.9369, 0.9495, 0.9602, 0.969, 0.9767, 0.9826, 0.9874, 0.9912, 0.9943, 0.9967, 0.9986, 1, 1.001, 1.0017, 1.0022, 1);
+    /* 0.45s visual, no bounce — pages and panels gliding into place */
+    --spring-glide: linear(0, 0.0239, 0.0811, 0.1547, 0.2384, 0.3217, 0.4046, 0.4804, 0.5516, 0.6141, 0.6711, 0.7209, 0.7632, 0.8007, 0.8321, 0.8595, 0.8822, 0.902, 0.9182, 0.9322, 0.9439, 0.9534, 0.9615, 0.9682, 0.9738, 0.9784, 0.9822, 0.9854, 0.988, 0.9902, 0.9919, 0.9934, 0.9946, 0.9956, 0.9964, 0.997, 1);
+    /* 0.35s visual, bounce 0.22 — small things appearing */
+    --spring-pop: linear(0, 0.0232, 0.0811, 0.1579, 0.2494, 0.3424, 0.438, 0.5262, 0.6105, 0.684, 0.751, 0.807, 0.856, 0.8953, 0.9285, 0.9541, 0.9747, 0.9899, 1.0014, 1.0094, 1.0145, 1.0176, 1.0191, 1.0193, 1.0187, 1.0175, 1.0159, 1.0141, 1.0123, 1.0105, 1.0088, 1.0072, 1.0058, 1.0046, 1.0035, 1.0026, 1);
+  }
 }
 
 /* Lighter secondary greys on dark (ink) surfaces. Matches only real dark
@@ -341,6 +363,32 @@ html {
   outline-offset: 3px;
   transition: outline-offset 160ms var(--ease-soft);
 }
+/* The gliding focus ring (FocusGlide.tsx) draws the indicator while the
+   keyboard is in use; the outline returns whenever the ring is not shown. */
+.focus-glide {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+  border: 2px solid var(--glide-ring, var(--focus-ring));
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--glide-ring, var(--focus-ring)) 18%, transparent),
+    0 12px 32px -12px color-mix(in oklch, var(--glide-ring, var(--focus-ring)) 60%, transparent);
+  opacity: 0;
+  transition: opacity 140ms ease, border-color 180ms ease;
+  will-change: transform;
+}
+.focus-glide.is-visible {
+  opacity: 1;
+}
+html[data-focus-glide="on"] :focus-visible {
+  outline-color: transparent !important;
+}
+@media print {
+  .focus-glide { display: none; }
+}
+
 /* Check boxes and radios: same ring, close to the control */
 :is(input[type="checkbox"], input[type="radio"]):focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -492,7 +540,7 @@ main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2x
   main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl),
   main .cursor-pointer.bg-white.border:is(.rounded-xl, .rounded-2xl),
   main .bg-white.border:is(.rounded-xl, .rounded-2xl):is(.hover\:shadow-md, .hover\:shadow-sm, .hover\:shadow-lg, .hover\:border-indigo-300) {
-    transition: transform 260ms var(--ease-soft), box-shadow 260ms var(--ease-soft), border-color 200ms ease;
+    transition: transform var(--spring-snappy-dur) var(--spring-snappy), box-shadow 300ms var(--ease-out-strong), border-color 200ms ease;
   }
 
   main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2xl):hover,
@@ -576,7 +624,7 @@ main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2x
 /* Smooth the lift and shadow of every actionable card */
 :is([data-lift], button.glass, a.glass) {
   position: relative;
-  transition: translate 260ms var(--ease-soft), box-shadow 260ms var(--ease-soft);
+  transition: translate var(--spring-snappy-dur) var(--spring-snappy), box-shadow 300ms var(--ease-out-strong);
 }
 
 /* Gradient hairline that fades in around the card */
@@ -751,18 +799,26 @@ button:disabled,
   animation: myca-reveal-sweep 560ms var(--ease-out-quint) both;
 }
 
-/* Shimmer for skeletons */
+/* Shimmer for skeletons: a highlight slides across (transform only, so it
+   never repaints). In a layer, so utility classes can still position it. */
 @keyframes myca-shimmer {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
-
-.skeleton {
-  border-radius: 0.5rem;
-  background-color: oklch(0.93 0.012 262);
-  background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
-  background-size: 220% 100%;
-  animation: myca-shimmer 1.5s var(--ease-in-out-smooth) infinite;
+@layer components {
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background-color: oklch(0.93 0.012 262);
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / 0.7) 50%, transparent 75%);
+    animation: myca-shimmer 1.5s var(--ease-in-out-smooth) infinite;
+  }
 }
 
 /* Indeterminate progress sweep inside a button */
@@ -806,24 +862,78 @@ button:disabled,
 [data-offscreen="true"].float-slow { animation-play-state: paused; }
 
 /* ------------------------------------------------------------------
-   Page transitions, iOS style: the old screen drifts aside and fades, the new
-   one glides in on the same spring-like curve iOS uses. Only transform and
-   opacity on the page area, so the navigation is never touched.
+   Page transitions: the old page and the new one move together, like a
+   navigation push on iOS. The outgoing page is a static snapshot laid over
+   the page area (PageSwap.tsx); it slips aside and fades while the new page
+   glides in from the other side on a critically damped spring. Both run on
+   the compositor (transform + opacity only), so they stay smooth while the
+   new page is still being built.
    ------------------------------------------------------------------ */
-@keyframes myca-page-in {
-  from { opacity: 0; transform: translate3d(calc(var(--page-dir, 1) * 56px), 0, 0); }
-  60% { opacity: 1; }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+@keyframes myca-page-in-move {
+  from { transform: translate3d(calc(var(--page-dir, 1) * 44px), 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
-@keyframes myca-page-out {
-  to { opacity: 0; transform: translate3d(calc(var(--page-dir, 1) * -28px), 0, 0); }
+@keyframes myca-page-in-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+@keyframes myca-page-out-move {
+  to { transform: translate3d(calc(var(--page-dir, 1) * -36px), 0, 0) scale(0.992); }
+}
+@keyframes myca-page-out-fade {
+  to { opacity: 0; }
+}
+/* backwards, not both: once settled the page carries no transform, so fixed
+   and sticky children keep behaving normally */
 .page-enter {
-  animation: myca-page-in 480ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+  animation:
+    myca-page-in-move var(--spring-glide-dur) var(--spring-glide) backwards,
+    myca-page-in-fade 280ms var(--ease-out-strong) 40ms backwards;
 }
-.page-leave {
-  animation: myca-page-out 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+.page-snapshot {
+  animation:
+    myca-page-out-move 420ms var(--spring-glide) forwards,
+    myca-page-out-fade 190ms var(--ease-out-strong) forwards;
+  transform-origin: 50% 30vh;
+}
+/* The snapshot is a picture of the old page: nothing in it replays or reacts */
+.page-snapshot *,
+.page-snapshot *::before,
+.page-snapshot *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.page-snapshot-layer {
+  scrollbar-width: none;
+}
+/* A page that takes a moment to load: the current one quietly steps back */
+.page-pending {
+  filter: opacity(0.55);
+  transition: filter 240ms var(--ease-out-strong);
   pointer-events: none;
+}
+
+/* Scroll reveal (useScrollReveal.ts): content below the fold eases in as it
+   arrives. Only elements the script has marked are ever hidden. */
+[data-reveal="wait"] {
+  opacity: 0.001;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+}
+[data-reveal="in"] {
+  transition:
+    opacity 520ms var(--ease-out-strong) var(--reveal-delay, 0ms),
+    transform var(--spring-glide-dur) var(--spring-glide) var(--reveal-delay, 0ms);
+}
+
+/* The header gains depth once the page has scrolled under it */
+.app-header {
+  transition: box-shadow 260ms ease, background-color 260ms ease, border-color 260ms ease;
+}
+html[data-page-scrolled="1"] .app-header {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 30px -18px rgb(20 34 78 / 0.35);
+}
+html[data-theme="dark"][data-page-scrolled="1"] .app-header {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -16px rgb(0 0 0 / 0.7);
 }
 
 /* A section seen before appears complete: no staggers, wipes or reveals */
@@ -878,11 +988,11 @@ button:disabled,
    is visible without anything moving. */
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
-  .page-leave {
+  .page-snapshot {
     --page-dir: 0 !important;
   }
-  .page-enter { animation-duration: 260ms !important; }
-  .page-leave { animation-duration: 150ms !important; }
+  .page-enter { animation-duration: 0.01ms, 220ms !important; }
+  .page-snapshot { animation-duration: 0.01ms, 160ms !important; }
 }
 
 /* Print: drop chrome and glass */

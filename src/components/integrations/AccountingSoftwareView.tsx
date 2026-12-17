@@ -397,7 +397,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
         )}
 
         {/* Integration Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4" data-reveal-children="">
           {filteredPlatforms.map(platform => {
             const conn = connections.find(c => c.provider === platform.id);
             return (

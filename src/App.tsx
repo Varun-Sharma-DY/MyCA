@@ -5,6 +5,7 @@ import { PermissionProvider } from './context/PermissionContext';
 import { AppRoutes } from './routes/AppRoutes';
 import { useSpotlight } from './components/ui/useSpotlight';
 import { SpatialNavigation } from './components/ui/SpatialNavigation';
+import { FocusGlide } from './components/ui/FocusGlide';
 
 export default function App() {
   useSpotlight();
@@ -14,6 +15,7 @@ export default function App() {
         <PermissionProvider>
           <AppRoutes />
           <SpatialNavigation />
+          <FocusGlide />
         </PermissionProvider>
       </BusinessProvider>
     </AuthProvider>

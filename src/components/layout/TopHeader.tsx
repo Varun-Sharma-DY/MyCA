@@ -205,7 +205,11 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                 description={o.description}
                 selected={themePref === o.value}
                 trailing={themePref === o.value ? <Check size={14} className="text-indigo-600" aria-label="Current" /> : null}
-                onSelect={() => { setThemePref(o.value); setShowThemeMenu(false); }}
+                onSelect={() => {
+                  const b = document.querySelector('header button[aria-label^="Appearance"]')?.getBoundingClientRect();
+                  setShowThemeMenu(false);
+                  setThemePref(o.value, b ? { x: b.left + b.width / 2, y: b.top + b.height / 2 } : undefined);
+                }}
               >
                 {o.label}
               </MenuItem>

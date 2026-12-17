@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { listItemMotion } from '../../components/ui/motionTokens';
 import { useBusiness } from '../../context/BusinessContext';
 import { readPreferencesSync } from '../../repositories/settingsRepository';
 import { calendarService } from '../../services';
@@ -21,6 +23,7 @@ interface CalendarPageProps {
 type Range = 'ALL' | 'THIS_WEEK' | 'THIS_MONTH';
 
 export const CalendarPage: React.FC<CalendarPageProps> = ({ onOpenWorkflowById }) => {
+  const reduceMotion = useReducedMotion();
   const { activeBusiness } = useBusiness();
   const bizKey = activeBusiness?.id || 'demo-b1';
   const [deadlines, setDeadlines] = useState<CalendarDeadline[] | null>(() => resourceCache.get<CalendarDeadline[]>(cacheKeys.deadlines(bizKey)) ?? null);
@@ -149,26 +152,30 @@ export const CalendarPage: React.FC<CalendarPageProps> = ({ onOpenWorkflowById }
             onAction={() => setSelectedRange('ALL')}
           />
         ) : (
-          <div className="space-y-8">
+          <div className="relative space-y-8">
+            <AnimatePresence initial={false} mode="popLayout">
             {groups.map(([ym, items]) => (
-              <section key={ym} aria-labelledby={`month-${ym}`}>
+              <motion.section key={ym} aria-labelledby={`month-${ym}`} {...listItemMotion(!!reduceMotion)}>
                 <div className="sticky top-0 z-10 -mx-1 mb-3 flex items-baseline gap-3 bg-gradient-to-b from-[var(--surface-canvas)] via-[var(--surface-canvas)]/90 to-transparent px-1 pb-2 pt-1">
                   <h2 id={`month-${ym}`} className="text-lg font-semibold text-slate-900">{monthName(ym)}</h2>
                   <span className="text-xs font-semibold tabular-nums text-slate-500">{items.length} due</span>
                 </div>
-                <ul className="space-y-3">
+                <ul className="relative space-y-3">
+                  <AnimatePresence initial={false} mode="popLayout">
                   {items.map(deadline => (
-                    <li key={deadline.id}>
+                    <motion.li key={deadline.id} {...listItemMotion(!!reduceMotion)}>
                       <DeadlineCard
                         deadline={deadline}
                         onSelect={d => onOpenWorkflowById(d.complianceId)}
                         onViewEvidence={d => setEvidence(evidenceFor(d))}
                       />
-                    </li>
+                    </motion.li>
                   ))}
+                  </AnimatePresence>
                 </ul>
-              </section>
+              </motion.section>
             ))}
+            </AnimatePresence>
           </div>
         )}
       </Reveal>

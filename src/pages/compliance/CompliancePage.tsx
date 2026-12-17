@@ -14,6 +14,7 @@ import { matchesQuery } from '../../services/searchService';
 import { NavTab } from '../../components/layout/Sidebar';
 import { PageHeader, MetaChip } from '../../components/ui/PageHeader';
 import { useViewState } from '../../hooks/useViewState';
+import { listItemMotion } from '../../components/ui/motionTokens';
 
 interface CompliancePageProps {
   onOpenWorkflow: (item: ComplianceItem) => void;
@@ -135,15 +136,12 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
           onAction={resetFilters}
         />
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <AnimatePresence initial={false}>
+        <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2">
+          <AnimatePresence initial={false} mode="popLayout">
             {filteredItems.map(item => (
               <motion.div
                 key={item.id}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0 } }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                {...listItemMotion(!!reduce)}
                 className="flex"
               >
                 <ComplianceCard

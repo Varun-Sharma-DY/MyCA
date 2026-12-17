@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useDialogFocus } from '../ui/useDialogFocus';
 import { SPRING } from '../ui/motionTokens';
@@ -28,6 +28,10 @@ const ModalPanel: React.FC<Omit<ModalProps, 'isOpen'>> = ({ onClose, title, desc
   const panelRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const sheet = useRef(isSmallScreen()).current;
+  // On phones the dialog is a sheet that can be pulled down to close.
+  const drag = useDragControls();
+  const canPull = sheet && !reduce;
+  const startPull = (e: React.PointerEvent) => { if (canPull) drag.start(e); };
   // Latest onClose without re-registering (re-registering would reshuffle the modal stack on every render).
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -110,11 +114,24 @@ const ModalPanel: React.FC<Omit<ModalProps, 'isOpen'>> = ({ onClose, title, desc
         ref={panelRef}
         tabIndex={-1}
         {...panelMotion}
+        drag={canPull ? 'y' : false}
+        dragControls={drag}
+        dragListener={false}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0.04, bottom: 0.85 }}
+        onDragEnd={(_, info) => {
+          // A quick flick down closes it, as does pulling it well down.
+          if (info.offset.y > 110 || info.velocity.y > 650) onClose();
+        }}
         className={`relative z-10 flex w-full ${maxWidthClass} max-h-[92dvh] sm:max-h-[90vh] flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl bg-white/95 shadow-[0_1px_0_white_inset,0_0_0_1px_rgb(30_48_110/0.1),0_30px_80px_-24px_rgb(10_20_60/0.5)] backdrop-blur-xl outline-none`}
       >
-        {sheet && <span className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-slate-300" aria-hidden="true" />}
+        {sheet && (
+          <span onPointerDown={startPull} className="flex shrink-0 cursor-grab touch-none justify-center pb-1 pt-2" aria-hidden="true">
+            <span className="h-1 w-10 rounded-full bg-slate-300" />
+          </span>
+        )}
         {(title || onClose) && (
-          <div className={`flex items-start justify-between gap-4 px-5 sm:px-6 ${title ? 'pt-4 pb-3.5 border-b border-slate-900/[0.07]' : 'pt-3 pb-0'}`}>
+          <div onPointerDown={startPull} className={`flex items-start justify-between gap-4 px-5 sm:px-6 ${canPull ? 'touch-none' : ''} ${title ? 'pt-4 pb-3.5 border-b border-slate-900/[0.07]' : 'pt-3 pb-0'}`}>
             <div className="min-w-0">
               {title && (
                 <h2 id={`${id}-title`} className="font-display text-lg sm:text-xl font-semibold text-slate-900 leading-snug">

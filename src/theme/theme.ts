@@ -43,10 +43,35 @@ export function applyTheme(theme: Theme, animate = false): void {
 let preference: ThemePreference = typeof window === 'undefined' ? 'light' : readPreference();
 const listeners = new Set<() => void>();
 
-export function setThemePreference(next: ThemePreference): void {
+type ViewTransitionDoc = Document & { startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> } };
+
+/**
+ * Changes the theme. Given the point the change was asked from (the
+ * appearance button), the new theme spreads out from there in a circle;
+ * otherwise, or with reduced motion, the colours cross-fade.
+ */
+export function setThemePreference(next: ThemePreference, from?: { x: number; y: number }): void {
   preference = next;
   try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch { /* storage unavailable: applies for this visit */ }
-  applyTheme(resolveTheme(next), true);
+  const theme = resolveTheme(next);
+  const root = document.documentElement;
+  const doc = document as ViewTransitionDoc;
+  const reduce = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  if (from && doc.startViewTransition && !reduce && root.dataset.theme !== theme) {
+    root.classList.add('theme-reveal');
+    const transition = doc.startViewTransition(() => applyTheme(theme));
+    transition.ready.then(() => {
+      const radius = Math.hypot(Math.max(from.x, window.innerWidth - from.x), Math.max(from.y, window.innerHeight - from.y));
+      root.animate(
+        { clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${radius}px at ${from.x}px ${from.y}px)`] },
+        { duration: 620, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => undefined);
+    transition.finished.finally(() => root.classList.remove('theme-reveal'));
+  } else {
+    applyTheme(theme, true);
+  }
   listeners.forEach(l => l());
 }
 
@@ -57,7 +82,7 @@ if (typeof window !== 'undefined') {
   });
 }
 
-export function useThemePreference(): [ThemePreference, (p: ThemePreference) => void] {
+export function useThemePreference(): [ThemePreference, (p: ThemePreference, from?: { x: number; y: number }) => void] {
   const pref = useSyncExternalStore(
     cb => { listeners.add(cb); return () => listeners.delete(cb); },
     () => preference,

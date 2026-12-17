@@ -54,3 +54,28 @@ export function canHoverPrecisely(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 }
+
+/** Springy settle shared by lists that re-order when filtered. */
+export const LIST_SPRING: Transition = { type: 'spring', visualDuration: 0.42, bounce: 0.12 };
+
+/**
+ * Motion for an item in a filterable list: items that stay glide to their new
+ * place, new ones rise in, removed ones shrink away quickly. With reduced
+ * motion, items only fade.
+ */
+export function listItemMotion(reduce: boolean) {
+  return reduce
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        exit: { opacity: 0, transition: { duration: 0.12 } },
+        transition: { duration: 0.15 }
+      }
+    : {
+        layout: 'position' as const,
+        initial: { opacity: 0, scale: 0.97, y: 10 },
+        animate: { opacity: 1, scale: 1, y: 0 },
+        exit: { opacity: 0, scale: 0.96, transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] as [number, number, number, number] } },
+        transition: LIST_SPRING
+      };
+}

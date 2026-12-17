@@ -24,6 +24,8 @@ export const ScrollAids: React.FC<{ scrollRef: React.RefObject<HTMLElement | nul
         bar.current.style.opacity = max > 4 && el.scrollTop > 4 ? '1' : '0';
       }
       setShowTop(el.scrollTop > 600);
+      const scrolled = el.scrollTop > 6 ? '1' : '0';
+      if (document.documentElement.dataset.pageScrolled !== scrolled) document.documentElement.dataset.pageScrolled = scrolled;
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     schedule();

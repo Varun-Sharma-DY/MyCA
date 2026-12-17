@@ -35,6 +35,7 @@ import { SectionHeading } from '../../components/ui/PageHeader';
 import { ComplianceStack, type HealthTone } from '../../components/ui/Glass3D';
 import { Reveal, Skeleton, SkeletonText } from '../../components/ui/Skeleton';
 import { InlineEmpty } from '../../components/common/EmptyState';
+import { RollingNumber } from '../../components/ui/RollingNumber';
 
 interface HomePageProps {
   onNavigateToTab: (tab: NavTab) => void;
@@ -188,7 +189,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8" data-reveal-children="">
       {/* ── Hero: where things stand, in words, with the one next step ── */}
       <section aria-labelledby="home-title" data-edge="" className="glass-strong relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 lg:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
@@ -310,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </span>
             </div>
             <p className="mt-2 flex items-baseline gap-1.5">
-              <span className="font-display text-[2rem] font-semibold leading-none text-slate-900 tabular-nums">{t.value}</span>
+              <RollingNumber value={t.value} className="font-display text-[2rem] font-semibold leading-none text-slate-900 tabular-nums" />
               {t.suffix && <span className="text-sm font-semibold text-slate-500 tabular-nums">{t.suffix}</span>}
             </p>
             <p className="mt-1.5 text-xs text-slate-500">{t.note}</p>
@@ -415,7 +416,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {recordStats && (
                 <>
                   <p className="flex items-baseline gap-2">
-                    <span className="font-display text-[2rem] font-semibold leading-none text-slate-900 tabular-nums">{recordStats.percentage}%</span>
+                    <RollingNumber value={`${recordStats.percentage}%`} className="font-display text-[2rem] font-semibold leading-none text-slate-900 tabular-nums" />
                     <span className="text-xs text-slate-500">of required records received</span>
                   </p>
                   <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-900/[0.07]" role="progressbar" aria-valuenow={recordStats.percentage} aria-valuemin={0} aria-valuemax={100} aria-label="Required records received">

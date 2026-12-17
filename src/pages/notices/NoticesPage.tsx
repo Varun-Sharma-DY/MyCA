@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { listItemMotion } from '../../components/ui/motionTokens';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Gavel, Plus, Info } from 'lucide-react';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -19,6 +21,7 @@ import { NoticeCard } from '../../components/notices/NoticeCard';
 import { NoticeFormModal } from '../../components/notices/NoticeFormModal';
 import { NoticeDetailModal } from '../../components/notices/NoticeDetailModal';
 import type { BusinessRecordItem, NoticeStatus } from '../../types';
+import { RollingNumber } from '../../components/ui/RollingNumber';
 
 interface Props {
   onOpenComplianceWorkflow?: (complianceId: string) => void;
@@ -27,6 +30,7 @@ interface Props {
 type Filter = 'ALL' | 'OPEN' | 'OVERDUE' | NoticeStatus;
 
 const NoticesContent: React.FC<Props> = ({ onOpenComplianceWorkflow }) => {
+  const reduceMotion = useReducedMotion();
   const notices = useNotices();
   const { can } = usePermissions();
   const { activeBusiness } = useBusiness();
@@ -114,7 +118,7 @@ const NoticesContent: React.FC<Props> = ({ onOpenComplianceWorkflow }) => {
             aria-pressed={filter === t.filter && t.label !== 'Due within 7 days'}
             className={`glass rounded-2xl p-4 text-left ${filter === t.filter && t.label !== 'Due within 7 days' ? 'ring-2 ring-indigo-500/60' : ''}`}
           >
-            <span className={`block font-display text-3xl font-semibold leading-none tabular-nums ${t.tone}`}>{t.value}</span>
+            <RollingNumber value={t.value} className={`font-display text-3xl font-semibold leading-none tabular-nums ${t.tone}`} />
             <span className="mt-1.5 block text-xs font-semibold text-slate-600">{t.label}</span>
           </button>
         ))}
@@ -141,12 +145,14 @@ const NoticesContent: React.FC<Props> = ({ onOpenComplianceWorkflow }) => {
           onAction={canManage ? () => setFormOpen(true) : undefined}
         />
       ) : (
-        <ul className="space-y-3 stagger-in">
-          {visible.map((n, i) => (
-            <li key={n.id} style={{ ['--i' as string]: i }}>
-              <NoticeCard notice={n} relatedCompliance={notices.compliances.find(c => c.id === n.relatedComplianceId)} onOpen={setOpenId} />
-            </li>
-          ))}
+        <ul className="relative space-y-3 stagger-in">
+          <AnimatePresence initial={false} mode="popLayout">
+            {visible.map((n, i) => (
+              <motion.li key={n.id} style={{ ['--i' as string]: i }} {...listItemMotion(!!reduceMotion)}>
+                <NoticeCard notice={n} relatedCompliance={notices.compliances.find(c => c.id === n.relatedComplianceId)} onOpen={setOpenId} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       )}
 

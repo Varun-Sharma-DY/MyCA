@@ -257,7 +257,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3" data-reveal-children="">
           {filteredRecords.map(rec => {
             const isSuperseded = rec.status === 'SUPERSEDED';
 

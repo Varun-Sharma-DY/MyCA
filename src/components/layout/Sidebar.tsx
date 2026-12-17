@@ -30,6 +30,7 @@ import { Popover, MenuItem } from '../ui/Popover';
 import { useLiquidIndicator } from '../ui/useLiquidIndicator';
 import { useScrollFade } from '../ui/useScrollFade';
 import { useSidebarReveal } from './useSidebarReveal';
+import { RollingNumber } from '../ui/RollingNumber';
 
 export type NavTab = 'home' | 'compliance' | 'calendar' | 'documents' | 'integrations' | 'business' | 'notices' | 'settings' | 'more' | 'guide';
 
@@ -117,13 +118,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   /** Text that sits beside an icon: hidden (not removed) while the rail is closed. */
   const reveal_text = `min-w-0 overflow-hidden whitespace-nowrap transition-[opacity,transform] duration-200 ${
-    expanded ? 'opacity-100 translate-x-0 delay-75' : 'opacity-0 -translate-x-1'
+    expanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1.5'
   }`;
+  /** Labels cascade in from the top as the rail opens, and leave together. */
+  const cascade = (i: number): React.CSSProperties => ({
+    transitionDelay: expanded ? `${50 + Math.min(i, 14) * 16}ms` : '0ms',
+    transitionTimingFunction: expanded ? 'var(--spring-snappy)' : 'ease'
+  });
+  // Order of each label in the cascade (brand, business, then the menu).
+  const order = new Map<string, number>();
+  let next = 2;
+  groups.forEach(g => { order.set(`group:${g.title}`, next++); g.items.forEach(i => order.set(i.id, next++)); });
+  const lastIndex = next;
 
   return (
     // The spacer keeps the page layout still; the rail expands over it.
     <div
-      className="relative z-40 hidden shrink-0 transition-[width] duration-300 ease-soft md:block"
+      className="relative z-40 hidden shrink-0 transition-[width] duration-[360ms] ease-[var(--spring-snappy)] md:block"
       data-spatial-group="nav"
       data-spatial-enter="current"
       data-spatial-contain="y"
@@ -136,7 +147,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         aria-label="Application Primary Navigation"
         data-expanded={expanded}
         {...reveal.handlers}
-        className={`absolute inset-y-0 left-0 flex select-none flex-col overflow-hidden border-r text-slate-200 transition-[width,box-shadow] duration-300 ease-soft ${
+        className={`absolute inset-y-0 left-0 flex select-none flex-col overflow-hidden border-r text-slate-200 transition-[width,box-shadow] duration-[360ms] ease-[var(--spring-snappy)] ${
           expanded && !pinned ? 'shadow-[24px_0_60px_-24px_rgb(6_10_30/0.65)]' : ''
         }`}
         style={{ width: expanded ? 'var(--sidebar-w)' : 'var(--sidebar-w-collapsed)' }}
@@ -146,7 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <span className="flex w-[var(--sidebar-w-collapsed)] shrink-0 justify-center">
             <BrandLogo size={36} />
           </span>
-          <span className={`${reveal_text} -ml-2 flex-1 leading-tight`}>
+          <span className={`${reveal_text} -ml-2 flex-1 leading-tight`} style={cascade(0)}>
             <span className="block font-display text-lg font-semibold tracking-tight text-white">MyCA</span>
             <span className="block truncate text-[11px] text-slate-400">Compliance workspace</span>
           </span>
@@ -199,7 +210,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     {initials(activeBusiness?.legalName)}
                   </span>
                 </span>
-                <span className={`${reveal_text} flex-1`}>
+                <span className={`${reveal_text} flex-1`} style={cascade(1)}>
                   <span className="block truncate text-xs font-semibold text-white">{activeBusiness?.legalName || 'Select business'}</span>
                   <span className="block truncate text-[11px] capitalize text-slate-400">
                     {activeBusiness?.entityType?.replace(/_/g, ' ').toLowerCase() || 'Registered entity'}
@@ -251,7 +262,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {/* Same height open or closed, so icons never move vertically */}
                 <div className={`relative flex h-7 items-end pb-1.5 ${gi === 0 ? 'mt-0' : 'mt-1'}`}>
                   <span aria-hidden="true" className={`absolute left-4 right-4 top-1/2 h-px bg-white/10 transition-opacity duration-200 ${expanded || gi === 0 ? 'opacity-0' : 'opacity-100'}`} />
-                  <p className={`${reveal_text} px-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-slate-500`}>{group.title}</p>
+                  <p className={`${reveal_text} px-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-slate-500`} style={cascade(order.get(`group:${group.title}`) ?? 0)}>{group.title}</p>
                 </div>
                 <ul className="space-y-0.5">
                   {group.items.map(item => {
@@ -278,16 +289,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 aria-hidden="true"
                                 className={`absolute -top-2 right-2 min-w-4 rounded-full px-1 text-center text-[9.5px] font-bold leading-4 tabular-nums transition-opacity duration-200 ${badgeCls} ${expanded ? 'opacity-0' : 'opacity-100'}`}
                               >
-                                {badge.value}
+                                <RollingNumber value={badge.value} rollIn={false} />
                               </span>
                             )}
                           </span>
-                          <span className={`${reveal_text} flex-1 text-[13px] ${isActive ? 'font-bold' : 'font-semibold'}`}>{item.label}</span>
+                          <span className={`${reveal_text} flex-1 text-[13px] ${isActive ? 'font-bold' : 'font-semibold'}`} style={cascade(order.get(item.id) ?? 0)}>{item.label}</span>
                           {badge && (
                             <span
                               className={`mr-2.5 shrink-0 rounded-full px-1.5 text-[10.5px] font-bold leading-[18px] tabular-nums transition-opacity duration-200 ${badgeCls} ${expanded ? 'opacity-100' : 'w-0 px-0 opacity-0'}`}
                             >
-                              <span aria-hidden="true">{badge.value}</span>
+                              <span aria-hidden="true"><RollingNumber value={badge.value} rollIn={false} /></span>
                               <span className="sr-only">{badge.value} {badge.tone === 'danger' ? 'need attention, including overdue' : 'due soon'}</span>
                             </span>
                           )}
@@ -319,7 +330,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <Sparkles size={15} aria-hidden="true" />
               </span>
             </span>
-            <span className={`${reveal_text} flex-1`}>
+            <span className={`${reveal_text} flex-1`} style={cascade(lastIndex)}>
               <span className="block text-xs font-bold text-white">Ask MyCA</span>
               <span className="block truncate text-[11px] text-slate-400">Rules, due dates, documents</span>
             </span>
@@ -334,7 +345,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           >
             {isOnTrack ? <CircleCheck size={19} aria-label="On track" /> : <CircleAlert size={19} aria-label="Needs attention" />}
           </span>
-          <span className={`${reveal_text} -ml-2 flex-1 pr-3`}>
+          <span className={`${reveal_text} -ml-2 flex-1 pr-3`} style={cascade(lastIndex + 1)}>
             <span className="block truncate text-[11px] font-semibold text-slate-400">Compliance health · {isOnTrack ? 'On track' : 'Needs attention'}</span>
             <span className={`block truncate text-[11.5px] ${isOnTrack ? 'text-teal-100/90' : 'text-rose-200'}`}>
               {healthFacts ? healthFacts.facts[0] : 'No active business selected.'}

@@ -61,6 +61,8 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: (id: number) => void }>
   const reduce = useReducedMotion();
   const duration = toast.duration ?? (toast.tone === 'error' ? 0 : 5200);
   const [paused, setPaused] = useState(false);
+  // Swiped away: which way it leaves (0 when dismissed any other way).
+  const [flung, setFlung] = useState(0);
 
   useEffect(() => {
     if (!duration || paused) return;
@@ -77,12 +79,28 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: (id: number) => void }>
       role={toast.tone === 'error' ? 'alert' : 'status'}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96, filter: 'blur(6px)' }}
       animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: SPRING.panel }}
-      exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97, filter: 'blur(4px)', transition: { duration: 0.16 } }}
+      exit={reduce
+        ? { opacity: 0 }
+        : flung
+          ? { opacity: 0, x: flung * 420, transition: { duration: 0.22, ease: [0.23, 1, 0.32, 1] } }
+          : { opacity: 0, y: 8, scale: 0.97, filter: 'blur(4px)', transition: { duration: 0.16 } }}
+      drag={reduce ? false : 'x'}
+      dragSnapToOrigin
+      dragElastic={0.55}
+      onDragStart={() => setPaused(true)}
+      onDragEnd={(_, info) => {
+        setPaused(false);
+        // A quick flick is enough; so is dragging it well across.
+        if (Math.abs(info.offset.x) > 90 || Math.abs(info.velocity.x) > 500) {
+          setFlung(Math.sign(info.offset.x || info.velocity.x) || 1);
+          requestAnimationFrame(() => onDismiss(toast.id));
+        }
+      }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="glass-float pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl p-3.5 pr-2.5"
+      className="glass-float pointer-events-auto flex w-full max-w-sm touch-pan-y cursor-grab items-start gap-3 rounded-2xl p-3.5 pr-2.5 active:cursor-grabbing"
     >
       <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${iconTone}`}>
         <Icon size={17} aria-hidden="true" />

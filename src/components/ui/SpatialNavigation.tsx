@@ -218,8 +218,9 @@ function controlOwnsKey(el: HTMLElement, dir: Direction): boolean {
   }
   const role = el.getAttribute('role');
   if (role && ['slider', 'spinbutton', 'grid', 'tree', 'listbox', 'combobox'].includes(role)) return true;
-  // A focused scroll area scrolls with the arrows until it reaches its end.
-  if (!el.matches('a, button, input, select, textarea, summary')) {
+  // A focused scroll area scrolls with the arrows until it reaches its end
+  // (not the page area itself: there the arrows start moving between controls).
+  if (!el.matches('a, button, input, select, textarea, summary') && !el.hasAttribute('data-spatial-group')) {
     if (vertical(dir) && el.scrollHeight > el.clientHeight + 1) {
       return dir === 'down' ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
     }
@@ -431,7 +432,7 @@ export const SpatialNavigation: React.FC = () => {
       const el = e.target as HTMLElement;
       if (!(el instanceof HTMLElement)) return;
       const group = groupOf(el);
-      if (group) memory.set(group, el);
+      if (group && group !== el) memory.set(group, el);
       // Clicking into a field means editing it; arriving by keys does not.
       editing = pointerDown && isTextField(el) ? el : null;
       if (el.matches(':focus-visible')) placeGlow(el);
