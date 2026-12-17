@@ -305,6 +305,35 @@ summary {
 }
 
 /* ------------------------------------------------------------------
+   Pointer: a tail-less arrowhead instead of the system arrow. Clickable
+   things show the same shape in the brand gradient; text fields keep the
+   text cursor and unavailable controls keep "not allowed". The hotspot is
+   the tip. Dark-theme versions are set in theme-dark.css.
+   ------------------------------------------------------------------ */
+:root {
+  --cursor-arrow: url("./assets/cursors/arrow.svg") 3 3, default;
+  --cursor-point: url("./assets/cursors/point.svg") 3 3, pointer;
+}
+html {
+  cursor: var(--cursor-arrow);
+}
+:is(a[href], button, summary, select, label[for], .cursor-pointer,
+  [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"],
+  input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="color"])) {
+  cursor: var(--cursor-point);
+}
+:is(input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="color"])), textarea, [contenteditable="true"]) {
+  cursor: text;
+}
+:is(a, button, summary, select, label, input, textarea, .cursor-pointer, [role]):is(:disabled, [aria-disabled="true"], .cursor-not-allowed) {
+  cursor: not-allowed;
+}
+.cursor-wait,
+.cursor-wait * {
+  cursor: wait;
+}
+
+/* ------------------------------------------------------------------
    Focus: always visible for keyboard users, never hidden by glass
    ------------------------------------------------------------------ */
 :where(a, button, summary, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], [role="option"], [role="radio"], [tabindex]:not([tabindex="-1"])):focus-visible {

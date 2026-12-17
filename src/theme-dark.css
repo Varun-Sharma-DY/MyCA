@@ -36,6 +36,12 @@ html[data-theme="dark"] {
   --focus-ring: oklch(0.74 0.12 262);
 }
 
+/* Pointer: light arrowhead on dark surfaces */
+html[data-theme="dark"] {
+  --cursor-arrow: url("./assets/cursors/arrow-dark.svg") 3 3, default;
+  --cursor-point: url("./assets/cursors/point-dark.svg") 3 3, pointer;
+}
+
 /* Canvas, header and bottom bar */
 html[data-theme="dark"] .app-canvas {
   background-color: var(--surface-canvas);
