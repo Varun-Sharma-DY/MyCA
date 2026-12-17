@@ -2,14 +2,15 @@ import React, { useCallback, useRef, useState } from 'react';
 import { Check, AlertTriangle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SPRING } from '../ui/motionTokens';
+import { buttonClasses } from '../ui/Button';
 
 export const CARD = 'glass rounded-2xl p-5 sm:p-6';
 export const CARD_HEADING = 'text-[15px] font-bold text-slate-900';
 export const BODY = 'text-xs text-slate-600';
-export const BTN_PRIMARY = 'inline-flex h-9 items-center justify-center gap-1.5 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed';
-export const BTN_SECONDARY = 'inline-flex h-9 items-center justify-center gap-1.5 px-3.5 rounded-xl bg-white/80 hover:bg-white text-slate-800 ring-1 ring-inset ring-slate-900/[0.12] text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed';
-export const BTN_DANGER = 'inline-flex h-9 items-center justify-center gap-1.5 px-3.5 rounded-xl bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200 hover:bg-rose-100 text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed';
-export const INPUT = 'w-full h-10 px-3 rounded-xl border border-slate-300/90 bg-white/90 text-[13px] text-slate-900 placeholder:text-slate-400 hover:border-slate-400/80 disabled:bg-slate-50 disabled:text-slate-500';
+export const BTN_PRIMARY = buttonClasses('primary', 'md');
+export const BTN_SECONDARY = buttonClasses('secondary', 'md');
+export const BTN_DANGER = buttonClasses('danger-soft', 'md');
+export { INPUT } from '../ui/fieldStyles';
 
 export const SettingsCard: React.FC<{ title: string; children: React.ReactNode; action?: React.ReactNode }> = ({ title, children, action }) => (
   <section className={CARD}>

@@ -13,6 +13,7 @@ import {
   Code2
 } from 'lucide-react';
 import { ScrollArea } from '../ui/ScrollArea';
+import { buttonClasses } from '../ui/Button';
 
 interface DataMappingModalProps {
   isOpen: boolean;
@@ -162,7 +163,7 @@ export const DataMappingModal: React.FC<DataMappingModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+            className={buttonClasses('ink', 'sm')}
           >
             Done
           </button>

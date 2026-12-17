@@ -3,6 +3,8 @@ import { Modal } from '../common/Modal';
 import { AlertTriangle } from 'lucide-react';
 import { DiscrepancyResolutionKind, ReconciliationDiscrepancy } from '../../types';
 import { RESOLUTION_KIND_LABEL } from '../../services/reconciliationService';
+import { buttonClasses } from '../ui/Button';
+import { SELECT, TEXTAREA } from '../ui/fieldStyles';
 
 interface ResolveDiscrepancyModalProps {
   discrepancy: ReconciliationDiscrepancy | null;
@@ -49,8 +51,23 @@ export const ResolveDiscrepancyModal: React.FC<ResolveDiscrepancyModalProps> = (
   };
 
   return (
-    <Modal isOpen onClose={onClose} title="Record your decision" description={discrepancy.title} maxWidth="lg" id="resolve-discrepancy-modal">
-      <form onSubmit={submit} className="space-y-4 text-xs">
+    <Modal
+      isOpen
+      onClose={onClose}
+      title="Record your decision"
+      description={discrepancy.title}
+      maxWidth="lg"
+      id="resolve-discrepancy-modal"
+      footer={
+        <div className="flex justify-end gap-2">
+          <button type="button" onClick={onClose} className={buttonClasses('ghost', 'md')}>Cancel</button>
+          <button type="submit" form="resolve-discrepancy-form" disabled={saving} className={buttonClasses('primary', 'md')}>
+            {saving ? 'Recording…' : 'Record decision'}
+          </button>
+        </div>
+      }
+    >
+      <form id="resolve-discrepancy-form" onSubmit={submit} className="space-y-4 text-xs">
         <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-2">
           <AlertTriangle size={14} className="text-amber-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">MyCA will not resolve this for you. Your decision and note are recorded in the audit trail; the conflicting values stay visible and no record is changed.</p>
@@ -72,7 +89,7 @@ export const ResolveDiscrepancyModal: React.FC<ResolveDiscrepancyModalProps> = (
         {kind === 'ACCEPT_SOURCE' && (
           <div>
             <label className="block font-semibold text-slate-700 mb-1" htmlFor="accepted-source">Which source is correct?</label>
-            <select id="accepted-source" value={accepted} onChange={e => setAccepted(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            <select id="accepted-source" value={accepted} onChange={e => setAccepted(e.target.value)} className={`${SELECT} w-full`}>
               {discrepancy.values.map(v => <option key={v.sourceLabel} value={v.sourceLabel}>{v.sourceLabel} — {v.displayValue}</option>)}
             </select>
           </div>
@@ -86,18 +103,12 @@ export const ResolveDiscrepancyModal: React.FC<ResolveDiscrepancyModalProps> = (
             value={note}
             onChange={e => setNote(e.target.value)}
             placeholder="e.g. The ₹45,000 is an advance from Acme Ltd; receipt voucher RV-118 raised on 19 April."
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+            className={`${TEXTAREA} w-full`}
           />
         </div>
 
         {error && <div role="alert" className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-medium">{error}</div>}
 
-        <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
-          <button type="submit" disabled={saving} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold">
-            {saving ? 'Recording…' : 'Record decision'}
-          </button>
-        </div>
       </form>
     </Modal>
   );

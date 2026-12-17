@@ -17,6 +17,7 @@ import {
 import { EXPECTED_PERIOD_CHECKLIST } from '../../api/mockData/sampleBusinessRecords';
 import { recordsService } from '../../services';
 import { useAuth } from '../../context/AuthContext';
+import { buttonClasses } from '../ui/Button';
 
 interface RecordScheduleTabProps {
   config: RecordScheduleConfig;
@@ -81,7 +82,7 @@ export const RecordScheduleTab: React.FC<RecordScheduleTabProps> = ({
         <button
           type="button"
           onClick={() => onOpenUpload()}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold self-start md:self-center shrink-0"
+          className={buttonClasses('primary', 'md', 'self-start shrink-0')}
         >
           <UploadCloud size={14} />
           <span>Upload Period Records</span>
@@ -118,6 +119,7 @@ export const RecordScheduleTab: React.FC<RecordScheduleTabProps> = ({
             <button
               key={f.id}
               type="button"
+              aria-pressed={frequency === f.id}
               onClick={() => setFrequency(f.id)}
               className={`p-3 rounded-xl border text-left transition-all relative ${
                 frequency === f.id
@@ -212,7 +214,7 @@ export const RecordScheduleTab: React.FC<RecordScheduleTabProps> = ({
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-2xs"
+              className={buttonClasses('primary', 'md')}
             >
               <Save size={13} />
               <span>{isSaving ? 'Saving...' : 'Save Preferences'}</span>
@@ -275,7 +277,7 @@ export const RecordScheduleTab: React.FC<RecordScheduleTabProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenUpload(item.category as RecordCategory)}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-2xs"
+                    className={buttonClasses('danger', 'sm')}
                   >
                     <UploadCloud size={12} />
                     <span>Upload Missing</span>

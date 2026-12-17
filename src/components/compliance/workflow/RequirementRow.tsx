@@ -3,6 +3,8 @@ import { AlertTriangle, CheckCircle2, CircleDashed, FileWarning, HelpCircle, Min
 import { RequirementCheck, RequirementStatus } from '../../../types';
 import { ProvenancedValueView } from '../../common/ProvenanceBadge';
 import type { WorkflowData } from '../../../hooks/useWorkflowData';
+import { buttonClasses } from '../../ui/Button';
+import { INPUT } from '../../ui/fieldStyles';
 
 const STATUS_META: Record<RequirementStatus, { label: string; className: string; icon: React.ElementType }> = {
   AVAILABLE: { label: 'Available', className: 'text-emerald-700', icon: CheckCircle2 },
@@ -63,16 +65,16 @@ export const RequirementRow: React.FC<RequirementRowProps> = ({ check, data, mod
         <div className="space-y-2">
           {status === 'NEEDS_CONFIRMATION' && isFieldBacked && !correcting && (
             <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => run(() => data.confirmField(check.fieldId!))} className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Confirm — this is correct</button>
-              <button type="button" onClick={() => { setCorrecting(true); setText(''); }} className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-[11px] text-slate-700">Correct the value</button>
-              <button type="button" onClick={() => run(() => data.rejectField(check.fieldId!))} className="px-2.5 py-1 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 font-semibold text-[11px] text-rose-700">It’s wrong — don’t use it</button>
+              <button type="button" onClick={() => run(() => data.confirmField(check.fieldId!))} className={buttonClasses('primary', 'sm')}>Confirm — this is correct</button>
+              <button type="button" onClick={() => { setCorrecting(true); setText(''); }} className={buttonClasses('secondary', 'sm')}>Correct the value</button>
+              <button type="button" onClick={() => run(() => data.rejectField(check.fieldId!))} className={buttonClasses('danger-soft', 'sm')}>It’s wrong — don’t use it</button>
             </div>
           )}
 
           {status === 'NEEDS_CONFIRMATION' && isInferred && !correcting && (
             <div className="flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => data.confirmRequirement(d.id)} className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Yes, that’s right</button>
-              <button type="button" onClick={() => { setCorrecting(true); setText(''); }} className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-[11px] text-slate-700">No — I’ll enter it</button>
+              <button type="button" onClick={() => data.confirmRequirement(d.id)} className={buttonClasses('primary', 'sm')}>Yes, that’s right</button>
+              <button type="button" onClick={() => { setCorrecting(true); setText(''); }} className={buttonClasses('secondary', 'sm')}>No — I’ll enter it</button>
             </div>
           )}
 
@@ -87,7 +89,7 @@ export const RequirementRow: React.FC<RequirementRowProps> = ({ check, data, mod
                 value={text}
                 onChange={e => setText(e.target.value)}
                 placeholder={correcting && isFieldBacked ? 'Corrected value' : 'Enter value'}
-                className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                className={`${INPUT} flex-1`}
               />
               <button
                 type="button"
@@ -101,14 +103,14 @@ export const RequirementRow: React.FC<RequirementRowProps> = ({ check, data, mod
               >
                 Save
               </button>
-              {correcting && <button type="button" onClick={() => setCorrecting(false)} className="px-2 py-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-800">Cancel</button>}
+              {correcting && <button type="button" onClick={() => setCorrecting(false)} className={buttonClasses('ghost', 'sm')}>Cancel</button>}
             </div>
           )}
 
           {status === 'MISSING' && d.kind === 'DOCUMENT' && (
             <div className="flex flex-wrap gap-1.5">
-              {onOpenUpload && <button type="button" onClick={onOpenUpload} className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 px-2.5 py-1 rounded-lg font-bold text-[11px]">Upload this record</button>}
-              {onNavigate && <button type="button" onClick={() => onNavigate('documents')} className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-[11px] text-slate-700">Open Business Records</button>}
+              {onOpenUpload && <button type="button" onClick={onOpenUpload} className={buttonClasses('soft', 'sm')}>Upload this record</button>}
+              {onNavigate && <button type="button" onClick={() => onNavigate('documents')} className={buttonClasses('secondary', 'sm')}>Open Business Records</button>}
             </div>
           )}
 

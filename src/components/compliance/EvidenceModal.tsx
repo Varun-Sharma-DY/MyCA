@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal } from '../common/Modal';
 import { BookOpen, CheckCircle2, AlertTriangle, Clock, FileText, ShieldCheck } from 'lucide-react';
 import { EvidenceBasis } from '../../types/evidence';
+import { InlineEmpty } from '../common/EmptyState';
 
 interface EvidenceModalProps {
   evidence: EvidenceBasis | null;
@@ -137,7 +138,7 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({ evidence, onClose 
             </ul>
           </div>
         ) : (
-          <p className="text-[11px] text-slate-400 italic">No supporting records linked yet.</p>
+          <InlineEmpty>No supporting records linked yet.</InlineEmpty>
         )}
 
         {evidence.lastVerifiedAt && (

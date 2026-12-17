@@ -752,6 +752,10 @@ button:disabled,
   to { clip-path: inset(0 0 0 0 round 1rem); }
 }
 .wipe-down { animation: myca-wipe-down 420ms var(--ease-out-quint) both; }
+@keyframes myca-grow-up {
+  from { transform: scaleY(0); }
+}
+.grow-up { transform-origin: bottom; animation: myca-grow-up 520ms var(--ease-out-quint) both; }
 .wipe-right { animation: myca-wipe-right 520ms var(--ease-out-quint) both; }
 
 /* Staggered entrance for groups (set --i on each child) */
@@ -794,7 +798,7 @@ button:disabled,
 }
 
 /* A section seen before appears complete: no staggers, wipes or reveals */
-.is-revisit :is(.stagger-in > *, .wipe-right, .wipe-down, .reveal-from-skeleton, .animate-in) {
+.is-revisit :is(.stagger-in > *, .wipe-right, .wipe-down, .grow-up, .reveal-from-skeleton, .animate-in) {
   animation: none !important;
 }
 

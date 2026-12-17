@@ -14,6 +14,7 @@ import {
   Database,
   Info
 } from 'lucide-react';
+import { buttonClasses } from '../ui/Button';
 
 interface SyncSummaryModalProps {
   isOpen: boolean;
@@ -162,7 +163,7 @@ export const SyncSummaryModal: React.FC<SyncSummaryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className={buttonClasses('secondary', 'sm')}
           >
             Close
           </button>
@@ -172,7 +173,7 @@ export const SyncSummaryModal: React.FC<SyncSummaryModalProps> = ({
               onClose();
               onViewImportedData();
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            className={buttonClasses('primary', 'md')}
           >
             <span>View Imported Data</span>
             <ArrowRight size={13} />

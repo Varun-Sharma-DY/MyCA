@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles, ShieldAlert } from 'lucide-react';
 import type { NoticeExplanation } from '../../types';
 import { TierBadge } from '../common/TierBadge';
+import { buttonClasses } from '../ui/Button';
 
 const LEVEL: Record<NoticeExplanation['professional']['level'], { label: string; className: string }> = {
   OPTIONAL: { label: 'Often manageable yourself', className: 'bg-slate-100 text-slate-700 border-slate-200' },
@@ -53,7 +54,7 @@ export const NoticeExplanationPanel: React.FC<{ explanation: NoticeExplanation; 
         <p className="font-bold">{level.label}</p>
         <ul className="list-disc pl-4 space-y-0.5">{x.professional.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
         {onGetHelp && (
-          <button type="button" onClick={onGetHelp} className="mt-1.5 px-3 py-1.5 rounded-lg bg-white border border-current font-semibold">Get Professional Assistance</button>
+          <button type="button" onClick={onGetHelp} className={buttonClasses('secondary', 'sm', 'mt-1.5')}>Get Professional Assistance</button>
         )}
       </div>
     </section>

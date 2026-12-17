@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Info
 } from 'lucide-react';
+import { buttonClasses } from '../ui/Button';
 
 interface SourceTraceabilityModalProps {
   isOpen: boolean;
@@ -114,7 +115,7 @@ export const SourceTraceabilityModal: React.FC<SourceTraceabilityModalProps> = (
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+            className={buttonClasses('secondary', 'md')}
           >
             Close Traceability Inspector
           </button>

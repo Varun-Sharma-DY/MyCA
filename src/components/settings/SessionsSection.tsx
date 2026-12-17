@@ -6,6 +6,7 @@ import { useBusiness } from '../../context/BusinessContext';
 import { usePermissions } from '../../context/PermissionContext';
 import { activityHistoryService } from '../../services/activityHistoryService';
 import { BODY, BTN_DANGER, Notice, Row, SettingsCard, formatDateTime } from './settingsUi';
+import { InlineEmpty } from '../common/EmptyState';
 
 function describeBrowser(ua: string): string {
   const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Unknown browser';
@@ -23,7 +24,7 @@ const RecentSignIns: React.FC<{ businessId: string }> = ({ businessId }) => {
   return (
     <SettingsCard title="Recent sign-ins">
       {!data || data.length === 0 ? (
-        <p className={BODY}>No sign-ins have been recorded for this business yet.</p>
+        <InlineEmpty>No sign-ins have been recorded for this business yet.</InlineEmpty>
       ) : (
         <ul className="divide-y divide-slate-100">
           {data.map(i => (

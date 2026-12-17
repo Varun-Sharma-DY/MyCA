@@ -148,16 +148,21 @@ export const DeadlineTimeline: React.FC<Props> = ({ onOpenWorkflow, onOpenCalend
         {entry.kind === 'notice'
           ? <Gavel size={11} className="mt-[3px] shrink-0" aria-hidden="true" />
           : <span className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${TONE[entry.tone].dot}`} aria-hidden="true" />}
-        <span className={`min-w-0 font-mono text-[11px] font-bold leading-snug ${wide ? 'truncate' : '[overflow-wrap:anywhere]'}`}>
-          {wide ? `${entry.code} · ${entry.title}` : entry.code}
-        </span>
+        {wide ? (
+          <span className="min-w-0 truncate text-[12px] leading-snug">
+            <span className="font-mono text-[11px] font-bold">{entry.code}</span>
+            <span className="font-medium opacity-90"> · {entry.title}</span>
+          </span>
+        ) : (
+          <span className="min-w-0 break-words font-mono text-[11px] font-bold leading-snug">{entry.code}</span>
+        )}
       </span>
       <span className={`shrink-0 text-[10.5px] font-semibold tabular-nums opacity-75 ${wide ? 'ml-auto' : 'pl-3'}`}>{shortDate(new Date(entry.date))}</span>
     </button>
   );
 
   return (
-    <section aria-labelledby="timeline-title" className="glass rounded-2xl p-5 sm:p-6">
+    <section aria-labelledby="timeline-title" className="glass @container rounded-2xl p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70">
@@ -181,30 +186,38 @@ export const DeadlineTimeline: React.FC<Props> = ({ onOpenWorkflow, onOpenCalend
         </p>
       ) : (
         <>
-          {/* Wide screens: a column per week */}
-          <ScrollArea className="-mx-1 mt-5 hidden px-1 pb-1 md:block">
-            <ol className="grid min-w-[56rem] grid-cols-10 gap-2">
-              {buckets.map(bucket => (
-                <li key={bucket.key} className={`flex min-w-0 flex-col rounded-xl p-1.5 ${bucket.key === 'overdue' ? 'bg-rose-500/[0.06]' : 'bg-slate-900/[0.025]'}`}>
-                  {/* Load bar: taller means a busier week */}
-                  <div className="flex h-9 items-end" aria-hidden="true">
-                    <span
-                      className={`wipe-down w-full rounded-md ${bucket.key === 'overdue' ? 'bg-linear-to-t from-rose-500 to-rose-300' : 'bg-linear-to-t from-indigo-500 to-teal-300'}`}
-                      style={{ height: bucket.entries.length ? `${22 + (bucket.entries.length / busiest) * 78}%` : '3px', opacity: bucket.entries.length ? 1 : 0.25 }}
-                    />
-                  </div>
-                  <p className="mb-1.5 mt-1.5 whitespace-nowrap text-center text-[11px] font-bold text-slate-600">
-                    {bucket.label}
-                    <span className="sr-only">: {bucket.entries.length} deadline{bucket.entries.length === 1 ? '' : 's'}</span>
-                  </p>
-                  <div className="space-y-1">{bucket.entries.map(e => chip(e))}</div>
-                </li>
-              ))}
+          {/* Wide cards: a column per week, with a small histogram of how busy each week is */}
+          <ScrollArea className="-mx-1 mt-5 hidden px-1 pb-1 @5xl:block">
+            <ol className="grid grid-cols-10 gap-2">
+              {buckets.map(bucket => {
+                const n = bucket.entries.length;
+                const overdue = bucket.key === 'overdue';
+                return (
+                  <li key={bucket.key} className={`flex min-w-0 flex-col rounded-xl p-1.5 ${overdue ? 'bg-rose-500/[0.06]' : 'bg-slate-900/[0.025]'}`}>
+                    <div className="flex h-11 flex-col items-center justify-end border-b border-slate-900/[0.08]" aria-hidden="true">
+                      {n > 0 && (
+                        <>
+                          <span className={`mb-0.5 text-[10.5px] font-bold tabular-nums ${overdue ? 'text-rose-700' : 'text-slate-500'}`}>{n}</span>
+                          <span
+                            className={`grow-up w-6 rounded-t-[5px] bg-linear-to-t ${overdue ? 'from-rose-500 to-rose-300' : 'from-indigo-500 to-teal-300'}`}
+                            style={{ height: `${Math.round(6 + (n / busiest) * 18)}px` }}
+                          />
+                        </>
+                      )}
+                    </div>
+                    <p className="mb-1.5 mt-1.5 whitespace-nowrap text-center text-[11px] font-bold text-slate-600">
+                      {bucket.label}
+                      <span className="sr-only">: {n} deadline{n === 1 ? '' : 's'}</span>
+                    </p>
+                    <div className="space-y-1">{bucket.entries.map(e => chip(e))}</div>
+                  </li>
+                );
+              })}
             </ol>
           </ScrollArea>
 
-          {/* Phones: a list of the weeks that have something in them */}
-          <ol className="mt-4 space-y-3 md:hidden">
+          {/* Narrower cards: the weeks that have something in them, as lists */}
+          <ol className="mt-4 grid gap-x-6 gap-y-3 @2xl:grid-cols-2 @5xl:hidden">
             {buckets.filter(b => b.entries.length).map(bucket => (
               <li key={bucket.key}>
                 <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
@@ -217,7 +230,7 @@ export const DeadlineTimeline: React.FC<Props> = ({ onOpenWorkflow, onOpenCalend
 
           {/* Details of the deadline under the pointer or focus */}
           {shown && (
-            <div className="mt-4 hidden items-center gap-3 border-t border-slate-900/[0.06] pt-4 md:flex" aria-live="polite">
+            <div className="mt-4 hidden items-center gap-3 border-t border-slate-900/[0.06] pt-4 @5xl:flex" aria-live="polite">
               <span className={`rounded-md px-2 py-0.5 text-[11px] font-bold ring-1 ring-inset ${TONE[shown.tone].chip}`}>{TONE[shown.tone].word}</span>
               <p className="min-w-0 flex-1 truncate text-[13px] text-slate-700">
                 <strong className="font-bold text-slate-900">{shown.title}</strong>

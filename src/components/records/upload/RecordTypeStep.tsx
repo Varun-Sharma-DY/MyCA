@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { RecordCategory } from '../../../types';
 import { RECORD_CATEGORIES } from '../../../api/mockData/sampleBusinessRecords';
 import { ScrollArea } from '../../ui/ScrollArea';
+import { buttonClasses } from '../../ui/Button';
+import { SELECT } from '../../ui/fieldStyles';
 
 interface RecordTypeStepProps {
   selectedCategory: RecordCategory;
@@ -24,14 +26,15 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
   return (
     <div className="space-y-3">
       <div>
-        <label className="block font-bold text-slate-800 mb-1.5">
+        <p id="record-category-label" className="block font-bold text-slate-800 mb-1.5">
           Select Record Category (A through H)
-        </label>
-        <ScrollArea axis="y" className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 pr-1">
+        </p>
+        <ScrollArea axis="y" className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 pr-1" role="group" aria-labelledby="record-category-label">
           {RECORD_CATEGORIES.map(cat => (
             <button
               key={cat.id}
               type="button"
+              aria-pressed={selectedCategory === cat.id}
               onClick={() => onSelectCategory(cat.id)}
               className={`p-3 rounded-xl border text-left transition-all ${
                 selectedCategory === cat.id
@@ -57,7 +60,7 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
           <select id="recordtype-subcategory"
             value={selectedSubcategory}
             onChange={e => onSelectSubcategory(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 bg-white"
+            className={`${SELECT} w-full`}
           >
             {currentCategoryMeta.subcategories.map(sub => (
               <option key={sub} value={sub}>{sub}</option>
@@ -70,7 +73,7 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
         <button
           type="button"
           onClick={onContinue}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow-2xs"
+          className={buttonClasses('primary', 'md')}
         >
           <span>Continue to Period</span>
           <ArrowRight size={13} />

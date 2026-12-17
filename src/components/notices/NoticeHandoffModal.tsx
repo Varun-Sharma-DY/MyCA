@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Copy, Download } from 'lucide-react';
 import { Modal } from '../common/Modal';
+import { Button } from '../ui/Button';
+import { INPUT } from '../ui/fieldStyles';
 import type { Business, GovernmentNotice, NoticeExplanation } from '../../types';
 import { noticeService } from '../../services/noticeService';
 
@@ -61,16 +63,16 @@ export const NoticeHandoffModal: React.FC<Props> = ({ notice, business, explanat
         <pre className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-[11px] leading-relaxed whitespace-pre-wrap break-words max-h-64 overflow-y-auto font-mono" aria-label="Handoff package text">{text}</pre>
 
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"><Copy size={13} /> Copy text</button>
-          <button type="button" onClick={download} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold"><Download size={13} /> Download .txt</button>
+          <Button leadingIcon={<Copy size={13} />} onClick={copy}>Copy text</Button>
+          <Button variant="secondary" leadingIcon={<Download size={13} />} onClick={download}>Download .txt</Button>
         </div>
 
         {canManage && (
           <div className="p-3 rounded-lg border border-slate-200 space-y-2">
             <p className="font-bold text-slate-900">After you have shared it</p>
-            <input aria-label="Who did you share it with" value={note} onChange={e => setNote(e.target.value)} placeholder="Who did you share it with? (optional)" className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-            <label className="flex items-start gap-2 text-slate-700"><input type="checkbox" checked={attested} onChange={e => setAttested(e.target.checked)} className="mt-0.5" /> I shared this package myself. MyCA cannot confirm delivery.</label>
-            <button type="button" disabled={!attested} onClick={() => run(() => onShared(note), 'Recorded in the notice history.')} className="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold disabled:opacity-40">Record that I shared it</button>
+            <input aria-label="Who did you share it with" value={note} onChange={e => setNote(e.target.value)} placeholder="Who did you share it with? (optional)" className={INPUT} />
+            <label className="flex items-start gap-2 text-slate-700"><input type="checkbox" checked={attested} onChange={e => setAttested(e.target.checked)} className="mt-0.5 accent-indigo-600" /> I shared this package myself. MyCA cannot confirm delivery.</label>
+            <Button variant="ink" size="sm" disabled={!attested} onClick={() => run(() => onShared(note), 'Recorded in the notice history.')}>Record that I shared it</Button>
           </div>
         )}
 

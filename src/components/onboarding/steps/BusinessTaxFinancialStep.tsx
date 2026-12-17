@@ -129,14 +129,15 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
         {toggleGroups.map((item, idx) => (
           <div key={idx} className="p-3.5 rounded-xl bg-slate-900/90 border border-white/10">
-            <label className="block text-xs font-semibold text-slate-200 mb-2">
+            <p id={`tax-choice-${idx}`} className="block text-xs font-semibold text-slate-200 mb-2">
               {item.label}
-            </label>
-            <div className="flex flex-wrap gap-2">
+            </p>
+            <div className="flex flex-wrap gap-2" role="group" aria-labelledby={`tax-choice-${idx}`}>
               {item.options.map(opt => (
                 <button
                   key={opt.value}
                   type="button"
+                  aria-pressed={item.val === opt.value}
                   onClick={() => item.onSelect(opt.value)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                     item.val === opt.value

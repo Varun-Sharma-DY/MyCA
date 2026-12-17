@@ -20,6 +20,7 @@ import {
   Lock,
   Clock
 } from 'lucide-react';
+import { buttonClasses } from '../ui/Button';
 
 interface SyncSettingsModalProps {
   isOpen: boolean;
@@ -111,7 +112,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
             type="button"
             onClick={onSyncNow}
             disabled={isSyncing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+            className={buttonClasses('primary', 'sm')}
           >
             <RefreshCw size={12} className={isSyncing ? 'animate-spin' : ''} />
             <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
@@ -121,17 +122,18 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
         {/* 1. Sync Frequency Selection */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">
+            <p id="sync-frequency-label" className="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono">
               Synchronization Frequency
-            </label>
+            </p>
             {isSaving && <span className="text-[10px] text-indigo-600 font-mono">Saving...</span>}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-labelledby="sync-frequency-label">
             {(['MANUAL', 'DAILY', 'WEEKLY', 'MONTHLY'] as SyncFrequency[]).map(freq => (
               <button
                 key={freq}
                 type="button"
+                aria-pressed={frequency === freq}
                 onClick={() => handleSaveFrequency(freq)}
                 className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-all text-center cursor-pointer ${
                   frequency === freq
@@ -200,7 +202,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
           <button
             type="button"
             onClick={onOpenSyncHistory}
-            className="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors"
+            className={buttonClasses('secondary', 'md', 'justify-center')}
           >
             <History size={13} className="text-slate-500" />
             <span>View Sync History</span>
@@ -208,7 +210,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
           <button
             type="button"
             onClick={onOpenImportedData}
-            className="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors"
+            className={buttonClasses('secondary', 'md', 'justify-center')}
           >
             <Database size={13} className="text-slate-500" />
             <span>Browse Normalized Data</span>
@@ -239,7 +241,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowDisconnectConfirm(false)}
-                  className="px-3 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className={buttonClasses('secondary', 'sm')}
                 >
                   Cancel
                 </button>
@@ -247,7 +249,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
                   type="button"
                   onClick={handleDisconnect}
                   disabled={isDisconnecting}
-                  className="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors"
+                  className={buttonClasses('danger', 'sm')}
                 >
                   {isDisconnecting ? 'Disconnecting...' : 'Disconnect'}
                 </button>

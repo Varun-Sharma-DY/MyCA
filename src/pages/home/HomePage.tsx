@@ -34,6 +34,7 @@ import { Button } from '../../components/ui/Button';
 import { SectionHeading } from '../../components/ui/PageHeader';
 import { ComplianceStack, type HealthTone } from '../../components/ui/Glass3D';
 import { Reveal, Skeleton, SkeletonText } from '../../components/ui/Skeleton';
+import { InlineEmpty } from '../../components/common/EmptyState';
 
 interface HomePageProps {
   onNavigateToTab: (tab: NavTab) => void;
@@ -561,7 +562,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             skeleton={<div className="space-y-4">{[0, 1, 2].map(i => <div key={i} className="flex gap-3"><Skeleton className="mt-1 h-2 w-2 rounded-full" /><div className="flex-1"><SkeletonText lines={2} /></div></div>)}</div>}
           >
             {activities && activities.length === 0 ? (
-              <p className="text-sm text-slate-500">No activity yet. Filings you record, records you upload and changes you make will appear here.</p>
+              <InlineEmpty>No activity yet. Filings you record, records you upload and changes you make will appear here.</InlineEmpty>
             ) : (
               <ol className="relative space-y-4 before:absolute before:bottom-1 before:left-[3px] before:top-1 before:w-px before:bg-slate-900/[0.08]">
                 {(activities ?? []).map(act => (

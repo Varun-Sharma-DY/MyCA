@@ -58,3 +58,11 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
     </div>
   );
 };
+
+/** A one-line note for an empty list inside a card or dialog, styled the same everywhere. */
+export const InlineEmpty: React.FC<{ children: React.ReactNode; icon?: LucideIcon; className?: string }> = ({ children, icon: Icon = Inbox, className = '' }) => (
+  <p className={`flex items-start gap-2 rounded-xl border border-dashed border-slate-300/90 bg-slate-900/[0.02] px-3 py-2.5 text-xs leading-relaxed text-slate-500 ${className}`}>
+    <Icon size={14} className="mt-px shrink-0 text-slate-400" aria-hidden="true" />
+    <span>{children}</span>
+  </p>
+);

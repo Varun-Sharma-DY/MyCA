@@ -12,6 +12,7 @@ import {
   Filter,
   Layers
 } from 'lucide-react';
+import { SELECT } from '../ui/fieldStyles';
 
 interface AuditTrailTabProps {
   events: RecordAuditEvent[];
@@ -106,7 +107,7 @@ export const AuditTrailTab: React.FC<AuditTrailTabProps> = ({
           <select
             value={selectedEventType}
             onChange={e => setSelectedEventType(e.target.value)}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700 font-medium"
+            className={SELECT}
           >
             <option value="ALL">All Event Types ({events.length})</option>
             <option value="RECORD_UPLOADED">Uploads</option>

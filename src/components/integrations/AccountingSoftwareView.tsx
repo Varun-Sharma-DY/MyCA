@@ -19,7 +19,7 @@ import { resourceCache, cacheKeys } from '../../hooks/resourceCache';
 import { SyncHistoryModal } from './SyncHistoryModal';
 import { PageHeader } from '../ui/PageHeader';
 import { SegmentedControl } from '../ui/SegmentedControl';
-import { Button } from '../ui/Button';
+import { Button, buttonClasses } from '../ui/Button';
 import { 
   Plus, 
   Search, 
@@ -41,6 +41,7 @@ import {
   FileSpreadsheet
 } from 'lucide-react';
 import { ScrollArea } from '../ui/ScrollArea';
+import { INPUT } from '../ui/fieldStyles';
 
 interface AccountingSoftwareViewProps {
   onNavigateToBusinessProfile?: () => void;
@@ -350,7 +351,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search software, e.g. Tally"
                 aria-label="Search accounting software"
-                className="h-9 w-full rounded-xl border border-slate-300/80 bg-white/90 pl-8 pr-3 text-[13px] placeholder:text-slate-400"
+                className={`${INPUT} w-full pl-8 pr-3 placeholder:text-slate-400`}
               />
             </div>
 
@@ -387,7 +388,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
             <button
               type="button"
               onClick={() => setIsManualImportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className={buttonClasses('primary', 'sm')}
             >
               <UploadCloud size={12} />
               <span>Import Data Manually</span>

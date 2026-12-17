@@ -5,6 +5,7 @@ import { RoleLimitNote } from '../RoleLimitNote';
 import { Button } from '../../../ui/Button';
 import type { WorkflowData } from '../../../../hooks/useWorkflowData';
 import type { UseComplianceWorkflowResult } from '../../../../hooks/useComplianceWorkflow';
+import { INPUT, TEXTAREA } from '../../../ui/fieldStyles';
 
 interface Props {
   item: ComplianceItem;
@@ -34,25 +35,25 @@ export const Step09RecordAction: React.FC<Props> = ({ item, data, workflow: w })
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
       <div>
         <label htmlFor="wf-date" className="block font-semibold text-slate-700 mb-1">Date you completed it <span className="text-rose-500">*</span></label>
-        <input id="wf-date" type="date" value={w.filingDate} onChange={e => w.setFilingDate(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px]" />
+        <input id="wf-date" type="date" value={w.filingDate} onChange={e => w.setFilingDate(e.target.value)} className={`${INPUT} w-full`} />
       </div>
       <div>
         <label htmlFor="wf-ack" className="block font-semibold text-slate-700 mb-1">Acknowledgement / ARN / BSR reference <span className="text-rose-500">*</span></label>
-        <input id="wf-ack" type="text" placeholder="e.g. AA2705250012984 or BSR 0210048" value={w.acknowledgementNumber} onChange={e => w.setAcknowledgementNumber(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px] font-mono" />
+        <input id="wf-ack" type="text" placeholder="e.g. AA2705250012984 or BSR 0210048" value={w.acknowledgementNumber} onChange={e => w.setAcknowledgementNumber(e.target.value)} className={`${INPUT} w-full font-mono`} />
       </div>
       <div>
         <label htmlFor="wf-challan" className="block font-semibold text-slate-700 mb-1">Challan number (if applicable)</label>
-        <input id="wf-challan" type="text" placeholder="e.g. CIN / TRRN / PMT-06 Ref" value={w.challanNumber} onChange={e => w.setChallanNumber(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px] font-mono" />
+        <input id="wf-challan" type="text" placeholder="e.g. CIN / TRRN / PMT-06 Ref" value={w.challanNumber} onChange={e => w.setChallanNumber(e.target.value)} className={`${INPUT} w-full font-mono`} />
       </div>
       <div>
         <label htmlFor="wf-amount" className="block font-semibold text-slate-700 mb-1">Tax / challan paid amount (₹)</label>
-        <input id="wf-amount" type="number" placeholder="e.g. 142850" value={w.challanAmount} onChange={e => w.setChallanAmount(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px]" />
+        <input id="wf-amount" type="number" placeholder="e.g. 142850" value={w.challanAmount} onChange={e => w.setChallanAmount(e.target.value)} className={`${INPUT} w-full`} />
       </div>
     </div>
 
     <div className="text-xs">
       <label htmlFor="wf-notes" className="block font-semibold text-slate-700 mb-1">Notes (optional)</label>
-      <textarea id="wf-notes" rows={2} value={w.notes} onChange={e => w.setNotes(e.target.value)} placeholder="e.g. Paid via HDFC net banking; ITC matched to GSTR-2B" className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-[13px]" />
+      <textarea id="wf-notes" rows={2} value={w.notes} onChange={e => w.setNotes(e.target.value)} placeholder="e.g. Paid via HDFC net banking; ITC matched to GSTR-2B" className={`${TEXTAREA} w-full`} />
     </div>
 
     <label className="flex cursor-pointer items-start gap-2.5 rounded-xl bg-indigo-50/60 p-3.5 text-xs text-slate-800 ring-1 ring-indigo-200 has-[:checked]:bg-indigo-50 has-[:checked]:ring-indigo-400">

@@ -30,6 +30,7 @@ import {
   Building,
   X
 } from 'lucide-react';
+import { INPUT, TEXTAREA } from '../../components/ui/fieldStyles';
 
 type ProfileTab = 'IDENTITY' | 'OPERATIONS' | 'TAX' | 'FINANCIAL' | 'MEMBERS' | 'INTEGRATIONS';
 
@@ -253,7 +254,7 @@ export const BusinessProfilePage: React.FC = () => {
                     type="text"
                     value={tradeName}
                     onChange={e => setTradeName(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-[13px]"
+                    className={`${INPUT} w-full`}
                   />
                 ) : (
                   <p className="font-semibold text-slate-800">{activeBusiness.tradeName || activeBusiness.legalName}</p>
@@ -317,7 +318,7 @@ export const BusinessProfilePage: React.FC = () => {
                     rows={2}
                     value={registeredAddress}
                     onChange={e => setRegisteredAddress(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[13px]"
+                    className={`${TEXTAREA} w-full`}
                   />
                 ) : (
                   <p className="font-semibold text-slate-800">{activeBusiness.operations.registeredAddress}</p>
@@ -387,7 +388,7 @@ export const BusinessProfilePage: React.FC = () => {
                           onChange={e => field.setValue(e.target.value.toUpperCase())}
                           maxLength={field.maxLength}
                           placeholder="Not provided"
-                          className="mt-1.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-[13px] uppercase"
+                          className={`${INPUT} mt-1.5 w-full font-mono uppercase`}
                         />
                         {field.key === 'registrations.gstin' && gstinError && (
                           <p id="bp-gstin-error" role="alert" className="mt-1.5 text-xs font-medium text-rose-700">{gstinError}</p>
@@ -441,7 +442,7 @@ export const BusinessProfilePage: React.FC = () => {
                       aria-describedby={employeeError ? 'bp-employees-error' : undefined}
                       value={employeeCount}
                       onChange={e => setEmployeeCount(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-[13px] tabular-nums"
+                      className={`${INPUT} w-full tabular-nums`}
                     />
                     {employeeError && <p id="bp-employees-error" role="alert" className="mt-1.5 text-xs font-medium text-rose-700">{employeeError}</p>}
                   </>

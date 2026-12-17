@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowLeft, Layers, Sparkles, ShieldCheck } from 'lucide-react';
 import { ExtractedSummary } from '../../../types';
 import { SelectedUploadFile } from '../../../hooks/useRecordUploadWizard';
+import { buttonClasses } from '../../ui/Button';
+import { INPUT } from '../../ui/fieldStyles';
 
 interface RecordReviewStepProps {
   selectedFile: SelectedUploadFile;
@@ -139,7 +141,7 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
           value={notes}
           onChange={e => onChangeNotes(e.target.value)}
           placeholder="e.g. Statement includes year-end interest credit and export LUT receipts"
-          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"
+          className={`${INPUT} w-full`}
         />
       </div>
 
@@ -177,7 +179,7 @@ export const RecordReviewStep: React.FC<RecordReviewStepProps> = ({
           type="button"
           disabled={!confirmedAccuracy || isSubmitting}
           onClick={onSubmit}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg font-bold shadow-xs transition-colors"
+          className={buttonClasses('primary', 'md')}
         >
           <ShieldCheck size={14} />
           <span>{isSubmitting ? 'Saving record…' : 'Confirm & Save Record'}</span>

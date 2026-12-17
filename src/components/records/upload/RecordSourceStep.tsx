@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight, ArrowLeft, CreditCard } from 'lucide-react';
 import { RecordCategory } from '../../../types';
 import { BANK_NAME_OPTIONS, BANK_ACCOUNT_TYPE_OPTIONS } from '../../../constants/recordUpload';
+import { buttonClasses } from '../../ui/Button';
+import { INPUT, SELECT } from '../../ui/fieldStyles';
 
 interface RecordSourceStepProps {
   selectedCategory: RecordCategory;
@@ -47,7 +49,7 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
               <select id="recordsour-bank-name"
                 value={bankName}
                 onChange={e => onChangeBankName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium"
+                className={`${SELECT} w-full`}
               >
                 {BANK_NAME_OPTIONS.map(name => (
                   <option key={name} value={name}>{name}</option>
@@ -60,7 +62,7 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
               <select id="recordsour-account-type"
                 value={accountType}
                 onChange={e => onChangeAccountType(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium"
+                className={`${SELECT} w-full`}
               >
                 {BANK_ACCOUNT_TYPE_OPTIONS.map(opt => (
                   <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -83,7 +85,7 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
                 value={maskedAccountLast4}
                 onChange={e => onChangeMaskedAccountLast4(e.target.value.replace(/\D/g, ''))}
                 placeholder="4821"
-                className="w-28 px-3 py-2 rounded-lg border border-slate-300 font-mono font-bold text-slate-800"
+                className={`${INPUT} w-28 font-mono`}
               />
             </div>
             <p className="text-[10px] text-slate-400 mt-1">
@@ -101,7 +103,7 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
             value={customSource}
             onChange={e => onChangeCustomSource(e.target.value)}
             placeholder="e.g. TallyPrime Release 4.1 Server, Invoicing ERP, GST Portal"
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-medium"
+            className={`${INPUT} w-full`}
           />
           <p className="text-[11px] text-slate-500 mt-1">
             Identifies the authoritative originating software or portal for audit traceability.
@@ -121,7 +123,7 @@ export const RecordSourceStep: React.FC<RecordSourceStepProps> = ({
         <button
           type="button"
           onClick={onContinue}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow-2xs"
+          className={buttonClasses('primary', 'md')}
         >
           <span>Continue to Upload File</span>
           <ArrowRight size={13} />

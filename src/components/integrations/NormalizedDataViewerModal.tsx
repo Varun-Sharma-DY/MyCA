@@ -18,6 +18,8 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { ScrollArea } from '../ui/ScrollArea';
+import { buttonClasses } from '../ui/Button';
+import { INPUT } from '../ui/fieldStyles';
 
 interface NormalizedDataViewerModalProps {
   isOpen: boolean;
@@ -72,7 +74,7 @@ export const NormalizedDataViewerModal: React.FC<NormalizedDataViewerModalProps>
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search title, party or ID..."
-              className="w-full text-xs pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-1 focus:ring-indigo-500"
+              className={`${INPUT} w-full pl-8 pr-3`}
             />
           </div>
 
@@ -244,7 +246,7 @@ export const NormalizedDataViewerModal: React.FC<NormalizedDataViewerModalProps>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+            className={buttonClasses('ink', 'sm')}
           >
             Close
           </button>

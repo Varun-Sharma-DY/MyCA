@@ -10,6 +10,7 @@ import {
   Building
 } from 'lucide-react';
 import { DocumentRecord } from '../../types';
+import { buttonClasses } from '../ui/Button';
 
 interface DocumentCardProps {
   document: DocumentRecord;
@@ -111,7 +112,7 @@ export const DocumentCard: React.FC<DocumentCardProps> = ({ document, onView, on
           <button
             type="button"
             onClick={() => onDownload(document)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors"
+            className={buttonClasses('soft', 'sm')}
           >
             <Download size={12} />
             <span>Download</span>

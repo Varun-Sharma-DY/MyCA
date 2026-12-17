@@ -12,6 +12,7 @@ import {
   Info
 } from 'lucide-react';
 import { ScrollArea } from '../ui/ScrollArea';
+import { buttonClasses } from '../ui/Button';
 
 interface SyncHistoryModalProps {
   isOpen: boolean;
@@ -102,7 +103,7 @@ export const SyncHistoryModal: React.FC<SyncHistoryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+            className={buttonClasses('ink', 'sm')}
           >
             Close
           </button>

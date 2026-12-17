@@ -18,6 +18,8 @@ import {
   Building2,
   Server
 } from 'lucide-react';
+import { buttonClasses } from '../ui/Button';
+import { INPUT } from '../ui/fieldStyles';
 
 interface TallyPrimeConnectModalProps {
   isOpen: boolean;
@@ -169,7 +171,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                           type="text"
                           value={host}
                           onChange={e => setHost(e.target.value)}
-                          className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500"
+                          className={`${INPUT} w-full font-mono`}
                           placeholder="127.0.0.1"
                         />
                       </div>
@@ -181,7 +183,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                           type="number"
                           value={port}
                           onChange={e => setPort(Number(e.target.value))}
-                          className="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500"
+                          className={`${INPUT} w-full font-mono`}
                           placeholder="9000"
                         />
                       </div>
@@ -193,7 +195,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                           type="text"
                           value={companyName}
                           onChange={e => setCompanyName(e.target.value)}
-                          className="w-full text-xs bg-slate-50 border border-slate-300 rounded px-2 py-1 outline-none focus:ring-1 focus:ring-indigo-500"
+                          className={`${INPUT} w-full`}
                           placeholder="Company Name"
                         />
                       </div>
@@ -244,7 +246,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                  className={buttonClasses('secondary', 'sm')}
                 >
                   Cancel
                 </button>
@@ -318,7 +320,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
               <button
                 type="button"
                 onClick={handleProceedWithDemoConnection}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                className={buttonClasses('primary', 'sm', 'shrink-0')}
               >
                 <span>Test Demo Connection</span>
                 <ArrowRight size={12} />
@@ -329,14 +331,14 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
               <button
                 type="button"
                 onClick={() => setConnectionState('SETUP')}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className={buttonClasses('secondary', 'sm')}
               >
                 Back to Settings
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+                className={buttonClasses('ink', 'sm')}
               >
                 Close
               </button>

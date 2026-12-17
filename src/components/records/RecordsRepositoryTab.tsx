@@ -28,6 +28,8 @@ import {
 } from 'lucide-react';
 import { RECORD_CATEGORIES } from '../../api/mockData/sampleBusinessRecords';
 import { ScrollArea } from '../ui/ScrollArea';
+import { buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
 
 interface RecordsRepositoryTabProps {
   records: BusinessRecordItem[];
@@ -205,7 +207,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search filename, bank, source or tags..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${INPUT} w-full pl-9 pr-3`}
             />
           </div>
 
@@ -223,7 +225,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
             <select
               value={selectedStatus}
               onChange={e => setSelectedStatus(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700"
+              className={SELECT}
             >
               <option value="ALL">All Statuses</option>
               <option value="PROCESSED">Processed</option>
@@ -248,7 +250,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
           <button
             type="button"
             onClick={() => onOpenUpload(selectedCategory !== 'ALL' ? (selectedCategory as RecordCategory) : undefined)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700"
+            className={buttonClasses('primary', 'md')}
           >
             <UploadCloud size={14} />
             <span>Upload Record Now</span>

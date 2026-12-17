@@ -7,6 +7,7 @@ import type { Permission, SettingsSectionId } from '../../types';
 import { PERMISSION_LABEL } from '../../services/accessControl';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLiquidIndicator } from '../ui/useLiquidIndicator';
+import { SELECT } from '../ui/fieldStyles';
 
 export interface SettingsSectionMeta {
   id: SettingsSectionId;
@@ -56,7 +57,7 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
           id="settings-section-select"
           value={active.id}
           onChange={e => onSelect(e.target.value as SettingsSectionId)}
-          className="h-11 w-full rounded-xl border border-slate-300/90 bg-white/90 px-3 text-[13px] font-semibold text-slate-900"
+          className={`${SELECT} w-full`}
         >
           {SETTINGS_SECTIONS.map(s => (
             <option key={s.id} value={s.id} disabled={!!s.permission && !can(s.permission)}>

@@ -16,6 +16,8 @@ import {
   Info, 
   Sparkles
 } from 'lucide-react';
+import { buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
 
 interface ZohoBooksConnectModalProps {
   isOpen: boolean;
@@ -135,7 +137,7 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
                       const b = businesses.find(biz => biz.id === e.target.value);
                       if (b) setTargetOrgName(b.legalName);
                     }}
-                    className="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-indigo-500 outline-none"
+                    className={`${SELECT} w-full`}
                   >
                     {businesses.map(b => (
                       <option key={b.id} value={b.id}>
@@ -154,7 +156,7 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
                     value={targetOrgName}
                     onChange={e => setTargetOrgName(e.target.value)}
                     placeholder="e.g. Sharma Engineering Pvt. Ltd."
-                    className="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-indigo-500 outline-none font-medium"
+                    className={`${INPUT} w-full`}
                   />
                 </div>
               </div>
@@ -263,14 +265,14 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className={buttonClasses('secondary', 'sm')}
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleStartOAuthFlow}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                className={buttonClasses('danger', 'md')}
               >
                 <span>Continue to Zoho Books</span>
                 <ArrowRight size={13} />
@@ -339,7 +341,7 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
               <button
                 type="button"
                 onClick={handleFinalizeConnection}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                className={buttonClasses('primary', 'md')}
               >
                 <span>Start Sync</span>
                 <ArrowRight size={13} />

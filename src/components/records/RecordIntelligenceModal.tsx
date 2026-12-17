@@ -14,6 +14,9 @@ import {
 } from '../../types';
 import { DOCUMENT_KIND_LABEL } from '../../services/documentIntelligenceService';
 import { usePermissions } from '../../context/PermissionContext';
+import { buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
+import { InlineEmpty } from '../common/EmptyState';
 
 interface Props {
   record: BusinessRecordItem | null;
@@ -72,15 +75,15 @@ const FieldRow: React.FC<{ f: ExtractedField; onConfirm: Props['onConfirm']; onC
       )}
       {f.status === 'NEEDS_CONFIRMATION' && canConfirm && !correcting && (
         <div className="flex flex-wrap gap-1.5 pt-1">
-          <button type="button" onClick={() => run(() => onConfirm(f.id))} className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] inline-flex items-center gap-1"><CheckCircle2 size={11} /> Confirm</button>
-          <button type="button" onClick={() => setCorrecting(true)} className="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-[11px] text-slate-700">Correct</button>
+          <button type="button" onClick={() => run(() => onConfirm(f.id))} className={buttonClasses('primary', 'sm')}><CheckCircle2 size={11} /> Confirm</button>
+          <button type="button" onClick={() => setCorrecting(true)} className={buttonClasses('secondary', 'sm')}>Correct</button>
           <button type="button" onClick={() => run(() => onReject(f.id))} className="px-2.5 py-1 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 font-semibold text-[11px] text-rose-700 inline-flex items-center gap-1"><XCircle size={11} /> Wrong</button>
         </div>
       )}
       {correcting && (
         <div className="flex gap-1.5 pt-1">
-          <input aria-label={`Corrected ${f.label}`} value={text} onChange={e => setText(e.target.value)} placeholder="Corrected value" className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white" />
-          <button type="button" onClick={() => run(async () => { await onCorrect(f.id, text); setCorrecting(false); })} className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-[11px]">Save</button>
+          <input aria-label={`Corrected ${f.label}`} value={text} onChange={e => setText(e.target.value)} placeholder="Corrected value" className={`${INPUT} flex-1`} />
+          <button type="button" onClick={() => run(async () => { await onCorrect(f.id, text); setCorrecting(false); })} className={buttonClasses('primary', 'sm')}>Save</button>
           <button type="button" onClick={() => setCorrecting(false)} className="px-2 text-[11px] text-slate-500 font-semibold">Cancel</button>
         </div>
       )}
@@ -148,7 +151,7 @@ export const RecordIntelligenceModal: React.FC<Props> = ({
           <h4 className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Used by {links.length} compliance{links.length === 1 ? '' : 's'}</h4>
           <p className="text-[11px] text-slate-500">This record is stored once. Each compliance below references it — nothing is copied.</p>
           {links.length === 0 ? (
-            <p className="text-slate-500 p-3 rounded-lg border border-dashed border-slate-300">No compliance uses this record yet.</p>
+            <InlineEmpty>No compliance uses this record yet.</InlineEmpty>
           ) : (
             <ul className="space-y-1.5">
               {links.map(l => (
@@ -168,7 +171,7 @@ export const RecordIntelligenceModal: React.FC<Props> = ({
           {linkable.length > 0 && can('records.confirm_data') && (
             <div className="flex flex-col sm:flex-row gap-1.5 pt-1">
               <label htmlFor="link-compliance" className="sr-only">Link to another compliance</label>
-              <select id="link-compliance" value={linkTarget} onChange={e => setLinkTarget(e.target.value)} className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              <select id="link-compliance" value={linkTarget} onChange={e => setLinkTarget(e.target.value)} className={`${SELECT} flex-1`}>
                 <option value="">Link this record to another compliance…</option>
                 {linkable.map(c => <option key={c.id} value={c.id}>{c.code} — {c.name}</option>)}
               </select>
@@ -185,7 +188,7 @@ export const RecordIntelligenceModal: React.FC<Props> = ({
                     setLinkError(e?.message || 'Could not link the record.');
                   }
                 }}
-                className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold"
+                className={buttonClasses('ink', 'sm', 'justify-center')}
               ><Plus size={12} /><Link2 size={12} /> Link</button>
             </div>
           )}

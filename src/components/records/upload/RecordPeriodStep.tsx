@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { RecordPeriod } from '../../../types';
 import { RECORD_PERIODS } from '../../../api/mockData/sampleBusinessRecords';
+import { buttonClasses } from '../../ui/Button';
+import { INPUT } from '../../ui/fieldStyles';
 
 interface RecordPeriodStepProps {
   selectedPeriod: RecordPeriod;
@@ -31,14 +33,15 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
   return (
     <div className="space-y-4">
       <div>
-        <label className="block font-bold text-slate-800 mb-1.5">
+        <p id="record-period-label" className="block font-bold text-slate-800 mb-1.5">
           Record Period
-        </label>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-labelledby="record-period-label">
           {RECORD_PERIODS.map(p => (
             <button
               key={p.id}
               type="button"
+              aria-pressed={!isCustomPeriod && selectedPeriod.id === p.id}
               onClick={() => {
                 onSelectPeriod(p);
                 onToggleCustomPeriod(false);
@@ -78,7 +81,7 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
                 type="date"
                 value={customStartDate}
                 onChange={e => onChangeCustomStartDate(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"
+                className={`${INPUT} w-full`}
               />
             </div>
             <div>
@@ -87,7 +90,7 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
                 type="date"
                 value={customEndDate}
                 onChange={e => onChangeCustomEndDate(e.target.value)}
-                className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white"
+                className={`${INPUT} w-full`}
               />
             </div>
           </div>
@@ -106,7 +109,7 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
         <button
           type="button"
           onClick={onContinue}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow-2xs"
+          className={buttonClasses('primary', 'md')}
         >
           <span>Continue to Source</span>
           <ArrowRight size={13} />

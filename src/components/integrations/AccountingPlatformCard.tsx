@@ -19,6 +19,7 @@ import {
   Cloud,
   ChevronRight
 } from 'lucide-react';
+import { buttonClasses } from '../ui/Button';
 
 interface AccountingPlatformCardProps {
   platform: AccountingIntegrationMeta;
@@ -223,7 +224,7 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
             <button
               type="button"
               onClick={() => onManage(connection)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-white transition-colors cursor-pointer"
+              className={buttonClasses('secondary', 'sm')}
             >
               <Settings size={12} className="text-slate-500" />
               <span>Manage Connection</span>

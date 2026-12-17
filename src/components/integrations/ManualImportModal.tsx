@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   ArrowRight
 } from 'lucide-react';
+import { SELECT } from '../ui/fieldStyles';
 
 interface ManualImportModalProps {
   isOpen: boolean;
@@ -145,7 +146,7 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
                   id="import-type"
                   value={selectedRecordType}
                   onChange={e => setSelectedRecordType(e.target.value)}
-                  className="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-indigo-500 outline-none"
+                  className={`${SELECT} w-full`}
                 >
                   <option value="SALES_REGISTER">Sales Register / Invoices</option>
                   <option value="PURCHASE_REGISTER">Purchase Register / Bills</option>
@@ -156,12 +157,13 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <p id="manual-import-format" className="block text-[11px] font-semibold text-slate-700 mb-1">
                   File Format
-                </label>
-                <div className="grid grid-cols-2 gap-1.5">
+                </p>
+                <div className="grid grid-cols-2 gap-1.5" role="group" aria-labelledby="manual-import-format">
                   <button
                     type="button"
+                    aria-pressed={selectedFormat === 'XLSX'}
                     onClick={() => setSelectedFormat('XLSX')}
                     className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all ${
                       selectedFormat === 'XLSX'
@@ -173,6 +175,7 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={selectedFormat === 'CSV'}
                     onClick={() => setSelectedFormat('CSV')}
                     className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all ${
                       selectedFormat === 'CSV'

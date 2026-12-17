@@ -5,6 +5,8 @@ import { ComplianceItem, EscalationAssessment, EscalationRequest } from '../../.
 import { ESCALATION_TRIGGER_LABEL } from '../../../services/escalationService';
 import type { WorkflowData } from '../../../hooks/useWorkflowData';
 import { usePermissions } from '../../../context/PermissionContext';
+import { buttonClasses } from '../../ui/Button';
+import { INPUT, TEXTAREA } from '../../ui/fieldStyles';
 
 /**
  * Inline prompt. Most compliances need no professional, so the NOT_NEEDED
@@ -153,12 +155,12 @@ export const ProfessionalAssistanceModal: React.FC<ModalProps> = ({ isOpen, onCl
         )}
 
         <Section title="Anything you want to add for the professional?">
-          <textarea rows={2} value={note} onChange={e => setNote(e.target.value)} placeholder="e.g. We have a call with the officer on Friday." className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <textarea rows={2} value={note} onChange={e => setNote(e.target.value)} placeholder="e.g. We have a call with the officer on Friday." className={`${TEXTAREA} w-full`} />
         </Section>
 
         {!request ? (
           <div className="flex justify-end">
-            <button type="button" disabled={busy || !canEscalate} title={canEscalate ? undefined : 'Not available for your role.'} onClick={prepare} className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold">
+            <button type="button" disabled={busy || !canEscalate} title={canEscalate ? undefined : 'Not available for your role.'} onClick={prepare} className={buttonClasses('primary', 'md')}>
               {busy ? 'Preparing…' : 'Prepare handoff package'}
             </button>
           </div>
@@ -167,10 +169,10 @@ export const ProfessionalAssistanceModal: React.FC<ModalProps> = ({ isOpen, onCl
             <p className="font-bold text-indigo-950">Handoff package prepared — not sent</p>
             <pre className="max-h-48 overflow-auto p-2.5 rounded-lg bg-white border border-slate-200 text-[11px] whitespace-pre-wrap font-mono text-slate-700">{request.summary}</pre>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={copy} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700">
+              <button type="button" onClick={copy} className={buttonClasses('secondary', 'sm')}>
                 <ClipboardCopy size={13} /> {copied ? 'Copied' : 'Copy summary'}
               </button>
-              <button type="button" onClick={download} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700">
+              <button type="button" onClick={download} className={buttonClasses('secondary', 'sm')}>
                 <Download size={13} /> Download .txt
               </button>
             </div>
@@ -178,9 +180,9 @@ export const ProfessionalAssistanceModal: React.FC<ModalProps> = ({ isOpen, onCl
               <div className="flex flex-col sm:flex-row sm:items-end gap-2 pt-1 border-t border-indigo-100">
                 <div className="flex-1">
                   <label htmlFor="pro-name" className="block font-semibold text-slate-700 mb-1">Who did you share it with?</label>
-                  <input id="pro-name" value={proName} onChange={e => setProName(e.target.value)} placeholder="Name of your CA / advisor" className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+                  <input id="pro-name" value={proName} onChange={e => setProName(e.target.value)} placeholder="Name of your CA / advisor" className={`${INPUT} w-full`} />
                 </div>
-                <button type="button" onClick={() => data.markEscalationShared(proName)} className="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold">
+                <button type="button" onClick={() => data.markEscalationShared(proName)} className={buttonClasses('ink', 'md')}>
                   I’ve shared this myself
                 </button>
               </div>

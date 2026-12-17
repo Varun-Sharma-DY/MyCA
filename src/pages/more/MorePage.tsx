@@ -25,6 +25,7 @@ import {
   ChevronRight,
   MoreHorizontal
 } from 'lucide-react';
+import { buttonClasses } from '../../components/ui/Button';
 
 interface MorePageProps {
   onNavigateToTab?: (tab: NavTab) => void;
@@ -141,7 +142,7 @@ export const MorePage: React.FC<MorePageProps> = ({
                 <button
                   type="button"
                   onClick={onNavigateToIntegrations}
-                  className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition-colors border border-indigo-200"
+                  className={buttonClasses('soft', 'md', 'w-full justify-center')}
                 >
                   <Layers size={14} />
                   <span>Accounting Software & Integrations (Tally, Zoho)</span>
@@ -151,7 +152,7 @@ export const MorePage: React.FC<MorePageProps> = ({
               <button
                 type="button"
                 onClick={onOpenAddBusiness}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors border border-slate-200"
+                className={buttonClasses('secondary', 'md', 'w-full justify-center')}
               >
                 <Building size={14} />
                 <span>Onboard / Add Another Business Entity</span>
@@ -160,7 +161,7 @@ export const MorePage: React.FC<MorePageProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors"
+                className={buttonClasses('secondary', 'md', 'w-full justify-center')}
               >
                 <RefreshCw size={14} />
                 <span>Reset Demo State to Fresh Baseline</span>

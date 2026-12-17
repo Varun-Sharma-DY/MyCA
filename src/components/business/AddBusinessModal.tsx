@@ -4,6 +4,8 @@ import { FormField } from '../common/FormField';
 import { Building2, Check, AlertTriangle } from 'lucide-react';
 import { EntityType } from '../../types';
 import { useBusiness } from '../../context/BusinessContext';
+import { buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
 
 interface AddBusinessModalProps {
   isOpen: boolean;
@@ -81,8 +83,18 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
       description="Register an additional company, LLP, or proprietorship to manage under your account"
       maxWidth="lg"
       id="add-business-modal"
+      footer={
+        <div className="flex justify-end gap-2">
+          <button type="button" onClick={onClose} className={buttonClasses('ghost', 'md')}>
+            Cancel
+          </button>
+          <button type="submit" form="add-business-form" disabled={isSubmitting} className={buttonClasses('primary', 'md')}>
+            {isSubmitting ? 'Creating…' : 'Register Business'}
+          </button>
+        </div>
+      }
     >
-      <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
+      <form id="add-business-form" onSubmit={handleSubmit} className="space-y-3.5 text-xs">
         {error && (
           <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 flex items-center gap-2">
             <AlertTriangle size={14} />
@@ -100,7 +112,7 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
             placeholder="e.g. Apex Dynamics Private Limited"
             value={legalName}
             onChange={e => setLegalName(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+            className={`${INPUT} w-full`}
           />
         </div>
 
@@ -112,7 +124,7 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
               placeholder="e.g. Apex Labs"
               value={tradeName}
               onChange={e => setTradeName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${INPUT} w-full`}
             />
           </div>
 
@@ -121,7 +133,7 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
             <select id="addbusines-entity-type"
               value={entityType}
               onChange={e => setEntityType(e.target.value as EntityType)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${SELECT} w-full`}
             >
               <option value="PRIVATE_LIMITED">Private Limited Company</option>
               <option value="LLP">Limited Liability Partnership (LLP)</option>
@@ -144,7 +156,7 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
               placeholder="e.g. AABCA1234D"
               value={pan}
               onChange={e => setPan(e.target.value.toUpperCase())}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-mono"
+              className={`${INPUT} w-full font-mono`}
             />
           </div>
 
@@ -156,7 +168,7 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
               placeholder="e.g. 27AABCA1234D1Z5"
               value={gstin}
               onChange={e => setGstin(e.target.value.toUpperCase())}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-mono"
+              className={`${INPUT} w-full font-mono`}
             />
           </div>
         </div>
@@ -167,7 +179,7 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
             <select id="addbusines-state-of-operation"
               value={state}
               onChange={e => setState(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${SELECT} w-full`}
             >
               <option value="Maharashtra">Maharashtra</option>
               <option value="Karnataka">Karnataka</option>
@@ -184,27 +196,11 @@ export const AddBusinessModal: React.FC<AddBusinessModalProps> = ({ isOpen, onCl
               type="number"
               value={employeeCount}
               onChange={e => setEmployeeCount(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${INPUT} w-full`}
             />
           </div>
         </div>
 
-        <div className="pt-3 flex justify-end gap-2 border-t border-slate-100">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded-lg text-slate-700 hover:bg-slate-100"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold shadow-2xs"
-          >
-            {isSubmitting ? 'Creating...' : 'Register Business'}
-          </button>
-        </div>
       </form>
     </Modal>
   );

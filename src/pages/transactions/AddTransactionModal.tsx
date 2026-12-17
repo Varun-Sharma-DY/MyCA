@@ -93,6 +93,22 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ isOpen
       description="Log a challan you have paid against the obligation it settles"
       maxWidth="md"
       id="add-transaction-modal"
+      footer={recorded ? undefined : (
+        <div className="flex justify-end gap-2">
+          <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>Cancel</Button>
+          <Button
+            type="submit"
+            form="add-transaction-form"
+            variant="primary"
+            disabled={!!blockingReason}
+            disabledReason={blockingReason}
+            status={isSubmitting ? 'pending' : 'idle'}
+            pendingLabel="Recording…"
+          >
+            Record payment
+          </Button>
+        </div>
+      )}
     >
       {recorded ? (
         <div className="space-y-3 py-6 text-center animate-in fade-in zoom-in-95" role="status">
@@ -109,7 +125,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ isOpen
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-4 text-xs">
+        <form id="add-transaction-form" onSubmit={handleSubmit} noValidate className="space-y-4 text-xs">
           <FormField id="txn-type" label="What are you recording?">
             <select id="txn-type" value={txnType} onChange={e => setTxnType(e.target.value as TxnType)} className={FIELD}>
               <option value="TAX_CHALLAN">Statutory tax challan (PMT-06 / ITNS 280 / 281 / ECR)</option>
@@ -190,20 +206,6 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ isOpen
           )}
 
           {error && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 ring-1 ring-rose-200">{error}</p>}
-
-          <div className="flex justify-end gap-2 border-t border-slate-900/[0.06] pt-3">
-            <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>Cancel</Button>
-            <Button
-              type="submit"
-              variant="primary"
-              disabled={!!blockingReason}
-              disabledReason={blockingReason}
-              status={isSubmitting ? 'pending' : 'idle'}
-              pendingLabel="Recording…"
-            >
-              Record payment
-            </Button>
-          </div>
         </form>
       )}
     </Modal>

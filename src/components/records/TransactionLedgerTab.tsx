@@ -19,6 +19,8 @@ import { SourceTraceabilityModal } from './SourceTraceabilityModal';
 import { recordsService } from '../../services';
 import { useAuth } from '../../context/AuthContext';
 import { ScrollArea } from '../ui/ScrollArea';
+import { buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
 
 interface TransactionLedgerTabProps {
   transactions: RecordTransaction[];
@@ -97,7 +99,7 @@ export const TransactionLedgerTab: React.FC<TransactionLedgerTabProps> = ({
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search transaction description, UTR, or reference..."
-            className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 bg-white"
+            className={`${INPUT} w-full pl-9 pr-3`}
           />
         </div>
 
@@ -137,7 +139,7 @@ export const TransactionLedgerTab: React.FC<TransactionLedgerTabProps> = ({
           <select
             value={selectedCategory}
             onChange={e => setSelectedCategory(e.target.value)}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium"
+            className={SELECT}
           >
             <option value="ALL">All Categories ({transactions.length})</option>
             {CATEGORIES.map(c => (
@@ -267,7 +269,7 @@ export const TransactionLedgerTab: React.FC<TransactionLedgerTabProps> = ({
                         <button
                           type="button"
                           onClick={() => setSelectedTxnForTrace(t)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 hover:border-indigo-300 text-slate-600 hover:text-indigo-600 bg-white hover:bg-slate-50 transition-colors font-semibold text-[11px]"
+                          className={buttonClasses('secondary', 'sm')}
                         >
                           <Layers size={12} className="text-indigo-600" />
                           <span>Trace Source</span>

@@ -6,6 +6,7 @@ import { maskIdentifier } from '../../services/accessControl';
 import { ROUTES } from '../../constants/routes';
 import { EmptyState } from '../common/EmptyState';
 import { BODY, BTN_PRIMARY, Notice, Row, SettingsCard, formatDate } from './settingsUi';
+import { InlineEmpty } from '../common/EmptyState';
 
 const REGISTRATION_LABEL: Record<string, string> = {
   pan: 'PAN', cin: 'CIN', llpin: 'LLPIN', gstin: 'GSTIN', tan: 'TAN', epfoCode: 'EPFO code',
@@ -36,7 +37,7 @@ export const BusinessSection: React.FC = () => {
 
       <SettingsCard title="Registrations">
         {registrations.length === 0 ? (
-          <p className={BODY}>No registrations have been added to this business profile yet.</p>
+          <InlineEmpty>No registrations have been added to this business profile yet.</InlineEmpty>
         ) : (
           <dl>
             {registrations.map(([key, value]) => (

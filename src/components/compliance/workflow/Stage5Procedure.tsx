@@ -31,6 +31,7 @@ export const Stage5Procedure: React.FC<Stage5ProcedureProps> = ({
             <button
               key={idx}
               type="button"
+              aria-current={activeProcedureStepIdx === idx ? 'step' : undefined}
               onClick={() => onSelectProcedureStep(idx)}
               className={`w-6 h-6 rounded text-xs font-mono font-semibold transition-colors ${
                 activeProcedureStepIdx === idx

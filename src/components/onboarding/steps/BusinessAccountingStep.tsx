@@ -26,6 +26,7 @@ export const BusinessAccountingStep: React.FC<BusinessAccountingStepProps> = ({ 
             <button
               key={sw.name}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => onChange({ ...accountingProfile, softwareName: sw.name, usesAccountingSoftware: sw.name !== 'No Software Currently' })}
               className={`p-4 rounded-xl border text-left transition-all ${
                 isSelected

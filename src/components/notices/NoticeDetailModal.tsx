@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, FileText, Lightbulb, Link2, Pencil, Plus, Sparkles } from 'lucide-react';
 import { Modal } from '../common/Modal';
+import { Button, buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
 import { TierBadge } from '../common/TierBadge';
 import { DeadlineBlock, NoticeStatusBadge } from './NoticeBadges';
 import { NoticeStatusModal } from './NoticeStatusModal';
@@ -12,6 +14,7 @@ import { NOTICE_AUTHORITY_LABEL, NOTICE_CATEGORY_LABEL, NOTICE_STATUS_LABEL, all
 import { noticeService } from '../../services/noticeService';
 import { usePermissions } from '../../context/PermissionContext';
 import type { UseNoticesResult } from '../../hooks/useNotices';
+import { InlineEmpty } from '../common/EmptyState';
 
 interface Props {
   noticeId: string | null;
@@ -97,7 +100,7 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
             {canManage && (
               <div className="flex flex-wrap gap-1.5">
                 {transitions.map(t => (
-                  <button key={t} type="button" onClick={() => setStatusTarget(t)} className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700">
+                  <button key={t} type="button" onClick={() => setStatusTarget(t)} className={buttonClasses('secondary', 'sm')}>
                     {notice.status === 'CLOSED' ? 'Reopen as ' : 'Move to '}{NOTICE_STATUS_LABEL[t]}
                   </button>
                 ))}
@@ -141,10 +144,10 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
           <section className="space-y-2" aria-label="Documents">
             <div className="flex items-center justify-between gap-2">
               <h4 className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Documents and evidence ({notice.attachments.length})</h4>
-              {canManage && <button type="button" onClick={() => setDocOpen(true)} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-semibold"><Plus size={12} /> Add document</button>}
+              {canManage && <Button variant="ink" size="sm" leadingIcon={<Plus size={12} />} onClick={() => setDocOpen(true)}>Add document</Button>}
             </div>
             {notice.attachments.length === 0 ? (
-              <p className="p-3 rounded-lg border border-dashed border-slate-300 text-slate-500">No documents yet. Add a copy of the notice and anything you send in reply.</p>
+              <InlineEmpty>No documents yet. Add a copy of the notice and anything you send in reply.</InlineEmpty>
             ) : (
               <ul className="space-y-1.5">
                 {notice.attachments.map(a => (
@@ -166,12 +169,12 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
             <h4 className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Notes and actions taken</h4>
             {canManage && (
               <form onSubmit={addEntry} className="flex flex-col sm:flex-row gap-1.5">
-                <select aria-label="Entry type" value={entryType} onChange={e => setEntryType(e.target.value as 'NOTE' | 'ACTION_TAKEN')} className="px-2.5 py-2 rounded-lg border border-slate-300 bg-white">
+                <select aria-label="Entry type" value={entryType} onChange={e => setEntryType(e.target.value as 'NOTE' | 'ACTION_TAKEN')} className={`${SELECT} sm:w-40`}>
                   <option value="NOTE">Note</option>
                   <option value="ACTION_TAKEN">Action taken</option>
                 </select>
-                <input aria-label="Note or action" value={entryText} onChange={e => setEntryText(e.target.value)} placeholder="What happened or what was decided?" className="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-                <button type="submit" className="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Add</button>
+                <input aria-label="Note or action" value={entryText} onChange={e => setEntryText(e.target.value)} placeholder="What happened or what was decided?" className={`${INPUT} flex-1`} />
+                <Button type="submit">Add</Button>
               </form>
             )}
             {error && <p role="alert" className="text-rose-700 font-medium">{error}</p>}
@@ -193,12 +196,12 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
                   <p className="font-bold text-violet-950">Want help understanding this notice?</p>
                   <p className="text-slate-600">MyCA can explain this type of notice using its knowledge base. It is an explanation, not legal or professional advice.</p>
                 </div>
-                <button type="button" onClick={explain} className="px-3 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold">Explain this notice</button>
+                <Button variant="soft" leadingIcon={<Sparkles size={13} />} onClick={explain}>Explain this notice</Button>
               </div>
             ) : (
               <NoticeExplanationPanel explanation={explanation} onGetHelp={openHelp} />
             )}
-            <button type="button" onClick={openHelp} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 font-semibold text-slate-800"><Lightbulb size={13} /> Get Professional Assistance</button>
+            <Button variant="secondary" leadingIcon={<Lightbulb size={13} />} onClick={openHelp}>Get Professional Assistance</Button>
           </section>
         </div>
       </Modal>

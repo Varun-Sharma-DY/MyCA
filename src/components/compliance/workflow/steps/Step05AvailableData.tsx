@@ -4,6 +4,7 @@ import { ComplianceItem } from '../../../../types';
 import { ProvenanceBadge, SourceRefLine } from '../../../common/ProvenanceBadge';
 import { linksForRecord } from '../../../../services/recordLinkService';
 import type { WorkflowData } from '../../../../hooks/useWorkflowData';
+import { InlineEmpty } from '../../../common/EmptyState';
 
 interface Props {
   item: ComplianceItem;
@@ -31,7 +32,7 @@ export const Step05AvailableData: React.FC<Props> = ({ item, data, onNavigate })
       <section className="space-y-2" aria-labelledby="stored-records-h">
         <h4 id="stored-records-h" className="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Stored Business Records ({records.length})</h4>
         {records.length === 0 ? (
-          <p className="text-xs text-slate-500 p-3 rounded-lg border border-dashed border-slate-300">No matching records are stored yet.</p>
+          <InlineEmpty>No matching records are stored yet.</InlineEmpty>
         ) : (
           <ul className="space-y-2">
             {records.map(r => {

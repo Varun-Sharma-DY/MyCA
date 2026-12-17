@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Search, X } from 'lucide-react';
 import { ComplianceCategory, ComplianceStatus } from '../../types';
 import { SegmentedControl } from '../ui/SegmentedControl';
+import { INPUT } from '../ui/fieldStyles';
 
 interface CategoryFilterProps {
   statusFilter: 'ALL' | ComplianceStatus;
@@ -75,7 +76,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
             onKeyDown={e => { if (e.key === 'Escape' && searchQuery) { e.stopPropagation(); onSearchChange(''); } }}
-            className="h-10 w-full rounded-xl border border-slate-300/80 bg-white/90 pl-9 pr-9 text-[13px] text-slate-900 placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden"
+            className={`${INPUT} w-full pl-9 pr-9 placeholder:text-slate-400`}
           />
           {searchQuery && (
             <button

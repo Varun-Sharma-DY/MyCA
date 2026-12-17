@@ -4,6 +4,8 @@ import { FormField } from '../common/FormField';
 import { UploadCloud, File, CheckCircle2, AlertTriangle, X } from 'lucide-react';
 import { DocumentType } from '../../types';
 import { useBusiness } from '../../context/BusinessContext';
+import { buttonClasses } from '../ui/Button';
+import { INPUT, SELECT } from '../ui/fieldStyles';
 
 interface DocumentUploadModalProps {
   isOpen: boolean;
@@ -114,8 +116,19 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
       description="Add filing returns, challans or audit certificates"
       maxWidth="lg"
       id="upload-document-modal"
+      footer={
+        <div className="flex justify-end gap-2">
+          <button type="button" onClick={onClose} className={buttonClasses('ghost', 'md')}>
+            Cancel
+          </button>
+          <button type="submit" form="upload-document-form" disabled={isUploading} className={buttonClasses('primary', 'md')}>
+            <UploadCloud size={14} aria-hidden="true" />
+            <span>{isUploading ? 'Saving…' : 'Upload Document'}</span>
+          </button>
+        </div>
+      }
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form id="upload-document-form" onSubmit={handleSubmit} className="space-y-4">
         {error && (
           <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium flex items-center gap-2">
             <AlertTriangle size={14} className="shrink-0" />
@@ -177,7 +190,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
             <select id="documentup-document-type"
               value={docType}
               onChange={e => setDocType(e.target.value as DocumentType)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${SELECT} w-full`}
             >
               <option value="TAX_RETURN">Tax Return (GSTR, ITR, Form 11)</option>
               <option value="CHALLAN">Tax / PF Challan Receipt</option>
@@ -194,7 +207,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
             <select id="documentup-compliance-domain"
               value={category}
               onChange={e => setCategory(e.target.value as any)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className={`${SELECT} w-full`}
             >
               <option value="GST">GST</option>
               <option value="INCOME_TAX">Income Tax</option>
@@ -212,7 +225,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
           <select id="documentup-map-to-compliance-obligation-opt"
             value={complianceId}
             onChange={e => setComplianceId(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+            className={`${SELECT} w-full`}
           >
             <option value="">-- No specific procedure mapping --</option>
             {compliances.map(c => (
@@ -230,7 +243,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
             value={tagInput}
             onChange={e => setTagInput(e.target.value)}
             placeholder="e.g. FY 24-25, Paid Challan, Director Signed"
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+            className={`${INPUT} w-full`}
           />
         </div>
 
@@ -238,25 +251,6 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
         <p className="text-[11px] text-slate-500 italic">
           * The file's details are stored in this browser. The file itself is not uploaded anywhere.
         </p>
-
-        {/* Submit Button */}
-        <div className="pt-2 flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isUploading}
-            className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg shadow-2xs transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          >
-            <UploadCloud size={14} />
-            <span>{isUploading ? 'Saving…' : 'Upload Document'}</span>
-          </button>
-        </div>
       </form>
     </Modal>
   );
