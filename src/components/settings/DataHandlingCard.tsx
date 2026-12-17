@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FileText, ShieldAlert, ShieldCheck, HardDrive, Users, Link2 } from 'lucide-react';
 import { useBusiness } from '../../context/BusinessContext';
 import { usePermissions } from '../../context/PermissionContext';
@@ -19,6 +19,10 @@ export const DataHandlingCard: React.FC<{ onOpenTerms: () => void }> = ({ onOpen
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<ChainVerification | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The button itself confirms the outcome for a moment ("Intact" / "Broken").
+  const [flash, setFlash] = useState<'success' | 'error' | null>(null);
+  const flashTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(flashTimer.current), []);
   const canCheck = can('audit.view') && !!activeBusiness;
 
   const check = async () => {
@@ -26,7 +30,11 @@ export const DataHandlingCard: React.FC<{ onOpenTerms: () => void }> = ({ onOpen
     setChecking(true);
     setError(null);
     try {
-      setResult(await auditService.verifyChain(activeBusiness.id));
+      const verification = await auditService.verifyChain(activeBusiness.id);
+      setResult(verification);
+      setFlash(verification.ok ? 'success' : 'error');
+      window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => setFlash(null), 1800);
     } catch (e) {
       setResult(null);
       setError((e as Error)?.message || 'The history could not be checked.');
@@ -61,8 +69,10 @@ export const DataHandlingCard: React.FC<{ onOpenTerms: () => void }> = ({ onOpen
             size="sm"
             variant="soft"
             onClick={check}
-            status={checking ? 'pending' : 'idle'}
+            status={checking ? 'pending' : flash ?? 'idle'}
             pendingLabel="Checking…"
+            successLabel="Intact"
+            errorLabel="Broken"
             leadingIcon={<ShieldCheck size={14} aria-hidden="true" />}
           >
             Check integrity

@@ -16,7 +16,7 @@ export const Stage5Procedure: React.FC<Stage5ProcedureProps> = ({
   procedureStep
 }) => {
   return (
-    <div className="space-y-4 animate-in fade-in duration-150">
+    <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-sm font-bold text-slate-900">6. Complete the procedure steps</h3>

@@ -121,7 +121,7 @@ export const RecordScheduleTab: React.FC<RecordScheduleTabProps> = ({
               type="button"
               aria-pressed={frequency === f.id}
               onClick={() => setFrequency(f.id)}
-              className={`p-3 rounded-xl border text-left transition-all relative ${
+              className={`p-3 rounded-xl border text-left transition-[border-color,background-color,color,box-shadow,opacity] relative ${
                 frequency === f.id
                   ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-500'
                   : 'border-slate-200 hover:border-slate-300 bg-white'

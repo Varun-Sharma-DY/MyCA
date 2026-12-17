@@ -193,14 +193,14 @@ export const DocumentsPage: React.FC<DocumentsPageProps> = ({
           setActiveTab(tab);
         }}
         options={[
-          { value: 'REPOSITORY', label: 'Records Repository', icon: <FileText size={15} aria-hidden="true" />, count: records.filter(r => r.isCurrentVersion).length },
+          { value: 'REPOSITORY', label: 'Records', icon: <FileText size={15} aria-hidden="true" />, count: records.filter(r => r.isCurrentVersion).length },
           ...(canFinancials ? [
-            { value: 'LEDGER' as RecordsTab, label: 'Transaction Ledger', icon: <Receipt size={15} aria-hidden="true" />, count: transactions.length },
-            { value: 'RECONCILIATION' as RecordsTab, label: 'Reconciliation & Cross-Checks', icon: <Layers size={15} aria-hidden="true" />, count: discrepanciesCount > 0 ? discrepanciesCount : undefined, countTone: 'warn' as const }
+            { value: 'LEDGER' as RecordsTab, label: 'Transaction ledger', icon: <Receipt size={15} aria-hidden="true" />, count: transactions.length },
+            { value: 'RECONCILIATION' as RecordsTab, label: 'Reconciliation', icon: <Layers size={15} aria-hidden="true" />, count: discrepanciesCount > 0 ? discrepanciesCount : undefined, countTone: 'warn' as const }
           ] : []),
-          { value: 'SCHEDULE', label: 'Collection Schedule', icon: <CalendarClock size={15} aria-hidden="true" /> },
-          ...(canAudit ? [{ value: 'AUDIT' as RecordsTab, label: 'Statutory Audit Trail', icon: <History size={15} aria-hidden="true" />, count: auditEvents.length }] : []),
-          ...(canIntegrations ? [{ value: 'INTEGRATIONS' as RecordsTab, label: 'Accounting Software', icon: <Cable size={15} aria-hidden="true" /> }] : [])
+          { value: 'SCHEDULE', label: 'Collection schedule', icon: <CalendarClock size={15} aria-hidden="true" /> },
+          ...(canAudit ? [{ value: 'AUDIT' as RecordsTab, label: 'Audit trail', icon: <History size={15} aria-hidden="true" />, count: auditEvents.length }] : []),
+          ...(canIntegrations ? [{ value: 'INTEGRATIONS' as RecordsTab, label: 'Accounting software', icon: <Cable size={15} aria-hidden="true" /> }] : [])
         ]}
       />
 

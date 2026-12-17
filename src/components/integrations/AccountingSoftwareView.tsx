@@ -153,19 +153,19 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
           eyebrow="Accounting software"
           eyebrowIcon={<ShieldCheck size={13} />}
           meta={<span className="text-[11px] font-semibold text-slate-500">Read-only connections</span>}
-          title="Accounting Software"
+          title="Accounting software"
           description="Connect your accounting software so MyCA can use your books for compliance analysis and reconciliation. Connections only read data; MyCA never writes to your books."
           actions={
             <>
               <Button variant="secondary" leadingIcon={<UploadCloud size={15} className="text-indigo-600" aria-hidden="true" />} onClick={() => setIsManualImportOpen(true)}>
                 Import Manually
               </Button>
-              <Button variant="primary" magnetic leadingIcon={<Plus size={15} aria-hidden="true" />} onClick={() => {
+              <Button variant="primary" leadingIcon={<Plus size={15} aria-hidden="true" />} onClick={() => {
                   // Open first available unconnected platform or Zoho by default
                   const zoho = platforms.find(p => p.id === 'zoho');
                   if (zoho) setConnectingPlatform(zoho);
                 }}>
-                Connect Accounting Software
+                Connect accounting software
               </Button>
             </>
           }
@@ -266,7 +266,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
             <thead className="bg-slate-900/[0.035] text-[11px] font-bold uppercase tracking-wide text-slate-600 border-b border-slate-900/[0.08]">
               <tr>
                 <th scope="col" className="py-2 px-3">Metric</th>
-                <th scope="col" className="py-2 px-3 text-right">Accounting Software</th>
+                <th scope="col" className="py-2 px-3 text-right">Accounting software</th>
                 <th scope="col" className="py-2 px-3 text-right">Uploaded Register</th>
                 <th scope="col" className="py-2 px-3 text-right">Bank Receipts</th>
                 <th scope="col" className="py-2 px-3 text-right">Difference</th>
@@ -276,9 +276,9 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
             <tbody className="divide-y divide-slate-100 bg-white">
               {varianceChecks.map(vc => (
                 <tr key={vc.id} className="hover:bg-slate-50/60">
-                  <td className="py-2.5 px-3 font-semibold text-slate-900">
+                  <td className="min-w-[11rem] py-2.5 px-3 font-semibold text-slate-900">
                     {vc.metricName}
-                    <span className="block text-[10px] font-normal text-slate-400 font-mono mt-0.5">
+                    <span className="mt-0.5 block text-[11px] font-normal text-slate-500">
                       {vc.period}
                     </span>
                   </td>
@@ -300,14 +300,14 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
                   </td>
                   <td className="py-2.5 px-3 text-center">
                     {vc.reconciliationStatus === 'RECONCILED' ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200">
                         <CheckCircle2 size={10} />
                         <span>Reconciled</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                      <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-200">
                         <AlertTriangle size={10} />
-                        <span>Action Required</span>
+                        <span className="whitespace-nowrap">Action required</span>
                       </span>
                     )}
                   </td>
@@ -333,7 +333,7 @@ export const AccountingSoftwareView: React.FC<AccountingSoftwareViewProps> = ({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
               Supported Accounting Platforms
             </h2>
             <p className="text-xs text-slate-500">

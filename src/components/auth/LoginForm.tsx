@@ -63,7 +63,6 @@ export const LoginForm: React.FC<LoginFormProps> = ({ form, onForgotPassword }) 
           variant="primary"
           size="lg"
           fullWidth
-          magnetic
           status={form.isLoading ? 'pending' : 'idle'}
           pendingLabel="Signing you in…"
           trailingIcon={<ArrowRight size={16} aria-hidden="true" />}

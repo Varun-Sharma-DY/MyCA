@@ -17,7 +17,7 @@ export const Step08Destination: React.FC<Props> = ({ item, activeProcedureStepId
     .filter((p, i, arr) => arr.findIndex(x => x.url === p.url) === i);
 
   return (
-    <div className="space-y-4 animate-in fade-in duration-150">
+    <div className="space-y-4">
       <div className="flex items-start gap-3">
         <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><Landmark size={18} /></div>
         <div>

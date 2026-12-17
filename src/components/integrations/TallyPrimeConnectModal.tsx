@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { buttonClasses } from '../ui/Button';
 import { INPUT } from '../ui/fieldStyles';
+import { SpinIcon } from '../ui/SpinIcon';
 
 interface TallyPrimeConnectModalProps {
   isOpen: boolean;
@@ -256,7 +257,7 @@ export const TallyPrimeConnectModal: React.FC<TallyPrimeConnectModalProps> = ({
                   disabled={isChecking}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
                 >
-                  <RefreshCw size={13} className={isChecking ? 'animate-spin' : ''} />
+                  <SpinIcon spinning={isChecking}><RefreshCw size={13} /></SpinIcon>
                   <span>{isChecking ? 'Checking...' : 'Check Connection'}</span>
                 </button>
               </div>

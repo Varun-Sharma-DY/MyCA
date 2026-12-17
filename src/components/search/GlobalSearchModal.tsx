@@ -21,6 +21,8 @@ import { ROUTES } from '../../constants/routes';
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
+  /** Morph out of the header search control (opened with the pointer). */
+  morph?: boolean;
   onClose: () => void;
   onNavigateToTab: (tab: NavTab) => void;
   onOpenComplianceWorkflow: (complianceId: string) => void;
@@ -60,7 +62,7 @@ type Row =
   | { kind: 'query'; key: string; query: string }
   | { kind: 'page'; key: string; page: PageShortcut; ranges: [number, number][] };
 
-const PalettePanel: React.FC<Omit<GlobalSearchModalProps, 'isOpen'>> = ({ onClose, onNavigateToTab, onOpenComplianceWorkflow, onNavigatePath }) => {
+const PalettePanel: React.FC<Omit<GlobalSearchModalProps, 'isOpen'>> = ({ onClose, onNavigateToTab, onOpenComplianceWorkflow, onNavigatePath, morph = true }) => {
   const { compliances, activeBusiness } = useBusiness();
   const { user } = useAuth();
   const { can } = usePermissions();
@@ -250,9 +252,7 @@ const PalettePanel: React.FC<Omit<GlobalSearchModalProps, 'isOpen'>> = ({ onClos
         onClick={() => activate(row)}
         className={`relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-100 ${isActive ? 'bg-indigo-50/90' : ''}`}
       >
-        {isActive && (
-          <motion.span layoutId="palette-active" className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-indigo-600" transition={SPRING.snappy} />
-        )}
+        {isActive && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-indigo-600" aria-hidden="true" />}
         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${isActive ? 'bg-white text-indigo-700 shadow-2xs' : 'bg-slate-900/[0.05] text-slate-500'}`}>
           <Icon size={15} aria-hidden="true" />
         </span>
@@ -278,12 +278,14 @@ const PalettePanel: React.FC<Omit<GlobalSearchModalProps, 'isOpen'>> = ({ onClos
       <motion.div
         ref={panelRef}
         className="glass-float relative z-10 flex max-h-[min(640px,calc(100dvh-1.5rem))] w-full max-w-2xl flex-col overflow-hidden rounded-3xl"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
-        animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, transition: SPRING.panel }}
-        exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.13 } }}
+        initial={reduce || !morph ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+        animate={reduce || !morph ? { opacity: 1, transition: { duration: 0.09 } } : { opacity: 1, y: 0, scale: 1, transition: SPRING.panel }}
+        exit={reduce || !morph ? { opacity: 0, transition: { duration: 0.08 } } : { opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.13 } }}
       >
-        {/* The search field morphs out of the header search control (shared layoutId) */}
-        <motion.div layoutId={reduce ? undefined : 'global-search-surface'} transition={SPRING.panel} className="field-shell relative m-2 flex items-center gap-2 rounded-2xl bg-white px-3.5 shadow-[0_0_0_1px_rgb(30_48_110/0.1),0_4px_14px_-6px_rgb(20_34_78/0.18)]">
+        {/* Opened with the pointer, the field morphs out of the header search
+            control (shared layoutId). Opened from the keyboard (Ctrl K, "/"),
+            it is simply there: something used this often must not make you wait. */}
+        <motion.div layoutId={reduce || !morph ? undefined : 'global-search-surface'} transition={SPRING.panel} className="field-shell relative m-2 flex items-center gap-2 rounded-2xl bg-white px-3.5 shadow-[0_0_0_1px_rgb(30_48_110/0.1),0_4px_14px_-6px_rgb(20_34_78/0.18)]">
           <Search size={18} className="shrink-0 text-indigo-600" aria-hidden="true" />
           <input
             ref={inputRef}

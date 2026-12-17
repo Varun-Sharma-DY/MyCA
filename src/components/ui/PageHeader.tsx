@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface PageHeaderProps {
-  /** Short context line above the title (the section of the product). */
+  /** Kept for callers; the section name is shown in the header breadcrumb instead. */
   eyebrow?: string;
   eyebrowIcon?: React.ReactNode;
   title: React.ReactNode;
@@ -18,21 +18,12 @@ interface PageHeaderProps {
  * The one page-title pattern used across the workspace, so every section
  * opens with the same hierarchy: context, title, purpose, then actions.
  */
-export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, eyebrowIcon, title, description, meta, actions, children, id }) => (
-  <header id={id} className="page-glow flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, meta, actions, children, id }) => (
+  <header id={id} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
     <div className="min-w-0">
-      {(eyebrow || meta) && (
-        <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          {eyebrow && (
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-indigo-700">
-              {eyebrowIcon && <span className="text-teal-600" aria-hidden="true">{eyebrowIcon}</span>}
-              {eyebrow}
-            </span>
-          )}
-          {eyebrow && meta && <span className="h-3 w-px bg-slate-300" aria-hidden="true" />}
-          {meta}
-        </div>
-      )}
+      {/* The section name already sits in the header's breadcrumb, so the
+          eyebrow is not repeated here; factual chips (period, entity) stay. */}
+      {meta && <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">{meta}</div>}
       <h1 className="text-[1.6rem] leading-[1.15] sm:text-[2rem] font-semibold text-slate-900">{title}</h1>
       {description && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{description}</p>}
       {children}
@@ -75,7 +66,7 @@ export const SectionHeading: React.FC<{
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           {icon && <span className="text-slate-500" aria-hidden="true">{icon}</span>}
-          <h2 id={id} className="text-lg font-semibold text-slate-900">{title}</h2>
+          <h2 id={id} className="font-display text-lg font-semibold text-slate-900">{title}</h2>
           {count !== undefined && (
             <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${tone}`}>
               {count}{countLabel ? ` ${countLabel}` : ''}

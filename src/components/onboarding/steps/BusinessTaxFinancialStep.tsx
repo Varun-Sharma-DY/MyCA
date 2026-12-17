@@ -139,7 +139,7 @@ export const BusinessTaxFinancialStep: React.FC<BusinessTaxFinancialStepProps> =
                   type="button"
                   aria-pressed={item.val === opt.value}
                   onClick={() => item.onSelect(opt.value)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-[border-color,background-color,color,box-shadow,opacity] ${
                     item.val === opt.value
                       ? 'bg-indigo-600 text-white border-indigo-500 shadow-xs'
                       : 'bg-slate-800 text-slate-400 border-white/10 hover:text-slate-200'

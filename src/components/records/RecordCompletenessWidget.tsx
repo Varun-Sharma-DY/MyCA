@@ -10,6 +10,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { RollingNumber } from '../ui/RollingNumber';
+import { formatDate } from '../../utils/dates';
 
 interface RecordCompletenessWidgetProps {
   periods: RecordPeriod[];
@@ -50,8 +51,8 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
-                Record cycle &amp; period
+              <span className="text-xs font-semibold text-slate-500">
+                Record cycle and period
               </span>
               {selectedPeriod.isCurrent && (
                 <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10.5px] font-bold text-teal-800 ring-1 ring-teal-200">
@@ -85,7 +86,7 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
         <div className="flex items-center gap-2 rounded-xl bg-white/70 px-3 py-1.5 text-xs text-slate-600 ring-1 ring-slate-900/[0.07]">
           <Clock size={14} className="text-indigo-600 shrink-0" />
           <span>
-            Next collection window: <strong className="text-slate-800 font-semibold">{nextWindow.start} – {nextWindow.end}</strong> (for {nextWindow.periodLabel})
+            Next collection window: <strong className="text-slate-800 font-semibold">{formatDate(nextWindow.start, false)} – {formatDate(nextWindow.end)}</strong> (for {nextWindow.periodLabel})
           </span>
         </div>
       </div>
@@ -95,17 +96,17 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
         {/* 1. Completeness Progress */}
         <div className="col-span-2 sm:col-span-1 border-r border-slate-100 pr-2">
           <div className="text-xs text-slate-500 font-semibold mb-1">
-            Period Completeness
+            Period completeness
           </div>
           <div className="flex items-baseline gap-2">
-            <RollingNumber value={`${completeness.percentage}%`} className="text-3xl font-extrabold text-slate-900 font-mono" />
+            <RollingNumber value={`${completeness.percentage}%`} className="font-display text-3xl font-semibold leading-none text-slate-900 tabular-nums" />
             <span className="text-xs text-slate-500">
-              ({completeness.receivedCount}/{completeness.totalExpected} records)
+              {completeness.totalExpected - completeness.missingCount} of {completeness.totalExpected} required
             </span>
           </div>
           <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mt-2">
             <div
-              className={`h-full transition-all duration-500 ${
+              className={`h-full transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 completeness.percentage >= 80 
                   ? 'bg-emerald-500' 
                   : completeness.percentage >= 50 
@@ -120,11 +121,11 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
         {/* 2. Received Records */}
         <div className="p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-100 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-emerald-800">
-            <span className="font-semibold">Received & Parsed</span>
+            <span className="font-semibold">Received</span>
             <CheckCircle2 size={14} className="text-emerald-600" />
           </div>
           <div className="mt-1">
-            <RollingNumber value={completeness.receivedCount} className="text-2xl font-bold font-mono text-emerald-900" />
+            <RollingNumber value={completeness.receivedCount} className="font-display text-2xl font-semibold leading-none tabular-nums text-emerald-900" />
             <span className="text-[11px] text-emerald-700 ml-1.5">records stored</span>
           </div>
         </div>
@@ -132,11 +133,11 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
         {/* 3. Needs Review / Conflicts */}
         <div className="p-2.5 rounded-lg bg-amber-50/60 border border-amber-100 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-amber-800">
-            <span className="font-semibold">Needs Review</span>
+            <span className="font-semibold">Needs review</span>
             <AlertTriangle size={14} className="text-amber-600" />
           </div>
           <div className="mt-1">
-            <RollingNumber value={completeness.needsReviewCount} className="text-2xl font-bold font-mono text-amber-900" />
+            <RollingNumber value={completeness.needsReviewCount} className="font-display text-2xl font-semibold leading-none tabular-nums text-amber-900" />
             <span className="text-[11px] text-amber-700 ml-1.5">action items</span>
           </div>
         </div>
@@ -144,12 +145,12 @@ export const RecordCompletenessWidget: React.FC<RecordCompletenessWidgetProps> =
         {/* 4. Missing Records */}
         <div className="p-2.5 rounded-lg bg-rose-50/60 border border-rose-100 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-rose-800">
-            <span className="font-semibold">Missing Records</span>
+            <span className="font-semibold">Missing</span>
             <FileText size={14} className="text-rose-600" />
           </div>
           <div className="mt-1 flex items-baseline justify-between">
             <div>
-              <RollingNumber value={completeness.missingCount} className="text-2xl font-bold font-mono text-rose-900" />
+              <RollingNumber value={completeness.missingCount} className="font-display text-2xl font-semibold leading-none tabular-nums text-rose-900" />
               <span className="text-[11px] text-rose-700 ml-1.5">required</span>
             </div>
             {completeness.missingCount > 0 && (

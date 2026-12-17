@@ -85,7 +85,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
           return (
             <section key={group.title} aria-label={group.title}>
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">{group.title}</p>
-              <ul className="space-y-1.5 stagger-in">
+              <ul className="space-y-1.5">
                 {visible.map((act, i) => {
                   const Icon = act.icon;
                   return (

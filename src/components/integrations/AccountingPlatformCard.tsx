@@ -20,6 +20,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { buttonClasses } from '../ui/Button';
+import { SpinIcon } from '../ui/SpinIcon';
 
 interface AccountingPlatformCardProps {
   platform: AccountingIntegrationMeta;
@@ -47,9 +48,9 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
   const renderStatusBadge = () => {
     if (isSyncing || (connection && connection.status === 'SYNCING')) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200">
           <RefreshCw size={10} className="animate-spin" />
-          <span>Syncing...</span>
+          <span>Syncing…</span>
         </span>
       );
     }
@@ -57,12 +58,12 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
     if (isConnected) {
       return (
         <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200">
             <CheckCircle2 size={11} />
             <span>Connected</span>
           </span>
           {connection.isDemoConnection && (
-            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200" title="Demonstration mode connection">
+            <span className="rounded-full bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200" title="Demonstration mode connection">
               Demo
             </span>
           )}
@@ -72,7 +73,7 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
 
     if (isDisconnected) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-600 border border-slate-200">
+        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-slate-100 text-slate-600 ring-slate-200">
           <XCircle size={11} />
           <span>Disconnected</span>
         </span>
@@ -81,40 +82,40 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
 
     if (isSyncFailed) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200">
+        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-rose-50 text-rose-700 ring-rose-200">
           <AlertTriangle size={11} />
-          <span>Sync Failed</span>
+          <span>Sync failed</span>
         </span>
       );
     }
 
     if (isComingSoon) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 text-slate-500 border border-slate-200">
+        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-slate-100 text-slate-500 ring-slate-200">
           <Clock size={10} />
-          <span>Coming Soon</span>
+          <span>Coming soon</span>
         </span>
       );
     }
 
     if (!platform.backendConnectorReady) {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-50 text-amber-800 border border-amber-200">
-          <span>Local Connector Setup</span>
+        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-200">
+          <span>Local connector setup</span>
         </span>
       );
     }
 
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-50 text-slate-600 border border-slate-200">
-        <span>Not Connected</span>
+      <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-slate-50 text-slate-600 ring-slate-200">
+        <span>Not connected</span>
       </span>
     );
   };
 
   return (
     <div 
-      className={`bg-white rounded-xl border transition-all flex flex-col justify-between ${
+      className={`bg-white rounded-xl border transition-[border-color,box-shadow,background-color,translate] duration-200 flex flex-col justify-between ${
         isConnected 
           ? 'border-indigo-200 ring-1 ring-indigo-50 shadow-xs' 
           : 'border-slate-200 hover:border-slate-300 shadow-2xs'
@@ -161,8 +162,8 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
 
         {/* Supported Sync Capabilities */}
         <div className="space-y-1.5 pt-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold block">
-            Supported Capabilities
+          <span className="block text-xs font-semibold text-slate-500">
+            Supported capabilities
           </span>
           <div className="flex flex-wrap gap-1">
             {platform.capabilities.slice(0, 4).map((cap, idx) => (
@@ -192,8 +193,8 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
             </div>
             {connection.lastSyncAt && (
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 text-[11px]">Last Synced:</span>
-                <span className="font-mono text-[11px] font-medium text-slate-700">
+                <span className="text-slate-500 text-[11px]">Last synced</span>
+                <span className="text-[11px] font-medium tabular-nums text-slate-700">
                   {connection.lastSyncAt}
                 </span>
               </div>
@@ -218,7 +219,7 @@ export const AccountingPlatformCard: React.FC<AccountingPlatformCardProps> = ({
               disabled={isSyncing}
               className="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 ring-1 ring-inset ring-indigo-200/80 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg disabled:opacity-50 text-xs font-bold transition-colors shadow-2xs cursor-pointer"
             >
-              <RefreshCw size={12} className={isSyncing ? 'animate-spin' : ''} />
+              <SpinIcon spinning={isSyncing}><RefreshCw size={12} /></SpinIcon>
               <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
             </button>
             <button

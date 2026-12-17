@@ -156,8 +156,8 @@ export const CalendarPage: React.FC<CalendarPageProps> = ({ onOpenWorkflowById }
             <AnimatePresence initial={false} mode="popLayout">
             {groups.map(([ym, items]) => (
               <motion.section key={ym} aria-labelledby={`month-${ym}`} {...listItemMotion(!!reduceMotion)}>
-                <div className="sticky top-0 z-10 -mx-1 mb-3 flex items-baseline gap-3 bg-gradient-to-b from-[var(--surface-canvas)] via-[var(--surface-canvas)]/90 to-transparent px-1 pb-2 pt-1">
-                  <h2 id={`month-${ym}`} className="text-lg font-semibold text-slate-900">{monthName(ym)}</h2>
+                <div className="sticky top-0 z-10 -mx-2 mb-3 flex items-baseline gap-3 rounded-xl bg-[var(--glass-bg-chrome)] px-2 py-2 shadow-[0_1px_0_var(--glass-hairline)] backdrop-blur-md">
+                  <h2 id={`month-${ym}`} className="font-display text-lg font-semibold text-slate-900">{monthName(ym)}</h2>
                   <span className="text-xs font-semibold tabular-nums text-slate-500">{items.length} due</span>
                 </div>
                 <ul className="relative space-y-3">

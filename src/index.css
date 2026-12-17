@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* The cursor glow's position is set on one card per pointer move. Registered
+   as non-inherited so only that card restyles, not everything inside it. */
+@property --mx {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --my {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* ==================================================================
    MyCA design system — "Ledger Glass"
    Identity is drawn from the MyCA logo: a deep ink-navy wordmark with a
@@ -138,6 +151,8 @@
    ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
+  /* Lets height animate to and from "auto" (disclosures, <details>) */
+  interpolate-size: allow-keywords;
 
   --surface-canvas: oklch(0.968 0.008 262);
   --surface-ink: oklch(0.2 0.05 264);
@@ -249,16 +264,21 @@ body {
 /* Element defaults live in the base layer so utility classes (font-sans,
    font-bold, ...) can still override them on a specific heading. */
 @layer base {
-  h1,
-  h2 {
+  h1 {
     font-family: var(--font-display);
     font-optical-sizing: auto;
     font-weight: 600;
-    letter-spacing: -0.014em;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
-  h1 { letter-spacing: -0.022em; }
+  /* Section and card headings use the text face; large section titles opt
+     into the display face with .font-display. */
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
 
   h3,
   h4 {
@@ -280,7 +300,6 @@ samp {
 
 td,
 th,
-time,
 .tabular-nums,
 [data-numeric] {
   font-variant-numeric: tabular-nums;
@@ -500,7 +519,7 @@ nav[aria-label="Mobile Navigation"] {
 }
 
 @utility glass-float {
-  background-color: rgb(255 255 255 / 0.91);
+  background-color: rgb(255 255 255 / 0.985);
   background-image: var(--glass-sheen);
   -webkit-backdrop-filter: saturate(180%) blur(var(--blur-lg));
   backdrop-filter: saturate(180%) blur(var(--blur-lg));
@@ -673,65 +692,53 @@ main :is(button, a, [role="button"]).bg-white.border:is(.rounded-xl, .rounded-2x
   outline-offset: -2px;
 }
 
-/* A faint accent light behind each page title */
-.page-glow {
-  position: relative;
-  isolation: isolate;
-}
-.page-glow::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -2.5rem auto -1.5rem -3rem;
-  width: 26rem;
-  max-width: 100%;
-  background: radial-gradient(closest-side, oklch(0.62 0.15 262 / 0.16), oklch(0.72 0.12 178 / 0.07) 60%, transparent);
-  pointer-events: none;
-}
-
 /* ------------------------------------------------------------------
-   Buttons: primary actions read as raised, pressable glass keys
+   Buttons: primary actions are solid, quietly lit keys. Hover brightens
+   without moving (it happens dozens of times a day); press scales down
+   (Button.tsx) and sinks.
    ------------------------------------------------------------------ */
 :is(button, a).bg-indigo-600 {
-  background-image:
-    linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.3) 50%, transparent 62%),
-    linear-gradient(135deg, oklch(0.57 0.165 262) 0%, oklch(0.492 0.162 262) 48%, oklch(0.41 0.15 268) 100%);
-  background-size: 260% 100%, 100% 100%;
-  background-position: 130% 0, 0 0;
+  background-image: linear-gradient(180deg, oklch(0.55 0.165 262) 0%, oklch(0.465 0.158 263) 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    inset 0 -1px 0 rgb(12 22 60 / 0.35),
-    0 1px 2px rgb(12 22 60 / 0.25),
-    0 6px 16px -6px oklch(0.49 0.16 262 / 0.65);
-  transition: transform 160ms var(--ease-soft), box-shadow 160ms var(--ease-soft), background-color 160ms ease, background-position 620ms var(--ease-soft), filter 160ms ease;
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(12 22 60 / 0.28),
+    0 1px 2px rgb(12 22 60 / 0.2),
+    0 4px 12px -6px oklch(0.49 0.16 262 / 0.55);
+  transition: filter 160ms ease, box-shadow 200ms var(--ease-out-strong), scale 150ms var(--ease-out-strong);
 }
 
 @media (hover: hover) {
-  :is(button, a).bg-indigo-600:not(:disabled):hover {
-    transform: translateY(-2px);
-    background-position: -30% 0, 0 0;
-    filter: brightness(1.06);
+  :is(button, a).bg-indigo-600:not(:disabled):not([aria-disabled="true"]):hover {
+    filter: brightness(1.08);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      inset 0 -1px 0 rgb(12 22 60 / 0.35),
-      0 2px 4px rgb(12 22 60 / 0.25),
-      0 12px 24px -8px oklch(0.49 0.16 262 / 0.7);
+      inset 0 1px 0 rgb(255 255 255 / 0.26),
+      inset 0 -1px 0 rgb(12 22 60 / 0.28),
+      0 1px 2px rgb(12 22 60 / 0.2),
+      0 8px 18px -8px oklch(0.49 0.16 262 / 0.65);
   }
-  :is(button, a).bg-slate-900:not(:disabled):hover,
-  :is(button, a):is(.bg-rose-600, .bg-emerald-600, .bg-amber-600, .bg-violet-600, .bg-teal-600, .bg-sky-600, .bg-purple-600, .bg-blue-600, .bg-red-600, .bg-orange-600, .bg-green-600):not(:disabled):hover {
-    transform: translateY(-1px);
+  :is(button, a).bg-slate-900:not(:disabled):hover {
+    filter: brightness(1.15);
   }
 }
 
 :is(button, a).bg-slate-900 {
   background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 60%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(2 6 23 / 0.3), 0 6px 14px -6px rgb(2 6 23 / 0.5);
-  transition: transform 160ms var(--ease-soft), box-shadow 160ms var(--ease-soft);
+  transition: filter 160ms ease, box-shadow 200ms var(--ease-out-strong), scale 150ms var(--ease-out-strong);
 }
 
 :is(button, a):is(.bg-indigo-600, .bg-slate-900):not(:disabled):active {
-  transform: translateY(1px) scale(0.985);
   box-shadow: inset 0 2px 4px rgb(2 6 23 / 0.25);
+}
+
+/* An unavailable primary action reads as unavailable, not as a faded colour */
+:is(button, a).bg-indigo-600:is(:disabled, [aria-disabled="true"]) {
+  background-image: none;
+  background-color: var(--color-slate-200);
+  color: var(--color-slate-500);
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
 }
 
 :is(button, a).bg-white.border:not(.rounded-xl):not(.rounded-2xl) {
@@ -913,6 +920,38 @@ button:disabled,
   pointer-events: none;
 }
 
+/* Native disclosures open and close smoothly instead of snapping */
+details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 220ms var(--ease-out-strong), content-visibility 220ms allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+summary > svg:first-child,
+summary [data-chevron] {
+  transition: rotate 200ms var(--ease-out-strong);
+}
+details[open] > summary [data-chevron] {
+  rotate: 90deg;
+}
+
+/* Something the user just added arrives and glows briefly (useArrivals.ts) */
+@keyframes myca-arrive-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+}
+@keyframes myca-arrive-glow {
+  from { box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-indigo-500) 35%, transparent), 0 0 24px -4px color-mix(in oklch, var(--color-indigo-500) 30%, transparent); }
+  to { box-shadow: 0 0 0 2px transparent, 0 0 24px -4px transparent; }
+}
+[data-arrived] {
+  animation: myca-arrive-in 320ms var(--ease-out-strong) both, myca-arrive-glow 1400ms ease-out 160ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-arrived] { animation: myca-arrive-glow 1400ms ease-out both !important; }
+}
+
 /* Scroll reveal (useScrollReveal.ts): content below the fold eases in as it
    arrives. Only elements the script has marked are ever hidden. */
 [data-reveal="wait"] {
@@ -958,6 +997,15 @@ html[data-theme="dark"][data-page-scrolled="1"] .app-header {
 .tip-root:has(:focus-visible) > .tip-bubble {
   opacity: 1;
   scale: 1;
+}
+/* Grow from the side that points at the control */
+.tip-bubble[data-side="bottom"] { transform-origin: top center; }
+.tip-bubble[data-side="top"] { transform-origin: bottom center; }
+.tip-bubble[data-side="right"] { transform-origin: left center; }
+/* A tooltip was just showing: the next one appears at once */
+html[data-tips-warm] .tip-root:hover > .tip-bubble {
+  transition-delay: 0ms !important;
+  transition-duration: 0ms;
 }
 .tip-root:has([aria-expanded="true"]) > .tip-bubble {
   opacity: 0 !important;

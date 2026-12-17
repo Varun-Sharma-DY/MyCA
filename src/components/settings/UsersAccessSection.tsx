@@ -15,6 +15,7 @@ import { FormField } from '../common/FormField';
 import { LoadingState } from '../common/LoadingState';
 import { BODY, BTN_DANGER, BTN_PRIMARY, BTN_SECONDARY, INPUT, Notice, SettingsCard, StatusPill, formatDate } from './settingsUi';
 import { ScrollArea } from '../ui/ScrollArea';
+import { Collapse } from '../ui/Collapse';
 
 const STATUS_TONE: Record<MemberStatus, 'green' | 'amber' | 'rose' | 'slate'> = { ACTIVE: 'green', INVITED: 'amber', SUSPENDED: 'rose', REMOVED: 'slate' };
 const MATRIX_ROLES: UserRole[] = ['OWNER', 'FINANCE_ADMIN', 'EMPLOYEE', 'EXTERNAL_CA'];
@@ -150,9 +151,9 @@ const RolesPanel: React.FC = () => {
         {MATRIX_ROLES.map(r => <li key={r} className={BODY}><span className="font-semibold text-slate-900">{ROLE_LABEL[r]}.</span> {ROLE_DESCRIPTION[r]}</li>)}
       </ul>
       <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-        {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />} {open ? 'Hide' : 'Show'} full permission table
+        <ChevronRight size={12} className={`transition-transform duration-200 ${open ? 'rotate-90' : ''}`} aria-hidden="true" /> {open ? 'Hide' : 'Show'} full permission table
       </button>
-      {open && (
+      <Collapse open={open}>
         <ScrollArea className="mt-3">
           <table className="w-full text-xs">
             <thead>
@@ -175,7 +176,7 @@ const RolesPanel: React.FC = () => {
             </tbody>
           </table>
         </ScrollArea>
-      )}
+      </Collapse>
     </SettingsCard>
   );
 };
@@ -248,15 +249,15 @@ export const UsersAccessSection: React.FC = () => {
       {former.length > 0 && (
         <SettingsCard title={`Former members (${former.length})`}>
           <button type="button" onClick={() => setShowFormer(s => !s)} aria-expanded={showFormer} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-            {showFormer ? <ChevronDown size={12} /> : <ChevronRight size={12} />} {showFormer ? 'Hide' : 'Show'} former members
+            <ChevronRight size={12} className={`transition-transform duration-200 ${showFormer ? 'rotate-90' : ''}`} aria-hidden="true" /> {showFormer ? 'Hide' : 'Show'} former members
           </button>
-          {showFormer && (
+          <Collapse open={showFormer}>
             <ul className="divide-y divide-slate-100 mt-3">
               {former.map(m => (
                 <MemberCard key={m.id} m={m} members={members} canManage={false} busy={busy} onRole={() => undefined} onExpiry={() => undefined} onStatus={() => undefined} />
               ))}
             </ul>
-          )}
+          </Collapse>
         </SettingsCard>
       )}
 

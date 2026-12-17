@@ -15,6 +15,7 @@ import {
   Info
 } from 'lucide-react';
 import { buttonClasses } from '../ui/Button';
+import { SuccessSeal } from '../ui/SuccessSeal';
 
 interface SyncSummaryModalProps {
   isOpen: boolean;
@@ -46,18 +47,12 @@ export const SyncSummaryModal: React.FC<SyncSummaryModalProps> = ({
     >
       <div className="space-y-5">
         {/* Success Header */}
-        <div className="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 shrink-0">
-            <CheckCircle2 size={20} />
-          </div>
-          <div>
-            <h4 className="text-sm font-bold text-emerald-950">
-              Synced successfully
-            </h4>
-            <p className="text-xs text-emerald-800 mt-0.5">
-              Completed on <span className="font-mono font-medium">{summary.completedAt}</span> ({summary.durationSeconds}s elapsed)
+        <div className="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200">
+          <SuccessSeal title="Synced successfully">
+            <p>
+              Completed on <span className="font-medium tabular-nums">{summary.completedAt}</span> ({summary.durationSeconds}s elapsed)
             </p>
-          </div>
+          </SuccessSeal>
         </div>
 
         {/* Breakdown Metric Grid */}

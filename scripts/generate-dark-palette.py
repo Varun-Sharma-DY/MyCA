@@ -54,6 +54,9 @@ def dark(name):
             c2 = peak * .78
         else:  # light text shades keep a gentle tint
             c2 = peak * {'700': .5, '800': .38, '900': .26, '950': .16}[sh]
+        # Dark amber/yellow washes drift toward olive; keep them warm and a little quieter.
+        if name in ('amber', 'yellow') and sh in ('50', '100', '200', '300'):
+            h, c2 = 72.0, c2 * 0.8
         out[sh] = (t, c2, h)
     return out
 

@@ -6,6 +6,7 @@ import { Button } from '../../../ui/Button';
 import { motion } from 'motion/react';
 import type { WorkflowData } from '../../../../hooks/useWorkflowData';
 import type { UseComplianceWorkflowResult } from '../../../../hooks/useComplianceWorkflow';
+import { SuccessSeal } from '../../../ui/SuccessSeal';
 
 interface Props {
   item: ComplianceItem;
@@ -41,22 +42,11 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
   if (saved) {
     return (
       <div className="space-y-4" data-testid="completion-saved">
-        <div className="wipe-down flex items-start gap-3 rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-200" role="status">
-          <motion.span
-            initial={{ scale: 0.4, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-500 text-white shadow-[0_8px_20px_-8px_oklch(0.66_0.13_178/0.9)]"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <motion.path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.15 }} />
-            </svg>
-          </motion.span>
-          <div className="text-xs text-teal-950">
-            <p className="text-sm font-bold">Your completion record is stored</p>
-            <p className="mt-0.5 leading-relaxed">{saved.userAttestation}</p>
-            <p className="mt-1 text-teal-800">{item.code} now shows as completed, and the action is in your activity history.</p>
-          </div>
+        <div className="rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-200">
+          <SuccessSeal title="Your completion record is stored">
+            <p>{saved.userAttestation}</p>
+            <p className="mt-1">{item.code} now shows as completed, and the action is in your activity history.</p>
+          </SuccessSeal>
         </div>
         <Summary c={saved} />
         <div>
@@ -72,7 +62,7 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
   }
 
   return (
-    <div className="space-y-4 animate-in fade-in duration-150">
+    <div className="space-y-4">
       <div>
         <h3 className="text-sm font-bold text-slate-900">10. Store the completion and its evidence</h3>
         <p className="text-xs text-slate-600 mt-0.5">Choose the records that support what you did. They are linked to this compliance — not duplicated.</p>
@@ -113,7 +103,6 @@ export const Step10StoreEvidence: React.FC<Props> = ({ item, data, workflow: w }
         <Button
           variant="primary"
           size="lg"
-          magnetic
           onClick={w.handleSaveCompletion}
           disabled={!canRecord}
           disabledReason={canRecord ? undefined : 'Your role cannot record completions. Ask an owner or accountant.'}

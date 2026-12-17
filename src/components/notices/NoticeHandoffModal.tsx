@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Copy, Download } from 'lucide-react';
 import { Modal } from '../common/Modal';
-import { Button } from '../ui/Button';
+import { AsyncButton, Button } from '../ui/Button';
 import { INPUT } from '../ui/fieldStyles';
 import type { Business, GovernmentNotice, NoticeExplanation } from '../../types';
 import { noticeService } from '../../services/noticeService';
@@ -63,7 +63,19 @@ export const NoticeHandoffModal: React.FC<Props> = ({ notice, business, explanat
         <pre className="p-3 rounded-lg border border-slate-200 bg-slate-50 text-[11px] leading-relaxed whitespace-pre-wrap break-words max-h-64 overflow-y-auto font-mono" aria-label="Handoff package text">{text}</pre>
 
         <div className="flex flex-wrap gap-2">
-          <Button leadingIcon={<Copy size={13} />} onClick={copy}>Copy text</Button>
+          <AsyncButton
+            leadingIcon={<Copy size={13} />}
+            successLabel="Copied"
+            onAction={async () => {
+              setError(null);
+              await navigator.clipboard.writeText(text);
+              await onPrepared();
+              setMsg('Copied. Paste it into an email or message to your professional yourself. MyCA has not sent anything.');
+            }}
+            onError={e => setError((e as Error)?.message || 'Could not copy. Select the text above and copy it yourself.')}
+          >
+            Copy text
+          </AsyncButton>
           <Button variant="secondary" leadingIcon={<Download size={13} />} onClick={download}>Download .txt</Button>
         </div>
 

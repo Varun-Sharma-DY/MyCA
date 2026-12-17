@@ -30,6 +30,8 @@ import { RECORD_CATEGORIES } from '../../api/mockData/sampleBusinessRecords';
 import { ScrollArea } from '../ui/ScrollArea';
 import { buttonClasses } from '../ui/Button';
 import { INPUT, SELECT } from '../ui/fieldStyles';
+import { motion, useReducedMotion } from 'motion/react';
+import { useArrivals } from '../ui/useArrivals';
 
 interface RecordsRepositoryTabProps {
   records: BusinessRecordItem[];
@@ -42,6 +44,19 @@ interface RecordsRepositoryTabProps {
   linksForRecord?: (recordId: string) => RecordComplianceLink[];
   onOpenIntelligence?: (recordId: string) => void;
 }
+
+/** The selected category's white pill; it glides to the new chip when the selection changes. */
+const CategoryPill: React.FC = () => {
+  const reduce = useReducedMotion();
+  return (
+    <motion.span
+      layoutId="records-category-pill"
+      aria-hidden="true"
+      className="absolute inset-0 -z-10 rounded-lg bg-white shadow-[0_0_0_1px_rgb(30_48_110/0.1),0_2px_6px_-2px_rgb(20_34_78/0.18)]"
+      transition={reduce ? { duration: 0 } : { type: 'spring', visualDuration: 0.32, bounce: 0.14 }}
+    />
+  );
+};
 
 export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
   records,
@@ -59,6 +74,10 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
   const [selectedStatus, setSelectedStatus] = useViewState<string>(`records.status:${vk}`, 'ALL');
   const [searchQuery, setSearchQuery] = useViewState<string>(`records.query:${vk}`, '');
   const [showSuperseded, setShowSuperseded] = useState<boolean>(readPreferencesSync(activeBusiness?.id).records.showSupersededVersions);
+
+  // A record that was just stored arrives with a brief glow (tracked over all
+  // records, so changing filters never marks anything as new).
+  const newRecords = useArrivals(records.map(r => r.id));
 
   const filteredRecords = useMemo(() => {
     return records.filter(rec => {
@@ -120,58 +139,34 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
     document.body.removeChild(a);
   };
 
+  const TRUST: Partial<Record<DataTrustLevel, { label: string; tone: string }>> = {
+    USER_PROVIDED: { label: 'User-provided', tone: 'bg-sky-50 text-sky-800 ring-sky-200' },
+    SYSTEM_EXTRACTED: { label: 'System-extracted', tone: 'bg-violet-50 text-violet-800 ring-violet-200' },
+    RECONCILED: { label: 'Reconciled', tone: 'bg-emerald-50 text-emerald-800 ring-emerald-200' },
+    VERIFIED_REVIEWED: { label: 'Reviewed by you', tone: 'bg-teal-50 text-teal-800 ring-teal-200' },
+    CONFLICTING: { label: 'Conflicting data', tone: 'bg-rose-50 text-rose-800 ring-rose-200' }
+  };
   const renderTrustBadge = (trust: DataTrustLevel) => {
-    switch (trust) {
-      case 'USER_PROVIDED':
-        return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-blue-100 text-blue-800 border border-blue-200">
-            User-Provided Record
-          </span>
-        );
-      case 'SYSTEM_EXTRACTED':
-        return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-purple-100 text-purple-800 border border-purple-200">
-            System-Extracted Data
-          </span>
-        );
-      case 'RECONCILED':
-        return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-100 text-emerald-800 border border-emerald-200">
-            Reconciled
-          </span>
-        );
-      case 'VERIFIED_REVIEWED':
-        return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-teal-100 text-teal-800 border border-teal-200">
-            Reviewed by You
-          </span>
-        );
-      case 'CONFLICTING':
-        return (
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-rose-100 text-rose-800 border border-rose-200">
-            Conflicting Data
-          </span>
-        );
-      default:
-        return null;
-    }
+    const t = TRUST[trust];
+    if (!t) return null;
+    return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${t.tone}`}>{t.label}</span>;
   };
 
   return (
     <div className="space-y-4">
       {/* Category Filter Bar */}
       <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs space-y-3">
-        <ScrollArea className="flex items-center gap-1.5 pb-1">
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Record category">
           <button
             type="button"
+            aria-pressed={selectedCategory === 'ALL'}
             onClick={() => setSelectedCategory('ALL')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-              selectedCategory === 'ALL'
-                ? 'bg-slate-900 text-white shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            className={`relative isolate rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+              selectedCategory === 'ALL' ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.05]'
             }`}
           >
-            All Categories ({records.filter(r => r.isCurrentVersion).length})
+            {selectedCategory === 'ALL' && <CategoryPill />}
+            All categories <span className="tabular-nums text-slate-500">{records.filter(r => r.isCurrentVersion).length}</span>
           </button>
 
           {RECORD_CATEGORIES.map(cat => {
@@ -180,46 +175,43 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
               <button
                 key={cat.id}
                 type="button"
+                aria-pressed={selectedCategory === cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                  selectedCategory === cat.id
-                    ? 'bg-slate-900 text-white shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                className={`relative isolate rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  selectedCategory === cat.id ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.05]'
                 }`}
               >
+                {selectedCategory === cat.id && <CategoryPill />}
                 <span>{cat.name}</span>
-                {count > 0 && (
-                  <span className="ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-200 text-slate-700">
-                    {count}
-                  </span>
-                )}
+                {count > 0 && <span className="ml-1.5 tabular-nums text-slate-500">{count}</span>}
               </button>
             );
           })}
-        </ScrollArea>
+        </div>
 
         {/* Filter Controls Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <div className="relative flex-1 max-w-md">
-            <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search filename, bank, source or tags..."
+              placeholder="Search filename, bank, source or tags…"
+              aria-label="Search records"
               className={`${INPUT} w-full pl-9 pr-3`}
             />
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-center">
-            <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none">
+            <label className="flex items-center gap-1.5 whitespace-nowrap text-xs text-slate-600 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={showSuperseded}
                 onChange={e => setShowSuperseded(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="accent-indigo-600"
               />
-              <span>Include Superseded Versions</span>
+              <span>Include superseded versions</span>
             </label>
 
             <select
@@ -253,7 +245,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
             className={buttonClasses('primary', 'md')}
           >
             <UploadCloud size={14} />
-            <span>Upload Record Now</span>
+            <span>Upload a record</span>
           </button>
         </div>
       ) : (
@@ -264,7 +256,8 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
             return (
               <div
                 key={rec.id}
-                className={`bg-white rounded-xl border p-4 shadow-2xs transition-all ${
+                data-arrived={newRecords.has(rec.id) || undefined}
+                className={`bg-white rounded-2xl border p-4 shadow-2xs transition-[border-color,box-shadow,opacity] duration-200 ${
                   isSuperseded
                     ? 'border-slate-200 bg-slate-50/50 opacity-80'
                     : rec.status === 'NEEDS_REVIEW'
@@ -278,22 +271,14 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                     <div className="flex items-center gap-2 flex-wrap">
                       {renderTrustBadge(rec.trustLevel)}
 
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                        isSuperseded
-                          ? 'bg-slate-200 text-slate-600'
-                          : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                      <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${
+                        isSuperseded ? 'bg-slate-100 text-slate-600 ring-slate-200' : 'bg-indigo-50 text-indigo-700 ring-indigo-200'
                       }`}>
-                        v{rec.version} {rec.isCurrentVersion ? '(Current)' : '(Superseded)'}
+                        Version {rec.version}{rec.isCurrentVersion ? ', current' : ', superseded'}
                       </span>
 
-                      <span className="text-xs font-semibold text-slate-600 font-mono">
-                        {rec.period.label}
-                      </span>
-
-                      <span className="text-slate-300">•</span>
-                      <span className="text-[11px] text-slate-500 font-medium">
-                        {rec.subcategory}
-                      </span>
+                      <span className="text-xs font-semibold text-slate-600">{rec.period.label}</span>
+                      <span className="whitespace-nowrap text-xs text-slate-500">· {rec.subcategory}</span>
                     </div>
 
                     <div className="flex items-start gap-2.5">
@@ -304,15 +289,11 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                         <h4 className="font-bold text-slate-900 text-sm leading-snug [overflow-wrap:anywhere]">
                           {rec.name}
                         </h4>
-                        <div className="flex items-center gap-3 text-xs text-slate-500 mt-0.5 flex-wrap">
-                          <span>Source: <strong className="text-slate-800">{rec.accountSource}</strong></span>
-                          <span>•</span>
-                          <span>{rec.fileSizeFormatted} ({rec.format})</span>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-slate-500">
+                          <span className="whitespace-nowrap">Source: <strong className="text-slate-800">{rec.accountSource}</strong></span>
+                          <span className="whitespace-nowrap">· {rec.fileSizeFormatted} ({rec.format})</span>
                           {rec.sha256Hash && (
-                            <>
-                              <span>•</span>
-                              <span className="font-mono text-[11px]" title={rec.sha256Hash}>SHA: {rec.sha256Hash.substring(0, 10)}…</span>
-                            </>
+                            <span className="whitespace-nowrap" title={rec.sha256Hash}>· Fingerprint <span className="font-mono text-[11px] text-slate-600">{rec.sha256Hash.substring(0, 10)}…</span></span>
                           )}
                         </div>
                       </div>
@@ -323,32 +304,32 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                       <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                         {rec.extractedSummary.transactionCount !== undefined && (
                           <div>
-                            <span className="text-slate-500 text-[10px]">Transactions:</span>
-                            <div className="font-mono font-bold text-slate-800">
+                            <span className="text-slate-500 text-[11px]">Transactions</span>
+                            <div className="font-bold tabular-nums text-slate-800">
                               {rec.extractedSummary.transactionCount} entries
                             </div>
                           </div>
                         )}
                         {rec.extractedSummary.totalCredits !== undefined && (
                           <div>
-                            <span className="text-slate-500 text-[10px]">Total Credits:</span>
-                            <div className="font-mono font-bold text-emerald-700">
+                            <span className="text-slate-500 text-[11px]">Total credits</span>
+                            <div className="font-bold tabular-nums text-emerald-700">
                               ₹{rec.extractedSummary.totalCredits.toLocaleString('en-IN')}
                             </div>
                           </div>
                         )}
                         {rec.extractedSummary.totalDebits !== undefined && (
                           <div>
-                            <span className="text-slate-500 text-[10px]">Total Debits:</span>
-                            <div className="font-mono font-bold text-rose-700">
+                            <span className="text-slate-500 text-[11px]">Total debits</span>
+                            <div className="font-bold tabular-nums text-rose-700">
                               ₹{rec.extractedSummary.totalDebits.toLocaleString('en-IN')}
                             </div>
                           </div>
                         )}
                         {rec.extractedSummary.totalInvoiceValue !== undefined && (
                           <div>
-                            <span className="text-slate-500 text-[10px]">Invoice Total:</span>
-                            <div className="font-mono font-bold text-indigo-700">
+                            <span className="text-slate-500 text-[11px]">Invoice total</span>
+                            <div className="font-bold tabular-nums text-indigo-700">
                               ₹{rec.extractedSummary.totalInvoiceValue.toLocaleString('en-IN')}
                             </div>
                           </div>
@@ -378,7 +359,7 @@ export const RecordsRepositoryTab: React.FC<RecordsRepositoryTabProps> = ({
                             <span className="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800 font-bold">{pending} to confirm</span>
                           )}
                           {used.length > 0 ? (
-                            <span className="text-slate-500">Used by: <strong className="text-slate-700 font-mono">{used.join(', ')}</strong></span>
+                            <span className="text-slate-500">Used by: <strong className="text-slate-700">{used.join(', ')}</strong></span>
                           ) : (
                             <span className="text-slate-400">Not used by any compliance yet</span>
                           )}

@@ -51,10 +51,11 @@ export const ComplianceWorkflowModal: React.FC<ComplianceWorkflowModalProps> = (
   useEffect(() => { prevStage.current = workflow.currentStage; }, [workflow.currentStage]);
   const bodyRef = useRef<HTMLDivElement>(null);
   // Each stage starts at its top, so the new content is never half-scrolled.
-  useEffect(() => {
+  // Done once the old stage has left, so it never jumps while fading out.
+  const resetScroll = () => {
     const scroller = bodyRef.current?.closest('.overflow-y-auto');
     if (scroller) scroller.scrollTop = 0;
-  }, [workflow.currentStage]);
+  };
 
   if (!item) return null;
 
@@ -108,8 +109,8 @@ export const ComplianceWorkflowModal: React.FC<ComplianceWorkflowModalProps> = (
         )}
 
         {/* Stage content: slides in the direction of travel */}
-        <div className="min-h-[300px] rounded-2xl bg-slate-900/[0.025] p-4 ring-1 ring-slate-900/[0.06] sm:p-5">
-          <AnimatePresence mode="wait" initial={false}>
+        <div className="min-h-[300px]">
+          <AnimatePresence mode="wait" initial={false} onExitComplete={resetScroll}>
           <motion.div
             key={stage}
             initial={reduce ? { opacity: 0 } : { opacity: 0, x: 18 * direction }}

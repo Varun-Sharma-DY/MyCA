@@ -21,7 +21,7 @@ interface DocumentCardProps {
 export const DocumentCard: React.FC<DocumentCardProps> = ({ document, onView, onDownload }) => {
   return (
     <div
-      className="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-all shadow-xs flex flex-col justify-between"
+      className="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-300 transition-[border-color,background-color,color,box-shadow,opacity] shadow-xs flex flex-col justify-between"
       id={`document-card-${document.id}`}
     >
       <div>

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { buttonClasses } from '../ui/Button';
 import { INPUT, SELECT } from '../ui/fieldStyles';
+import { SuccessSeal } from '../ui/SuccessSeal';
 
 interface ZohoBooksConnectModalProps {
   isOpen: boolean;
@@ -302,18 +303,12 @@ export const ZohoBooksConnectModal: React.FC<ZohoBooksConnectModalProps> = ({
 
         {step === 'CONNECTED' && (
           <div className="space-y-5">
-            <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 shrink-0">
-                <CheckCircle2 size={20} />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-emerald-950">
-                  Zoho Books connected successfully!
-                </h4>
-                <p className="text-xs text-emerald-800 mt-0.5">
+            <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+              <SuccessSeal title="Zoho Books connected">
+                <p>
                   Your organization is now linked to MyCA. You can now initiate the initial synchronization to retrieve your accounting data.
                 </p>
-              </div>
+              </SuccessSeal>
             </div>
 
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">

@@ -4,6 +4,8 @@ import { ComplianceItem } from '../../types';
 import { StatusBadge } from '../common/StatusBadge';
 import { SourceReference } from '../common/SourceReference';
 import { Button } from '../ui/Button';
+import { formatDate, formatDueRelative, formatFrequency } from '../../utils/dates';
+import { formatCode } from '../../utils/labels';
 
 interface ComplianceCardProps {
   item: ComplianceItem;
@@ -14,16 +16,6 @@ interface ComplianceCardProps {
   onProvideInfo?: (item: ComplianceItem) => void;
 }
 
-/** Status edge: a coloured rail on the card's leading edge, always paired with the text badge. */
-const RAIL: Record<string, string> = {
-  OVERDUE: 'before:bg-rose-500',
-  DUE_SOON: 'before:bg-amber-400',
-  NEEDS_INFO: 'before:bg-violet-500',
-  COMPLETED: 'before:bg-teal-500',
-  NOT_APPLICABLE: 'before:bg-slate-300',
-  UPCOMING: 'before:bg-indigo-300'
-};
-
 export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWorkflow, onViewEvidence, onProvideInfo }) => {
   const isOverdue = item.status === 'OVERDUE';
   const isCompleted = item.status === 'COMPLETED';
@@ -32,9 +24,8 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
 
   return (
     <article
-      className={`glass relative flex w-full flex-col justify-between overflow-hidden rounded-2xl p-4 pl-5 sm:p-5 sm:pl-6 before:absolute before:inset-y-3 before:left-0 before:w-[3px] before:rounded-r-full ${RAIL[item.status] ?? RAIL.UPCOMING} ${isNotApplicable ? 'opacity-90' : ''}`}
+      className={`glass relative flex w-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5 ${isNotApplicable ? 'opacity-90' : ''}`}
       id={`compliance-card-${item.id}`}
-      data-lift={isNotApplicable ? undefined : ''}
       aria-labelledby={`compliance-card-title-${item.id}`}
     >
       <div>
@@ -44,8 +35,8 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
             <span className="rounded-md bg-slate-900/[0.06] px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800">
               {item.code}
             </span>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              {item.category.replace('_', ' ')} · {item.frequency}
+            <span className="text-xs font-medium text-slate-500">
+              {formatCode(item.category)} · {formatFrequency(item.frequency)}
             </span>
             {item.isRecurring && !isNotApplicable && (
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500" title="Recurring obligation">
@@ -107,7 +98,7 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
             <div className="flex items-center gap-1.5">
               <Calendar size={13} className="text-slate-400" aria-hidden="true" />
               <span>
-                Due <time dateTime={item.dueDate} className="font-semibold text-slate-900 tabular-nums">{item.dueDate}</time>
+                Due <time dateTime={item.dueDate} className="font-semibold text-slate-900">{formatDate(item.dueDate)}</time>
               </span>
             </div>
 
@@ -115,18 +106,18 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
               {isCompleted ? (
                 <span className="inline-flex items-center gap-1 font-semibold text-teal-800">
                   <CheckCircle2 size={12} aria-hidden="true" />
-                  Recorded complete {item.filedAt ? new Date(item.filedAt).toLocaleDateString('en-IN') : ''}
+                  Recorded complete {item.filedAt ? formatDate(item.filedAt) : ''}
                 </span>
               ) : isOverdue ? (
                 <span className="flex items-center gap-1 font-bold text-rose-700">
                   <AlertCircle size={12} aria-hidden="true" />
-                  {Math.abs(item.daysRemaining)} days overdue
+                  {formatDueRelative(item.daysRemaining)}
                 </span>
               ) : isNeedsInfo ? (
                 <span className="font-semibold text-violet-800">Awaiting information</span>
               ) : (
-                <span className={`tabular-nums ${item.daysRemaining <= 5 ? 'font-bold text-amber-800' : 'text-slate-600'}`}>
-                  Due in {item.daysRemaining} days
+                <span className={item.daysRemaining <= 5 ? 'font-bold text-amber-800' : 'text-slate-600'}>
+                  {formatDueRelative(item.daysRemaining)}
                 </span>
               )}
             </div>
@@ -143,7 +134,7 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
         {/* Required information */}
         {!isNotApplicable && item.requiredInformation.length > 0 && (
           <div className="mb-4 space-y-1.5">
-            <span className="block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="block text-xs font-semibold text-slate-500">
               Required information
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -171,8 +162,7 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
         ) : isNeedsInfo && onProvideInfo ? (
           <Button
             size="sm"
-            variant="soft"
-            className="!bg-violet-50 !text-violet-800 !border-violet-200 hover:!bg-violet-100"
+            variant="secondary"
             trailingIcon={<ArrowRight size={13} aria-hidden="true" />}
             onClick={() => onProvideInfo(item)}
           >
@@ -181,7 +171,7 @@ export const ComplianceCard: React.FC<ComplianceCardProps> = ({ item, onOpenWork
         ) : (
           <Button
             size="sm"
-            variant={isCompleted ? 'ghost' : isOverdue ? 'danger-soft' : 'soft'}
+            variant={isCompleted ? 'ghost' : 'secondary'}
             trailingIcon={<ArrowRight size={13} aria-hidden="true" />}
             onClick={() => onOpenWorkflow(item)}
             aria-label={`${isCompleted ? 'View the stored record for' : 'Open the guided procedure for'} ${item.name}`}

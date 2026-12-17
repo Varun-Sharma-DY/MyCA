@@ -58,7 +58,6 @@ export const OnboardingStepNav: React.FC<OnboardingStepNavProps> = ({
           <Button
             variant="primary"
             size="lg"
-            magnetic
             onClick={onComplete}
             status={isSubmitting ? 'pending' : 'idle'}
             pendingLabel="Building your compliance workspace…"

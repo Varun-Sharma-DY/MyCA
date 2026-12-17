@@ -14,6 +14,7 @@ import { LoadingState } from '../common/LoadingState';
 import { EmptyState } from '../common/EmptyState';
 import { PermissionDeniedState } from '../common/PermissionDeniedState';
 import { BODY, BTN_SECONDARY, INPUT, StatusPill, formatDateTime } from './settingsUi';
+import { Collapse } from '../ui/Collapse';
 
 interface Props {
   limit?: number;
@@ -54,14 +55,14 @@ const HistoryRow: React.FC<{ item: ActivityHistoryItem; compact: boolean }> = ({
       {!compact && hasDiff && (
         <>
           <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-            {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />} Previous → New
+            <ChevronRight size={12} className={`transition-transform duration-200 ${open ? 'rotate-90' : ''}`} aria-hidden="true" /> Previous → New
           </button>
-          {open && (
+          <Collapse open={open}>
             <div className="mt-2 grid sm:grid-cols-2 gap-2">
               <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5"><p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Previous</p><ValueLines value={item.previousValue} /></div>
               <div className="rounded-lg bg-slate-50 border border-slate-200 p-2.5"><p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">New</p><ValueLines value={item.newValue} /></div>
             </div>
-          )}
+          </Collapse>
         </>
       )}
     </li>

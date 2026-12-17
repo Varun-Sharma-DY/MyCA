@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ComplianceItem } from '../../../../types';
 import { RoleLimitNote } from '../RoleLimitNote';
@@ -6,6 +6,8 @@ import { Button } from '../../../ui/Button';
 import type { WorkflowData } from '../../../../hooks/useWorkflowData';
 import type { UseComplianceWorkflowResult } from '../../../../hooks/useComplianceWorkflow';
 import { INPUT, TEXTAREA } from '../../../ui/fieldStyles';
+import { Collapse } from '../../../ui/Collapse';
+import { useNudge } from '../../../ui/useNudge';
 
 interface Props {
   item: ComplianceItem;
@@ -13,8 +15,13 @@ interface Props {
   workflow: UseComplianceWorkflowResult;
 }
 
-export const Step09RecordAction: React.FC<Props> = ({ item, data, workflow: w }) => (
-  <form onSubmit={w.handleContinueToEvidence} className="space-y-4 animate-in fade-in duration-150">
+export const Step09RecordAction: React.FC<Props> = ({ item, data, workflow: w }) => {
+  // The error slides in the first time; if the same problem stops the next
+  // attempt too, it gives a small shake so the press visibly registered.
+  const [attempt, setAttempt] = useState(0);
+  const errorRef = useNudge<HTMLDivElement>(w.formError ? attempt : 0);
+  return (
+  <form onSubmit={e => { setAttempt(a => a + 1); w.handleContinueToEvidence(e); }} className="space-y-4">
     <RoleLimitNote permission="compliance.record_completion" action="record a completion" />
     <div>
       <h3 className="text-sm font-bold text-slate-900">9. Record that you completed the action</h3>
@@ -30,7 +37,9 @@ export const Step09RecordAction: React.FC<Props> = ({ item, data, workflow: w })
       </div>
     )}
 
-    {w.formError && <div role="alert" className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">{w.formError}</div>}
+    <Collapse open={!!w.formError}>
+      <div ref={errorRef} role="alert" className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">{w.formError}</div>
+    </Collapse>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
       <div>
@@ -67,4 +76,5 @@ export const Step09RecordAction: React.FC<Props> = ({ item, data, workflow: w })
       </Button>
     </div>
   </form>
-);
+  );
+};

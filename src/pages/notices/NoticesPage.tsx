@@ -94,7 +94,6 @@ const NoticesContent: React.FC<Props> = ({ onOpenComplianceWorkflow }) => {
         actions={canManage ? (
           <Button
             variant="primary"
-            magnetic
             leadingIcon={<Plus size={15} aria-hidden="true" />}
             onClick={() => { setEditingId(null); setFormOpen(true); }}
           >
@@ -103,8 +102,8 @@ const NoticesContent: React.FC<Props> = ({ onOpenComplianceWorkflow }) => {
         ) : undefined}
       />
 
-      <p className="flex items-start gap-2.5 rounded-2xl bg-amber-50/80 p-3.5 text-[12.5px] leading-relaxed text-amber-950 ring-1 ring-amber-200/80">
-        <Info size={15} className="mt-0.5 shrink-0 text-amber-700" aria-hidden="true" />
+      <p className="flex items-start gap-2.5 rounded-2xl bg-slate-900/[0.03] ring-1 ring-slate-900/[0.07] p-3.5 text-[12.5px] leading-relaxed text-slate-600">
+        <Info size={15} className="mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
         <span>MyCA tracks notices and explains them in general terms. It does not reply to authorities or file anything for you, and its explanations are not legal or professional advice.</span>
       </p>
 

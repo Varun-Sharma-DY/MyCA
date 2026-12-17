@@ -16,6 +16,7 @@ import {
 import { useBusiness } from '../../context/BusinessContext';
 import { aiService } from '../../services';
 import { AIChatMessage, AISuggestionPrompt } from '../../types';
+import { Collapse } from '../ui/Collapse';
 
 interface MyCAAssistantDrawerProps {
   isOpen: boolean;
@@ -148,7 +149,7 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
 
         {/* Conversation */}
         <div className="flex-1 space-y-4 overflow-y-auto p-4" role="log" aria-live="polite" aria-label="Conversation with MyCA">
-          <AnimatePresence initial={false}>
+          <AnimatePresence initial={false} mode="popLayout">
           {messages.map(msg => (
             <motion.div
               key={msg.id}
@@ -225,25 +226,33 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
               </time>
             </motion.div>
           ))}
-          </AnimatePresence>
-
+          {/* The "checking" bubble enters like a message and hands over to the answer */}
           {isLoading && (
-            <div className="glass flex w-fit items-center gap-2.5 rounded-2xl rounded-bl-md px-4 py-3 text-xs text-slate-600" role="status">
+            <motion.div
+              key="typing"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 420, damping: 34 } }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.12, ease: [0.55, 0, 1, 0.45] } }}
+              style={{ transformOrigin: 'bottom left' }}
+              className="glass flex w-fit items-center gap-2.5 rounded-2xl rounded-bl-md px-4 py-3 text-xs text-slate-600"
+              role="status"
+            >
               <span className="flex gap-1" aria-hidden="true">
                 {[0, 1, 2].map(i => (
                   <span key={i} className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-bounce" style={{ animationDelay: `${i * 120}ms` }} />
                 ))}
               </span>
               <span>Checking the rules against your business profile…</span>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
           <div ref={streamEndRef} />
         </div>
 
         {/* Suggested Quick Prompts */}
-        {messages.length <= 3 && (
+        <Collapse open={messages.length <= 3}>
           <div className="border-t border-slate-900/[0.06] px-4 py-3">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
+            <p className="mb-2 text-xs font-semibold text-slate-500">
               Try asking
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -260,7 +269,7 @@ export const MyCAAssistantDrawer: React.FC<MyCAAssistantDrawerProps> = ({
               ))}
             </div>
           </div>
-        )}
+        </Collapse>
 
         {/* Input Bar */}
         <div className="border-t border-slate-900/[0.06] bg-white/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">

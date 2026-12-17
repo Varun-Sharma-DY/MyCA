@@ -36,6 +36,8 @@ import { ComplianceStack, type HealthTone } from '../../components/ui/Glass3D';
 import { Reveal, Skeleton, SkeletonText } from '../../components/ui/Skeleton';
 import { InlineEmpty } from '../../components/common/EmptyState';
 import { RollingNumber } from '../../components/ui/RollingNumber';
+import { formatDate, formatFrequency } from '../../utils/dates';
+import { formatCode } from '../../utils/labels';
 
 interface HomePageProps {
   onNavigateToTab: (tab: NavTab) => void;
@@ -57,8 +59,7 @@ function greeting(date: Date): string {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
-const formatDue = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const formatDue = (iso: string) => formatDate(iso);
 
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigateToTab,
@@ -192,9 +193,6 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="space-y-8" data-reveal-children="">
       {/* ── Hero: where things stand, in words, with the one next step ── */}
       <section aria-labelledby="home-title" data-edge="" className="glass-strong relative overflow-hidden rounded-[1.75rem] p-5 sm:p-7 lg:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-teal-300/20 blur-3xl" />
-
         <div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div className="min-w-0">
             <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
@@ -217,7 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-[0.08em] text-slate-500">Compliance health</span>
+              <span className="text-xs font-semibold text-slate-500">Compliance health</span>
               <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ring-1 ${
                 tone === 'overdue' ? 'bg-rose-50 text-rose-800 ring-rose-200' : tone === 'due-soon' ? 'bg-amber-50 text-amber-900 ring-amber-200' : 'bg-teal-50 text-teal-800 ring-teal-200'
               }`}>
@@ -225,33 +223,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {statusSummary}
               </span>
             </div>
-            <ul className="mt-3 space-y-1.5">
-              {healthFacts.facts.slice(0, 3).map((fact, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
-                  <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${tone === 'overdue' ? 'bg-rose-500' : tone === 'due-soon' ? 'bg-amber-500' : 'bg-teal-500'}`} aria-hidden="true" />
-                  <span>{fact}</span>
-                </li>
-              ))}
-            </ul>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               {nextDeadline && (
                 <Button
                   variant="primary"
                   size="lg"
-                  magnetic
                   trailingIcon={<ArrowRight size={16} aria-hidden="true" />}
                   onClick={() => onOpenWorkflow(nextDeadline)}
                 >
                   Prepare {nextDeadline.code}
                 </Button>
               )}
-              <Button variant="secondary" size="lg" leadingIcon={<Sparkles size={15} className="text-teal-600" aria-hidden="true" />} onClick={onOpenMyCA}>
-                Ask MyCA
-              </Button>
-              <Button variant="ghost" size="lg" leadingIcon={<Plus size={16} aria-hidden="true" />} onClick={onOpenQuickAction}>
-                Quick action
-              </Button>
+              {!nextDeadline && (
+                <Button variant="secondary" size="lg" leadingIcon={<Sparkles size={15} className="text-teal-600" aria-hidden="true" />} onClick={onOpenMyCA}>
+                  Ask MyCA
+                </Button>
+              )}
             </div>
           </div>
 
@@ -299,11 +287,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="group glass flex flex-col overflow-hidden rounded-2xl p-4 text-left sm:p-5"
             aria-label={`${t.label}: ${t.value}${t.suffix ? ` ${t.suffix}` : ''}. Show in Compliance`}
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full opacity-70 transition-[opacity,scale] duration-300 group-hover:scale-125 group-hover:opacity-100"
-              style={{ background: `radial-gradient(closest-side, color-mix(in oklch, ${t.accent} 22%, transparent), transparent)` }}
-            />
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-600">{t.label}</span>
               <span className={`flex h-8 w-8 items-center justify-center rounded-xl ring-1 ${t.iconTone}`}>
@@ -315,9 +298,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               {t.suffix && <span className="text-sm font-semibold text-slate-500 tabular-nums">{t.suffix}</span>}
             </p>
             <p className="mt-1.5 text-xs text-slate-500">{t.note}</p>
-            <span className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-bold text-indigo-700 opacity-80 transition-opacity group-hover:opacity-100">
-              View <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </span>
           </button>
         ))}
       </section>
@@ -346,7 +326,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-md bg-slate-900/[0.06] px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800">{nextDeadline.code}</span>
-                  <span className="text-xs font-semibold text-slate-500">{nextDeadline.category.replace('_', ' ')} · {nextDeadline.frequency.toLowerCase()}</span>
+                  <span className="text-xs font-semibold text-slate-500">{formatCode(nextDeadline.category)} · {formatFrequency(nextDeadline.frequency)}</span>
                 </div>
                 <p className="mt-1 text-[15px] font-bold leading-snug text-slate-900">{nextDeadline.name}</p>
                 <p className={`mt-1 text-sm font-semibold ${nextDeadline.status === 'OVERDUE' ? 'text-rose-700' : nextDeadline.status === 'DUE_SOON' ? 'text-amber-800' : 'text-slate-600'}`}>
@@ -364,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           ) : null}
           {nextDeadline && followingDeadlines.length > 0 && (
             <div className="mt-5 border-t border-slate-900/[0.06] pt-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">After that</p>
+              <p className="mb-2 text-xs font-semibold text-slate-500">After that</p>
               <ul className="divide-y divide-slate-900/[0.05]">
                 {followingDeadlines.map(item => (
                   <li key={item.id}>
@@ -555,7 +535,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Activity size={16} className="text-slate-500" aria-hidden="true" />
               <h2 id="recent-activity" className="text-base font-semibold text-slate-900">Recent activity</h2>
             </div>
-            <span className="text-[11px] font-semibold text-slate-500">Recorded in the activity history</span>
           </div>
           <Reveal
             loading={activities === null}

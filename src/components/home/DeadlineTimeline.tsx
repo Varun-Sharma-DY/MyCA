@@ -217,7 +217,7 @@ export const DeadlineTimeline: React.FC<Props> = ({ onOpenWorkflow, onOpenCalend
           </ScrollArea>
 
           {/* Narrower cards: the weeks that have something in them, as lists */}
-          <ol className="mt-4 grid gap-x-6 gap-y-3 @2xl:grid-cols-2 @5xl:hidden">
+          <ol className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 @2xl:grid-cols-2 @5xl:hidden">
             {buckets.filter(b => b.entries.length).map(bucket => (
               <li key={bucket.key}>
                 <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">

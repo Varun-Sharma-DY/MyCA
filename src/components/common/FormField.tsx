@@ -62,10 +62,6 @@ export const FormField: React.FC<FormFieldProps> = ({
         )}
       </div>
 
-      {description && (
-        <p id={`desc-${id}`} className="text-xs leading-relaxed text-slate-500">{description}</p>
-      )}
-
       <AnimatePresence initial={false}>
         {showWhy && whyWeAsk && (
           <motion.div
@@ -88,6 +84,11 @@ export const FormField: React.FC<FormFieldProps> = ({
       </AnimatePresence>
 
       <div>{control}</div>
+
+      {/* Hints sit under the field, so fields line up across a two-column form */}
+      {description && (
+        <p id={`desc-${id}`} className="text-xs leading-relaxed text-slate-500">{description}</p>
+      )}
 
       <AnimatePresence initial={false}>
         {error && (

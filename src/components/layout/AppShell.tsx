@@ -172,6 +172,16 @@ const ShellContent: React.FC = () => {
     direction.current = { tab: currentTab, dir: TAB_ORDER.indexOf(currentTab) >= TAB_ORDER.indexOf(direction.current.tab) ? 1 : -1 };
   }
 
+  // Switching business swaps every name and figure on the page: the whole
+  // page cross-fades (no sideways movement) so the change of context reads.
+  const swapKey = `${businessId ?? 'none'}:${pageKey}`;
+  const lastSwap = useRef({ business: businessId, page: pageKey, dir: 1 as number });
+  if (lastSwap.current.business !== businessId || lastSwap.current.page !== pageKey) {
+    const businessOnly = lastSwap.current.page === pageKey;
+    lastSwap.current = { business: businessId, page: pageKey, dir: businessOnly ? 0 : direction.current.dir };
+  }
+  const pageDir = lastSwap.current.dir;
+
   const handleSelectTab = (tab: NavTab) => {
     setShowTerms(false);
     if (tab === currentTab && mainRef.current) {
@@ -205,6 +215,7 @@ const ShellContent: React.FC = () => {
   const [isAddTxnOpen, setIsAddTxnOpen] = useState(false);
   const [isAddBusinessOpen, setIsAddBusinessOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchMorph, setSearchMorph] = useState(true);
   const [activeWorkflowItem, setActiveWorkflowItem] = useState<ComplianceItem | null>(null);
 
   // Global search shortcut: Ctrl/⌘+K anywhere, or "/" when not typing.
@@ -214,9 +225,11 @@ const ShellContent: React.FC = () => {
       const typing = !!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
+        setSearchMorph(false);
         setIsSearchOpen(open => !open);
       } else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
+        setSearchMorph(false);
         setIsSearchOpen(true);
       }
     };
@@ -282,7 +295,7 @@ const ShellContent: React.FC = () => {
         <TopHeader
           onOpenMyCA={() => setIsMyCAOpen(true)}
           onOpenQuickAction={() => setIsQuickActionOpen(true)}
-          onOpenSearch={() => setIsSearchOpen(true)}
+          onOpenSearch={viaKeyboard => { setSearchMorph(!viaKeyboard); setIsSearchOpen(true); }}
           onNavigateToTab={handleSelectTab}
           currentTab={currentTab}
           isSearchOpen={isSearchOpen}
@@ -298,11 +311,11 @@ const ShellContent: React.FC = () => {
           tabIndex={-1}
           className="flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-5 outline-none sm:px-6 sm:pt-7 md:px-8 md:pb-12"
         >
-          <PageSwap swapKey={pageKey} direction={direction.current.dir} viewport={mainRef}>
+          <PageSwap swapKey={swapKey} direction={pageDir} viewport={mainRef}>
           <div
-            key={pageKey}
+            key={swapKey}
             className={`mx-auto max-w-7xl page-enter ${revisit ? 'is-revisit' : ''} ${pending ? 'page-pending' : ''}`}
-            style={{ ['--page-dir' as string]: direction.current.dir }}
+            style={{ ['--page-dir' as string]: pageDir }}
           >
             <PageVisitContext.Provider value={{ revisit }}>
               {/* The page area renders for the address it is showing, so the outgoing
@@ -447,6 +460,7 @@ const ShellContent: React.FC = () => {
       {/* Global Search */}
       <GlobalSearchModal
         isOpen={isSearchOpen}
+        morph={searchMorph}
         onClose={() => setIsSearchOpen(false)}
         onNavigateToTab={handleSelectTab}
         onOpenComplianceWorkflow={handleOpenWorkflowById}

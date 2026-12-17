@@ -4,6 +4,7 @@ import { FormField } from '../../components/common/FormField';
 import { Check, Info } from 'lucide-react';
 import { useBusiness } from '../../context/BusinessContext';
 import { Button } from '../../components/ui/Button';
+import { SuccessSeal } from '../../components/ui/SuccessSeal';
 
 interface AddTransactionModalProps {
   isOpen: boolean;
@@ -111,14 +112,12 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ isOpen
       )}
     >
       {recorded ? (
-        <div className="space-y-3 py-6 text-center animate-in fade-in zoom-in-95" role="status">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200">
-            <Check size={24} aria-hidden="true" />
-          </div>
-          <h4 className="text-sm font-bold text-slate-900">Payment recorded against {recorded.code}</h4>
-          <p className="mx-auto max-w-sm text-xs leading-relaxed text-slate-600">
-            {recorded.name} is now marked completed with reference <span className="font-mono font-semibold text-slate-800">{recorded.reference}</span>, and the entry is in your activity history.
-          </p>
+        <div className="space-y-3 py-6 text-center">
+          <SuccessSeal layout="center" title={`Payment recorded against ${recorded.code}`}>
+            <p className="mx-auto max-w-sm">
+              {recorded.name} is now marked completed with reference <span className="font-mono font-semibold text-slate-800">{recorded.reference}</span>, and the entry is in your activity history.
+            </p>
+          </SuccessSeal>
           <div className="flex justify-center gap-2 pt-2">
             <Button variant="ghost" onClick={() => setRecorded(null)}>Record another</Button>
             <Button variant="ink" onClick={onClose}>Done</Button>

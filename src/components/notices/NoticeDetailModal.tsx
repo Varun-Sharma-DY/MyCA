@@ -15,6 +15,7 @@ import { noticeService } from '../../services/noticeService';
 import { usePermissions } from '../../context/PermissionContext';
 import type { UseNoticesResult } from '../../hooks/useNotices';
 import { InlineEmpty } from '../common/EmptyState';
+import { useArrivals } from '../ui/useArrivals';
 
 interface Props {
   noticeId: string | null;
@@ -53,6 +54,9 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
   useEffect(() => { setExplanation(null); setEntryText(''); setError(null); }, [noticeId]);
 
   const timeline = useMemo(() => (notice ? [...notice.timeline].sort((a, b) => b.at.localeCompare(a.at)) : []), [notice]);
+  // Entries and documents added while the notice is open arrive with a brief glow.
+  const newEntries = useArrivals(timeline.map(t => t.id));
+  const newDocs = useArrivals(notice ? notice.attachments.map(a => a.id) : []);
   if (!notice) return null;
 
   const explain = async () => {
@@ -144,14 +148,14 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
           <section className="space-y-2" aria-label="Documents">
             <div className="flex items-center justify-between gap-2">
               <h4 className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Documents and evidence ({notice.attachments.length})</h4>
-              {canManage && <Button variant="ink" size="sm" leadingIcon={<Plus size={12} />} onClick={() => setDocOpen(true)}>Add document</Button>}
+              {canManage && <Button variant="secondary" size="sm" leadingIcon={<Plus size={12} />} onClick={() => setDocOpen(true)}>Add document</Button>}
             </div>
             {notice.attachments.length === 0 ? (
               <InlineEmpty>No documents yet. Add a copy of the notice and anything you send in reply.</InlineEmpty>
             ) : (
               <ul className="space-y-1.5">
                 {notice.attachments.map(a => (
-                  <li key={a.id} className={`p-2.5 rounded-lg border border-slate-200 bg-white flex items-start gap-2 ${supersededIds.has(a.id) ? 'opacity-60' : ''}`}>
+                  <li key={a.id} data-arrived={newDocs.has(a.id) || undefined} className={`p-2.5 rounded-lg border border-slate-200 bg-white flex items-start gap-2 ${supersededIds.has(a.id) ? 'opacity-60' : ''}`}>
                     <FileText size={14} className="text-slate-400 mt-0.5 shrink-0" />
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-slate-900 break-words">{a.name}{supersededIds.has(a.id) && <span className="ml-1.5 text-[10px] font-normal text-slate-500">(replaced)</span>}</p>
@@ -180,7 +184,7 @@ export const NoticeDetailModal: React.FC<Props> = ({ noticeId, notices, records,
             {error && <p role="alert" className="text-rose-700 font-medium">{error}</p>}
             <ol className="space-y-1.5 border-l-2 border-slate-200 pl-3">
               {timeline.map(t => (
-                <li key={t.id} className="space-y-0.5">
+                <li key={t.id} data-arrived={newEntries.has(t.id) || undefined} className="space-y-0.5 rounded-lg">
                   <p className="text-[10px] font-mono text-slate-500">{fmt(t.at)} · {t.by} · <span className="font-semibold">{TIMELINE_LABEL[t.type]}</span>{t.toStatus ? ` (${NOTICE_STATUS_LABEL[t.fromStatus!]} → ${NOTICE_STATUS_LABEL[t.toStatus]})` : ''}</p>
                   <p className="text-slate-800 leading-relaxed">{t.text}</p>
                 </li>

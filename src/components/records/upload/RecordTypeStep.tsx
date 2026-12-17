@@ -36,7 +36,7 @@ export const RecordTypeStep: React.FC<RecordTypeStepProps> = ({
               type="button"
               aria-pressed={selectedCategory === cat.id}
               onClick={() => onSelectCategory(cat.id)}
-              className={`p-3 rounded-xl border text-left transition-all ${
+              className={`p-3 rounded-xl border text-left transition-[border-color,background-color,color,box-shadow,opacity] ${
                 selectedCategory === cat.id
                   ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-500'
                   : 'border-slate-200 hover:border-slate-300 bg-white'

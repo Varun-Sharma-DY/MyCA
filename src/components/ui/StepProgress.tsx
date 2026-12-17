@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Check } from 'lucide-react';
-import { SPRING } from './motionTokens';
+import { ICON_SWAP, SPRING } from './motionTokens';
 
 interface StepProgressProps {
   steps: string[];
@@ -62,7 +62,15 @@ export const StepProgress: React.FC<StepProgressProps> = ({ steps, current, tone
                   : ink ? 'bg-slate-800 text-slate-400 ring-1 ring-white/10' : 'bg-white text-slate-400 ring-1 ring-slate-300'
               }`}
             >
-              {done ? <Check size={13} strokeWidth={3} aria-hidden="true" /> : i + 1}
+              <AnimatePresence mode="popLayout" initial={false}>
+                {done ? (
+                  <motion.svg key="done" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" {...ICON_SWAP}>
+                    <motion.path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1], delay: 0.05 }} />
+                  </motion.svg>
+                ) : (
+                  <motion.span key="number" {...ICON_SWAP}>{i + 1}</motion.span>
+                )}
+              </AnimatePresence>
             </span>
           );
           return (

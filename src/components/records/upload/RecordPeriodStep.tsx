@@ -46,7 +46,7 @@ export const RecordPeriodStep: React.FC<RecordPeriodStepProps> = ({
                 onSelectPeriod(p);
                 onToggleCustomPeriod(false);
               }}
-              className={`p-3 rounded-xl border text-left transition-all ${
+              className={`p-3 rounded-xl border text-left transition-[border-color,background-color,color,box-shadow,opacity] ${
                 !isCustomPeriod && selectedPeriod.id === p.id
                   ? 'border-indigo-600 bg-indigo-50/60 ring-1 ring-indigo-500'
                   : 'border-slate-200 hover:border-slate-300 bg-white'

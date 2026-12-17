@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { WORKFLOW_STAGE_TITLES } from '../../../constants/complianceWorkflow';
 import { SPRING } from '../../ui/motionTokens';
 
@@ -17,6 +17,12 @@ const stripNumber = (title: string) => title.replace(/^\d+\.\s*/, '');
  */
 export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = ({ currentStage, onGoToStage }) => {
   const total = WORKFLOW_STAGE_TITLES.length;
+  const reduce = useReducedMotion();
+  // Fill forwards left to right; going back, the passed segments empty right to left.
+  const from = useRef(currentStage);
+  const start = from.current;
+  useEffect(() => { from.current = currentStage; }, [currentStage]);
+  const forward = currentStage >= start;
   return (
     <nav aria-label="Workflow progress">
       <div className="mb-2 flex items-baseline justify-between gap-3">
@@ -37,14 +43,12 @@ export const WorkflowProgressTracker: React.FC<WorkflowProgressTrackerProps> = (
           const label = `Stage ${idx + 1}: ${stripNumber(title)}${done ? ' (completed)' : active ? ' (current)' : ''}`;
           const bar = (
             <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-slate-900/[0.08]">
-              {(done || active) && (
-                <motion.span
-                  className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-indigo-600 to-indigo-500"
-                  initial={{ scaleX: active ? 0 : 1 }}
-                  animate={{ scaleX: 1 }}
-                  transition={SPRING.trailing}
-                />
-              )}
+              <motion.span
+                className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-indigo-600 to-indigo-500"
+                initial={false}
+                animate={{ scaleX: done || active ? 1 : 0 }}
+                transition={reduce ? { duration: 0 } : { ...SPRING.trailing, delay: Math.max(0, forward ? idx - start : start - idx) * 0.025 }}
+              />
             </span>
           );
           return (

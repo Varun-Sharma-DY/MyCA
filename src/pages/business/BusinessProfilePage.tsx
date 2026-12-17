@@ -31,6 +31,8 @@ import {
   X
 } from 'lucide-react';
 import { INPUT, TEXTAREA } from '../../components/ui/fieldStyles';
+import { formatDate } from '../../utils/dates';
+import { formatCode } from '../../utils/labels';
 
 type ProfileTab = 'IDENTITY' | 'OPERATIONS' | 'TAX' | 'FINANCIAL' | 'MEMBERS' | 'INTEGRATIONS';
 
@@ -140,7 +142,6 @@ export const BusinessProfilePage: React.FC = () => {
       <PageHeader
         eyebrow="Business profile"
         eyebrowIcon={<Building2 size={13} />}
-        meta={<MetaChip mono title="Internal business identifier">ID {activeBusiness.id}</MetaChip>}
         title={activeBusiness.legalName}
         description="The registered details that decide which obligations apply to you and when they are due. Changes recalculate your compliance calendar."
         actions={
@@ -242,12 +243,12 @@ export const BusinessProfilePage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="text-slate-500 block mb-1">Legal Registered Name:</span>
+                <span className="text-slate-500 block mb-1">Legal Registered Name</span>
                 <p className="font-bold text-slate-900 text-sm">{activeBusiness.legalName}</p>
               </div>
 
               <div>
-                {isEditing ? <label htmlFor="bp-trade-name" className="text-slate-600 font-semibold block mb-1">Trade / Brand Name</label> : <span className="text-slate-500 block mb-1">Trade / Brand Name:</span>}
+                {isEditing ? <label htmlFor="bp-trade-name" className="text-slate-600 font-semibold block mb-1">Trade / Brand Name</label> : <span className="text-slate-500 block mb-1">Trade / Brand Name</span>}
                 {isEditing ? (
                   <input
                     id="bp-trade-name"
@@ -262,28 +263,28 @@ export const BusinessProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Entity Structure:</span>
-                <p className="font-semibold text-indigo-700 uppercase font-mono">
-                  {activeBusiness.entityType.replace('_', ' ')}
+                <span className="text-slate-500 block mb-1">Entity Structure</span>
+                <p className="font-semibold text-slate-800">
+                  {formatCode(activeBusiness.entityType)}
                 </p>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Date of Incorporation:</span>
-                <p className="font-semibold text-slate-800 font-mono">
-                  {activeBusiness.incorporationDate}
+                <span className="text-slate-500 block mb-1">Date of Incorporation</span>
+                <p className="font-semibold text-slate-800">
+                  {formatDate(activeBusiness.incorporationDate)}
                 </p>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Corporate Identity Number (CIN):</span>
+                <span className="text-slate-500 block mb-1">Corporate Identity Number (CIN)</span>
                 <p className="font-mono font-semibold text-slate-800 bg-slate-50 px-2 py-1 rounded border border-slate-200 w-fit">
                   {activeBusiness.registrations.cin ? show(activeBusiness.registrations.cin) : 'Not applicable (LLP / Firm)'}
                 </p>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Permanent Account Number (PAN):</span>
+                <span className="text-slate-500 block mb-1">Permanent Account Number (PAN)</span>
                 <p className="font-mono font-semibold text-slate-800 bg-slate-50 px-2 py-1 rounded border border-slate-200 w-fit">
                   {show(activeBusiness.registrations.pan)}
                 </p>
@@ -301,17 +302,17 @@ export const BusinessProfilePage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="text-slate-500 block mb-1">Registered State:</span>
+                <span className="text-slate-500 block mb-1">Registered State</span>
                 <p className="font-semibold text-slate-800">{activeBusiness.operations.state}</p>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Industry Vertical:</span>
+                <span className="text-slate-500 block mb-1">Industry Vertical</span>
                 <p className="font-semibold text-slate-800">{activeBusiness.operations.industry}</p>
               </div>
 
               <div className="sm:col-span-2">
-                {isEditing ? <label htmlFor="bp-address" className="text-slate-600 font-semibold block mb-1">Registered Office Address</label> : <span className="text-slate-500 block mb-1">Registered Office Address:</span>}
+                {isEditing ? <label htmlFor="bp-address" className="text-slate-600 font-semibold block mb-1">Registered Office Address</label> : <span className="text-slate-500 block mb-1">Registered Office Address</span>}
                 {isEditing ? (
                   <textarea
                     id="bp-address"
@@ -326,14 +327,14 @@ export const BusinessProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Cross-Border Export Activity:</span>
+                <span className="text-slate-500 block mb-1">Cross-Border Export Activity</span>
                 <span className="font-semibold text-emerald-700">
                   {activeBusiness.operations.hasExportActivity ? 'Active (LUT / FEMA soft filings enabled)' : 'None'}
                 </span>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Import Activity:</span>
+                <span className="text-slate-500 block mb-1">Import Activity</span>
                 <span className="font-semibold text-slate-700">
                   {activeBusiness.operations.hasImportActivity ? 'Active' : 'No import activity recorded'}
                 </span>
@@ -415,21 +416,21 @@ export const BusinessProfilePage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="text-slate-500 block mb-1">Turnover Classification:</span>
+                <span className="text-slate-500 block mb-1">Turnover Classification</span>
                 <p className="font-semibold text-slate-800">
                   {activeBusiness.financialProfile.turnoverRange.replace(/_/g, ' ')}
                 </p>
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Annual Turnover (Approx):</span>
+                <span className="text-slate-500 block mb-1">Annual Turnover (Approx)</span>
                 <p className="font-bold text-slate-900 font-mono text-sm">
                   ₹{(activeBusiness.financialProfile.approxAnnualTurnoverInr || 0).toLocaleString('en-IN')}
                 </p>
               </div>
 
               <div>
-                {isEditing ? <label htmlFor="bp-employees" className="text-slate-600 font-semibold block mb-1">Employee Count</label> : <span className="text-slate-500 block mb-1">Employee Count:</span>}
+                {isEditing ? <label htmlFor="bp-employees" className="text-slate-600 font-semibold block mb-1">Employee Count</label> : <span className="text-slate-500 block mb-1">Employee Count</span>}
                 {isEditing ? (
                   <>
                     <input
@@ -454,7 +455,7 @@ export const BusinessProfilePage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-500 block mb-1">Monthly Gross Payroll:</span>
+                <span className="text-slate-500 block mb-1">Monthly Gross Payroll</span>
                 <p className="font-bold text-slate-900 font-mono">
                   ₹{(activeBusiness.financialProfile.monthlyPayrollInr || 0).toLocaleString('en-IN')}
                 </p>

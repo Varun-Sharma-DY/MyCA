@@ -17,6 +17,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { SELECT } from '../ui/fieldStyles';
+import { SuccessSeal } from '../ui/SuccessSeal';
 
 interface ManualImportModalProps {
   isOpen: boolean;
@@ -165,7 +166,7 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
                     type="button"
                     aria-pressed={selectedFormat === 'XLSX'}
                     onClick={() => setSelectedFormat('XLSX')}
-                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all ${
+                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-[border-color,background-color,color,box-shadow,opacity] ${
                       selectedFormat === 'XLSX'
                         ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-bold'
                         : 'border-slate-200 bg-white text-slate-600'
@@ -177,7 +178,7 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
                     type="button"
                     aria-pressed={selectedFormat === 'CSV'}
                     onClick={() => setSelectedFormat('CSV')}
-                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all ${
+                    className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-[border-color,background-color,color,box-shadow,opacity] ${
                       selectedFormat === 'CSV'
                         ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-bold'
                         : 'border-slate-200 bg-white text-slate-600'
@@ -259,16 +260,12 @@ export const ManualImportModal: React.FC<ManualImportModalProps> = ({
             </div>
           </>
         ) : (
-          <div className="space-y-4 py-4 text-center animate-in fade-in zoom-in-95" role="status">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200">
-              <CheckCircle2 size={24} aria-hidden="true" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-sm font-bold text-slate-900">Export stored in Business Records</h4>
-              <p className="mx-auto max-w-sm text-xs leading-relaxed text-slate-600">
+          <div className="space-y-4 py-4 text-center">
+            <SuccessSeal layout="center" title="Export stored in Business Records">
+              <p className="mx-auto max-w-sm">
                 <span className="font-semibold text-slate-800">{stored.name}</span> is saved as {stored.subcategory.toLowerCase()} for {stored.period.label}, labelled <strong>Manual accounting import</strong>. Review and confirm it in Business Records before relying on it for a filing.
               </p>
-            </div>
+            </SuccessSeal>
             <Button variant="ink" onClick={onClose}>Done</Button>
           </div>
         )}

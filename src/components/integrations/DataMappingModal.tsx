@@ -109,7 +109,7 @@ export const DataMappingModal: React.FC<DataMappingModalProps> = ({
           {filteredRules.map(rule => (
             <div 
               key={rule.id}
-              className="p-3.5 bg-white rounded-xl border border-slate-200 hover:border-indigo-200 transition-all shadow-2xs space-y-2.5"
+              className="p-3.5 bg-white rounded-xl border border-slate-200 hover:border-indigo-200 transition-[border-color,background-color,color,box-shadow,opacity] shadow-2xs space-y-2.5"
             >
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">

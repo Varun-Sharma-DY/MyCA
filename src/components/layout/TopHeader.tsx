@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Bell,
   Sparkles,
@@ -20,7 +20,6 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useBusiness } from '../../context/BusinessContext';
 import { usePermissions } from '../../context/PermissionContext';
-import { maskIdentifier } from '../../services/accessControl';
 import { notificationService } from '../../services';
 import { NotificationItem } from '../../types';
 import { BrandLogo } from '../common/BrandLogo';
@@ -33,7 +32,8 @@ import type { NavTab } from './Sidebar';
 interface TopHeaderProps {
   onOpenMyCA: () => void;
   onOpenQuickAction: () => void;
-  onOpenSearch: () => void;
+  /** viaKeyboard: opened with Enter/Space rather than a click (no morph). */
+  onOpenSearch: (viaKeyboard: boolean) => void;
   onNavigateToTab: (tab: any) => void;
   currentTab?: NavTab;
   isSearchOpen?: boolean;
@@ -43,9 +43,9 @@ const SECTION_LABEL: Record<NavTab, string> = {
   home: 'Home',
   compliance: 'Compliance',
   calendar: 'Calendar',
-  documents: 'Business Records',
-  integrations: 'Accounting Software',
-  business: 'Business Profile',
+  documents: 'Business records',
+  integrations: 'Accounting software',
+  business: 'Business profile',
   notices: 'Notices',
   settings: 'Settings',
   more: 'More',
@@ -103,8 +103,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     }
   };
 
-  const { roleLabel, can } = usePermissions();
-  const gstin = activeBusiness?.registrations?.gstin;
+  const { roleLabel } = usePermissions();
 
   return (
     <header data-spatial-group="header" className="app-header relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 md:px-6">
@@ -116,20 +115,25 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         </div>
 
         <div className="hidden min-w-0 md:block">
-          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs text-slate-500">
+          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[13px] text-slate-500">
             <span className="truncate font-medium">{activeBusiness?.legalName}</span>
-            <ChevronRight size={12} className="shrink-0 text-slate-300" aria-hidden="true" />
-            <span className="shrink-0 font-semibold text-slate-900" aria-current="page">{SECTION_LABEL[currentTab]}</span>
+            <ChevronRight size={13} className="shrink-0 text-slate-300" aria-hidden="true" />
+            {/* The section name rolls over as the page changes */}
+            <span className="relative inline-flex shrink-0 overflow-hidden" aria-current="page">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={currentTab}
+                  className="inline-block font-semibold text-slate-900"
+                  initial={reduce ? { opacity: 0 } : { y: '0.9em', opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={reduce ? { opacity: 0 } : { y: '-0.9em', opacity: 0 }}
+                  transition={reduce ? { duration: 0.15 } : { type: 'spring', visualDuration: 0.38, bounce: 0.08 }}
+                >
+                  {SECTION_LABEL[currentTab]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </nav>
-          <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-500">
-            <span className="font-mono">
-              GSTIN {gstin ? (can('business.view_identifiers') ? gstin : maskIdentifier(gstin)) : 'not registered'}
-            </span>
-            <span className="h-3 w-px bg-slate-300" aria-hidden="true" />
-            <span>
-              Signed in as <strong className="font-semibold text-indigo-800">{roleLabel}</strong>
-            </span>
-          </div>
         </div>
       </div>
 
@@ -142,7 +146,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               layoutId={reduce ? undefined : 'global-search-surface'}
               transition={SPRING.panel}
               type="button"
-              onClick={onOpenSearch}
+              onClick={e => onOpenSearch(e.detail === 0)}
               className="flex h-10 w-full items-center gap-2.5 rounded-2xl bg-white/80 px-3 text-left text-[13px] text-slate-500 shadow-[0_0_0_1px_rgb(30_48_110/0.1),0_1px_2px_rgb(20_34_78/0.06)] transition-colors hover:bg-white hover:text-slate-700"
               aria-label="Search MyCA"
               aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
@@ -161,7 +165,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           className="lg:hidden"
           label="Search"
           icon={<Search size={18} />}
-          onClick={onOpenSearch}
+          onClick={e => onOpenSearch(e.detail === 0)}
         />
 
         <button
@@ -177,10 +181,10 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
         <button
           type="button"
           onClick={onOpenMyCA}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-teal-200/80 bg-teal-50/80 px-2.5 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100/80 sm:px-3"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-900"
           aria-label="Ask MyCA assistant"
         >
-          <Sparkles size={14} className="text-teal-600" aria-hidden="true" />
+          <Sparkles size={15} className="text-teal-600" aria-hidden="true" />
           <span className="hidden sm:inline">Ask MyCA</span>
         </button>
 
@@ -192,6 +196,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           role="menu"
           label="Appearance"
           className="w-56"
+          wrapperClassName="hidden sm:block"
           trigger={props => (
             <IconButton {...props} label={`Appearance: ${THEME_OPTIONS.find(o => o.value === themePref)?.label}`} icon={<ThemeIcon size={18} />} />
           )}
@@ -236,9 +241,19 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <div className="flex items-center justify-between border-b border-slate-900/[0.06] px-4 py-3">
             <div className="flex items-center gap-2">
               <h2 className="font-sans text-[13px] font-bold text-slate-900">Notifications</h2>
-              {unreadCount > 0 && (
-                <span className="rounded-full bg-rose-100 px-1.5 text-[10.5px] font-bold leading-[18px] text-rose-700 tabular-nums">{unreadCount} new</span>
-              )}
+              <AnimatePresence initial={false}>
+                {unreadCount > 0 && (
+                  <motion.span
+                    key="new"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.16, delay: reduce ? 0 : 0.12 } }}
+                    className="rounded-full bg-rose-100 px-1.5 text-[10.5px] font-bold leading-[18px] text-rose-700 tabular-nums"
+                  >
+                    {unreadCount} new
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </div>
             {unreadCount > 0 && (
               <button type="button" onClick={markAllAsRead} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-indigo-700 hover:bg-indigo-50">
@@ -254,9 +269,18 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             </div>
           ) : (
             <ul className="max-h-[22rem] divide-y divide-slate-900/[0.05] overflow-y-auto">
-              {notifications.map(n => (
-                <li key={n.id} className={`relative px-4 py-3 text-xs transition-colors hover:bg-slate-900/[0.025] ${!n.read ? 'bg-indigo-50/40' : ''}`}>
-                  {!n.read && <span className="absolute left-1.5 top-4 h-1.5 w-1.5 rounded-full bg-indigo-600" aria-label="Unread" />}
+              {notifications.map((n, i) => (
+                <li key={n.id} className={`relative px-4 py-3 text-xs transition-colors duration-500 hover:bg-slate-900/[0.025] ${!n.read ? 'bg-indigo-50/40' : ''}`}>
+                  <AnimatePresence initial={false}>
+                    {!n.read && (
+                      <motion.span
+                        key="dot"
+                        className="absolute left-1.5 top-4 h-1.5 w-1.5 rounded-full bg-indigo-600"
+                        aria-label="Unread"
+                        exit={{ opacity: 0, scale: 0, transition: { duration: 0.16, ease: [0.55, 0, 1, 0.45], delay: reduce ? 0 : i * 0.03 } }}
+                      />
+                    )}
+                  </AnimatePresence>
                   <div className="mb-0.5 flex items-start justify-between gap-2">
                     <span className="font-semibold text-slate-900">{n.title}</span>
                     <time className="whitespace-nowrap text-[11px] text-slate-400" dateTime={n.timestamp}>

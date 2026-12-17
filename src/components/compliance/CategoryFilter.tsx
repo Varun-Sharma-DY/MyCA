@@ -37,17 +37,17 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   const statusTabs: { value: 'ALL' | ComplianceStatus; label: string; count: number; countTone?: 'danger' | 'warn' }[] = [
     { value: 'ALL', label: 'All', count: counts.all },
     { value: 'OVERDUE', label: 'Overdue', count: counts.overdue, countTone: 'danger' },
-    { value: 'DUE_SOON', label: 'Due Soon', count: counts.dueSoon, countTone: 'warn' },
-    { value: 'NEEDS_INFO', label: 'Needs Information', count: counts.needsInfo },
+    { value: 'DUE_SOON', label: 'Due soon', count: counts.dueSoon, countTone: 'warn' },
+    { value: 'NEEDS_INFO', label: 'Needs information', count: counts.needsInfo },
     { value: 'UPCOMING', label: 'Upcoming', count: counts.upcoming },
     { value: 'COMPLETED', label: 'Completed', count: counts.completed },
-    { value: 'NOT_APPLICABLE', label: 'Not Applicable', count: counts.notApplicable }
+    { value: 'NOT_APPLICABLE', label: 'Not applicable', count: counts.notApplicable }
   ];
 
   const categories: { value: 'ALL' | ComplianceCategory; label: string }[] = [
     { value: 'ALL', label: 'All categories' },
     { value: 'GST', label: 'GST' },
-    { value: 'INCOME_TAX', label: 'Income Tax' },
+    { value: 'INCOME_TAX', label: 'Income tax' },
     { value: 'MCA', label: 'MCA' },
     { value: 'PAYROLL', label: 'Payroll' },
     { value: 'OTHER', label: 'Other' }
@@ -72,7 +72,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
             ref={searchRef}
             id="compliance-search"
             type="search"
-            placeholder="Search code, name or law, e.g. GSTR-3B"
+            placeholder="Search code, name or law"
             value={searchQuery}
             onChange={e => onSearchChange(e.target.value)}
             onKeyDown={e => { if (e.key === 'Escape' && searchQuery) { e.stopPropagation(); onSearchChange(''); } }}
@@ -92,7 +92,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
       </div>
 
       <div className="flex items-center gap-2 border-t border-slate-900/[0.06] pt-3">
-        <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">Category</span>
+        <span className="shrink-0 text-xs font-semibold text-slate-500">Category</span>
         <SegmentedControl
           ariaLabel="Filter by category"
           variant="underline"

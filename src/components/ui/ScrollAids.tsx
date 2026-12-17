@@ -59,7 +59,7 @@ export const ScrollAids: React.FC<{ scrollRef: React.RefObject<HTMLElement | nul
             aria-label="Back to top"
             title="Back to top"
             data-spatial-skip=""
-            className="glass-float fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-11 w-11 items-center justify-center rounded-full text-slate-700 hover:text-indigo-700 md:bottom-6 md:right-6"
+            className="glass-float fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-11 w-11 items-center justify-center rounded-full text-slate-700 hover:text-indigo-700 md:hidden"
           >
             <ArrowUp size={18} aria-hidden="true" />
           </motion.button>

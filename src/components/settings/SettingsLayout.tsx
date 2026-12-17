@@ -114,7 +114,7 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
           exit={{ opacity: 0, transition: { duration: 0.1 } }}
         >
           <div>
-            <h2 className="text-xl font-semibold text-slate-900">{active.label}</h2>
+            <h2 className="font-display text-xl font-semibold text-slate-900">{active.label}</h2>
             <p className={BODY_MUTED}>{active.description}</p>
           </div>
           {children}

@@ -62,7 +62,7 @@ html[data-theme="dark"] ::selection {
 
 /* Floating glass (menus, notifications) */
 html[data-theme="dark"] .glass-float {
-  background-color: oklch(0.25 0.036 264 / 0.94);
+  background-color: oklch(0.25 0.036 264 / 0.985);
 }
 
 /* White surfaces become raised dark surfaces. Translucent white used for

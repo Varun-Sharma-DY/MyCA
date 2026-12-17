@@ -17,18 +17,28 @@ export const RecordFileStep: React.FC<RecordFileStepProps> = ({
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  // Entering a child element fires leave on the parent: count enters and
+  // leaves so the highlight doesn't flicker while the file moves over it.
+  const depth = useRef(0);
 
-  const handleDragOver = (e: React.DragEvent) => {
+  const handleDragEnter = (e: React.DragEvent) => {
     e.preventDefault();
+    depth.current += 1;
     setIsDragging(true);
   };
 
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
   const handleDragLeave = () => {
-    setIsDragging(false);
+    depth.current = Math.max(0, depth.current - 1);
+    if (depth.current === 0) setIsDragging(false);
   };
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
+    depth.current = 0;
     setIsDragging(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       onFileSelected(e.dataTransfer.files[0]);
@@ -44,13 +54,14 @@ export const RecordFileStep: React.FC<RecordFileStepProps> = ({
   return (
     <div className="space-y-4">
       <div
+        onDragEnter={handleDragEnter}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors ${
+        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-[border-color,background-color,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isDragging
-            ? 'border-indigo-500 bg-indigo-50/50'
+            ? 'scale-[1.01] border-indigo-500 bg-indigo-50/60'
             : selectedFile
             ? 'border-emerald-300 bg-emerald-50/30'
             : 'border-slate-300 hover:border-slate-400 bg-slate-50/60'
@@ -84,11 +95,12 @@ export const RecordFileStep: React.FC<RecordFileStepProps> = ({
           </div>
         ) : (
           <div className="flex flex-col items-center">
-            <div className="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
-              <UploadCloud size={24} />
+            {/* The cloud lifts toward the file being dragged in */}
+            <div className={`w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 transition-[translate,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${isDragging ? '-translate-y-[3px] scale-[1.06]' : ''}`}>
+              <UploadCloud size={24} aria-hidden="true" />
             </div>
             <p className="text-sm font-bold text-slate-800">
-              Click to browse or drag and drop record file
+              {isDragging ? 'Drop the file to add it' : 'Click to browse or drag and drop record file'}
             </p>
             <p className="text-[11px] text-slate-500 mt-1">
               Supports PDF, Excel (.xlsx/.xls), CSV, XML, JSON (max 25 MB)

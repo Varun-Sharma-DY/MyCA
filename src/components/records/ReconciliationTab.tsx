@@ -143,7 +143,7 @@ export const ReconciliationTab: React.FC<ReconciliationTabProps> = ({
           return (
             <div
               key={recon.id}
-              className={`bg-white rounded-xl border p-4 shadow-2xs transition-all ${
+              className={`bg-white rounded-xl border p-4 shadow-2xs transition-[border-color,background-color,color,box-shadow,opacity] ${
                 isConflict
                   ? 'border-rose-300 bg-rose-50/20'
                   : isPartial

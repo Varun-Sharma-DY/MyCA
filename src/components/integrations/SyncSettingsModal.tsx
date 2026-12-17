@@ -21,6 +21,7 @@ import {
   Clock
 } from 'lucide-react';
 import { buttonClasses } from '../ui/Button';
+import { SpinIcon } from '../ui/SpinIcon';
 
 interface SyncSettingsModalProps {
   isOpen: boolean;
@@ -114,7 +115,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
             disabled={isSyncing}
             className={buttonClasses('primary', 'sm')}
           >
-            <RefreshCw size={12} className={isSyncing ? 'animate-spin' : ''} />
+            <SpinIcon spinning={isSyncing}><RefreshCw size={12} /></SpinIcon>
             <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
           </button>
         </div>
@@ -135,7 +136,7 @@ export const SyncSettingsModal: React.FC<SyncSettingsModalProps> = ({
                 type="button"
                 aria-pressed={frequency === freq}
                 onClick={() => handleSaveFrequency(freq)}
-                className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-all text-center cursor-pointer ${
+                className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-[border-color,background-color,color,box-shadow,opacity] text-center cursor-pointer ${
                   frequency === freq
                     ? 'border-indigo-600 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'

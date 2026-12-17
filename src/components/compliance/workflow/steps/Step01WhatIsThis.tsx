@@ -4,7 +4,7 @@ import { SourceReference } from '../../../common/SourceReference';
 import { ComplianceItem } from '../../../../types';
 
 export const Step01WhatIsThis: React.FC<{ item: ComplianceItem }> = ({ item }) => (
-  <div className="space-y-4 animate-in fade-in duration-150">
+  <div className="space-y-4">
     <div className="flex items-start gap-3">
       <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
         <FileText size={18} />

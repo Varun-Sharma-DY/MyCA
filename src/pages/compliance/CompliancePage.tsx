@@ -79,7 +79,6 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
       <PageHeader
         eyebrow="Obligations"
         eyebrowIcon={<ShieldCheck size={13} />}
-        meta={activeBusiness ? <MetaChip>{activeBusiness.legalName}</MetaChip> : undefined}
         title="Compliance obligations"
         description="Every obligation that applies to your business, why it applies, when it is due and the law behind it. Open one to prepare it step by step."
       />

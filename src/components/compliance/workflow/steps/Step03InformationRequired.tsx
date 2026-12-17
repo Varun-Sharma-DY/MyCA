@@ -13,7 +13,7 @@ export const Step03InformationRequired: React.FC<{ item: ComplianceItem; data: W
   checks.forEach(c => { if (c.value) { const k = resolveProvenanceKind(c.value); counts[k] = (counts[k] ?? 0) + 1; } });
 
   return (
-    <div className="space-y-4 animate-in fade-in duration-150">
+    <div className="space-y-4">
       <div className="flex items-start gap-3">
         <div className="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><ClipboardList size={18} /></div>
         <div>

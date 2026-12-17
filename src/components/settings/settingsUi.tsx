@@ -3,6 +3,7 @@ import { Check, AlertTriangle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SPRING } from '../ui/motionTokens';
 import { buttonClasses } from '../ui/Button';
+import { SaveIndicator } from '../ui/SaveIndicator';
 
 export const CARD = 'glass rounded-2xl p-5 sm:p-6';
 export const CARD_HEADING = 'text-[15px] font-bold text-slate-900';
@@ -72,23 +73,13 @@ export const Toggle: React.FC<{ id: string; label: string; description?: string;
   );
 };
 
-export const SaveStatus: React.FC<{ saved: boolean; error: string | null }> = ({ saved, error }) => (
-  <div aria-live="polite" className="min-h-5">
-    <AnimatePresence initial={false}>
-      {saved && !error && (
-        <motion.p
-          key="saved"
-          initial={{ opacity: 0, y: 4, filter: 'blur(3px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={{ opacity: 0 }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800"
-        >
-          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-teal-500 text-white"><Check size={10} strokeWidth={3.5} /></span>
-          Saved
-        </motion.p>
-      )}
-    </AnimatePresence>
-    {error && <p role="alert" className="text-xs text-rose-700 font-medium inline-flex items-center gap-1"><AlertTriangle size={12} /> {error} Your changes were not saved.</p>}
+/** Inline save feedback: "Saving…" morphs into a drawn check and "Saved", or an error. */
+export const SaveStatus: React.FC<{ saved: boolean; error: string | null; saving?: boolean }> = ({ saved, error, saving }) => (
+  <div className="min-h-5">
+    <SaveIndicator
+      state={error ? 'error' : saving ? 'saving' : saved ? 'saved' : 'idle'}
+      error={error ? `${error} Your changes were not saved.` : null}
+    />
   </div>
 );
 

@@ -238,15 +238,15 @@ export const GuidePage: React.FC = () => {
         </p>
       </PageHeader>
 
-      <div className="rounded-2xl bg-amber-50/85 p-5 ring-1 ring-amber-200/80 sm:p-6">
-        <h2 className="flex items-center gap-2 text-lg text-amber-950">
-          <Info size={18} aria-hidden="true" />
+      <div className="rounded-2xl bg-slate-900/[0.03] ring-1 ring-slate-900/[0.07] p-5 sm:p-6">
+        <h2 className="flex items-center gap-2 text-lg text-slate-900">
+          <Info size={18} className="text-slate-400" aria-hidden="true" />
           Good to know before you start
         </h2>
         <ul className="mt-3 space-y-2">
           {GOOD_TO_KNOW.map(item => (
-            <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-amber-950">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+            <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-slate-700">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
@@ -294,7 +294,7 @@ export const GuidePage: React.FC = () => {
                     <Icon size={19} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h2 id={`guide-${s.id}-title`} className="text-xl leading-snug text-slate-900">
+                    <h2 id={`guide-${s.id}-title`} className="font-display text-xl font-semibold leading-snug text-slate-900">
                       <span className="mr-1.5 text-indigo-700">{i + 1}.</span>
                       {s.title}
                     </h2>

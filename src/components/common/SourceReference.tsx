@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, ExternalLink, Info } from 'lucide-react';
 import { ComplianceSource } from '../../types';
+import { Collapse } from '../ui/Collapse';
 
 interface SourceReferenceProps {
   source: ComplianceSource;
@@ -39,20 +40,20 @@ export const SourceReference: React.FC<SourceReferenceProps> = ({ source, compac
         </button>
       </div>
 
-      <div className="mt-1 font-mono text-[11px] text-slate-600">
+      <div className="mt-1 text-[12px] text-slate-600">
         {source.actName} — <span className="font-semibold text-slate-800">{source.sectionOrRule}</span>
       </div>
 
-      {expanded && (
+      <Collapse open={expanded}>
         <div className="mt-2 pt-2 border-t border-slate-200 text-slate-600 space-y-1">
           <p className="leading-relaxed">{source.summary}</p>
           {source.officialGazetteRef && (
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[11px] text-slate-500">
               Gazette Ref: {source.officialGazetteRef}
             </p>
           )}
         </div>
-      )}
+      </Collapse>
     </div>
   );
 };

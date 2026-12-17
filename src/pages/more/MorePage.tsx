@@ -117,7 +117,7 @@ export const MorePage: React.FC<MorePageProps> = ({
                   <span className="font-semibold text-slate-800 group-hover:text-indigo-600 transition-colors">
                     {p.name}
                   </span>
-                  <span className="text-[10px] text-slate-400 block font-mono">
+                  <span className="block text-[11px] text-slate-500">
                     Authority: {p.authority}
                   </span>
                 </div>

@@ -17,9 +17,7 @@ import {
   Settings as SettingsIcon,
   Pin,
   PinOff,
-  Check,
-  CircleAlert,
-  CircleCheck
+  Check
 } from 'lucide-react';
 import { useBusiness } from '../../context/BusinessContext';
 import { BrandLogo } from '../common/BrandLogo';
@@ -62,14 +60,14 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: 'Records',
     items: [
-      { id: 'documents', label: 'Business Records', icon: FileText, needs: 'records.view' },
-      { id: 'integrations', label: 'Accounting Software', icon: Layers, needs: 'integrations.view' }
+      { id: 'documents', label: 'Business records', icon: FileText, needs: 'records.view' },
+      { id: 'integrations', label: 'Accounting software', icon: Layers, needs: 'integrations.view' }
     ]
   },
   {
     title: 'Organisation',
     items: [
-      { id: 'business', label: 'Business Profile', icon: Building2 },
+      { id: 'business', label: 'Business profile', icon: Building2 },
       { id: 'settings', label: 'Settings', icon: SettingsIcon }
     ]
   },
@@ -343,7 +341,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             className={`flex w-[var(--sidebar-w-collapsed)] shrink-0 justify-center ${isOnTrack ? 'text-teal-300' : 'text-rose-300'}`}
             title={healthFacts?.facts[0] ?? 'No active business selected.'}
           >
-            {isOnTrack ? <CircleCheck size={19} aria-label="On track" /> : <CircleAlert size={19} aria-label="Needs attention" />}
+            {/* A quiet status light rather than an alert icon: the words beside it explain */}
+            <span
+              className={`relative flex h-2.5 w-2.5 rounded-full ${isOnTrack ? 'bg-teal-300 shadow-[0_0_10px_oklch(0.83_0.11_178/0.8)]' : 'bg-rose-400 shadow-[0_0_10px_oklch(0.71_0.19_13/0.85)]'}`}
+              role="img"
+              aria-label={isOnTrack ? 'On track' : 'Needs attention'}
+            />
           </span>
           <span className={`${reveal_text} -ml-2 flex-1 pr-3`} style={cascade(lastIndex + 1)}>
             <span className="block truncate text-[11px] font-semibold text-slate-400">Compliance health · {isOnTrack ? 'On track' : 'Needs attention'}</span>
