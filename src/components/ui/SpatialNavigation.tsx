@@ -278,16 +278,16 @@ function move(dir: Direction): boolean {
     if (!g || g === group) return true;
     // A side list is entered sideways only: Up and Down never land in it.
     if (vertical(dir)) return !isSide(g);
-    // Sideways into a side list, or out into the area around you, from
-    // anywhere; into a neighbouring area (page to header) only when level.
-    return isSide(g) || (group !== null && g.contains(group)) || (c.box.bottom > from.top && c.box.top < from.bottom);
+    // Sideways into or out of a side list, or out into the area around you,
+    // from anywhere; into a neighbouring area (page to header) only when level.
+    return isSide(g) || (group !== null && (isSide(group) || g.contains(group))) || (c.box.bottom > from.top && c.box.top < from.bottom);
   });
 
-  // Sideways into a side rail works from anywhere beside it (it lands on the
-  // open section), even when no rail item is level with the start.
+  // Sideways into the full-height rail works from anywhere beside it (it lands
+  // on the open section), even when no rail item is level with the start.
   const railBox = (c: Candidate): Box => {
     const g = groupOf(c.el);
-    if (vertical(dir) || !g || g === group || !isSide(g)) return c.box;
+    if (vertical(dir) || !g || g === group || g.dataset.spatialContain !== 'y') return c.box;
     const r = g.getBoundingClientRect();
     return { left: c.box.left, right: c.box.right, top: Math.min(r.top, from.top), bottom: Math.max(r.bottom, from.bottom) };
   };

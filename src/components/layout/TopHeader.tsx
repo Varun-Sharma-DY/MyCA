@@ -11,7 +11,11 @@ import {
   Settings as SettingsIcon,
   ChevronRight,
   BellOff,
-  CheckCheck
+  CheckCheck,
+  Sun,
+  Moon,
+  MonitorSmartphone,
+  Check
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useBusiness } from '../../context/BusinessContext';
@@ -23,6 +27,7 @@ import { BrandLogo } from '../common/BrandLogo';
 import { Popover, MenuItem } from '../ui/Popover';
 import { IconButton } from '../ui/Tooltip';
 import { SPRING } from '../ui/motionTokens';
+import { useThemePreference, type ThemePreference } from '../../theme/theme';
 import type { NavTab } from './Sidebar';
 
 interface TopHeaderProps {
@@ -63,6 +68,14 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
+  const [themePref, setThemePref] = useThemePreference();
+  const THEME_OPTIONS: { value: ThemePreference; label: string; icon: React.ReactNode; description?: string }[] = [
+    { value: 'light', label: 'Light', icon: <Sun size={15} /> },
+    { value: 'dark', label: 'Dark', icon: <Moon size={15} /> },
+    { value: 'system', label: 'Match system', icon: <MonitorSmartphone size={15} />, description: 'Follows your device setting' }
+  ];
+  const ThemeIcon = themePref === 'dark' ? Moon : themePref === 'system' ? MonitorSmartphone : Sun;
 
   useEffect(() => {
     let isMounted = true;
@@ -171,6 +184,35 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <span className="hidden sm:inline">Ask MyCA</span>
         </button>
 
+        {/* Appearance */}
+        <Popover
+          open={showThemeMenu}
+          onOpenChange={setShowThemeMenu}
+          align="end"
+          role="menu"
+          label="Appearance"
+          className="w-56"
+          trigger={props => (
+            <IconButton {...props} label={`Appearance: ${THEME_OPTIONS.find(o => o.value === themePref)?.label}`} icon={<ThemeIcon size={18} />} />
+          )}
+        >
+          <div className="p-1.5">
+            <p className="px-2.5 pb-1 pt-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-slate-500">Appearance</p>
+            {THEME_OPTIONS.map(o => (
+              <MenuItem
+                key={o.value}
+                icon={o.icon}
+                description={o.description}
+                selected={themePref === o.value}
+                trailing={themePref === o.value ? <Check size={14} className="text-indigo-600" aria-label="Current" /> : null}
+                onSelect={() => { setThemePref(o.value); setShowThemeMenu(false); }}
+              >
+                {o.label}
+              </MenuItem>
+            ))}
+          </div>
+        </Popover>
+
         {/* Notifications */}
         <Popover
           open={showNotifications}
@@ -252,7 +294,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               className="ml-0.5 rounded-full p-0.5 transition-transform active:scale-95"
               aria-label={`Account menu for ${user?.fullName ?? 'you'}`}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-indigo-800 text-xs font-bold text-white ring-2 ring-white shadow-sm">
+              <span className="theme-fixed flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-indigo-800 text-xs font-bold text-white ring-2 ring-white shadow-sm">
                 {user?.fullName?.charAt(0) || 'U'}
               </span>
             </button>

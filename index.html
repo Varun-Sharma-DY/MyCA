@@ -9,6 +9,17 @@
     <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1633" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light" />
+    <!-- Theme before first paint, so a dark choice never flashes light -->
+    <script>
+      try {
+        var t = localStorage.getItem('myca_theme');
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

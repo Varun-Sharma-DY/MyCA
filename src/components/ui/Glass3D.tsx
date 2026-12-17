@@ -12,7 +12,7 @@ import { usePageVisit } from './PageVisit';
  * when off-screen and is disabled for reduced motion.
  */
 
-const pane = 'absolute rounded-2xl border border-white/70 [background:linear-gradient(140deg,rgb(255_255_255/0.92),rgb(255_255_255/0.5)_55%,rgb(226_232_255/0.55))] shadow-[inset_0_1px_0_white,0_24px_48px_-22px_rgb(20_34_78/0.45)]';
+const pane = 'g3d-pane absolute rounded-2xl border border-white/70 [background:linear-gradient(140deg,rgb(255_255_255/0.92),rgb(255_255_255/0.5)_55%,rgb(226_232_255/0.55))] shadow-[inset_0_1px_0_white,0_24px_48px_-22px_rgb(20_34_78/0.45)]';
 const inkPane = 'absolute rounded-2xl border border-white/15 [background:linear-gradient(140deg,rgb(255_255_255/0.16),rgb(255_255_255/0.05)_60%,rgb(120_150_255/0.08))] shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_30px_60px_-24px_rgb(0_0_0/0.7)]';
 
 const LedgerLines: React.FC<{ rows?: number; dark?: boolean }> = ({ rows = 4, dark }) => (
@@ -74,7 +74,7 @@ export const ComplianceStack: React.FC<ComplianceStackProps> = ({ completed, tot
                   <span className="h-1.5 w-12 rounded-full bg-indigo-900/15" />
                 </div>
                 <svg viewBox="0 0 80 80" width="80" height="80" className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2">
-                  <circle cx="40" cy="40" r={R} fill="none" stroke="rgb(30 48 110 / 0.1)" strokeWidth="7" />
+                  <circle cx="40" cy="40" r={R} fill="none" stroke="currentColor" strokeWidth="7" className="text-slate-900/10" />
                   <motion.circle
                     cx="40" cy="40" r={R} fill="none"
                     stroke="url(#myca-ring)" strokeWidth="7" strokeLinecap="round"
