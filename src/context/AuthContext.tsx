@@ -3,6 +3,7 @@ import { User, LoginCredentials, RegisterCredentials } from '../types';
 import { authService } from '../services';
 import { clearViewState } from '../hooks/useViewState';
 import { resourceCache } from '../hooks/resourceCache';
+import { markArrival } from '../components/layout/arrival';
 
 interface AuthContextType {
   user: User | null;
@@ -64,6 +65,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setError(null);
     try {
       const loggedInUser = await authService.login(credentials);
+      markArrival();
       setUser(loggedInUser);
       return loggedInUser;
     } catch (err: any) {
@@ -79,6 +81,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setError(null);
     try {
       const registeredUser = await authService.register(credentials);
+      markArrival();
       setUser(registeredUser);
       return registeredUser;
     } catch (err: any) {

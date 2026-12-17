@@ -32,6 +32,7 @@ import type { Permission } from '../../types';
 import { ComplianceItem } from '../../types';
 import { recentRepository } from '../../repositories/recentRepository';
 import { getNavTabFromPathname, tabToPath } from '../../routes/navTab';
+import { clearArrival, hasRecentArrival } from './arrival';
 
 // Tab pages are code-split out of the initial bundle, then preloaded as soon
 // as the shell mounts. A loaded page renders synchronously, so the incoming
@@ -136,6 +137,15 @@ const ShellContent: React.FC = () => {
   const [showTerms, setShowTerms] = useState<boolean>(false);
 
   const scrollMemory = useSectionScrollMemory(mainRef);
+  // Arriving from sign-in or onboarding: the dark backdrop dissolves while
+  // the rail, header and page settle in, once.
+  const [arriving, setArriving] = useState(hasRecentArrival);
+  useEffect(() => {
+    if (!arriving) return;
+    clearArrival();
+    const t = window.setTimeout(() => setArriving(false), 1200);
+    return () => window.clearTimeout(t);
+  }, [arriving]);
   useScrollReveal(mainRef);
   const businessId = activeBusiness?.id;
   const { shown, pending } = usePageTransition({
@@ -273,7 +283,8 @@ const ShellContent: React.FC = () => {
   const tabLocked = !!TAB_PERMISSION[shownTab] && !can(TAB_PERMISSION[shownTab]!);
 
   return (
-    <div className="app-canvas flex h-dvh overflow-hidden font-sans text-slate-800">
+    <div className={`app-canvas flex h-dvh overflow-hidden font-sans text-slate-800 ${arriving ? 'shell-arrive' : ''}`}>
+      {arriving && <div aria-hidden="true" className="arrival-veil login-canvas" />}
       <a
         href="#main-content"
         onClick={e => { e.preventDefault(); mainRef.current?.focus(); }}
@@ -469,6 +480,11 @@ const ShellContent: React.FC = () => {
     </div>
   );
 };
+
+/** Loads every section's code ahead of time (called while signing in). */
+export function preloadPages(): Promise<unknown> {
+  return Promise.all(Object.values(pages).map(page => page.preload().catch(() => undefined)));
+}
 
 export const AppShell: React.FC = () => (
   <ToastProvider>
