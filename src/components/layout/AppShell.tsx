@@ -291,6 +291,7 @@ const ShellContent: React.FC = () => {
         <main
           ref={mainRef}
           id="main-content"
+          data-spatial-group="main"
           tabIndex={-1}
           className="flex-1 overflow-y-auto overflow-x-hidden px-4 pb-28 pt-5 outline-none sm:px-6 sm:pt-7 md:px-8 md:pb-12"
         >

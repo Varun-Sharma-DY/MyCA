@@ -73,12 +73,13 @@ const DrawerPanel: React.FC<Omit<DrawerProps, 'isOpen'>> = ({ onClose, title, su
               onClick={onClose}
               className="shrink-0 rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-700"
               aria-label="Close panel"
+              data-spatial-noinitial=""
             >
               <X size={18} />
             </button>
           </div>
 
-          <div ref={bodyFade.ref} style={bodyFade.style} className="relative flex-1 overflow-y-auto overscroll-contain">{children}</div>
+          <div ref={bodyFade.ref} style={bodyFade.style} data-spatial-group="dialog-body" className="relative flex-1 overflow-y-auto overscroll-contain">{children}</div>
         </motion.div>
       </div>
     </div>

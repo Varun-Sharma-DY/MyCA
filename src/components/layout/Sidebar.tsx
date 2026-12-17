@@ -124,6 +124,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     // The spacer keeps the page layout still; the rail expands over it.
     <div
       className="relative z-40 hidden shrink-0 transition-[width] duration-300 ease-soft md:block"
+      data-spatial-group="nav"
+      data-spatial-enter="current"
+      data-spatial-contain="y"
+      data-spatial-footprint=""
       style={{ width: pinned ? 'var(--sidebar-w)' : 'var(--sidebar-w-collapsed)' }}
     >
       <aside

@@ -66,7 +66,7 @@ export const SettingsLayout: React.FC<Props> = ({ activeId, can, onSelect, child
         </select>
       </div>
 
-      <nav aria-label="Settings sections" className="hidden md:block w-64 shrink-0">
+      <nav aria-label="Settings sections" className="hidden md:block w-64 shrink-0" data-spatial-group="settings-sections" data-spatial-enter="current" data-spatial-side="">
         <ul ref={liquid.containerRef as React.RefObject<HTMLUListElement>} className="glass relative isolate rounded-2xl p-2 space-y-0.5 sticky top-0">
           <motion.li
             aria-hidden="true"

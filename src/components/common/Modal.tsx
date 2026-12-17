@@ -130,16 +130,17 @@ const ModalPanel: React.FC<Omit<ModalProps, 'isOpen'>> = ({ onClose, title, desc
               onClick={onClose}
               className="-mr-1.5 shrink-0 rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-900/[0.06] hover:text-slate-700"
               aria-label="Close dialog"
+              data-spatial-noinitial=""
             >
               <X size={18} />
             </button>
           </div>
         )}
 
-        <div ref={bodyFade.ref} style={bodyFade.style} className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
+        <div ref={bodyFade.ref} style={bodyFade.style} data-spatial-group="dialog-body" className="overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
 
         {footer && (
-          <div className="shrink-0 border-t border-slate-900/[0.07] bg-white/80 px-5 py-3 sm:px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div data-spatial-group="dialog-footer" className="shrink-0 border-t border-slate-900/[0.07] bg-white/80 px-5 py-3 sm:px-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             {footer}
           </div>
         )}

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { canHoverPrecisely } from './motionTokens';
 
 /** Every surface that gets the cursor glow (the look itself is in index.css). */
-const SPOT_SELECTOR = [
+export const SPOT_SELECTOR = [
   '.glass',
   '.glass-strong',
   '.glass-ink',

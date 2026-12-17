@@ -255,7 +255,7 @@ export const GuidePage: React.FC = () => {
 
       <div className="grid gap-6 xl:grid-cols-[17rem_1fr] xl:items-start">
         {/* Contents: a grid on smaller screens, a sticky rail with scroll-spy on wide ones */}
-        <nav aria-label="Guide sections" className="glass rounded-2xl p-5 xl:sticky xl:top-0 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto">
+        <nav aria-label="Guide sections" data-spatial-group="guide-sections" className="glass rounded-2xl p-5 xl:sticky xl:top-0 xl:max-h-[calc(100dvh-9rem)] xl:overflow-y-auto">
           <h2 className="text-base text-slate-900">On this page</h2>
           <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-1">
             {SECTIONS.map((s, i) => {

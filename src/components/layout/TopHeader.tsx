@@ -94,7 +94,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   const gstin = activeBusiness?.registrations?.gstin;
 
   return (
-    <header className="app-header relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 md:px-6">
+    <header data-spatial-group="header" className="app-header relative z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 md:px-6">
       {/* Left: brand on mobile, location on desktop */}
       <div className="flex min-w-0 items-center gap-3">
         <div className="flex items-center gap-2 md:hidden">

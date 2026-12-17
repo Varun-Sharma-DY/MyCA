@@ -4,6 +4,7 @@ import { BusinessProvider } from './context/BusinessContext';
 import { PermissionProvider } from './context/PermissionContext';
 import { AppRoutes } from './routes/AppRoutes';
 import { useSpotlight } from './components/ui/useSpotlight';
+import { SpatialNavigation } from './components/ui/SpatialNavigation';
 
 export default function App() {
   useSpotlight();
@@ -12,6 +13,7 @@ export default function App() {
       <BusinessProvider>
         <PermissionProvider>
           <AppRoutes />
+          <SpatialNavigation />
         </PermissionProvider>
       </BusinessProvider>
     </AuthProvider>

@@ -121,6 +121,7 @@ export const Popover: React.FC<PopoverProps> = ({
             id={id}
             role={role}
             aria-label={label}
+            data-spatial-scope=""
             onKeyDown={onPanelKeyDown}
             initial={reduce ? { opacity: 0 } : POPOVER_VARIANTS.initial}
             animate={reduce ? { opacity: 1 } : POPOVER_VARIANTS.animate}
