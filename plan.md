@@ -1,6 +1,6 @@
 # MyCA: Path to Production, Master Plan
 
-**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0, P1, P2, P3 done.** Next: P4 (tenancy and authorization). Open security items for you are in §2 (S-A, S-B).
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 to P4 done.** Next: P5 (core API). Open security items for you are in §2 (S-A, S-B).
 **Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
 
 This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
@@ -150,8 +150,8 @@ All must be ✅ in §9 for the seminar-ready claim:
 
 - [x] **S1** ✅ A real PostgreSQL schema, created from migrations on an empty database.
 - [ ] **S2** Real sign-up, sign-in and sign-out with Argon2id and server sessions. No demo password bypass in LIVE. *(Server side verified in P3. Still open: the UI using it with no demo bypass, in P9.)*
-- [ ] **S3** The same 6-role × 20-permission table **enforced by the server**. Demonstrate: an employee's request to a restricted route returns 403 even when the UI is bypassed with `curl`.
-- [ ] **S4** Tenant isolation proven: user B cannot read business A's data, even with a crafted request. The test is automated.
+- [ ] **S3** The same 6-role × 20-permission table **enforced by the server**. Demonstrate: an employee's request to a restricted route returns 403 even when the UI is bypassed with `curl`. *(Mechanism and the 403 demo verified in P4. Stays open until every P5 and P6 route is registered in the matrix.)*
+- [x] **S4** ✅ Tenant isolation proven: user B cannot read business A's data, even with a crafted request. The test is automated.
 - [ ] **S5** Server-side keyed audit chain. Demonstrate: edit a row with a superuser, run verify, and it reports the **first broken entry**. `UPDATE` as the app role is refused by the database.
 - [ ] **S6** File upload stored on the server, with the server recomputing SHA-256 and rejecting a mismatch.
 - [ ] **S7** The UI runs in LIVE mode end to end: sign up → onboard → obligations → upload → record a decision → Verify integrity.
@@ -198,11 +198,11 @@ Each objective lists its tasks and the **verification** that must pass.
 
 **Verify:** tests for wrong password and unknown user (identical response), cookie flags, logout invalidates the session, expired session rejected, hash starts with `$argon2id$`, lockout after N failures, reset token is single-use.
 
-### P4. Tenancy, membership and authorization (L)
-- [ ] ⬜ Request context: authenticate → load active membership → open a transaction → `SET LOCAL app.user_id` and `app.business_id`.
-- [ ] ⬜ RLS policies based on active membership.
-- [ ] ⬜ Permission middleware that **imports** the role table from `src/services/accessControl.ts`. A snapshot test guards the table (6 roles × 20 permissions).
-- [ ] ⬜ Enforce: suspended, removed and not-yet-accepted members denied; access end date; the setting that disables external professionals; the last active owner can never be demoted, suspended or removed.
+### P4. Tenancy, membership and authorization (L) ✅
+- [x] ✅ Request context: authenticate → load active membership → open a transaction → `SET LOCAL app.user_id` and `app.business_id`.
+- [x] ✅ RLS policies based on active membership.
+- [x] ✅ Permission middleware that **imports** the role table from `src/services/accessControl.ts`. A snapshot test guards the table (6 roles × 20 permissions).
+- [x] ✅ Enforce: suspended, removed and not-yet-accepted members denied; access end date; the setting that disables external professionals; the last active owner can never be demoted, suspended or removed.
 
 **Verify:** automated **authorization matrix**: every route × every role against expected allow or deny; cross-tenant read and write attempts all fail; each rule above has its own test.
 
@@ -322,8 +322,8 @@ I update these counts after each objective. A percentage is just ticked items ov
 | Group | Done | Total |
 |---|---|---|
 | Manual items before start (M1–M2) | 2 | 2 |
-| Seminar definition of done (S1–S9) | 1 | 9 |
-| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 18 | 53 |
+| Seminar definition of done (S1–S9) | 2 | 9 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 22 | 53 |
 | P11 CI/CD and packaging (after seminar) | 0 | 3 |
 | Technical "Later" items | 0 | 15 |
 | Non-technical (N1–N13) | 0 | 13 |
@@ -345,7 +345,12 @@ Newly found problems, risks and surprises go here with the date.
 | 18 Dec | PostgreSQL left in `trust` mode after the password reset, and `listen_addresses = *`. | **Security (local)** | Your steps S-A, S-B (§2). |
 | 18 Dec | Baseline RLS trusts `app.business_id`. Safe only because P4 will set it **after** a membership check. Until then a bug that sets it wrongly would expose that tenant. | Design / **P4 must close** | P4: membership-checked context plus policies that join `memberships` (active, not expired). Add a test that a non-member who sets the context sees nothing. |
 | 18 Dec | The mock client accepts **any** password for any email (and invents users). | Demo only | LIVE mode never uses it (P9). Seeded dev accounts use one shared dev password, printed by `db:seed`; the seed refuses non-dev databases. |
-| 18 Dec | `@node-rs/argon2` installed and working on Windows (prebuilt). | Info | Used by the seed now, by auth in P3. |
+| 18 Dec | `@node-rs/argon2` installed and working on Windows (prebuilt). | Info | Used by the seed and by auth (P3). |
+| 18 Dec | **Resolved in P4:** baseline RLS trusted the context. Now every tenant table also requires an active, unexpired membership in the database. | Was Design | Closed. |
+| 18 Dec | **Residual (low):** `memberships` can be read by anyone whose context names that business (it cannot re-check membership without recursing into itself). The API sets the context only after a membership check, and every other table re-checks in the database. | Low | Re-review in P10. |
+| 18 Dec | **Residual (low):** an external professional whose access is switched off is still a member, so the database still lets them read the business row and the preferences row (all data tables return 0 rows). The API refuses both, and the list endpoint hides the business. | Low | Cleaner fix: copy the switch onto `businesses`. P10. |
+| 18 Dec | Expiry dates are judged by the server's real date. The client demo uses a fixed reference date (9 May 2025). Both agree for dates far from now. | Info | The seed adjusts expired demo dates. |
+| 18 Dec | Business creation and invitations are not routes yet. Only the database rules exist and are tested. | Scope | P5 and P6. |
 
 ---
 
@@ -394,6 +399,21 @@ One entry per verified objective: date, what changed, the command run and its re
 - **Smoke test of the real server** (curl, seeded `myca_dev`): sign-in with the demo account returns roles, foreign-origin logout is 403, logout then `/me` gives `null`.
 - **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
 - **Known limits:** rate-limit counters and the dummy hash are per-process (fine for one instance). Password policy is a short deny-list, not a breached-password check. No MFA yet (Later list). Sign-in and sign-out are not yet written to the audit ledger (P7). Registration reveals whether an email is taken (409), matching the client's existing behaviour; this is a deliberate usability trade-off.
+
+### P4, 18 Dec, commit `1ca865e` on `production-backend`
+- **Added:** `server/db/migrations/002_membership_rls.sql`; `server/src/authz/policy.ts` (**imports** the role table from `src/services/accessControl.ts`), `authz/tenant.ts` (access resolution, per-request tenant context, route registry), `routes/businesses.ts` (`GET /api/businesses`, `GET /api/businesses/:id`, `/access`, `/members`, `/preferences`).
+- **How it works:** the API resolves the caller's membership, opens one transaction per request with `set_config(..., true)` (SET LOCAL semantics) for `app.user_id` and `app.business_id`, and **the database re-checks membership on every tenant table** (`app_access_ok()`), so a wrong context exposes nothing. Memberships are only written by an owner. A creator can become first owner only in the transaction that created the business. A trigger keeps at least one active owner, with row locks against two owners demoting each other at once.
+- **Evidence:** `npm run server:test` **88 passed in 5 files** (38 new in `tenancy.itest.ts`, real Postgres):
+  - the **6 roles × 20 permissions** table is pinned by an explicit snapshot (one test per role);
+  - **authorization matrix** over every registered route × every role: allowed exactly when the policy says so, 403 otherwise; 401 when signed out; 404 (no existence leak) for a stranger and for cross-tenant requests in both directions; malformed business ids rejected;
+  - **each membership rule has its own test, checked in the API and in the database**: suspended, removed, invitation not accepted, access end date passed, external-professionals switch off (only EXTERNAL_CA locked out, restored when switched on); a role change applies on the next request; the server's decisions equal the **client's own `resolveAccess`** for the same data;
+  - data minimisation: identifiers masked for roles without `business.view_identifiers`; members listed only with `users.view`;
+  - RLS without trusting context: a non-member who sets another business's id reads 0 rows, writes are refused, updates affect 0 rows; context cannot leak across pooled connections; a failed request rolls back;
+  - escalation: no non-owner can add a member, promote themselves or remove the owner; an invitee can only take up their own invitation and cannot change the role; nobody can squat as owner of an existing business, or of one they created in an earlier transaction;
+  - **last owner**: sole owner cannot be demoted, suspended, removed or set back to invited; allowed once a second active owner exists; a suspended co-owner does not count; a concurrent mutual demotion leaves at least one owner.
+- **Live check** (curl, seeded `myca_dev`): employee gets **403** on `/members`, **404** on another tenant, and a masked PAN (`••••••921K`) on their own business.
+- **Regression:** lint exit 0; client suite **216/216**; `vite build` OK. The seed now also runs under the stricter policies, which is itself a check.
+- **Deviations and fixes:** (1) the business's second demo account got its own owner, `owner@apexcloud.example`, because the dataset only makes Rajesh a finance admin there and a business must always have an owner; (2) seed moves any time-limited access date already in the past to one year ahead, because the server judges expiry by the real date, not the demo date; (3) first policy draft failed with PostgreSQL's "infinite recursion in policy", fixed with opaque plpgsql helpers.
 
 ---
 
