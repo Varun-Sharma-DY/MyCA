@@ -55,10 +55,17 @@ async function login(email: string): Promise<string> {
   expect(res.status).toBe(200);
   return res.headers.getSetCookie()[0].split(';')[0];
 }
-async function get(path: string, cookie?: string) {
-  const res = await fetch(base + '/api' + path, { headers: cookie ? { cookie } : {} });
+async function get(path: string, cookie?: string, method = 'GET') {
+  const write = method !== 'GET';
+  const res = await fetch(base + '/api' + path, {
+    method,
+    headers: { ...(cookie ? { cookie } : {}), ...(write ? { 'content-type': 'application/json' } : {}) },
+    body: write ? '{}' : undefined,
+  });
   return { status: res.status, body: await res.json().catch(() => null) };
 }
+/** Calls a registered route with the method it was registered under. */
+const hit = (spec: { method: string; path: string }, businessId: string, cookie?: string) => get(`/businesses/${businessId}${path(spec.path)}`, cookie, spec.method.toUpperCase());
 const setMember = (userId: string, patch: string, businessId = SHARMA) =>
   asOwner((c) => c.query(`UPDATE memberships SET ${patch} WHERE business_id = $1 AND user_id = $2`, [businessId, userId]), businessId);
 const rowsVisible = (userId: string, businessId: string) =>
@@ -71,7 +78,7 @@ const rowsVisible = (userId: string, businessId: string) =>
     return out;
   });
 const total = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
-const path = (specPath: string) => (specPath === '/' ? '' : specPath);
+const path = (specPath: string) => (specPath === '/' ? '' : specPath.replace(/:id\b/, 'cmp_gstr1_current'));
 
 beforeAll(async () => {
   await freshTestDb();
@@ -100,7 +107,7 @@ beforeAll(async () => {
     mountApi: (api) => {
       api.use(authenticate(auth.service));
       api.use('/auth', auth.router);
-      registerBusinessRoutes(api, app, createLedger(hex));
+      registerBusinessRoutes(api, app, createLedger(hex), config, auth.service);
     },
   }).listen(0);
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -173,7 +180,7 @@ describe('authorization matrix: every business route × every role', () => {
 
   it('answers 401 to everyone who is not signed in', async () => {
     for (const spec of ROUTE_REGISTRY) {
-      expect((await get(`/businesses/${SHARMA}${path(spec.path)}`)).status, spec.path).toBe(401);
+      expect((await hit(spec, SHARMA)).status, `${spec.method} ${spec.path}`).toBe(401);
     }
     expect((await get('/businesses')).status).toBe(401);
   });
@@ -181,7 +188,7 @@ describe('authorization matrix: every business route × every role', () => {
   it("answers 404 (not 403) to a signed-in stranger, so a business's existence is not revealed", async () => {
     const stranger = await login('priya.salaried@gmail.com'); // member of nothing
     for (const spec of ROUTE_REGISTRY) {
-      const r = await get(`/businesses/${SHARMA}${path(spec.path)}`, stranger);
+      const r = await hit(spec, SHARMA, stranger);
       expect(r.status, spec.path).toBe(404);
       expect(JSON.stringify(r.body)).not.toContain('Sharma');
     }
@@ -192,14 +199,14 @@ describe('authorization matrix: every business route × every role', () => {
     for (const role of ROLES) {
       if (role === 'OWNER') continue; // Rajesh is also a (finance admin) member of the second business
       for (const spec of ROUTE_REGISTRY) {
-        const r = await get(`/businesses/${APEX}${path(spec.path)}`, cookies[role]);
+        const r = await hit(spec, APEX, cookies[role]);
         expect(r.status, `${role} ${spec.path}`).toBe(404);
         expect(JSON.stringify(r.body)).not.toContain('Apex');
       }
     }
     // the reverse: the second business's owner cannot reach Sharma Engineering
     const meera = await login('owner@apexcloud.example');
-    for (const spec of ROUTE_REGISTRY) expect((await get(`/businesses/${SHARMA}${path(spec.path)}`, meera)).status).toBe(404);
+    for (const spec of ROUTE_REGISTRY) expect((await hit(spec, SHARMA, meera)).status).toBe(404);
     expect((await get('/businesses', meera)).body.data.map((b: { id: string }) => b.id)).toEqual([APEX]);
   });
 

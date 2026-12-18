@@ -53,7 +53,7 @@ beforeAll(async () => {
     mountApi: (api) => {
       api.use(authenticate(auth.service));
       api.use('/auth', auth.router);
-      registerBusinessRoutes(api, app, ledger);
+      registerBusinessRoutes(api, app, ledger, config, auth.service);
     },
   }).listen(0);
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;

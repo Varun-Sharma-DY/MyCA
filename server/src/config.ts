@@ -4,7 +4,7 @@ const hexKey = z
   .string()
   .regex(/^[0-9a-fA-F]{64,}$/, 'must be at least 32 random bytes, hex-encoded (64+ hex chars)');
 
-const schema = z.object({
+const baseSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(0).max(65535).default(4000),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error', 'silent']).default('info'),
@@ -22,6 +22,8 @@ const schema = z.object({
     .default('http://localhost:3000,http://127.0.0.1:3000')
     .transform((v) => v.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)),
   MAIL_DRIVER: z.enum(['dev']).default('dev'),
+  // Demo scaffold that creates starter obligations from MyCA's demo templates. Off by default in production.
+  ENABLE_STARTER_SET: z.enum(['true', 'false']).optional(),
   // Where links in emails point (the web app). HashRouter today, so links look like <origin>/#/reset-password?token=...
   PUBLIC_APP_URL: z.string().url().default('http://localhost:3000'),
   // Auth limits (overridable so tests can exercise them quickly)
@@ -35,7 +37,12 @@ const schema = z.object({
   SESSION_REMEMBER_DAYS: z.coerce.number().positive().default(30),
 });
 
-export type Config = z.infer<typeof schema>;
+const schema = baseSchema.transform((c) => ({
+  ...c,
+  ENABLE_STARTER_SET: c.ENABLE_STARTER_SET === undefined ? c.NODE_ENV !== 'production' : c.ENABLE_STARTER_SET === 'true',
+}));
+
+export type Config = z.output<typeof schema>;
 
 /** Validates the environment once at start-up and fails fast, naming every bad variable. */
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {

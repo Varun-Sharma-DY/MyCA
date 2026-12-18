@@ -7,6 +7,7 @@ export default defineConfig({
     include: ['server/**/*.itest.ts'],
     environment: 'node',
     fileParallelism: false,
+    pool: 'threads', // the forks pool crashed intermittently on Windows (native exit 0xC0000409)
     passWithNoTests: true,
   },
 });

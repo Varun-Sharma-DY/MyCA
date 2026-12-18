@@ -3,6 +3,7 @@ import { createLedger } from './audit/ledger.js';
 import { authenticate } from './auth/middleware.js';
 import { createAuth } from './auth/routes.js';
 import { registerBusinessRoutes } from './routes/businesses.js';
+import { registerOnboardingRoutes } from './routes/onboarding.js';
 import { loadConfig } from './config.js';
 import { createPool, pingDb } from './db.js';
 import { createLogger } from './logger.js';
@@ -21,7 +22,8 @@ const app = createApp({
   mountApi: (api) => {
     api.use(authenticate(auth.service));
     api.use('/auth', auth.router);
-    registerBusinessRoutes(api, pool, ledger);
+    registerBusinessRoutes(api, pool, ledger, config, auth.service);
+    registerOnboardingRoutes(api, pool, ledger, auth.service);
   },
 });
 
