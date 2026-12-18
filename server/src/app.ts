@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import type { Config } from './config.js';
 import { failure, HttpError, success } from './errors.js';
+import { csrfGuard } from './auth/middleware.js';
 import type { Logger } from './logger.js';
 
 export interface AppDeps {
@@ -78,6 +79,8 @@ export function createApp(deps: AppDeps): Express {
   );
 
   app.use(express.json({ limit: config.BODY_LIMIT }));
+
+  app.use('/api', csrfGuard(config.ALLOWED_ORIGINS));
 
   const api = express.Router();
   deps.mountApi?.(api);

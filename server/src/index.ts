@@ -1,12 +1,23 @@
 import { createApp } from './app.js';
+import { createAuth } from './auth/routes.js';
 import { loadConfig } from './config.js';
 import { createPool, pingDb } from './db.js';
 import { createLogger } from './logger.js';
+import { createDevMailer } from './mail.js';
 
 const config = loadConfig();
 const logger = createLogger(config.LOG_LEVEL);
 const pool = createPool(config.DATABASE_URL);
-const app = createApp({ config, logger, checkDb: () => pingDb(pool) });
+const mailer = createDevMailer(logger);
+const auth = createAuth({ pool, config, mailer, logger });
+const app = createApp({
+  config,
+  logger,
+  checkDb: () => pingDb(pool),
+  mountApi: (api) => {
+    api.use('/auth', auth.router);
+  },
+});
 
 const server = app.listen(config.PORT, () => {
   logger.info('MyCA API listening', { port: config.PORT, env: config.NODE_ENV });

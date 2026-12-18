@@ -16,6 +16,23 @@ const schema = z.object({
   BODY_LIMIT: z.string().default('100kb'),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
+  // Browser origins allowed to make state-changing requests (CSRF defence, with SameSite=Lax cookies).
+  ALLOWED_ORIGINS: z
+    .string()
+    .default('http://localhost:3000,http://127.0.0.1:3000')
+    .transform((v) => v.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)),
+  MAIL_DRIVER: z.enum(['dev']).default('dev'),
+  // Where links in emails point (the web app). HashRouter today, so links look like <origin>/#/reset-password?token=...
+  PUBLIC_APP_URL: z.string().url().default('http://localhost:3000'),
+  // Auth limits (overridable so tests can exercise them quickly)
+  LOGIN_RATE_MAX: z.coerce.number().int().positive().default(10),
+  LOGIN_RATE_WINDOW_MS: z.coerce.number().int().positive().default(15 * 60_000),
+  REGISTER_RATE_MAX: z.coerce.number().int().positive().default(20),
+  FORGOT_RATE_MAX: z.coerce.number().int().positive().default(5),
+  LOCKOUT_THRESHOLD: z.coerce.number().int().positive().default(5),
+  LOCKOUT_MINUTES: z.coerce.number().int().positive().default(15),
+  SESSION_HOURS: z.coerce.number().positive().default(12),
+  SESSION_REMEMBER_DAYS: z.coerce.number().positive().default(30),
 });
 
 export type Config = z.infer<typeof schema>;
