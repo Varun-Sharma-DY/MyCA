@@ -1,0 +1,215 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import pg from 'pg';
+import { hashPassword } from '../src/password.js';
+import { DEMO_USERS, SAMPLE_BUSINESSES } from '../../src/api/mockData/sampleBusinesses.js';
+import { SAMPLE_COMPLIANCES } from '../../src/api/mockData/sampleCompliances.js';
+import { SAMPLE_MEMBERS } from '../../src/api/mockData/sampleMembers.js';
+import { SAMPLE_NOTICES } from '../../src/api/mockData/sampleNotices.js';
+import { SAMPLE_DISCREPANCIES } from '../../src/api/mockData/sampleDiscrepancies.js';
+import { SAMPLE_NOTIFICATIONS } from '../../src/api/mockData/sampleActivities.js';
+import {
+  SAMPLE_BUSINESS_RECORDS,
+  SAMPLE_RECORD_TRANSACTIONS,
+  SAMPLE_RECONCILIATION_STREAMS,
+} from '../../src/api/mockData/sampleBusinessRecords.js';
+import { DEFAULT_PREFERENCES } from '../../src/types/settings.js';
+
+/** Development password for every seeded demo account. The seed refuses to run anywhere but a *_dev database. */
+export const DEMO_PASSWORD = 'MyCA-Demo-2025!';
+
+export interface SeedSummary {
+  users: number;
+  businesses: number;
+  memberships: number;
+  complianceItems: number;
+  records: number;
+  transactions: number;
+  streams: number;
+  discrepancies: number;
+  notices: number;
+  notifications: number;
+}
+
+type Q = (text: string, values?: unknown[]) => Promise<pg.QueryResult>;
+
+/**
+ * Loads the demo dataset (the same one DEMO mode uses, reference date 9 May 2025).
+ * Runs as the schema owner but inside the same row-level security as the API: every insert
+ * happens under an explicit user + business context, so the seed also proves the policies work.
+ * The audit ledger is not seeded here: entries must be hash-chained by the server ledger (P7).
+ */
+export async function seed(connectionString: string): Promise<SeedSummary> {
+  const dbName = new URL(connectionString).pathname.replace(/^\//, '');
+  if (!/_(dev|test)$/.test(dbName) || process.env.NODE_ENV === 'production') {
+    throw new Error(`Refusing to seed "${dbName}": demo data may only be loaded into *_dev / *_test databases.`);
+  }
+  const passwordHash = await hashPassword(DEMO_PASSWORD);
+  const client = new pg.Client({ connectionString });
+  await client.connect();
+  const q: Q = (text, values) => client.query(text, values);
+  const ctx = (userId: string, businessId = '') =>
+    q(`SELECT set_config('app.user_id', $1, true), set_config('app.business_id', $2, true)`, [userId, businessId]);
+
+  const s: SeedSummary = { users: 0, businesses: 0, memberships: 0, complianceItems: 0, records: 0, transactions: 0, streams: 0, discrepancies: 0, notices: 0, notifications: 0 };
+  try {
+    await client.query('BEGIN');
+    if ((await q('SELECT 1 FROM users LIMIT 1')).rowCount) throw new Error('Database already has users. Run `npm run db:fresh` to rebuild it first.');
+
+    for (const u of DEMO_USERS) {
+      await q(
+        `INSERT INTO users (id, email, full_name, phone, password_hash, email_verified_at, mfa_enabled, onboarding_completed,
+                            terms_accepted_at, terms_version, privacy_version, created_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+        [u.id, u.email, u.fullName, u.phone ?? null, passwordHash, u.emailVerified ? u.createdAt : null, u.mfaEnabled,
+         u.onboardingCompleted ?? false, u.termsAccepted ? (u.consentTimestamp ?? u.createdAt) : null,
+         u.termsVersion ?? null, u.privacyVersion ?? null, u.createdAt],
+      );
+      s.users++;
+    }
+
+    const owner = DEMO_USERS[0];
+    const businessIds = new Set(SAMPLE_BUSINESSES.map((b) => b.id));
+    for (const b of SAMPLE_BUSINESSES) {
+      await ctx(owner.id, b.id);
+      await q(
+        `INSERT INTO businesses (id, legal_name, trade_name, entity_type, incorporation_date, registrations, operations,
+                                 financial_profile, profile_completion_percentage, compliance_health_score, missing_recommendations,
+                                 created_by, created_at, updated_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+        [b.id, b.legalName, b.tradeName, b.entityType, b.incorporationDate, b.registrations, b.operations, b.financialProfile,
+         b.profileCompletionPercentage, b.complianceHealthScore, JSON.stringify(b.missingRecommendations), owner.id, b.createdAt, b.updatedAt],
+      );
+      s.businesses++;
+      await q(`INSERT INTO business_preferences (business_id, data) VALUES ($1,$2)`, [b.id, DEFAULT_PREFERENCES]);
+    }
+
+    // Memberships: the explicit demo table, plus one ACTIVE membership for every other (user, business) pair in the user records.
+    const members = [...SAMPLE_MEMBERS];
+    for (const u of DEMO_USERS) {
+      for (const br of u.businessRoles) {
+        if (!businessIds.has(br.businessId) || members.some((m) => m.businessId === br.businessId && m.userId === u.id)) continue;
+        members.push({ id: `mem_${u.id}_${br.businessId}`, businessId: br.businessId, userId: u.id, email: u.email, fullName: u.fullName, role: br.role, status: 'ACTIVE', joinedAt: u.createdAt });
+      }
+    }
+    for (const m of members) {
+      await ctx(owner.id, m.businessId);
+      await q(
+        `INSERT INTO memberships (id, business_id, user_id, email, full_name, role, status, invited_by, invited_at, joined_at, access_expires_at, note)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+        [m.id, m.businessId, m.userId ?? null, m.email, m.fullName, m.role, m.status, m.invitedBy ?? null, m.invitedAt ?? null, m.joinedAt ?? null, m.accessExpiresAt ?? null, m.note ?? null],
+      );
+      s.memberships++;
+    }
+
+    for (const c of SAMPLE_COMPLIANCES) {
+      await ctx(owner.id, c.businessId);
+      const { id, businessId, procedureId, code, name, category, status, dueDate, frequency, priority, relevantPeriod, filedAt, acknowledgementNumber,
+              challanNumber, filedBy, verifiedByCa, daysRemaining: _derived, ...rest } = c;
+      await q(
+        `INSERT INTO compliance_items (id, business_id, procedure_id, code, name, category, status, due_date, frequency, priority,
+                                       period_code, period_label, filed_at, acknowledgement_number, challan_number, filed_by, verified_by_ca, data)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
+        [id, businessId, procedureId, code, name, category, status, dueDate, frequency, priority, relevantPeriod?.code ?? null, relevantPeriod?.label ?? null,
+         filedAt ?? null, acknowledgementNumber ?? null, challanNumber ?? null, filedBy ?? null, verifiedByCa ?? false, rest],
+      );
+      s.complianceItems++;
+    }
+
+    for (const r of SAMPLE_BUSINESS_RECORDS) {
+      await ctx(owner.id, r.businessId);
+      await q(
+        `INSERT INTO records (id, business_id, name, category, subcategory, period, period_code, account_source, account_identifier_masked, format,
+                              file_size_label, sha256_hash, status, version, is_current_version, superseded_by_id, user_confirmed_accuracy,
+                              confirmation_timestamp, uploaded_by_name, upload_date, storage_ref_key, trust_level, extracted_summary, tags, notes, associated_compliance_code)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26)`,
+        [r.id, r.businessId, r.name, r.category, r.subcategory, r.period, r.period.code, r.accountSource, r.accountIdentifierMasked ?? null, r.format,
+         r.fileSizeFormatted, r.sha256Hash, r.status, r.version, r.isCurrentVersion, r.supersededById ?? null, r.userConfirmedAccuracy,
+         r.confirmationTimestamp ?? null, r.uploadedByUserName, r.uploadDate, r.storageRefKey, r.trustLevel, r.extractedSummary ?? null, r.tags, r.notes ?? null,
+         r.associatedComplianceCode ?? null],
+      );
+      s.records++;
+    }
+    for (const t of SAMPLE_RECORD_TRANSACTIONS) {
+      await ctx(owner.id, t.businessId);
+      const { id, businessId, recordId, ...rest } = t;
+      await q(`INSERT INTO record_transactions (id, business_id, record_id, data, tx_date, amount) VALUES ($1,$2,$3,$4,$5,$6)`,
+        [id, businessId, recordId, rest, t.date, t.amount]);
+      s.transactions++;
+    }
+    for (const st of SAMPLE_RECONCILIATION_STREAMS) {
+      await ctx(owner.id, st.businessId);
+      await q(`INSERT INTO reconciliation_streams (id, business_id, period, stream_type, status, data) VALUES ($1,$2,$3,$4,$5,$6)`,
+        [st.id, st.businessId, st.period, st.streamType, st.status, st]);
+      s.streams++;
+    }
+
+    for (const d of SAMPLE_DISCREPANCIES) {
+      await ctx(owner.id, d.businessId);
+      const { id, businessId, periodCode, status, title, resolution, ...rest } = d;
+      await q(`INSERT INTO discrepancies (id, business_id, period_code, status, title, data) VALUES ($1,$2,$3,$4,$5,$6)`,
+        [id, businessId, periodCode, status, title, { ...rest, periodCode }]);
+      if (resolution) {
+        await q(
+          `INSERT INTO discrepancy_resolutions (business_id, discrepancy_id, kind, note, accepted_source_label, resolved_by, resolved_at) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+          [businessId, id, resolution.kind, resolution.note, resolution.acceptedSourceLabel ?? null, resolution.resolvedBy, resolution.resolvedAt]);
+      }
+      s.discrepancies++;
+    }
+
+    for (const n of SAMPLE_NOTICES) {
+      await ctx(owner.id, n.businessId);
+      await q(
+        `INSERT INTO notices (id, business_id, reference_number, authority, category, title, notice_date, received_date, response_deadline, status,
+                              related_compliance_id, period_label, amount_involved, summary, portal_url, response_recorded_at, response_reference,
+                              closed_reason, created_by, created_at, updated_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)`,
+        [n.id, n.businessId, n.referenceNumber, n.authority, n.category, n.title, n.noticeDate, n.receivedDate ?? null, n.responseDeadline ?? null, n.status,
+         n.relatedComplianceId ?? null, n.periodLabel ?? null, n.amountInvolved ?? null, n.summary, n.portalUrl ?? null, n.responseRecordedAt ?? null,
+         n.responseReference ?? null, n.closedReason ?? null, n.createdBy, n.createdAt, n.updatedAt],
+      );
+      for (const a of n.attachments) {
+        await q(`INSERT INTO notice_attachments (id, business_id, notice_id, kind, name, size_label, format, record_id, supersedes_id, note, added_by, added_at)
+                 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+          [a.id, n.businessId, n.id, a.kind, a.name, a.sizeLabel ?? null, a.format ?? null, a.recordId ?? null, a.supersedesId ?? null, a.note ?? null, a.addedBy, a.addedAt]);
+      }
+      for (const t of n.timeline) {
+        await q(`INSERT INTO notice_timeline (id, business_id, notice_id, type, text, at, by, from_status, to_status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+          [t.id, n.businessId, n.id, t.type, t.text, t.at, t.by, t.fromStatus ?? null, t.toStatus ?? null]);
+      }
+      s.notices++;
+    }
+
+    const home = owner.currentBusinessId;
+    await ctx(owner.id, home);
+    for (const n of SAMPLE_NOTIFICATIONS) {
+      await q(`INSERT INTO notifications (id, business_id, user_id, title, message, type, read, link, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+        [n.id, home, owner.id, n.title, n.message, n.type, n.read, n.link ?? null, n.timestamp]);
+      s.notifications++;
+    }
+    await client.query('COMMIT');
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => undefined);
+    throw e;
+  } finally {
+    await client.end();
+  }
+  return s;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const url = process.argv.includes('--test') ? process.env.TEST_MIGRATION_DATABASE_URL : process.env.MIGRATION_DATABASE_URL;
+  if (!url) {
+    console.error('MIGRATION_DATABASE_URL is not set (run npm run server:env).');
+    process.exit(1);
+  }
+  seed(url)
+    .then((s) => {
+      console.log('Seeded:', JSON.stringify(s));
+      console.log(`Demo sign-in (dev only): rajesh.sharma@sharmaeng.in / ${DEMO_PASSWORD}`);
+    })
+    .catch((e) => {
+      console.error(e.message);
+      process.exit(1);
+    });
+}
