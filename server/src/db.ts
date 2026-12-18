@@ -1,5 +1,10 @@
 import pg from 'pg';
 
+// Return dates as plain 'YYYY-MM-DD' strings (not JS Dates shifted by timezone), money as numbers, bigint as numbers.
+pg.types.setTypeParser(1082, (v) => v);
+pg.types.setTypeParser(1700, (v) => parseFloat(v));
+pg.types.setTypeParser(20, (v) => Number(v));
+
 export function createPool(connectionString: string): pg.Pool {
   return new pg.Pool({ connectionString, max: 10, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 5_000 });
 }

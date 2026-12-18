@@ -69,18 +69,35 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
     }
 
     const owner = DEMO_USERS[0];
+    // A business always needs an owner, and the dataset only gives Rajesh the finance-admin role in the second business.
+    // That business gets its own owner account, created below, so the "last owner" rule holds from the first row.
+    const APEX_OWNER = { id: 'usr_apex_owner_07', email: 'owner@apexcloud.example', fullName: 'Meera Kapoor', createdAt: '2025-01-15T10:00:00Z' };
+    await q(
+      `INSERT INTO users (id, email, full_name, password_hash, email_verified_at, onboarding_completed, terms_accepted_at, terms_version, privacy_version, created_at)
+       VALUES ($1,$2,$3,$4,$5,true,$5,'2025.1','2025.1',$5)`,
+      [APEX_OWNER.id, APEX_OWNER.email, APEX_OWNER.fullName, passwordHash, APEX_OWNER.createdAt],
+    );
+    s.users++;
+    const creatorOf = (businessId: string) => (businessId === 'biz_apex_cloud_02' ? APEX_OWNER.id : owner.id);
     const businessIds = new Set(SAMPLE_BUSINESSES.map((b) => b.id));
     for (const b of SAMPLE_BUSINESSES) {
-      await ctx(owner.id, b.id);
+      await ctx(creatorOf(b.id), b.id);
       await q(
         `INSERT INTO businesses (id, legal_name, trade_name, entity_type, incorporation_date, registrations, operations,
                                  financial_profile, profile_completion_percentage, compliance_health_score, missing_recommendations,
                                  created_by, created_at, updated_at)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
         [b.id, b.legalName, b.tradeName, b.entityType, b.incorporationDate, b.registrations, b.operations, b.financialProfile,
-         b.profileCompletionPercentage, b.complianceHealthScore, JSON.stringify(b.missingRecommendations), owner.id, b.createdAt, b.updatedAt],
+         b.profileCompletionPercentage, b.complianceHealthScore, JSON.stringify(b.missingRecommendations), creatorOf(b.id), b.createdAt, b.updatedAt],
       );
       s.businesses++;
+      // The creator becomes the first owner in the same transaction (the one case the database allows without an existing owner).
+      const first = b.id === 'biz_apex_cloud_02'
+        ? { id: `mem_${APEX_OWNER.id}`, userId: APEX_OWNER.id, email: APEX_OWNER.email, fullName: APEX_OWNER.fullName, joinedAt: APEX_OWNER.createdAt }
+        : { id: 'mem_rajesh_sharma', userId: owner.id, email: owner.email, fullName: owner.fullName, joinedAt: owner.createdAt };
+      await q(`INSERT INTO memberships (id, business_id, user_id, email, full_name, role, status, joined_at) VALUES ($1,$2,$3,$4,$5,'OWNER','ACTIVE',$6)`,
+        [first.id, b.id, first.userId, first.email, first.fullName, first.joinedAt]);
+      s.memberships++;
       await q(`INSERT INTO business_preferences (business_id, data) VALUES ($1,$2)`, [b.id, DEFAULT_PREFERENCES]);
     }
 
@@ -92,8 +109,16 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
         members.push({ id: `mem_${u.id}_${br.businessId}`, businessId: br.businessId, userId: u.id, email: u.email, fullName: u.fullName, role: br.role, status: 'ACTIVE', joinedAt: u.createdAt });
       }
     }
+    // The dataset is written around 9 May 2025. Time-limited access is judged against the real clock on the server,
+    // so any end date already in the past is moved one year ahead of today (otherwise the demo external CA is locked out).
+    const today = new Date().toISOString().slice(0, 10);
+    const oneYear = new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10);
     for (const m of members) {
-      await ctx(owner.id, m.businessId);
+      if (m.accessExpiresAt && m.accessExpiresAt < today) m.accessExpiresAt = oneYear;
+    }
+    for (const m of members) {
+      if (m.id === 'mem_rajesh_sharma') continue; // inserted above as the creating owner
+      await ctx(creatorOf(m.businessId), m.businessId);
       await q(
         `INSERT INTO memberships (id, business_id, user_id, email, full_name, role, status, invited_by, invited_at, joined_at, access_expires_at, note)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
@@ -103,7 +128,7 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
     }
 
     for (const c of SAMPLE_COMPLIANCES) {
-      await ctx(owner.id, c.businessId);
+      await ctx(creatorOf(c.businessId), c.businessId);
       const { id, businessId, procedureId, code, name, category, status, dueDate, frequency, priority, relevantPeriod, filedAt, acknowledgementNumber,
               challanNumber, filedBy, verifiedByCa, daysRemaining: _derived, ...rest } = c;
       await q(
@@ -117,7 +142,7 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
     }
 
     for (const r of SAMPLE_BUSINESS_RECORDS) {
-      await ctx(owner.id, r.businessId);
+      await ctx(creatorOf(r.businessId), r.businessId);
       await q(
         `INSERT INTO records (id, business_id, name, category, subcategory, period, period_code, account_source, account_identifier_masked, format,
                               file_size_label, sha256_hash, status, version, is_current_version, superseded_by_id, user_confirmed_accuracy,
@@ -131,21 +156,21 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
       s.records++;
     }
     for (const t of SAMPLE_RECORD_TRANSACTIONS) {
-      await ctx(owner.id, t.businessId);
+      await ctx(creatorOf(t.businessId), t.businessId);
       const { id, businessId, recordId, ...rest } = t;
       await q(`INSERT INTO record_transactions (id, business_id, record_id, data, tx_date, amount) VALUES ($1,$2,$3,$4,$5,$6)`,
         [id, businessId, recordId, rest, t.date, t.amount]);
       s.transactions++;
     }
     for (const st of SAMPLE_RECONCILIATION_STREAMS) {
-      await ctx(owner.id, st.businessId);
+      await ctx(creatorOf(st.businessId), st.businessId);
       await q(`INSERT INTO reconciliation_streams (id, business_id, period, stream_type, status, data) VALUES ($1,$2,$3,$4,$5,$6)`,
         [st.id, st.businessId, st.period, st.streamType, st.status, st]);
       s.streams++;
     }
 
     for (const d of SAMPLE_DISCREPANCIES) {
-      await ctx(owner.id, d.businessId);
+      await ctx(creatorOf(d.businessId), d.businessId);
       const { id, businessId, periodCode, status, title, resolution, ...rest } = d;
       await q(`INSERT INTO discrepancies (id, business_id, period_code, status, title, data) VALUES ($1,$2,$3,$4,$5,$6)`,
         [id, businessId, periodCode, status, title, { ...rest, periodCode }]);
@@ -158,7 +183,7 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
     }
 
     for (const n of SAMPLE_NOTICES) {
-      await ctx(owner.id, n.businessId);
+      await ctx(creatorOf(n.businessId), n.businessId);
       await q(
         `INSERT INTO notices (id, business_id, reference_number, authority, category, title, notice_date, received_date, response_deadline, status,
                               related_compliance_id, period_label, amount_involved, summary, portal_url, response_recorded_at, response_reference,

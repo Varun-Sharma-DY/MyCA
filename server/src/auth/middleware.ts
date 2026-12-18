@@ -13,6 +13,7 @@ declare module 'express-serve-static-core' {
 export function authenticate(auth: AuthService): RequestHandler {
   return async (req: Request, _res: Response, next: NextFunction) => {
     try {
+      if (req.auth) return next(); // already resolved earlier in this request
       const token = readCookie(req, SESSION_COOKIE);
       if (token && token.length <= 200) {
         const s = await auth.resolveSession(token);

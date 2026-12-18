@@ -1,5 +1,7 @@
 import { createApp } from './app.js';
+import { authenticate } from './auth/middleware.js';
 import { createAuth } from './auth/routes.js';
+import { registerBusinessRoutes } from './routes/businesses.js';
 import { loadConfig } from './config.js';
 import { createPool, pingDb } from './db.js';
 import { createLogger } from './logger.js';
@@ -15,7 +17,9 @@ const app = createApp({
   logger,
   checkDb: () => pingDb(pool),
   mountApi: (api) => {
+    api.use(authenticate(auth.service));
     api.use('/auth', auth.router);
+    registerBusinessRoutes(api, pool);
   },
 });
 

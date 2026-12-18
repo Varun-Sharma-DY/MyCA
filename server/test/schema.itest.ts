@@ -15,11 +15,12 @@ beforeAll(async () => {
   for (const [id, email] of [['u_a', 'a@example.com'], ['u_b', 'b@example.com']]) {
     await app.query(`INSERT INTO users (id, email, full_name, password_hash) VALUES ($1,$2,'Test User','x')`, [id, email]);
   }
+  // a business and its first owner are created in ONE transaction: the only way in without an existing owner
   for (const [biz, user] of [['biz_a', 'u_a'], ['biz_b', 'u_b']]) {
-    await withContext(app, { userId: user }, (c) =>
-      c.query(`INSERT INTO businesses (id, legal_name, entity_type, created_by) VALUES ($1,'Co','LLP',$2)`, [biz, user]));
-    await withContext(app, { userId: user, businessId: biz }, (c) =>
-      c.query(`INSERT INTO memberships (business_id, user_id, email, full_name, role, status) VALUES ($1,$2,$3,'Test User','OWNER','ACTIVE')`, [biz, user, `${user}@example.com`]));
+    await withContext(app, { userId: user, businessId: biz }, async (c) => {
+      await c.query(`INSERT INTO businesses (id, legal_name, entity_type, created_by) VALUES ($1,'Co','LLP',$2)`, [biz, user]);
+      await c.query(`INSERT INTO memberships (business_id, user_id, email, full_name, role, status) VALUES ($1,$2,$3,'Test User','OWNER','ACTIVE')`, [biz, user, `${user}@example.com`]);
+    });
   }
 });
 afterAll(async () => {
@@ -33,7 +34,7 @@ describe('migrations', () => {
   it('build the schema on an empty database and are idempotent on re-run', async () => {
     const again = await migrate(testUrls().owner);
     expect(again.applied).toEqual([]);
-    expect(again.skipped).toEqual(['001_init.sql']);
+    expect(again.skipped).toEqual(['001_init.sql', '002_membership_rls.sql']);
   });
 });
 
