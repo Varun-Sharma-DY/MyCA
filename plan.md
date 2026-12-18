@@ -1,6 +1,6 @@
 # MyCA: Path to Production, Master Plan
 
-**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 done. P1 is ⛔ blocked on M1** (see §2).
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 and P2 done. P1 is ⛔ blocked on M1** (see §2), and P3 onwards needs P1's database.
 **Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
 
 This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
@@ -175,11 +175,11 @@ Each objective lists its tasks and the **verification** that must pass.
 
 **Verify:** migrations run on an empty DB and are idempotent on re-run; a test asserts RLS is enabled on every tenant table; the app role's `UPDATE`/`DELETE` on the audit table fails with `permission denied`.
 
-### P2. Server skeleton and hardening baseline (M)
-- [ ] ⬜ Express app with a config loader (validated, fails fast), request IDs, JSON logging.
-- [ ] ⬜ Response and error envelope **identical to the client's** `ApiResponse<T>` / `ApiError` (status, fieldErrors), so the client adapters stay thin.
-- [ ] ⬜ `helmet`, a body-size limit, rate limiting, and `/health` and `/ready`.
-- [ ] ⬜ Request validation with `zod`, mapping failures to HTTP 422 with `fieldErrors`.
+### P2. Server skeleton and hardening baseline (M) ✅
+- [x] ✅ Express app with a config loader (validated, fails fast), request IDs, JSON logging.
+- [x] ✅ Response and error envelope **identical to the client's** `ApiResponse<T>` / `ApiError` (status, fieldErrors), so the client adapters stay thin.
+- [x] ✅ `helmet`, a body-size limit, rate limiting, and `/health` and `/ready`.
+- [x] ✅ Request validation with `zod`, mapping failures to HTTP 422 with `fieldErrors`.
 
 **Verify:** tests for health, unknown route (404 envelope), validation failure (422 shape equals the client's), oversized body (413), security headers present.
 
@@ -317,7 +317,7 @@ I update these counts after each objective. A percentage is just ticked items ov
 |---|---|---|
 | Manual items before start (M1–M2) | 1 | 2 |
 | Seminar definition of done (S1–S9) | 0 | 9 |
-| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 3 | 53 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 7 | 53 |
 | P11 CI/CD and packaging (after seminar) | 0 | 3 |
 | Technical "Later" items | 0 | 15 |
 | Non-technical (N1–N13) | 0 | 13 |
@@ -349,6 +349,13 @@ One entry per verified objective: date, what changed, the command run and its re
 - **After changes:** lint exit 0; client suite still 216/216; `npm run server:test` runs (no tests yet, passes); `tsx --env-file=server/.env server/src/index.ts` runs.
 - **Secrets check:** `git check-ignore -v server/.env` matches `.gitignore:7 .env*`; `git diff --cached` contains no generated key; `git ls-files server` lists only `.env.example`.
 - **Note:** `db:migrate` and `db:reset` are deliberate stubs that fail loudly until P1. Server tests use the `.itest.ts` suffix so the root client run never touches the database.
+
+### P2, 18 Dec, commit `dbb813e` on `production-backend`
+- **Added** (`server/src/`): `config.ts` (zod-validated env, fail-fast), `errors.ts` (envelope), `logger.ts` (JSON lines), `validate.ts` (zod to 422 `fieldErrors`), `app.ts` (request id, helmet, rate limit, body limit, `/health`, `/ready`, 404 and error handlers, `/api` mount point), `db.ts`, `index.ts`. New deps: `pg`, `zod`, `helmet`, `express-rate-limit`, `@types/pg`.
+- **Evidence:** `npm run server:test` gives **12 passed** (`server/test/app.itest.ts`): config names bad variables without echoing values; `/health` envelope; `/ready` 200, and 503 with no leak when the DB is down; 404 envelope with request id; 422 body maps onto the real client `ApiError` class; unknown keys stripped; oversized body 413; malformed JSON 400; unexpected error is a generic 500 with the cause kept out of the response; security headers present and `x-powered-by` absent; rate limit returns 429 after the limit while `/health` is never throttled; logs carry no query string.
+- **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
+- **Smoke test of the real process** (`tsx --env-file=server/.env`): `/health` 200 with headers, `/api/zzz` 404 envelope, `/ready` **503** because `myca_app` does not exist yet. This is the expected result until M1 is done, and it shows the readiness probe works.
+- **Known limit:** the rate limiter is in-memory per process. That is fine for one instance, and a shared store is needed if the API is scaled out (P11 or later). Login-specific limiting comes in P3.
 
 ---
 
