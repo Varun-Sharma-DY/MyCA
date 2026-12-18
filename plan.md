@@ -1,6 +1,6 @@
 # MyCA: Path to Production, Master Plan
 
-**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0, P1, P2 done.** Next: P3 (auth). Open security items for you are in §2 (S-A, S-B).
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0, P1, P2, P3 done.** Next: P4 (tenancy and authorization). Open security items for you are in §2 (S-A, S-B).
 **Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
 
 This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
@@ -149,7 +149,7 @@ Then check one thing: `psql -U postgres -h localhost -c "SHOW listen_addresses;"
 All must be ✅ in §9 for the seminar-ready claim:
 
 - [x] **S1** ✅ A real PostgreSQL schema, created from migrations on an empty database.
-- [ ] **S2** Real sign-up, sign-in and sign-out with Argon2id and server sessions. No demo password bypass in LIVE.
+- [ ] **S2** Real sign-up, sign-in and sign-out with Argon2id and server sessions. No demo password bypass in LIVE. *(Server side verified in P3. Still open: the UI using it with no demo bypass, in P9.)*
 - [ ] **S3** The same 6-role × 20-permission table **enforced by the server**. Demonstrate: an employee's request to a restricted route returns 403 even when the UI is bypassed with `curl`.
 - [ ] **S4** Tenant isolation proven: user B cannot read business A's data, even with a crafted request. The test is automated.
 - [ ] **S5** Server-side keyed audit chain. Demonstrate: edit a row with a superuser, run verify, and it reports the **first broken entry**. `UPDATE` as the app role is refused by the database.
@@ -189,12 +189,12 @@ Each objective lists its tasks and the **verification** that must pass.
 
 **Verify:** tests for health, unknown route (404 envelope), validation failure (422 shape equals the client's), oversized body (413), security headers present.
 
-### P3. Authentication (L)
-- [ ] ⬜ `POST register`, `login`, `logout`; `GET me`; `forgot-password`; `verify-email`.
-- [ ] ⬜ Argon2id hashing; password policy; same error message for unknown user and wrong password (no account enumeration).
-- [ ] ⬜ Sessions table with hashed tokens, expiry, "remember me", revocation on logout, and a sessions list with revoke.
-- [ ] ⬜ Login rate limit and temporary lockout.
-- [ ] ⬜ Dev mailbox (console and file) for verification and reset links. Real email is M3.
+### P3. Authentication (L) ✅
+- [x] ✅ `POST register`, `login`, `logout`; `GET me`; `forgot-password`; `verify-email`.
+- [x] ✅ Argon2id hashing; password policy; same error message for unknown user and wrong password (no account enumeration).
+- [x] ✅ Sessions table with hashed tokens, expiry, "remember me", revocation on logout, and a sessions list with revoke.
+- [x] ✅ Login rate limit and temporary lockout.
+- [x] ✅ Dev mailbox (console and file) for verification and reset links. Real email is M3.
 
 **Verify:** tests for wrong password and unknown user (identical response), cookie flags, logout invalidates the session, expired session rejected, hash starts with `$argon2id$`, lockout after N failures, reset token is single-use.
 
@@ -323,7 +323,7 @@ I update these counts after each objective. A percentage is just ticked items ov
 |---|---|---|
 | Manual items before start (M1–M2) | 2 | 2 |
 | Seminar definition of done (S1–S9) | 1 | 9 |
-| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 13 | 53 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 18 | 53 |
 | P11 CI/CD and packaging (after seminar) | 0 | 3 |
 | Technical "Later" items | 0 | 15 |
 | Non-technical (N1–N13) | 0 | 13 |
@@ -379,6 +379,21 @@ One entry per verified objective: date, what changed, the command run and its re
   - seed: data round-trips (workflow steps identical), hashes start `$argon2id$` and verify, a wrong password and a malformed hash fail, each demo user sees only their own businesses, the seed refuses a second run and any non-dev database.
 - **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
 - **Deviations from the written plan:** (1) ids are `text` (uuid strings by default), not `uuid`, so the demo dataset keeps its stable ids; (2) no default privileges for future tables (see P1 box); (3) the audit **trigger** and demo **audit entries** are P7, because entries must be hash-chained by the server ledger; the grants already block UPDATE/DELETE; (4) `calendar` has no table: it is derived from `compliance_items`, as the client's `CalendarDeadline` already is; recent items stay device-local, as `recentRepository` documents.
+
+### P3, 18 Dec, commit `9d4cd9c` on `production-backend`
+- **Added** (`server/src/`): `auth/service.ts`, `auth/routes.ts`, `auth/middleware.ts` (session auth and CSRF guard), `auth/cookies.ts`, `auth/tokens.ts`, `auth/passwordPolicy.ts`, `mail.ts` (dev mailbox), `db.ts` `withContext`. Routes under `/api/auth`: `register`, `login`, `logout`, `me`, `forgot-password`, `reset-password`, `verify-email`, `accept-terms`, `PATCH account`, `GET sessions`, `DELETE sessions/:id`. Response shapes match the client's `User` and `ApiResponse`.
+- **Evidence:** `npm run server:test` **50 passed in 4 files** (19 new auth tests, real Postgres):
+  - cookie is `HttpOnly; SameSite=Lax`, no `Max-Age` without "remember me", `Max-Age=2592000` with it, and `Secure` when `NODE_ENV=production`;
+  - DB holds only HMAC hashes of session, verify and reset tokens (the raw token is not found in the DB); passwords are `$argon2id$`;
+  - unknown user, wrong password and **locked account all return the identical 401 body**; after 3 failures even the right password is refused, the lock then expires and the counter resets;
+  - per-address-and-email rate limit gives 429 (unknown emails too) and other emails are unaffected;
+  - a fresh session token on every sign-in; logout revokes **server-side** (replaying the old cookie fails); expired and forged cookies are rejected; one user cannot see or revoke another's session;
+  - forgot-password answers identically for known and unknown emails and mails only real accounts; reset tokens are **single-use**, **expire**, and a newer link voids the older one; a reset changes the password and signs out every session; weak passwords are refused;
+  - email verification works once only; consent and profile update need a session;
+  - CSRF: foreign `Origin` 403, `Sec-Fetch-Site: cross-site` 403, form-encoded body 415, session unaffected.
+- **Smoke test of the real server** (curl, seeded `myca_dev`): sign-in with the demo account returns roles, foreign-origin logout is 403, logout then `/me` gives `null`.
+- **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
+- **Known limits:** rate-limit counters and the dummy hash are per-process (fine for one instance). Password policy is a short deny-list, not a breached-password check. No MFA yet (Later list). Sign-in and sign-out are not yet written to the audit ledger (P7). Registration reveals whether an email is taken (409), matching the client's existing behaviour; this is a deliberate usability trade-off.
 
 ---
 
