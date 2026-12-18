@@ -1,7 +1,9 @@
 import type { Router, RequestHandler } from 'express';
 import type pg from 'pg';
+import type { Ledger } from '../audit/ledger.js';
 import { createTenantRouter, resolveBusinessAccess } from '../authz/tenant.js';
 import { maskIdentifier, permissionsForRole, roleHasPermission, type UserRole } from '../authz/policy.js';
+import { registerAuditRoutes } from './audit.js';
 import { requireAuth } from '../auth/middleware.js';
 import { withContext } from '../db.js';
 import { success } from '../errors.js';
@@ -35,7 +37,7 @@ export function toBusinessDto(row: Record<string, any>, role: UserRole, members:
 
 const handler = (fn: RequestHandler): RequestHandler => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
-export function registerBusinessRoutes(api: Router, pool: pg.Pool) {
+export function registerBusinessRoutes(api: Router, pool: pg.Pool, ledger: Ledger) {
   // Businesses the signed-in user can act in now (row-level security decides; role comes from their own membership row).
   api.get('/businesses', requireAuth, handler(async (req, res) => {
     const out = await withContext(pool, { userId: req.auth!.userId }, async (c) => {
@@ -59,7 +61,7 @@ export function registerBusinessRoutes(api: Router, pool: pg.Pool) {
     res.json(success(out));
   }));
 
-  const tenant = createTenantRouter(pool);
+  const tenant = createTenantRouter(pool, ledger);
 
   tenant.route('get', '/', null, handler(async (req, res) => {
     const t = req.tenant!;
@@ -105,5 +107,6 @@ export function registerBusinessRoutes(api: Router, pool: pg.Pool) {
     res.json(success(data));
   }));
 
+  registerAuditRoutes(tenant, ledger);
   api.use('/businesses/:businessId', tenant.router);
 }

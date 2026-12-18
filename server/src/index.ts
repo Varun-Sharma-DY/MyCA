@@ -1,4 +1,5 @@
 import { createApp } from './app.js';
+import { createLedger } from './audit/ledger.js';
 import { authenticate } from './auth/middleware.js';
 import { createAuth } from './auth/routes.js';
 import { registerBusinessRoutes } from './routes/businesses.js';
@@ -10,6 +11,7 @@ import { createDevMailer } from './mail.js';
 const config = loadConfig();
 const logger = createLogger(config.LOG_LEVEL);
 const pool = createPool(config.DATABASE_URL);
+const ledger = createLedger(config.AUDIT_HMAC_KEY);
 const mailer = createDevMailer(logger);
 const auth = createAuth({ pool, config, mailer, logger });
 const app = createApp({
@@ -19,7 +21,7 @@ const app = createApp({
   mountApi: (api) => {
     api.use(authenticate(auth.service));
     api.use('/auth', auth.router);
-    registerBusinessRoutes(api, pool);
+    registerBusinessRoutes(api, pool, ledger);
   },
 });
 

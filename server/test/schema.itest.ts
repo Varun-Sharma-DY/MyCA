@@ -34,7 +34,7 @@ describe('migrations', () => {
   it('build the schema on an empty database and are idempotent on re-run', async () => {
     const again = await migrate(testUrls().owner);
     expect(again.applied).toEqual([]);
-    expect(again.skipped).toEqual(['001_init.sql', '002_membership_rls.sql']);
+    expect(again.skipped).toEqual(['001_init.sql', '002_membership_rls.sql', '003_audit_immutable.sql']);
   });
 });
 

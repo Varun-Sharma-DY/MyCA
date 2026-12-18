@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { createLedger } from '../src/audit/ledger.js';
 import { hashPassword } from '../src/password.js';
 import { DEMO_USERS, SAMPLE_BUSINESSES } from '../../src/api/mockData/sampleBusinesses.js';
 import { SAMPLE_COMPLIANCES } from '../../src/api/mockData/sampleCompliances.js';
@@ -29,6 +30,7 @@ export interface SeedSummary {
   discrepancies: number;
   notices: number;
   notifications: number;
+  auditEntries: number;
 }
 
 type Q = (text: string, values?: unknown[]) => Promise<pg.QueryResult>;
@@ -39,7 +41,7 @@ type Q = (text: string, values?: unknown[]) => Promise<pg.QueryResult>;
  * happens under an explicit user + business context, so the seed also proves the policies work.
  * The audit ledger is not seeded here: entries must be hash-chained by the server ledger (P7).
  */
-export async function seed(connectionString: string): Promise<SeedSummary> {
+export async function seed(connectionString: string, opts: { auditKey?: string } = {}): Promise<SeedSummary> {
   const dbName = new URL(connectionString).pathname.replace(/^\//, '');
   if (!/_(dev|test)$/.test(dbName) || process.env.NODE_ENV === 'production') {
     throw new Error(`Refusing to seed "${dbName}": demo data may only be loaded into *_dev / *_test databases.`);
@@ -51,7 +53,7 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
   const ctx = (userId: string, businessId = '') =>
     q(`SELECT set_config('app.user_id', $1, true), set_config('app.business_id', $2, true)`, [userId, businessId]);
 
-  const s: SeedSummary = { users: 0, businesses: 0, memberships: 0, complianceItems: 0, records: 0, transactions: 0, streams: 0, discrepancies: 0, notices: 0, notifications: 0 };
+  const s: SeedSummary = { users: 0, businesses: 0, memberships: 0, complianceItems: 0, records: 0, transactions: 0, streams: 0, discrepancies: 0, notices: 0, notifications: 0, auditEntries: 0 };
   try {
     await client.query('BEGIN');
     if ((await q('SELECT 1 FROM users LIMIT 1')).rowCount) throw new Error('Database already has users. Run `npm run db:fresh` to rebuild it first.');
@@ -211,6 +213,28 @@ export async function seed(connectionString: string): Promise<SeedSummary> {
       await q(`INSERT INTO notifications (id, business_id, user_id, title, message, type, read, link, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
         [n.id, home, owner.id, n.title, n.message, n.type, n.read, n.link ?? null, n.timestamp]);
       s.notifications++;
+    }
+    // A short demo history, written through the real ledger so the chain is genuine (source DEMO_SEED marks it as seeded).
+    const key = opts.auditKey ?? process.env.AUDIT_HMAC_KEY;
+    if (key) {
+      const ledger = createLedger(key);
+      const actor = { userId: owner.id, name: owner.fullName, role: 'OWNER' as const };
+      const history: { at: string; action: any; entity: { type: any; id: string; label: string }; summary: string; context: string; prev?: unknown; next?: unknown }[] = [
+        { at: '2025-04-28T09:12:00.000Z', action: 'SESSION_SIGNED_IN', entity: { type: 'SESSION', id: 'seed-1', label: 'Sign-in' }, summary: 'Rajesh Sharma signed in.', context: 'Sign-in' },
+        { at: '2025-04-28T09:40:00.000Z', action: 'RECORD_UPLOADED', entity: { type: 'RECORD', id: 'rec_seed_1', label: 'April 2025 Bank Statement' }, summary: 'Uploaded the April 2025 bank statement.', context: 'Records' },
+        { at: '2025-04-29T11:05:00.000Z', action: 'RECORD_CONFIRMED', entity: { type: 'EXTRACTED_FIELD', id: 'fld_seed_1', label: 'Closing balance' }, summary: 'Confirmed the extracted closing balance.', context: 'Records', prev: { status: 'EXTRACTED' }, next: { status: 'CONFIRMED' } },
+        { at: '2025-05-02T10:20:00.000Z', action: 'NOTICE_RECORDED', entity: { type: 'NOTICE', id: 'ntc_seed_1', label: 'GST information request' }, summary: 'Recorded a GST information request.', context: 'Notices' },
+        { at: '2025-05-05T15:30:00.000Z', action: 'MEMBER_INVITED', entity: { type: 'MEMBER', id: 'mem_ananya_iyer', label: 'Ananya Iyer' }, summary: 'Invited Ananya Iyer as Employee.', context: 'Settings → Users & Access', next: { role: 'EMPLOYEE', status: 'INVITED' } },
+        { at: '2025-05-07T08:55:00.000Z', action: 'COMPLIANCE_STATUS_CHANGED', entity: { type: 'COMPLIANCE', id: 'cmp_gstr1_current', label: 'GSTR-1' }, summary: 'GSTR-1 marked due soon.', context: 'Compliance', prev: { status: 'UPCOMING' }, next: { status: 'DUE_SOON' } },
+      ];
+      for (const h of history) {
+        await ctx(owner.id, 'biz_sharma_eng_01');
+        await ledger.append(client as unknown as pg.PoolClient, 'biz_sharma_eng_01', actor, {
+          action: h.action, entity: h.entity, summary: h.summary, context: h.context, source: 'DEMO_SEED', timestamp: h.at,
+          previousValue: h.prev as never, newValue: h.next as never,
+        });
+        s.auditEntries++;
+      }
     }
     await client.query('COMMIT');
   } catch (e) {

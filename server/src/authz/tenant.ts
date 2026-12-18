@@ -1,5 +1,7 @@
 import { Router, type NextFunction, type Request, type RequestHandler, type Response } from 'express';
 import type pg from 'pg';
+import type { AuditRecordInput, AuditLogEntry } from '../../../src/types/audit.js';
+import type { Ledger } from '../audit/ledger.js';
 import { withContext } from '../db.js';
 import { HttpError } from '../errors.js';
 import { PERMISSION_LABEL, roleHasPermission, roleLabel, type Permission, type UserRole } from './policy.js';
@@ -8,6 +10,9 @@ export interface TenantInfo {
   userId: string;
   businessId: string;
   role: UserRole;
+  userName: string;
+  /** Appends a ledger entry, attributed to the signed-in user, inside the transaction `c` (so it commits or rolls back with the change). */
+  audit(c: pg.PoolClient, input: AuditRecordInput): Promise<AuditLogEntry>;
   /** Runs fn in one transaction with the user and business set for row-level security. All writes for a request go through this. */
   run<T>(fn: (c: pg.PoolClient) => Promise<T>): Promise<T>;
 }
@@ -21,7 +26,7 @@ declare module 'express-serve-static-core' {
 export type AccessResult =
   | { kind: 'NOT_FOUND' }
   | { kind: 'DENIED'; status: 'SUSPENDED' | 'REMOVED' | 'INVITED'; reason: string }
-  | { kind: 'OK'; role: UserRole };
+  | { kind: 'OK'; role: UserRole; userName: string };
 
 /**
  * Works out what a signed-in user may do in a business. Same rules and wording as the client's resolveAccess
@@ -31,7 +36,8 @@ export type AccessResult =
 export async function resolveBusinessAccess(pool: pg.Pool, userId: string, businessId: string): Promise<AccessResult> {
   return withContext(pool, { userId, businessId }, async (c) => {
     const { rows } = await c.query(
-      `SELECT role, status, access_expires_at::text AS expires_on, (access_expires_at < current_date) AS expired
+      `SELECT role, status, access_expires_at::text AS expires_on, (access_expires_at < current_date) AS expired,
+              (SELECT full_name FROM users WHERE id = $2) AS user_name
        FROM memberships
        WHERE business_id = $1 AND (user_id = $2 OR (user_id IS NULL AND email = (SELECT email FROM users WHERE id = $2)))
        ORDER BY (user_id IS NOT NULL) DESC, id LIMIT 1`,
@@ -51,7 +57,7 @@ export async function resolveBusinessAccess(pool: pg.Pool, userId: string, busin
         return { kind: 'DENIED' as const, status: 'SUSPENDED' as const, reason: 'This business has turned off access for external professionals.' };
       }
     }
-    return { kind: 'OK' as const, role: m.role as UserRole };
+    return { kind: 'OK' as const, role: m.role as UserRole, userName: m.user_name as string };
   });
 }
 
@@ -71,7 +77,7 @@ export const ROUTE_REGISTRY: RouteSpec[] = [];
 
 const BUSINESS_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
-export function createTenantRouter(pool: pg.Pool) {
+export function createTenantRouter(pool: pg.Pool, ledger: Ledger) {
   const router = Router({ mergeParams: true });
 
   const ensureAccess = (permission: Permission | null): RequestHandler => async (req: Request, _res: Response, next: NextFunction) => {
@@ -82,9 +88,24 @@ export function createTenantRouter(pool: pg.Pool) {
       const access = await resolveBusinessAccess(pool, req.auth.userId, businessId);
       if (access.kind === 'NOT_FOUND') throw new HttpError(404, 'Business not found.');
       if (access.kind === 'DENIED') throw new HttpError(403, access.reason);
-      if (permission && !roleHasPermission(access.role, permission)) throw new HttpError(403, permissionDeniedMessage(access.role, permission));
       const userId = req.auth.userId;
-      req.tenant = { userId, businessId, role: access.role, run: (fn) => withContext(pool, { userId, businessId }, fn) };
+      if (permission && !roleHasPermission(access.role, permission)) {
+        // A blocked action is itself worth a ledger line. Best effort: it must never change the 403.
+        await withContext(pool, { userId, businessId }, (c) =>
+          ledger.append(c, businessId, { userId, name: access.userName, role: access.role }, {
+            action: 'PERMISSION_DENIED', source: 'SYSTEM',
+            entity: { type: 'SESSION', id: req.auth!.sessionId, label: permission },
+            summary: `${access.userName} (${roleLabel(access.role)}) was blocked from: ${PERMISSION_LABEL[permission].toLowerCase()}.`,
+            context: `${req.method} ${req.baseUrl}${req.path}`,
+          })).catch(() => undefined);
+        throw new HttpError(403, permissionDeniedMessage(access.role, permission));
+      }
+      const actor = { userId, name: access.userName, role: access.role };
+      req.tenant = {
+        userId, businessId, role: access.role, userName: access.userName,
+        run: (fn) => withContext(pool, { userId, businessId }, fn),
+        audit: (c, input) => ledger.append(c, businessId, actor, input),
+      };
       next();
     } catch (e) {
       next(e);

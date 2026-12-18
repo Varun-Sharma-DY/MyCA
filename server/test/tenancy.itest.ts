@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
+import { createLedger } from '../src/audit/ledger.js';
 import { authenticate } from '../src/auth/middleware.js';
 import { createAuth } from '../src/auth/routes.js';
 import { ALL_PERMISSION_KEYS, checkMemberRemoval, checkRoleChange, permissionsForRole, roleHasPermission, type Permission, type UserRole } from '../src/authz/policy.js';
@@ -99,7 +100,7 @@ beforeAll(async () => {
     mountApi: (api) => {
       api.use(authenticate(auth.service));
       api.use('/auth', auth.router);
-      registerBusinessRoutes(api, app);
+      registerBusinessRoutes(api, app, createLedger(hex));
     },
   }).listen(0);
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -363,7 +364,7 @@ describe('membership rules (each enforced twice: by the API and by the database)
         [{ id: 'm', businessId: SHARMA, userId: USER_ID.AUDITOR, email: EMAIL.AUDITOR, fullName: 'x', role: k.role, status: k.status as never, accessExpiresAt: k.expires ?? undefined }],
       );
       const server = await resolveBusinessAccess(app, USER_ID.AUDITOR, SHARMA);
-      if (client.role) expect(server).toEqual({ kind: 'OK', role: client.role });
+      if (client.role) expect(server).toMatchObject({ kind: 'OK', role: client.role });
       else expect(server, JSON.stringify(k)).toMatchObject({ kind: 'DENIED', reason: client.reason });
     }
     await setMember(USER_ID.AUDITOR, `status = 'ACTIVE', role = 'AUDITOR', access_expires_at = NULL`);
