@@ -1,6 +1,6 @@
 # MyCA: Path to Production, Master Plan
 
-**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 to P4 done.** Next: P5 (core API). Open security items for you are in §2 (S-A, S-B).
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 to P4 and the server side of P7 done** (P7 was moved ahead of P5 because P5 needs it). Next: P5 (core API). Open security items for you are in §2 (S-A, S-B).
 **Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
 
 This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
@@ -152,7 +152,7 @@ All must be ✅ in §9 for the seminar-ready claim:
 - [ ] **S2** Real sign-up, sign-in and sign-out with Argon2id and server sessions. No demo password bypass in LIVE. *(Server side verified in P3. Still open: the UI using it with no demo bypass, in P9.)*
 - [ ] **S3** The same 6-role × 20-permission table **enforced by the server**. Demonstrate: an employee's request to a restricted route returns 403 even when the UI is bypassed with `curl`. *(Mechanism and the 403 demo verified in P4. Stays open until every P5 and P6 route is registered in the matrix.)*
 - [x] **S4** ✅ Tenant isolation proven: user B cannot read business A's data, even with a crafted request. The test is automated.
-- [ ] **S5** Server-side keyed audit chain. Demonstrate: edit a row with a superuser, run verify, and it reports the **first broken entry**. `UPDATE` as the app role is refused by the database.
+- [ ] **S5** *(server side verified in P7; the Verify button in the UI comes with P9)* Server-side keyed audit chain. Demonstrate: edit a row with a superuser, run verify, and it reports the **first broken entry**. `UPDATE` as the app role is refused by the database.
 - [ ] **S6** File upload stored on the server, with the server recomputing SHA-256 and rejecting a mismatch.
 - [ ] **S7** The UI runs in LIVE mode end to end: sign up → onboard → obligations → upload → record a decision → Verify integrity.
 - [ ] **S8** All tests green: the 216 existing ones plus the new server tests.
@@ -223,11 +223,11 @@ Each objective lists its tasks and the **verification** that must pass.
 
 **Verify:** the existing service tests' invariants re-asserted against the API (rejected extracted value never used; a decision without a note refused; closed notice reopens only to "under review").
 
-### P7. Server-side audit ledger (L)
-- [ ] ⬜ Append inside the caller's transaction, using a per-business advisory lock. The server assigns `sequence`/`prevHash`/`hash`, using HMAC-SHA256 with the key from env.
-- [ ] ⬜ `GET audit` (filters) and `GET audit/verify`, which reports the **first break**.
-- [ ] ⬜ DB trigger that blocks UPDATE/DELETE as defence in depth.
-- [ ] ⬜ Small seam in `auditService`: in LIVE mode, `append` and `verifyChain` delegate to the server. DEMO behaviour is untouched.
+### P7. Server-side audit ledger (L) 🟨 server side done; the client seam moves to P9
+- [x] ✅ Append inside the caller's transaction, using a per-business advisory lock. The server assigns `sequence`/`prevHash`/`hash`, using HMAC-SHA256 with the key from env.
+- [x] ✅ `GET audit` (filters) and `GET audit/verify`, which reports the **first break**.
+- [x] ✅ DB trigger that blocks UPDATE/DELETE as defence in depth.
+- [ ] 🟨 Small seam in `auditService`: in LIVE mode, `append` and `verifyChain` delegate to the server. DEMO behaviour is untouched.
 
 **Verify:** 50 parallel appends give sequences 1..50 with no gaps; tampering with a row as superuser makes verify name the exact entry; app-role UPDATE/DELETE fail; the DEMO audit tests still pass unchanged.
 
@@ -323,7 +323,7 @@ I update these counts after each objective. A percentage is just ticked items ov
 |---|---|---|
 | Manual items before start (M1–M2) | 2 | 2 |
 | Seminar definition of done (S1–S9) | 2 | 9 |
-| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 22 | 53 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 25 | 53 |
 | P11 CI/CD and packaging (after seminar) | 0 | 3 |
 | Technical "Later" items | 0 | 15 |
 | Non-technical (N1–N13) | 0 | 13 |
@@ -414,6 +414,19 @@ One entry per verified objective: date, what changed, the command run and its re
 - **Live check** (curl, seeded `myca_dev`): employee gets **403** on `/members`, **404** on another tenant, and a masked PAN (`••••••921K`) on their own business.
 - **Regression:** lint exit 0; client suite **216/216**; `vite build` OK. The seed now also runs under the stricter policies, which is itself a check.
 - **Deviations and fixes:** (1) the business's second demo account got its own owner, `owner@apexcloud.example`, because the dataset only makes Rajesh a finance admin there and a business must always have an owner; (2) seed moves any time-limited access date already in the past to one year ahead, because the server judges expiry by the real date, not the demo date; (3) first policy draft failed with PostgreSQL's "infinite recursion in policy", fixed with opaque plpgsql helpers.
+
+### P7 (server side), 18 Dec, commit `eb8c9ab` on `production-backend`
+- **Order change:** done before P5 because P5's rule "every mutating route writes a ledger entry in the same transaction" needs it.
+- **Added:** `server/src/audit/ledger.ts` (HMAC-SHA256 chain, server assigns sequence and hashes, per-business advisory lock, batched verify), `server/src/routes/audit.ts` (`GET /api/businesses/:id/audit` with filters, `GET /audit/verify`), `server/db/migrations/003_audit_immutable.sql` (trigger), demo history in the seed (6 genuine entries), blocked actions and permission denials recorded in the ledger.
+- **Evidence:** `npm run server:test` **104 passed in 6 files** (16 new in `ledger.itest.ts`, real Postgres):
+  - the seeded history is a valid chain starting at the genesis hash; the caller cannot choose sequence or hashes; two businesses have independent chains;
+  - **50 parallel appends give sequences 1..50, no gaps, no duplicates**; a failed transaction leaves no entry and no gap; unusual content (unicode, nested values, nulls) round-trips and verifies;
+  - the API role cannot UPDATE, DELETE or TRUNCATE (`permission denied`); **even the table owner is stopped by the trigger** (`append-only`);
+  - **tamper evidence (S5):** with the trigger deliberately disabled, editing an entry makes verify report **that exact sequence**; recomputing an ordinary SHA-256 does not help the attacker (hash is keyed); deleting a middle entry is reported at the gap; changing the actor or the time is caught; verifying with the wrong key fails at entry 1;
+  - API: only `audit.view` roles can read the ledger; an employee's blocked attempt is itself written to the ledger with the right actor; filters and paging work; hostile search text is safe; another business's ledger returns 404.
+- **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
+- **Not done in P7 (moved to P9):** the client `auditService` LIVE-mode seam, because it needs the HTTP client.
+- **Known limit:** deleting the **newest** entries leaves a shorter chain that still verifies. Closing that needs the chain head to be published somewhere outside the database (listed in "Later": key management and external anchoring).
 
 ---
 
