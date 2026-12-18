@@ -1,6 +1,6 @@
 # MyCA: Path to Production, Master Plan
 
-**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 and P2 done. P1 is ⛔ blocked on M1** (see §2), and P3 onwards needs P1's database.
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0, P1, P2 done.** Next: P3 (auth). Open security items for you are in §2 (S-A, S-B).
 **Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
 
 This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
@@ -54,7 +54,7 @@ Only **M1** blocks me from starting. Every other item is flagged with the object
 
 | ID | What you do | Blocks | Time |
 |---|---|---|---|
-| **M1** | Create the databases and roles (one command, see below). **Checked 18 Dec: NOT done yet.** `myca_owner` cannot log in. The SQL is now saved at `server/db/setup.sql`. | P1 onwards (everything) | 5 min |
+| **M1** ✅ | Create the databases and roles. Done 18 Dec (verified: both roles log in, both databases exist). The SQL is at `server/db/setup.sql`. | P1 onwards (everything) | 5 min |
 | **M2** ✅ | Accept this plan, or tell me what to change (§12). Accepted 18 Dec. | Starting | 5 min |
 
 **M1.** Save this as `server/db/setup.sql`, or just paste it. The passwords below are for **local development only**. Anything deployed must use strong ones.
@@ -75,6 +75,13 @@ GRANT CONNECT ON DATABASE myca_test TO myca_app;
 Then check one thing: `psql -U postgres -h localhost -c "SHOW listen_addresses;"`. The result should be `localhost`. If it says `*`, the database accepts network connections. Tell me, and we will restrict it.
 
 **Why two roles:** row-level security does not apply to superusers or table owners. The API therefore connects as `myca_app`, which cannot bypass it and has no UPDATE/DELETE on the audit table.
+
+### Open security items on your machine (found 18 Dec)
+
+| ID | What you do | Why |
+|---|---|---|
+| **S-A** | In an **Administrator** PowerShell: `Copy-Item "C:\Program Files\PostgreSQL\18\data\pg_hba.conf.bak" "C:\Program Files\PostgreSQL\18\data\pg_hba.conf" -Force; Restart-Service postgresql-x64-18` | The password reset left PostgreSQL in `trust` mode: any local login works without a password. Checked still `trust` on 18 Dec. |
+| **S-B** | Decide whether I restrict `listen_addresses` to `localhost` (needs admin + restart) | It is `*`, so the server accepts network connections. |
 
 ### Needed later (nothing blocks you today)
 
@@ -141,7 +148,7 @@ Then check one thing: `psql -U postgres -h localhost -c "SHOW listen_addresses;"
 
 All must be ✅ in §9 for the seminar-ready claim:
 
-- [ ] **S1** A real PostgreSQL schema, created from migrations on an empty database.
+- [x] **S1** ✅ A real PostgreSQL schema, created from migrations on an empty database.
 - [ ] **S2** Real sign-up, sign-in and sign-out with Argon2id and server sessions. No demo password bypass in LIVE.
 - [ ] **S3** The same 6-role × 20-permission table **enforced by the server**. Demonstrate: an employee's request to a restricted route returns 403 even when the UI is bypassed with `curl`.
 - [ ] **S4** Tenant isolation proven: user B cannot read business A's data, even with a crafted request. The test is automated.
@@ -164,14 +171,13 @@ Each objective lists its tasks and the **verification** that must pass.
 
 **Verify:** all baseline commands pass; `.env` is in `.gitignore`; `git status` shows no secret.
 
-### P1. Database foundation ⛔ needs M1 (L)
-> **Blocked:** `psql` login as `myca_owner` fails (role missing). Run `psql -U postgres -h localhost -f server/db/setup.sql`, then tell me. I will not guess the postgres superuser password.
-- [ ] ⬜ Write the types → tables inventory (Appendix A) from `src/types` and the ER diagram.
-- [ ] ⬜ Migration runner and `001_*.sql`: extensions (`citext`), users, sessions, businesses, memberships, onboarding data, compliance items, workflow completions, records and extracted fields, discrepancies and resolutions, notices and attachments, accounting connections, preferences, notifications, audit log, file objects.
-- [ ] ⬜ Constraints, foreign keys and indexes (including `business_id` on every tenant table).
-- [ ] ⬜ Grants: `myca_app` gets SELECT/INSERT/UPDATE/DELETE as needed, but **INSERT and SELECT only on the audit table**. Default privileges set for future tables.
-- [ ] ⬜ Enable and **force** RLS on every tenant table (policies are completed in P4).
-- [ ] ⬜ Seed script for the demo business (Sharma Engineering, reference date 9 May 2025).
+### P1. Database foundation (L) ✅
+- [x] ✅ Write the types → tables inventory (Appendix A) from `src/types` and the ER diagram.
+- [x] ✅ Migration runner and `001_*.sql`: extensions (`citext`), users, sessions, businesses, memberships, onboarding data, compliance items, workflow completions, records and extracted fields, discrepancies and resolutions, notices and attachments, accounting connections, preferences, notifications, audit log, file objects.
+- [x] ✅ Constraints, foreign keys and indexes (including `business_id` on every tenant table).
+- [x] ✅ Grants: `myca_app` gets SELECT/INSERT/UPDATE/DELETE as needed, but **INSERT and SELECT only on the audit table**. Grants are explicit per table, and there are deliberately **no default privileges** for future tables, so a forgotten grant means deny, not open.
+- [x] ✅ Enable and **force** RLS on every tenant table (policies are completed in P4).
+- [x] ✅ Seed script for the demo business (Sharma Engineering, reference date 9 May 2025).
 
 **Verify:** migrations run on an empty DB and are idempotent on re-run; a test asserts RLS is enabled on every tenant table; the app role's `UPDATE`/`DELETE` on the audit table fails with `permission denied`.
 
@@ -315,9 +321,9 @@ I update these counts after each objective. A percentage is just ticked items ov
 
 | Group | Done | Total |
 |---|---|---|
-| Manual items before start (M1–M2) | 1 | 2 |
-| Seminar definition of done (S1–S9) | 0 | 9 |
-| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 7 | 53 |
+| Manual items before start (M1–M2) | 2 | 2 |
+| Seminar definition of done (S1–S9) | 1 | 9 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 13 | 53 |
 | P11 CI/CD and packaging (after seminar) | 0 | 3 |
 | Technical "Later" items | 0 | 15 |
 | Non-technical (N1–N13) | 0 | 13 |
@@ -336,6 +342,10 @@ Newly found problems, risks and surprises go here with the date.
 | 18 Dec | `@google/genai` and the `.env.example` AI Studio template are unused leftovers. | Cleanup | Tidy in P11. |
 | 18 Dec | The append-only ledger conflicts with the DPDP right to erasure. | Legal / design | Keep personal data out of entries. See Later and N8. |
 | 18 Dec | Rule dataset is unverified. | Content | N1. |
+| 18 Dec | PostgreSQL left in `trust` mode after the password reset, and `listen_addresses = *`. | **Security (local)** | Your steps S-A, S-B (§2). |
+| 18 Dec | Baseline RLS trusts `app.business_id`. Safe only because P4 will set it **after** a membership check. Until then a bug that sets it wrongly would expose that tenant. | Design / **P4 must close** | P4: membership-checked context plus policies that join `memberships` (active, not expired). Add a test that a non-member who sets the context sees nothing. |
+| 18 Dec | The mock client accepts **any** password for any email (and invents users). | Demo only | LIVE mode never uses it (P9). Seeded dev accounts use one shared dev password, printed by `db:seed`; the seed refuses non-dev databases. |
+| 18 Dec | `@node-rs/argon2` installed and working on Windows (prebuilt). | Info | Used by the seed now, by auth in P3. |
 
 ---
 
@@ -357,12 +367,50 @@ One entry per verified objective: date, what changed, the command run and its re
 - **Smoke test of the real process** (`tsx --env-file=server/.env`): `/health` 200 with headers, `/api/zzz` 404 envelope, `/ready` **503** because `myca_app` does not exist yet. This is the expected result until M1 is done, and it shows the readiness probe works.
 - **Known limit:** the rate limiter is in-memory per process. That is fine for one instance, and a shared store is needed if the API is scaled out (P11 or later). Login-specific limiting comes in P3.
 
+### P1, 18 Dec, commit `4fce507` on `production-backend`
+- **Added:** `server/db/migrations/001_init.sql` (27 tables, constraints, FKs, indexes, RLS, grants), `server/db/migrate.ts` (checksummed runner, `--reset` only on `*_dev`/`*_test`), `server/db/seed.ts` (demo dataset, reference date 9 May 2025), `server/src/password.ts` (Argon2id), tests. Scripts: `db:migrate`, `db:reset`, `db:seed`, `db:fresh`.
+- **Evidence:** `npm run db:fresh` rebuilt `myca_dev`; seeded 6 users, 2 businesses, 6 memberships, 16 compliance items, 11 records, 8 transactions, 6 streams, 12 discrepancies, 5 notices, 4 notifications. `npm run server:test`: **31 passed in 3 files** (12 from P2, 19 new) against the real `myca_test` Postgres:
+  - migrations build an empty DB, re-run applies nothing, and an edited applied migration is refused;
+  - RLS is enabled **and forced** on every table with `business_id`, plus `businesses` and `memberships`;
+  - `myca_app` is not superuser, has no BYPASSRLS, cannot create tables, owns nothing;
+  - tenant B sees nothing of tenant A, a forged cross-tenant INSERT is refused, a cross-tenant UPDATE affects 0 rows, and a child row pointing at another business's parent is refused by a composite FK;
+  - `audit_log`: INSERT/SELECT work, **UPDATE, DELETE and TRUNCATE fail with `permission denied`**; duplicate sequence refused; same for completions, attachments, timeline, file objects;
+  - a resolution needs a non-blank note; after it exists only the reopen columns can change, and a reopen needs a reason; a CORRECTED field needs a value; emails are case-insensitively unique; sessions have `token_hash` and no `token`; nothing is granted to PUBLIC;
+  - seed: data round-trips (workflow steps identical), hashes start `$argon2id$` and verify, a wrong password and a malformed hash fail, each demo user sees only their own businesses, the seed refuses a second run and any non-dev database.
+- **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
+- **Deviations from the written plan:** (1) ids are `text` (uuid strings by default), not `uuid`, so the demo dataset keeps its stable ids; (2) no default privileges for future tables (see P1 box); (3) the audit **trigger** and demo **audit entries** are P7, because entries must be hash-chained by the server ledger; the grants already block UPDATE/DELETE; (4) `calendar` has no table: it is derived from `compliance_items`, as the client's `CalendarDeadline` already is; recent items stay device-local, as `recentRepository` documents.
+
 ---
 
 ## 12. Appendix
 
 ### A. Types → tables inventory
-*(filled in during P1 from `src/types` and the ER model)*
+Rich nested payloads the UI treats as opaque are stored as `jsonb` (marked **j**). Everything used for access, status or integrity is a typed column.
+
+| Client type (`src/types`) | Table | Notes |
+|---|---|---|
+| `User`, auth | `users`, `sessions`, `auth_tokens` | Argon2id hash; sessions store only a token hash; not tenant-scoped |
+| `OnboardingDraft` | `onboarding_drafts` | per user, **j** |
+| `Business` | `businesses` | registrations, operations, financial profile **j** |
+| `BusinessMembership` | `memberships` | never deleted; status change only |
+| `BusinessPreferences` | `business_preferences` | **j** |
+| `ComplianceItem` | `compliance_items` | status, due date, category typed; the rest **j** |
+| `WorkflowDraft` | `workflow_drafts` | **j** |
+| `WorkflowCompletionRecord` | `workflow_completions` | immutable (INSERT/SELECT only) |
+| `BusinessRecordItem` | `records`, `file_objects` | file stored once, SHA-256 checked |
+| `RecordTransaction` | `record_transactions` | **j** |
+| extracted fields (Document Intelligence) | `extracted_fields` | confirm / correct / reject |
+| `RecordLink` | `record_links` | |
+| `ReconciliationStream` | `reconciliation_streams` | **j** |
+| `ReconciliationDiscrepancy` + resolution | `discrepancies`, `discrepancy_resolutions` | resolution is a separate row; note mandatory |
+| escalation requests | `escalation_requests` | **j** |
+| `GovernmentNotice` | `notices`, `notice_attachments`, `notice_timeline` | attachments and timeline append-only |
+| accounting connections | `accounting_connections` | state only, never credentials |
+| `NotificationItem` | `notifications` | per user and business |
+| `AuditLogEntry` | `audit_log` | INSERT/SELECT only; HMAC chain in P7 |
+| `CalendarDeadline`, `RecentActivityItem` | *(derived)* | from `compliance_items` and `audit_log` |
+| `RecentItem` | *(client only)* | device-local by design |
+| `DocumentRecord` (older documents list) | *(later)* | superseded by `records`; map in P5/P9 |
 
 ### B. What you need to tell me to accept
 
