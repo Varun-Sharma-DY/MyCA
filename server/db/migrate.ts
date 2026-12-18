@@ -25,7 +25,8 @@ export async function migrate(connectionString: string): Promise<MigrateResult> 
     );
     const files = readdirSync(dir).filter((f) => /^\d+_.+\.sql$/.test(f)).sort();
     for (const file of files) {
-      const sql = readFileSync(path.join(dir, file), 'utf8');
+      // Normalise line endings so git's CRLF conversion on Windows never changes the checksum.
+      const sql = readFileSync(path.join(dir, file), 'utf8').replace(/\r\n/g, '\n');
       const checksum = createHash('sha256').update(sql).digest('hex');
       const prior = done.get(file);
       if (prior) {
