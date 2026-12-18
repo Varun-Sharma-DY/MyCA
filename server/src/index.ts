@@ -1,2 +1,21 @@
-// MyCA API entry point. The real Express app is built in P2.
-console.log('MyCA server skeleton: app is implemented in P2.');
+import { createApp } from './app.js';
+import { loadConfig } from './config.js';
+import { createPool, pingDb } from './db.js';
+import { createLogger } from './logger.js';
+
+const config = loadConfig();
+const logger = createLogger(config.LOG_LEVEL);
+const pool = createPool(config.DATABASE_URL);
+const app = createApp({ config, logger, checkDb: () => pingDb(pool) });
+
+const server = app.listen(config.PORT, () => {
+  logger.info('MyCA API listening', { port: config.PORT, env: config.NODE_ENV });
+});
+
+function shutdown(signal: string) {
+  logger.info('shutting down', { signal });
+  server.close(() => void pool.end().then(() => process.exit(0)));
+  setTimeout(() => process.exit(1), 10_000).unref();
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
