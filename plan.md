@@ -1,0 +1,368 @@
+# MyCA: Path to Production, Master Plan
+
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 done. P1 is ⛔ blocked on M1** (see §2).
+**Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
+
+This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
+
+---
+
+## 0. How to read this
+
+**Status legend**
+
+| Mark | Meaning |
+|---|---|
+| ⬜ | Not started |
+| 🟨 | In progress |
+| ✅ | Done **and verified**. An evidence line is mandatory. |
+| ⛔ | Blocked, usually on a manual step of yours (marked 🧑) |
+| 🔁 | Deliberately deferred, with the reason |
+
+**Size:** S is under 1 h, M is 1–3 h, L is over 3 h. These are rough, and I will correct them as I learn.
+
+**Target.** By the seminar, the project should show a *real* system: real database, real accounts, server-enforced permissions, a server-side tamper-evident ledger and real file storage. The demo must also keep working exactly as it does today.
+"~90%" is your target. I will report the true count from the tracker (§9) and will not round it up.
+
+---
+
+## 1. Where the project stands today (discovered facts)
+
+These came from a quick check of the repo and machine. I add to this list as I find more (§10).
+
+- **Client:** React 19 + TypeScript, 282 files. Test count was 216 in 25 files at the last run (not re-run for this plan). Hash-chain, RBAC and rule logic live in the browser.
+- **No backend exists.** There is no `server/` folder. `express` is in `package.json` but unused.
+- **Two separate data seams, not one.** The backend must serve both:
+  1. `src/api/client.ts` (887 lines) simulates REST for **auth, business, onboarding, compliances, calendar, documents, activity, ai**.
+  2. The **repository + `storage.ts`** layer (`readJson`/`writeJson`) handles **audit, members, notices, settings, recent, records, execution, integrations**. Its contracts are in `src/repositories/contracts.ts`, and they already describe the server's duties (membership check on every call, INSERT-only audit, sequence/hash assigned transactionally).
+
+  So the real surface is bigger than the "25 routes" in the Black Book.
+- **Audit chain runs in the client.** `auditService` computes `sequence`/`prevHash`/`hash` before calling `auditRepository.append`. In LIVE mode the **server** must assign these. This is the one place the service layer needs a small change.
+- **Switch already exists:** `APP_CONFIG.dataMode: 'DEMO' | 'LIVE'` in `src/config/appConfig.ts`.
+- **Rule dataset:** lives in `MyCA_database/`. The loader, validator and evaluator exist, but **nothing in the UI reads them**. See `docs/RULE_ENGINE_INTEGRATION.md`.
+- **Assistant:** `aiService` uses keyword matching over a fixed knowledge base. `@google/genai` is in `package.json` and `.env.example` is an AI Studio template, but nothing calls Gemini.
+- **Machine:** PostgreSQL 18.6 is installed and **already running** on :5432 (service `postgresql-x64-18`). Node 24.15, Python 3.14, git present. **Docker is not installed.**
+- **Git:** 7 commits on `ui-refinement` are unpushed. `PRESENTATION/` is untracked.
+
+---
+
+## 2. 🧑 Manual work (yours), front-loaded
+
+Only **M1** blocks me from starting. Every other item is flagged with the objective it blocks, so you can do them whenever suits you: tomorrow, or later.
+
+### Needed before I start
+
+| ID | What you do | Blocks | Time |
+|---|---|---|---|
+| **M1** | Create the databases and roles (one command, see below). **Checked 18 Dec: NOT done yet.** `myca_owner` cannot log in. The SQL is now saved at `server/db/setup.sql`. | P1 onwards (everything) | 5 min |
+| **M2** ✅ | Accept this plan, or tell me what to change (§12). Accepted 18 Dec. | Starting | 5 min |
+
+**M1.** Save this as `server/db/setup.sql`, or just paste it. The passwords below are for **local development only**. Anything deployed must use strong ones.
+
+```sql
+-- run once, as the PostgreSQL superuser:
+--   psql -U postgres -h localhost -f setup.sql        (it will ask for the postgres password)
+CREATE ROLE myca_owner LOGIN PASSWORD 'myca_owner_dev';             -- owns the schema, runs migrations
+CREATE ROLE myca_app   LOGIN PASSWORD 'myca_app_dev' NOBYPASSRLS;   -- what the API connects as
+CREATE DATABASE myca_dev  OWNER myca_owner;
+CREATE DATABASE myca_test OWNER myca_owner;                         -- integration tests run here
+REVOKE ALL ON DATABASE myca_dev  FROM PUBLIC;
+REVOKE ALL ON DATABASE myca_test FROM PUBLIC;
+GRANT CONNECT ON DATABASE myca_dev  TO myca_app;
+GRANT CONNECT ON DATABASE myca_test TO myca_app;
+```
+
+Then check one thing: `psql -U postgres -h localhost -c "SHOW listen_addresses;"`. The result should be `localhost`. If it says `*`, the database accepts network connections. Tell me, and we will restrict it.
+
+**Why two roles:** row-level security does not apply to superusers or table owners. The API therefore connects as `myca_app`, which cannot bypass it and has no UPDATE/DELETE on the audit table.
+
+### Needed later (nothing blocks you today)
+
+| ID | What you do | Blocks | When |
+|---|---|---|---|
+| M3 | Choose an email provider (Resend, SES or Postmark), create an account and give me an API key via `server/.env`. Until then, mail goes to a dev mailbox (a console and a file). | Real email delivery (P3 works without it) | After seminar |
+| M4 | Create an S3-compatible bucket (R2/S3) and credentials. Until then, files go to local disk. | S3 adapter (P8 works without it) | After seminar |
+| M5 | Create hosting accounts (API host, managed Postgres, frontend CDN, domain). Also install Docker Desktop if you want container builds verified. | Staging deploy (P11) | Optional for the seminar |
+| M6 | Push the branch to GitHub and add repository secrets. | CI run (P11) | When ready |
+| M7 | Decide on the Gemini API key (real assistant or keep keyword demo). | LLM assistant (Later) | After seminar |
+| M8 | Seminar machine prep: Postgres service set to auto-start, laptop charged, backup of the dump (P12 produces it). | Demo reliability | Day before |
+| M9 | All non-technical items in §8 (CA review, legal, etc.) | See §8 | Over the coming weeks |
+
+---
+
+## 3. Decisions (defaults I will use unless you change them)
+
+| ID | Decision | Why |
+|---|---|---|
+| D1 | Backend in `server/` inside this repo, **Express + TypeScript**, run with `tsx`. It **imports** shared code from `src/` (types, the permission table) instead of copying it. | One policy table, no drift. Express and tsx are already dependencies. |
+| D2 | `pg` driver with **plain SQL migrations** (numbered `.sql` files and a `schema_migrations` table). No ORM. | Fewer moving parts. RLS and grants are SQL anyway. |
+| D3 | **Row-level security on `business_id`**, set per request with `SET LOCAL` inside a transaction. The app connects as `myca_app`. | Matches the Black Book design. |
+| D4 | Sessions: opaque random token, **only its hash stored** in the DB, sent in an `HttpOnly; Secure(prod); SameSite=Lax` cookie. Passwords: **Argon2id** via `@node-rs/argon2` (prebuilt, avoids Windows build tools). | Matches the design. No third-party auth service. |
+| D5 | Audit ledger on the server: **HMAC-SHA256 chain** with a key from env, serialised per business by a Postgres advisory lock. | Closes the "unkeyed chain" limitation. |
+| D6 | Dev setup: **Vite proxies `/api` to the API**, so cookies are same-origin and no CORS is needed in dev. | Simple and secure. |
+| D7 | Tests for the server run against the **real `myca_test` Postgres**, with no mocks. HTTP tests use Node's built-in `fetch`. | Mocks cannot prove RLS or grants. |
+| D8 | I **commit locally** after each verified objective on `production-backend`. I **never push** without asking you. | Rollback points. |
+| D9 | **DEMO mode stays fully working and unchanged.** After every objective, the 216 existing tests must still pass, and `dataMode: 'DEMO'` must behave as today. | The demo is your safety net. |
+
+---
+
+## 4. Working protocol, for every objective
+
+1. Restate the acceptance criteria.
+2. Implement, with tests written alongside.
+3. Run: `npm run lint`, `npx vitest run`, the server tests, `npx vite build`. If UI was touched, also check it in a real browser.
+4. Record the evidence (command and result) in §11 and tick the box.
+5. Commit locally.
+6. Only then move to the next objective.
+
+**Failure rule.** If an objective fails verification three times, I mark it ⛔ or 🔁 with the reason, apply the cut line (§5), and carry on. I never tick a box without evidence.
+
+**Honesty rule.** The deck and the presenter guide will only claim what is ✅ here (§7, P12).
+
+---
+
+## 5. Schedule and cut line
+
+| When | Objectives |
+|---|---|
+| **Day 0** (now) | You: M1, M2 |
+| **Day 1** | P0 → P1 → P2 → P3 → P4 → start P5 |
+| **Day 2** | P5 → P6 → P7 → P8 → P9 → P10 |
+| **Day 2 evening** | P12 (seminar package) and rehearsal. **Feature freeze before this.** |
+| **After the seminar** | P11, then the "Later" list (§7), then §8 |
+
+**Seminar-critical path:** P1, P2, P3, P4, P5 (core subset), P7, P9 (subset), P12.
+
+**Cut line.** If time runs short, I drop in this order: P11 (deploy) → P10 extras → P8 extras (downloads, versioning) → P6 integrations → P6 notices/settings → P5 calendar/notifications. I keep the critical path and tell you plainly what was cut.
+
+---
+
+## 6. Seminar "definition of done" (what you can truthfully show)
+
+All must be ✅ in §9 for the seminar-ready claim:
+
+- [ ] **S1** A real PostgreSQL schema, created from migrations on an empty database.
+- [ ] **S2** Real sign-up, sign-in and sign-out with Argon2id and server sessions. No demo password bypass in LIVE.
+- [ ] **S3** The same 6-role × 20-permission table **enforced by the server**. Demonstrate: an employee's request to a restricted route returns 403 even when the UI is bypassed with `curl`.
+- [ ] **S4** Tenant isolation proven: user B cannot read business A's data, even with a crafted request. The test is automated.
+- [ ] **S5** Server-side keyed audit chain. Demonstrate: edit a row with a superuser, run verify, and it reports the **first broken entry**. `UPDATE` as the app role is refused by the database.
+- [ ] **S6** File upload stored on the server, with the server recomputing SHA-256 and rejecting a mismatch.
+- [ ] **S7** The UI runs in LIVE mode end to end: sign up → onboard → obligations → upload → record a decision → Verify integrity.
+- [ ] **S8** All tests green: the 216 existing ones plus the new server tests.
+- [ ] **S9** DEMO mode still works as a fallback, and a database dump exists as a second fallback.
+
+---
+
+## 7. Technical objectives
+
+Each objective lists its tasks and the **verification** that must pass.
+
+### P0. Baseline and branch (S) ✅
+- [x] ✅ Create `production-backend` from `ui-refinement`.
+- [x] ✅ Record the baseline: `npm run lint`, `npx vitest run` (actual test count), `npx vite build`.
+- [x] ✅ Add `server/` skeleton, scripts (`server:dev`, `server:test`, `db:migrate`, `db:reset`), `server/.env` (generated, gitignored) with random secrets and the dev DB URLs.
+
+**Verify:** all baseline commands pass; `.env` is in `.gitignore`; `git status` shows no secret.
+
+### P1. Database foundation ⛔ needs M1 (L)
+> **Blocked:** `psql` login as `myca_owner` fails (role missing). Run `psql -U postgres -h localhost -f server/db/setup.sql`, then tell me. I will not guess the postgres superuser password.
+- [ ] ⬜ Write the types → tables inventory (Appendix A) from `src/types` and the ER diagram.
+- [ ] ⬜ Migration runner and `001_*.sql`: extensions (`citext`), users, sessions, businesses, memberships, onboarding data, compliance items, workflow completions, records and extracted fields, discrepancies and resolutions, notices and attachments, accounting connections, preferences, notifications, audit log, file objects.
+- [ ] ⬜ Constraints, foreign keys and indexes (including `business_id` on every tenant table).
+- [ ] ⬜ Grants: `myca_app` gets SELECT/INSERT/UPDATE/DELETE as needed, but **INSERT and SELECT only on the audit table**. Default privileges set for future tables.
+- [ ] ⬜ Enable and **force** RLS on every tenant table (policies are completed in P4).
+- [ ] ⬜ Seed script for the demo business (Sharma Engineering, reference date 9 May 2025).
+
+**Verify:** migrations run on an empty DB and are idempotent on re-run; a test asserts RLS is enabled on every tenant table; the app role's `UPDATE`/`DELETE` on the audit table fails with `permission denied`.
+
+### P2. Server skeleton and hardening baseline (M)
+- [ ] ⬜ Express app with a config loader (validated, fails fast), request IDs, JSON logging.
+- [ ] ⬜ Response and error envelope **identical to the client's** `ApiResponse<T>` / `ApiError` (status, fieldErrors), so the client adapters stay thin.
+- [ ] ⬜ `helmet`, a body-size limit, rate limiting, and `/health` and `/ready`.
+- [ ] ⬜ Request validation with `zod`, mapping failures to HTTP 422 with `fieldErrors`.
+
+**Verify:** tests for health, unknown route (404 envelope), validation failure (422 shape equals the client's), oversized body (413), security headers present.
+
+### P3. Authentication (L)
+- [ ] ⬜ `POST register`, `login`, `logout`; `GET me`; `forgot-password`; `verify-email`.
+- [ ] ⬜ Argon2id hashing; password policy; same error message for unknown user and wrong password (no account enumeration).
+- [ ] ⬜ Sessions table with hashed tokens, expiry, "remember me", revocation on logout, and a sessions list with revoke.
+- [ ] ⬜ Login rate limit and temporary lockout.
+- [ ] ⬜ Dev mailbox (console and file) for verification and reset links. Real email is M3.
+
+**Verify:** tests for wrong password and unknown user (identical response), cookie flags, logout invalidates the session, expired session rejected, hash starts with `$argon2id$`, lockout after N failures, reset token is single-use.
+
+### P4. Tenancy, membership and authorization (L)
+- [ ] ⬜ Request context: authenticate → load active membership → open a transaction → `SET LOCAL app.user_id` and `app.business_id`.
+- [ ] ⬜ RLS policies based on active membership.
+- [ ] ⬜ Permission middleware that **imports** the role table from `src/services/accessControl.ts`. A snapshot test guards the table (6 roles × 20 permissions).
+- [ ] ⬜ Enforce: suspended, removed and not-yet-accepted members denied; access end date; the setting that disables external professionals; the last active owner can never be demoted, suspended or removed.
+
+**Verify:** automated **authorization matrix**: every route × every role against expected allow or deny; cross-tenant read and write attempts all fail; each rule above has its own test.
+
+### P5. Core API (L)
+- [ ] ⬜ Businesses (+ profile) and onboarding.
+- [ ] ⬜ Compliance items, workflow completion records, and the "completion" endpoint. It records the user's **acknowledgement and attestation**. It never submits to any authority.
+- [ ] ⬜ Calendar items, activity (derived from the audit log), notifications.
+- [ ] ⬜ Serve the rule dataset endpoint if needed for the UI (otherwise deferred).
+
+**Verify:** per-route tests (happy path, validation, authorization, tenant isolation); every mutating route appends a ledger entry **in the same transaction** (tested by forcing a failure and asserting no partial write).
+
+### P6. Operational entities API (L)
+- [ ] ⬜ Members and invitations.
+- [ ] ⬜ Notices (the five statuses, only permitted transitions, response needs details and a note, reopen needs a reason).
+- [ ] ⬜ Settings and preferences.
+- [ ] ⬜ Records, extracted fields (confirm/correct/reject), reconciliation resolutions (five kinds, mandatory note).
+- [ ] ⬜ Integrations: connection state only (no real connectors yet).
+
+**Verify:** the existing service tests' invariants re-asserted against the API (rejected extracted value never used; a decision without a note refused; closed notice reopens only to "under review").
+
+### P7. Server-side audit ledger (L)
+- [ ] ⬜ Append inside the caller's transaction, using a per-business advisory lock. The server assigns `sequence`/`prevHash`/`hash`, using HMAC-SHA256 with the key from env.
+- [ ] ⬜ `GET audit` (filters) and `GET audit/verify`, which reports the **first break**.
+- [ ] ⬜ DB trigger that blocks UPDATE/DELETE as defence in depth.
+- [ ] ⬜ Small seam in `auditService`: in LIVE mode, `append` and `verifyChain` delegate to the server. DEMO behaviour is untouched.
+
+**Verify:** 50 parallel appends give sequences 1..50 with no gaps; tampering with a row as superuser makes verify name the exact entry; app-role UPDATE/DELETE fail; the DEMO audit tests still pass unchanged.
+
+### P8. File storage (M)
+- [ ] ⬜ Upload endpoint (multipart) behind a `StorageDriver` interface. Local-disk driver now. S3 driver later (M4).
+- [ ] ⬜ Server recomputes SHA-256 and rejects a mismatch with the client's digest. Size and type allow-list. Versions are immutable (a new upload supersedes, never overwrites).
+- [ ] ⬜ Authorised download.
+- [ ] 🔁 Virus scanning (ClamAV) is deferred, and the limitation is recorded.
+
+**Verify:** wrong digest rejected; oversized and disallowed types rejected; cross-tenant download denied; the stored file's SHA-256 matches an independently computed one.
+
+### P9. Frontend LIVE mode (L)
+- [ ] ⬜ `httpClient` (fetch, `credentials: 'include'`, error mapping to `ApiError`).
+- [ ] ⬜ HTTP adapters for **both seams**: the `apiClient` shape and the repository contracts (audit, members, notices, settings, records, execution, integrations, recent).
+- [ ] ⬜ `dataMode` from `VITE_DATA_MODE`; Vite `/api` proxy (D6); in LIVE, no localStorage as the source of truth for business data.
+- [ ] ⬜ Auth flows use the real endpoints; demo accounts and seeded data are hidden in LIVE.
+- [ ] ⬜ Loading and error states for network failure (the mock never failed).
+
+**Verify:** `tsc`, all existing tests and `vite build` pass in both modes; a **browser E2E script** covers sign-up → onboarding → obligations → upload → record a decision → Verify integrity, with screenshots as evidence.
+
+### P10. Verification and security pass (M)
+- [ ] ⬜ Full E2E run and an auto-generated authorization matrix over all routes.
+- [ ] ⬜ Manual abuse checks: SQL-injection strings on every input, oversized payloads, forged session cookies, CSRF attempt on a mutating route.
+- [ ] ⬜ `npm audit` and review of the findings. Confirm no secrets in git history.
+- [ ] ⬜ Confirm cookie flags, headers and CORS in LIVE.
+
+**Verify:** a written results table goes in §11. Any finding is either fixed or listed in §10 with its severity.
+
+### P11. CI/CD and packaging 🔁 after the seminar (M)
+- [ ] ⬜ GitHub Actions: type check, unit tests, server tests (Postgres service container), build.
+- [ ] ⬜ Dockerfile and compose for API + Postgres. It cannot be verified until Docker is installed (M5).
+- [ ] ⬜ Updated `.env.example`; deployment notes. Staging deploy needs M5/M6.
+
+### P12. Seminar package (M)
+- [ ] ⬜ One command to bring everything up: check Postgres, migrate, seed, start API and Vite.
+- [ ] ⬜ A `pg_dump` snapshot of the seeded demo DB as a fallback, plus a restore script.
+- [ ] ⬜ A rehearsal checklist and a live-demo script for LIVE mode.
+- [ ] ⬜ **Update the deck and presenter guide:** move items from "Proposed" to "Implemented" **only if ✅ here**; add a short "live backend" demo step; fix the test count; keep the honest limitations slide.
+- [ ] 🔁 Black Book addendum only if you ask for it.
+
+**Verify:** a cold start on a clean database reaches a working login in one command; the deck contains no claim that is not ✅.
+
+### Later (weeks 1–2 after the seminar)
+Each is ⬜ and unscheduled:
+
+| Item | Notes |
+|---|---|
+| Rule-engine wiring | Fact-identifier mapping, count conditions, period-based deadlines (see `docs/RULE_ENGINE_INTEGRATION.md`). Needs verified rules first (§8). |
+| Extraction service | Python FastAPI + Tesseract, a job queue, confidence output. Keep the confirm/correct/reject gate. |
+| Import parser | CSV/XLSX statements and ledgers. |
+| Real email, MFA (TOTP), password-reset hardening | Needs M3. |
+| Deadline reminders | Scheduler, IST handling; WhatsApp/SMS needs approved providers. |
+| Zoho Books connector | OAuth2, read-only, encrypted tokens. |
+| TallyPrime connector | Needs a local desktop agent. The hardest one. |
+| LLM assistant | Grounded in verified knowledge only. Needs M7. |
+| Key management | HMAC key in a secrets manager or KMS; periodic external anchoring of the chain head. |
+| Object storage (S3) and virus scanning | M4. |
+| Component and Playwright tests, load tests | The current suite covers decision logic only. |
+| Monitoring and backups | Sentry, uptime checks, point-in-time recovery, a tested restore. |
+| `BrowserRouter` migration | Replace `HashRouter` once the host supports clean URLs. |
+| DPDP erasure design | Keep personal data out of ledger entries (references and hashes only). |
+| Accessibility audit and independent penetration test | |
+
+---
+
+## 8. Non-technical requirements tracker
+
+None of this can be generated by code. I only track it, and none of it blocks the seminar.
+
+| # | Requirement | Owner | Status | Notes |
+|---|---|---|---|---|
+| N1 | Verify the rule dataset against primary sources (93 records: 38 need verification, 20 need professional review) | You + a CA/lawyer | ⬜ | The largest item. Until done, rule output must not be presented as authoritative. |
+| N2 | A process for amendments to GST/TDS dates and rules, with a visible "last verified" date | You | ⬜ | |
+| N3 | A legal entity behind the service | You | ⬜ | Terms and privacy still carry placeholders for company name and grievance email. |
+| N4 | Real Privacy Policy and Terms of Service text | You + legal | ⬜ | |
+| N5 | DPDP Act 2023: privacy notice, consent records, user rights (access, correction, erasure), breach procedure, named grievance contact | You + legal | ⬜ | |
+| N6 | CERT-In incident reporting and log-retention obligations | You | ⬜ | |
+| N7 | "Not legal or tax advice" disclaimers, reviewed by a professional | You + legal | ⬜ | |
+| N8 | Data retention and deletion policy (reconciled with the append-only ledger) | You | ⬜ | |
+| N9 | Hosting budget and vendor choices (DB, storage, email, CDN) | You | ⬜ | See M3–M5. |
+| N10 | Payment gateway (Razorpay or similar), only if you monetise | You | ⬜ | |
+| N11 | Usability study with small-business owners and their advisers | You | ⬜ | The Black Book lists this as future work. |
+| N12 | Pilot users and a support process | You | ⬜ | |
+| N13 | Seminar rehearsal with the LIVE demo | You | ⬜ | After P12. |
+
+---
+
+## 9. Progress dashboard
+
+I update these counts after each objective. A percentage is just ticked items over total items. It is **not** a measure of production readiness.
+
+| Group | Done | Total |
+|---|---|---|
+| Manual items before start (M1–M2) | 1 | 2 |
+| Seminar definition of done (S1–S9) | 0 | 9 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 3 | 53 |
+| P11 CI/CD and packaging (after seminar) | 0 | 3 |
+| Technical "Later" items | 0 | 15 |
+| Non-technical (N1–N13) | 0 | 13 |
+
+---
+
+## 10. Discoveries and known gaps (living log)
+
+Newly found problems, risks and surprises go here with the date.
+
+| Date | Finding | Severity | Action |
+|---|---|---|---|
+| 18 Dec | The real data surface is two seams (`apiClient` and the repository layer), not 25 routes. | Scope | Covered in P5, P6 and P9. |
+| 18 Dec | The audit chain is computed client-side. LIVE needs the server to assign it, with a small `auditService` seam. | Design | P7. |
+| 18 Dec | Docker is not installed, so containers cannot be verified here. | Tooling | P11 stays unverified until M5. |
+| 18 Dec | `@google/genai` and the `.env.example` AI Studio template are unused leftovers. | Cleanup | Tidy in P11. |
+| 18 Dec | The append-only ledger conflicts with the DPDP right to erasure. | Legal / design | Keep personal data out of entries. See Later and N8. |
+| 18 Dec | Rule dataset is unverified. | Content | N1. |
+
+---
+
+## 11. Progress log (evidence)
+
+One entry per verified objective: date, what changed, the command run and its result, the commit hash.
+
+### P0, 18 Dec, commit `d65154f` on `production-backend`
+- **Baseline (before changes):** `npm run lint` exit 0; `npx vitest run` **25 files, 216 tests passed**; `npx vite build` built in 4.1 s.
+- **Added:** `server/` skeleton (`src/index.ts` stub, `db/setup.sql`, `db/migrate.ts` stub that exits 1 until P1, `vitest.config.ts` for `*.itest.ts`), `server/.env.example`, `server/scripts-genenv.mjs`; scripts `server:env`, `server:dev`, `server:test`, `db:migrate`, `db:reset`.
+- **After changes:** lint exit 0; client suite still 216/216; `npm run server:test` runs (no tests yet, passes); `tsx --env-file=server/.env server/src/index.ts` runs.
+- **Secrets check:** `git check-ignore -v server/.env` matches `.gitignore:7 .env*`; `git diff --cached` contains no generated key; `git ls-files server` lists only `.env.example`.
+- **Note:** `db:migrate` and `db:reset` are deliberate stubs that fail loudly until P1. Server tests use the `.itest.ts` suffix so the root client run never touches the database.
+
+---
+
+## 12. Appendix
+
+### A. Types → tables inventory
+*(filled in during P1 from `src/types` and the ER model)*
+
+### B. What you need to tell me to accept
+
+Reply with one of:
+1. **"Accept"**: I start at P0 using the defaults in §3. M1 must be done first (or tell me you've run it).
+2. **"Accept, but change …"**: name the decision or objective.
+
+Two things I will check with you if the situation arises, rather than assume:
+- If M1 fails (for example the `postgres` password is unknown), I will stop and say so.
+- Anything that needs pushing to GitHub or an external account (D8, M5, M6) waits for your explicit go-ahead.
