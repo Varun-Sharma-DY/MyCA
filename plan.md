@@ -1,6 +1,6 @@
 # MyCA: Path to Production, Master Plan
 
-**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 to P4 and the server side of P7 done** (P7 was moved ahead of P5 because P5 needs it). Next: P5 (core API). Open security items for you are in §2 (S-A, S-B).
+**Plan status:** 🟨 EXECUTING. Accepted 18 Dec ("get started with the plan.md"). **P0 to P5 and the server side of P7 done** (P7 was moved ahead of P5 because P5 needs it). Next: P6 (operational entities API). Open security items for you are in §2 (S-A, S-B).
 **Written:** 18 Dec 2026. **Seminar:** in 2 days. **Branch:** `production-backend` (created from `ui-refinement`).
 
 This file is the single source of truth. I update it after every objective, with evidence. If a box is ticked here, it was verified, and the evidence line says how.
@@ -206,11 +206,11 @@ Each objective lists its tasks and the **verification** that must pass.
 
 **Verify:** automated **authorization matrix**: every route × every role against expected allow or deny; cross-tenant read and write attempts all fail; each rule above has its own test.
 
-### P5. Core API (L)
-- [ ] ⬜ Businesses (+ profile) and onboarding.
-- [ ] ⬜ Compliance items, workflow completion records, and the "completion" endpoint. It records the user's **acknowledgement and attestation**. It never submits to any authority.
-- [ ] ⬜ Calendar items, activity (derived from the audit log), notifications.
-- [ ] ⬜ Serve the rule dataset endpoint if needed for the UI (otherwise deferred).
+### P5. Core API (L) ✅ done (rule dataset endpoint deferred)
+- [x] ✅ Businesses (+ profile) and onboarding.
+- [x] ✅ Compliance items, workflow completion records, and the "completion" endpoint. It records the user's **acknowledgement and attestation**. It never submits to any authority.
+- [x] ✅ Calendar items, activity (derived from the audit log), notifications.
+- [ ] 🔁 Serve the rule dataset endpoint: not needed by the UI, deferred (the rule dataset is unverified, see N1).
 
 **Verify:** per-route tests (happy path, validation, authorization, tenant isolation); every mutating route appends a ledger entry **in the same transaction** (tested by forcing a failure and asserting no partial write).
 
@@ -323,7 +323,7 @@ I update these counts after each objective. A percentage is just ticked items ov
 |---|---|---|
 | Manual items before start (M1–M2) | 2 | 2 |
 | Seminar definition of done (S1–S9) | 2 | 9 |
-| Technical objectives (P0–P10 and P12 task boxes; includes 2 deliberately deferred 🔁 boxes) | 25 | 53 |
+| Technical objectives (P0–P10 and P12 task boxes; includes 3 deliberately deferred 🔁 boxes) | 28 | 53 |
 | P11 CI/CD and packaging (after seminar) | 0 | 3 |
 | Technical "Later" items | 0 | 15 |
 | Non-technical (N1–N13) | 0 | 13 |
@@ -350,7 +350,10 @@ Newly found problems, risks and surprises go here with the date.
 | 18 Dec | **Residual (low):** `memberships` can be read by anyone whose context names that business (it cannot re-check membership without recursing into itself). The API sets the context only after a membership check, and every other table re-checks in the database. | Low | Re-review in P10. |
 | 18 Dec | **Residual (low):** an external professional whose access is switched off is still a member, so the database still lets them read the business row and the preferences row (all data tables return 0 rows). The API refuses both, and the list endpoint hides the business. | Low | Cleaner fix: copy the switch onto `businesses`. P10. |
 | 18 Dec | Expiry dates are judged by the server's real date. The client demo uses a fixed reference date (9 May 2025). Both agree for dates far from now. | Info | The seed adjusts expired demo dates. |
-| 18 Dec | Business creation and invitations are not routes yet. Only the database rules exist and are tested. | Scope | P5 and P6. |
+| 18 Dec | Business creation is now a route (P5). Invitations are not routes yet; only the database rules exist and are tested. | Scope | P6. |
+| 18 Dec | The onboarding wizard's default turnover value `1CR_TO_5CR` is not a valid range. The server maps it to `1_5CR_TO_5CR`; the client default should be fixed. | Bug (client) | P9. |
+| 18 Dec | `POST /compliances/starter-set` is a **demo scaffold**: it clones the template obligations with dates shifted to today. It is on by default outside production (`ENABLE_STARTER_SET`) and is not a real rule engine. | Scope / honesty | Real rules need the verified dataset (N1). Do not present it as legal advice. |
+| 18 Dec | The stored `complianceHealthScore` is refreshed when a completion is recorded or the starter set is created, but statuses are derived from the due date on every read, so the stored score can lag until the next write. | Info | Compute on read in P9 if it matters. |
 
 ---
 
@@ -427,6 +430,17 @@ One entry per verified objective: date, what changed, the command run and its re
 - **Regression:** lint exit 0; client suite **216/216**; `vite build` OK.
 - **Not done in P7 (moved to P9):** the client `auditService` LIVE-mode seam, because it needs the HTTP client.
 - **Known limit:** deleting the **newest** entries leaves a shorter chain that still verifies. Closing that needs the chain head to be published somewhere outside the database (listed in "Later": key management and external anchoring).
+
+### P5 (core API), 18 Dec, commit `1831adc` on `production-backend`
+- **Added:** `server/src/domain/` (business rules, health score, IST dates), routes for businesses (list, create, read, edit profile), onboarding (draft save/load, complete), obligations (list, detail, completion history, starter set), `POST /completion`, calendar, activity (derived from the ledger), notifications. The authorization matrix now covers every new route automatically.
+- **Evidence:** `npm run server:test` **115 passed in 7 files**, three runs in a row, real Postgres; client suite **216/216**; lint exit 0; `vite build` OK.
+  - onboarding completes into a business with the creator as OWNER and one ledger entry in the same transaction; **a missing or malformed PAN is a 422, never a placeholder**; the wizard's legacy turnover value is accepted;
+  - profile edit needs `business.edit_profile` (employee and finance admin get 403); invalid or empty edits write nothing; **the ledger records field names only, never identifier values**; an edit cannot silently reset fields it did not send;
+  - completion needs a reference number and the user's own attestation, refuses a future date, an unknown supporting record, and a repeat (409); it writes the immutable completion row plus two ledger entries in one transaction; the history cannot be updated even by the app role; message says the filing was done by the user, not by MyCA;
+  - **atomicity (forced failure):** when the ledger write is made to fail, the response is 500 with no internal detail and there is no completion row, no status change and no ledger entry; the chain still verifies;
+  - roles without `compliance.record_completion` (employee, auditor) get 403; notifications belong to one person; another tenant gets 404 on every route and method.
+- **Fix found on the way:** the server-test runner crashed intermittently on Windows (native exit 0xC0000409 in the forks pool). Switched to the threads pool; stable over three runs.
+- **Still open:** S3 stays open until P6 routes are in the matrix. The rule dataset endpoint is deferred (N1).
 
 ---
 
